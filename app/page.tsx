@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import humanCn from './data/human-cn.json';
 import humanGlobal from './data/human-global.json';
 import agentCn from './data/agent-cn.json';
@@ -109,8 +109,6 @@ export default function Home() {
       ));
   }, [category, query, recommendation, status]);
 
-  useEffect(() => setVisibleCount(24), [category, query, recommendation, status]);
-
   const visible = filtered.slice(0, visibleCount);
 
   function resetFilters() {
@@ -118,6 +116,7 @@ export default function Home() {
     setCategory('全部');
     setStatus('全部');
     setRecommendation('全部');
+    setVisibleCount(24);
   }
 
   return (

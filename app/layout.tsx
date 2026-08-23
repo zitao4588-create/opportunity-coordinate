@@ -13,8 +13,31 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://opportunity-coordinate.zitao4588.chatgpt.site'),
   title: '机会坐标｜真人与 Agent 机会验证地图',
   description: '136 个真人与 Agent 工作、接单、比赛和市场的证据优先验证清单。',
+  alternates: { canonical: '/' },
+  icons: [{ url: '/favicon.png', type: 'image/png' }],
+  openGraph: {
+    type: 'website',
+    locale: 'zh_CN',
+    url: '/',
+    siteName: '机会坐标',
+    title: '机会坐标｜真人与 Agent 机会验证地图',
+    description: '136 个真人与 Agent 工作、接单、比赛和市场的证据优先验证清单。',
+    images: [{
+      url: '/og.png',
+      width: 1200,
+      height: 630,
+      alt: '机会坐标：真人 × Agent · 国内 × 国外',
+    }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: '机会坐标｜真人与 Agent 机会验证地图',
+    description: '136 个真人与 Agent 工作、接单、比赛和市场的证据优先验证清单。',
+    images: ['/og.png'],
+  },
 };
 
 export default function RootLayout({
