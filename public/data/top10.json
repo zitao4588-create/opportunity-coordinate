@@ -51,55 +51,6 @@
     "top10_rank": 1
   },
   {
-    "id": "AUD-HG-005",
-    "source_record_ids": [
-      "ASE-0003"
-    ],
-    "category": "真人国外",
-    "name": "Echoing Green Fellowship",
-    "url": "https://echoinggreen.org/fellowship/",
-    "official": true,
-    "reachable": "yes",
-    "status": "open",
-    "opportunity_type": "国际 Fellowship / Accelerator / Challenge",
-    "china_eligibility": "listing_or_program_dependent；中国大陆资格、工作许可、税务与收款方式须逐条核对",
-    "identity_requirements": "not_found；最终申请、KYC、工作许可或面试要求须回到具体项目核对",
-    "fees_payout": "not_found；工资、合同、平台费用或奖金以具体条目为准",
-    "ai_policy": "not_found；不得把职位板或雇主存在推断为允许自动投递或代面试",
-    "automation_api": "not_found",
-    "current_supply": "Careers | Apply for Fellowship | Capital | Opportunities to connect with experienced business leaders committed to supporting positive social change globally.",
-    "evidence_urls": [
-      "https://echoinggreen.org/fellowship/"
-    ],
-    "last_checked": "2026-08-29",
-    "confidence": "A",
-    "recommendation": "priority",
-    "notes": "官方页存在申请入口或申请说明；轮次、截止日期、国籍、阶段和资金条款仍需在提交前复核。",
-    "source_batch": "resource-audit-2026-08-29",
-    "collection_tier": "featured",
-    "facet_type": "资助与加速器",
-    "income_model": "奖金与资助",
-    "china_access": "可参与",
-    "fee_model": "未说明",
-    "automation_level": "仅真人流程",
-    "freshness": "fresh",
-    "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1",
-    "decision_score": 72,
-    "score_breakdown": {
-      "evidence": 25,
-      "supply": 20,
-      "china": 15,
-      "payout": 0,
-      "cost": 5,
-      "automation": 2,
-      "risk": 5
-    },
-    "top10_reason": "当前入口明确、中国参与信号较强",
-    "top10_rank": 2
-  },
-  {
     "id": "AUD-HG-006",
     "source_record_ids": [
       "ASE-0006"
@@ -146,7 +97,7 @@
       "risk": 5
     },
     "top10_reason": "当前入口明确、中国参与信号较强",
-    "top10_rank": 3
+    "top10_rank": 2
   },
   {
     "id": "AUD-HG-007",
@@ -195,7 +146,7 @@
       "risk": 5
     },
     "top10_reason": "当前入口明确、中国参与信号较强",
-    "top10_rank": 4
+    "top10_rank": 3
   },
   {
     "id": "AUD-HG-008",
@@ -244,7 +195,7 @@
       "risk": 5
     },
     "top10_reason": "当前入口明确、中国参与信号较强",
-    "top10_rank": 5
+    "top10_rank": 4
   },
   {
     "id": "AUD-HG-009",
@@ -263,11 +214,11 @@
     "fees_payout": "not_found；工资、合同、平台费用或奖金以具体条目为准",
     "ai_policy": "not_found；不得把职位板或雇主存在推断为允许自动投递或代面试",
     "automation_api": "not_found",
-    "current_supply": "{\"observed_supply\":\"114 new jobs in Aug 2026\",\"risk\":\"crypto/Web3 employers and compensation require enhanced due diligence\"}",
+    "current_supply": "{\"observed_supply\":\"113 new jobs in Aug 2026\",\"risk\":\"crypto/Web3 employers and compensation require enhanced due diligence\"}",
     "evidence_urls": [
       "https://cryptojobslist.com/"
     ],
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-08-30",
     "confidence": "A",
     "recommendation": "priority",
     "notes": "职位板当前有职位信号；来源合集描述不替代具体 JD 核验。",
@@ -280,7 +231,7 @@
     "automation_level": "仅真人流程",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
+    "age_days": 0,
     "derived_facets_version": "2026-08-30-v1",
     "decision_score": 69,
     "score_breakdown": {
@@ -293,7 +244,7 @@
       "risk": 5
     },
     "top10_reason": "当前入口明确、中国参与信号较强",
-    "top10_rank": 6
+    "top10_rank": 5
   },
   {
     "id": "AUD-HG-010",
@@ -342,7 +293,7 @@
       "risk": 5
     },
     "top10_reason": "当前入口明确、中国参与信号较强",
-    "top10_rank": 7
+    "top10_rank": 6
   },
   {
     "id": "AUD-HG-011",
@@ -391,16 +342,16 @@
       "risk": 5
     },
     "top10_reason": "当前入口明确、中国参与信号较强",
-    "top10_rank": 8
+    "top10_rank": 7
   },
   {
-    "id": "AUD-HG-012",
+    "id": "AUD-HG-013",
     "source_record_ids": [
-      "AJB-0050"
+      "AJB-0051"
     ],
     "category": "真人国外",
-    "name": "Javascript Works",
-    "url": "https://javascript.works-hub.com/",
+    "name": "JSJobbs",
+    "url": "https://jsjobbs.com/",
     "official": true,
     "reachable": "yes",
     "status": "rolling",
@@ -410,9 +361,58 @@
     "fees_payout": "not_found；工资、合同、平台费用或奖金以具体条目为准",
     "ai_policy": "not_found；不得把职位板或雇主存在推断为允许自动投递或代面试",
     "automation_api": "not_found",
-    "current_supply": "{\"observed_supply\":\"46 curated jobs visible; page also reports 13,244 total in show-more counter\",\"remote_and_contract\":true}",
+    "current_supply": "{\"observed_supply\":\"162 jobs\",\"worldwide_and_remote_filters\":true}",
     "evidence_urls": [
-      "https://javascript.works-hub.com/"
+      "https://jsjobbs.com/"
+    ],
+    "last_checked": "2026-08-29",
+    "confidence": "A",
+    "recommendation": "priority",
+    "notes": "职位板当前有职位信号；来源合集描述不替代具体 JD 核验。",
+    "source_batch": "resource-audit-2026-08-29",
+    "collection_tier": "featured",
+    "facet_type": "职位与雇主招聘",
+    "income_model": "奖金与资助",
+    "china_access": "可参与",
+    "fee_model": "未说明",
+    "automation_level": "仅真人流程",
+    "freshness": "fresh",
+    "freshness_label": "新鲜",
+    "age_days": 1,
+    "derived_facets_version": "2026-08-30-v1",
+    "decision_score": 69,
+    "score_breakdown": {
+      "evidence": 25,
+      "supply": 17,
+      "china": 15,
+      "payout": 0,
+      "cost": 5,
+      "automation": 2,
+      "risk": 5
+    },
+    "top10_reason": "当前入口明确、中国参与信号较强",
+    "top10_rank": 8
+  },
+  {
+    "id": "AUD-HG-014",
+    "source_record_ids": [
+      "AJB-0052"
+    ],
+    "category": "真人国外",
+    "name": "React Native Jobs",
+    "url": "https://reactnative-jobs.com",
+    "official": true,
+    "reachable": "yes",
+    "status": "rolling",
+    "opportunity_type": "垂直职位板",
+    "china_eligibility": "listing_or_program_dependent；中国大陆资格、工作许可、税务与收款方式须逐条核对",
+    "identity_requirements": "not_found；最终申请、KYC、工作许可或面试要求须回到具体项目核对",
+    "fees_payout": "not_found；工资、合同、平台费用或奖金以具体条目为准",
+    "ai_policy": "not_found；不得把职位板或雇主存在推断为允许自动投递或代面试",
+    "automation_api": "not_found",
+    "current_supply": "{\"observed_supply\":\"31 open positions\",\"remote_and_freelance\":true}",
+    "evidence_urls": [
+      "https://reactnative-jobs.com"
     ],
     "last_checked": "2026-08-29",
     "confidence": "A",
@@ -443,33 +443,33 @@
     "top10_rank": 9
   },
   {
-    "id": "AUD-HG-013",
+    "id": "AUD-HG-015",
     "source_record_ids": [
-      "AJB-0051"
+      "ARJ-0115"
     ],
     "category": "真人国外",
-    "name": "JSJobbs",
-    "url": "https://jsjobbs.com/",
+    "name": "Remote Backend Jobs",
+    "url": "https://www.remotebackendjobs.com",
     "official": true,
     "reachable": "yes",
     "status": "rolling",
-    "opportunity_type": "垂直职位板",
+    "opportunity_type": "职位板或自由职业市场",
     "china_eligibility": "listing_or_program_dependent；中国大陆资格、工作许可、税务与收款方式须逐条核对",
     "identity_requirements": "not_found；最终申请、KYC、工作许可或面试要求须回到具体项目核对",
     "fees_payout": "not_found；工资、合同、平台费用或奖金以具体条目为准",
     "ai_policy": "not_found；不得把职位板或雇主存在推断为允许自动投递或代面试",
     "automation_api": "not_found",
-    "current_supply": "{\"observed_supply\":\"162 jobs\",\"worldwide_and_remote_filters\":true}",
+    "current_supply": "{\"observed_supply\":\"514 jobs; 111 new in last 7 days\",\"geography\":\"listing dependent\"}",
     "evidence_urls": [
-      "https://jsjobbs.com/"
+      "https://www.remotebackendjobs.com"
     ],
     "last_checked": "2026-08-29",
     "confidence": "A",
     "recommendation": "priority",
-    "notes": "职位板当前有职位信号；来源合集描述不替代具体 JD 核验。",
+    "notes": "来源页当前存在职位/申请信号；每个 JD 的雇佣地、工作许可、薪资与真实性仍须单独核验。",
     "source_batch": "resource-audit-2026-08-29",
     "collection_tier": "featured",
-    "facet_type": "职位与雇主招聘",
+    "facet_type": "自由职业与接单",
     "income_model": "奖金与资助",
     "china_access": "可参与",
     "fee_model": "未说明",

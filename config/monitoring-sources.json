@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-08-30T21:45:00+08:00",
+  "sources": [
+    {
+      "id": "data_health",
+      "label": "机会数据健康",
+      "status": "active",
+      "status_label": "已运行",
+      "note": "每周只读抽检生成公开快照；读取失败不会自动修改机会状态。",
+      "next_action": "按待审结果生成发布候选，由人工确认后部署。"
+    },
+    {
+      "id": "search_console",
+      "label": "Google Search Console",
+      "status": "pending",
+      "status_label": "待验证",
+      "note": "代码已支持验证标签，但当前站点属性和验证值尚未配置。",
+      "next_action": "在已登录浏览器中添加 URL-prefix 属性并完成 HTML 标签验证。"
+    },
+    {
+      "id": "visitor_analytics",
+      "label": "隐私访客分析",
+      "status": "blocked",
+      "status_label": "待选方案",
+      "note": "Umami 免费账户已达独立站点额度；当前未加载统计脚本，也不会混用参考站 Website ID。",
+      "next_action": "优先确认是否接入 Cloudflare Web Analytics；创建独立站点或凭据前另行确认。"
+    }
+  ]
+}

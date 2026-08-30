@@ -1,5 +1,6 @@
 import type { CSSProperties, Metadata } from 'react';
 import Link from 'next/link';
+import monitoringSources from '../../config/monitoring-sources.json';
 import snapshot from '../../public/data/monitoring/latest.json';
 
 export const metadata: Metadata = {
@@ -57,7 +58,7 @@ export default function MonitoringPage() {
   const reviewed = snapshot.review.reviewed_count;
   const queue = snapshot.review.full_queue_size;
   const reachable = snapshot.review.statuses.reachable ?? 0;
-  const restricted = snapshot.review.statuses.access_restricted ?? 0;
+  const unverified = Math.max(0, reviewed - reachable);
 
   return (
     <main className="monitor-page">
@@ -84,8 +85,21 @@ export default function MonitoringPage() {
         <article><span>公开记录</span><strong>{total}</strong><p>{snapshot.population.formal} 正式核验 + {snapshot.population.watchlist} 观察项</p></article>
         <article><span>当前新鲜</span><strong>{snapshot.freshness.新鲜 ?? 0}</strong><p>按 30 天阈值计算，占 {Math.round(share(snapshot.freshness.新鲜 ?? 0, total) * 100)}%</p></article>
         <article><span>本轮复核队列</span><strong>{queue}</strong><p>精选固定覆盖 + 四周稳定轮换</p></article>
-        <article><span>最近抽检</span><strong>{reviewed}</strong><p>{reachable} 可达 · {restricted} 访问受限</p></article>
+        <article><span>最近抽检</span><strong>{reviewed}</strong><p>{reachable} 可达 · {unverified} 未完成正文核验</p></article>
         <article><span>内容变化</span><strong>{snapshot.review.changed}</strong><p>仅比较已获得正文哈希的复核项</p></article>
+      </section>
+
+      <section className="monitor-source-panel" aria-label="监控来源接入状态">
+        <header><div><span>MONITORING STACK</span><h2>监控来源接入状态</h2></div><small>数据健康、搜索表现、访客行为分开核验</small></header>
+        <div className="monitor-source-grid">
+          {monitoringSources.sources.map((source) => (
+            <article key={source.id}>
+              <div><strong>{source.label}</strong><span className={`source-state state-${source.status}`}>{source.status_label}</span></div>
+              <p>{source.note}</p>
+              <small>{source.next_action}</small>
+            </article>
+          ))}
+        </div>
       </section>
 
       <section className="monitor-grid">
@@ -115,6 +129,7 @@ export default function MonitoringPage() {
             ))}
           </div>
           {snapshot.review.limited && <p className="monitor-caveat">最近一次是 {reviewed} 条联网烟雾抽检，并非 {queue} 条队列全量结果；比例不可外推为全库可达率。</p>}
+          {!snapshot.review.limited && unverified > 0 && <p className="monitor-caveat">本轮已执行完整队列，但有 {unverified} 条因访问限制、限流、页面缺失或读取失败未完成正文核验；这些状态不等于机会关闭。</p>}
         </article>
       </section>
 

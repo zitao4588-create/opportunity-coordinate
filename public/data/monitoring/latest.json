@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "snapshot_at": "2026-08-29T16:12:01.412Z",
+  "snapshot_at": "2026-08-30T14:58:26.346Z",
   "published_data_at": "2026-08-30T00:00:00+08:00",
   "data_version": "2026-08-30-v1",
   "status": "ready",
@@ -21,8 +21,8 @@
     "Agent 国外": 38
   },
   "evidence": {
-    "A": 116,
-    "B": 248,
+    "A": 115,
+    "B": 249,
     "C": 5
   },
   "review": {
@@ -30,14 +30,17 @@
     "mode": "check",
     "rotation_bucket": "4/4",
     "full_queue_size": 184,
-    "reviewed_count": 5,
-    "coverage_rate": 0.02717391304347826,
-    "limited": true,
+    "reviewed_count": 184,
+    "coverage_rate": 1,
+    "limited": false,
     "statuses": {
-      "access_restricted": 2,
-      "reachable": 3
+      "access_restricted": 7,
+      "read_error": 25,
+      "reachable": 149,
+      "missing": 2,
+      "rate_limited": 1
     },
-    "changed": 0,
+    "changed": 2,
     "safety": {
       "read_only": true,
       "login": false,
@@ -55,17 +58,17 @@
         "collection": "featured",
         "review_status": "access_restricted",
         "http_status": 403,
-        "checked_at": "2026-08-29T16:11:59.408Z",
-        "changed_since_previous_check": null
+        "checked_at": "2026-08-30T14:55:12.840Z",
+        "changed_since_previous_check": true
       },
       {
         "id": "AUD-HG-010",
         "name": "DataScienceJobs",
         "category": "真人国外",
         "collection": "featured",
-        "review_status": "access_restricted",
-        "http_status": 403,
-        "checked_at": "2026-08-29T16:11:59.528Z",
+        "review_status": "read_error",
+        "http_status": null,
+        "checked_at": "2026-08-30T14:55:15.099Z",
         "changed_since_previous_check": null
       },
       {
@@ -75,8 +78,8 @@
         "collection": "featured",
         "review_status": "reachable",
         "http_status": 200,
-        "checked_at": "2026-08-29T16:12:00.748Z",
-        "changed_since_previous_check": null
+        "checked_at": "2026-08-30T14:55:14.610Z",
+        "changed_since_previous_check": true
       },
       {
         "id": "AUD-HG-006",
@@ -85,8 +88,8 @@
         "collection": "featured",
         "review_status": "reachable",
         "http_status": 200,
-        "checked_at": "2026-08-29T16:12:01.412Z",
-        "changed_since_previous_check": null
+        "checked_at": "2026-08-30T14:55:15.918Z",
+        "changed_since_previous_check": false
       },
       {
         "id": "AUD-HG-011",
@@ -95,7 +98,1797 @@
         "collection": "featured",
         "review_status": "reachable",
         "http_status": 200,
-        "checked_at": "2026-08-29T16:12:00.974Z",
+        "checked_at": "2026-08-30T14:55:13.983Z",
+        "changed_since_previous_check": false
+      },
+      {
+        "id": "AUD-HG-012",
+        "name": "Javascript Works",
+        "category": "真人国外",
+        "collection": "featured",
+        "review_status": "missing",
+        "http_status": 404,
+        "checked_at": "2026-08-30T14:55:25.412Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-013",
+        "name": "JSJobbs",
+        "category": "真人国外",
+        "collection": "featured",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:55:18.206Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-002",
+        "name": "Live And Work In Maine",
+        "category": "真人国外",
+        "collection": "featured",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:55:16.003Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-007",
+        "name": "MIT Solve's Global Challenges Program",
+        "category": "真人国外",
+        "collection": "featured",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:55:20.286Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-001",
+        "name": "n8n Affiliate Program / approved workflow creator route",
+        "category": "真人国外",
+        "collection": "featured",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:55:21.782Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-014",
+        "name": "React Native Jobs",
+        "category": "真人国外",
+        "collection": "featured",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:55:21.390Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-015",
+        "name": "Remote Backend Jobs",
+        "category": "真人国外",
+        "collection": "featured",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:55:23.274Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-003",
+        "name": "Remote Shoals",
+        "category": "真人国外",
+        "collection": "featured",
+        "review_status": "read_error",
+        "http_status": null,
+        "checked_at": "2026-08-30T14:55:27.012Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-016",
+        "name": "Ruby On Remote",
+        "category": "真人国外",
+        "collection": "featured",
+        "review_status": "read_error",
+        "http_status": null,
+        "checked_at": "2026-08-30T14:55:23.431Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-017",
+        "name": "SwissDev Jobs",
+        "category": "真人国外",
+        "collection": "featured",
+        "review_status": "read_error",
+        "http_status": null,
+        "checked_at": "2026-08-30T14:55:23.803Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-008",
+        "name": "The Audacious Project",
+        "category": "真人国外",
+        "collection": "featured",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:55:24.636Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-004",
+        "name": "Tulsa Remote",
+        "category": "真人国外",
+        "collection": "featured",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:55:24.690Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-018",
+        "name": "Workana",
+        "category": "真人国外",
+        "collection": "featured",
+        "review_status": "read_error",
+        "http_status": null,
+        "checked_at": "2026-08-30T14:55:26.864Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "agent-cn-028",
+        "name": "“A超”交通大模型智能体国际赛道",
+        "category": "Agent 国内",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:55:24.930Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-083",
+        "name": "4DayJob",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:55:26.143Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-194",
+        "name": "59 Productions",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:55:29.042Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "HC-027",
+        "name": "百度众测",
+        "category": "真人国内",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:55:26.443Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "agent-cn-027",
+        "name": "昌吉州 AI 智能体创新应用大赛",
+        "category": "Agent 国内",
+        "collection": "library",
+        "review_status": "missing",
+        "http_status": 404,
+        "checked_at": "2026-08-30T14:55:26.616Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "HC-001",
+        "name": "程序员客栈",
+        "category": "真人国内",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:55:26.890Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "agent-cn-009",
+        "name": "抖音 AI 创变者计划",
+        "category": "Agent 国内",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:55:27.173Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "HC-024",
+        "name": "傅通自业 Fintegrity",
+        "category": "真人国内",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:55:27.137Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "agent-cn-005",
+        "name": "华为天工计划·鸿蒙智能体激励",
+        "category": "Agent 国内",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:55:27.322Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "HC-028",
+        "name": "京东众智",
+        "category": "真人国内",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:55:27.318Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "HC-025",
+        "name": "链客",
+        "category": "真人国内",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:55:27.389Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "agent-cn-015",
+        "name": "蚂蚁百宝箱插件开发大赛",
+        "category": "Agent 国内",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:55:27.708Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "HC-012",
+        "name": "设计帮",
+        "category": "真人国内",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:55:27.552Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "agent-cn-024",
+        "name": "数字中国创新大赛·智能科技赛道",
+        "category": "Agent 国内",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:55:27.525Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-257",
+        "name": "Acumen Academy Fellowship",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:55:28.965Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-012",
+        "name": "AgentFire",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:55:30.642Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AG-018",
+        "name": "AgentGO",
+        "category": "Agent 国外",
+        "collection": "library",
+        "review_status": "read_error",
+        "http_status": null,
+        "checked_at": "2026-08-30T14:55:28.554Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AG-015",
+        "name": "AgentXchange Publish",
+        "category": "Agent 国外",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:55:30.949Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-085",
+        "name": "AI Dev Jobs",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:55:31.086Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-015",
+        "name": "AirTreks",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:55:30.599Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "agent-cn-020",
+        "name": "API易开源插件悬赏",
+        "category": "Agent 国内",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:55:33.732Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "HG-020",
+        "name": "Arc",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:55:33.115Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-019",
+        "name": "Array.com",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:55:33.633Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-022",
+        "name": "AssemblyAI",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "read_error",
+        "http_status": null,
+        "checked_at": "2026-08-30T14:55:46.088Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-021",
+        "name": "Aurora Solar",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:55:35.688Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-022",
+        "name": "Auth0",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:55:38.838Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-184",
+        "name": "AV Controls",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:55:37.845Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-025",
+        "name": "Avallain",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:55:37.740Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-027",
+        "name": "BandLab",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:55:38.401Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-028",
+        "name": "Baremetrics",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:55:38.862Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-032",
+        "name": "Bilsteingroup",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:55:41.087Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-033",
+        "name": "Bluespark Labs",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:55:40.076Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AG-009",
+        "name": "BotGuild",
+        "category": "Agent 国外",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:55:41.703Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-198",
+        "name": "C&G Partners",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:55:41.574Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-040",
+        "name": "Calm",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:55:46.766Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-199",
+        "name": "Cannon Design",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:55:49.262Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-094",
+        "name": "Christian Tech Jobs",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:55:43.967Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AG-011",
+        "name": "ClawMolt",
+        "category": "Agent 国外",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:55:46.547Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-030",
+        "name": "CodeWeavers",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "read_error",
+        "http_status": null,
+        "checked_at": "2026-08-30T14:56:01.100Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-045",
+        "name": "ConsenSys",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:55:54.087Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-047",
+        "name": "Crossover",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:55:47.649Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "HG-028",
+        "name": "CrowdGen by Appen",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:55:49.814Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-160",
+        "name": "Crypto Jobs",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:55:53.738Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-034",
+        "name": "Customer.io",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:55:53.462Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-201",
+        "name": "Daily Tous Les Jours",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "read_error",
+        "http_status": null,
+        "checked_at": "2026-08-30T14:56:04.794Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-101",
+        "name": "Data Science Jobs Canada",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:55:57.389Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-050",
+        "name": "DataStax",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:55:59.124Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-196",
+        "name": "DE-YAN",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:56:00.364Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "HC-008",
+        "name": "Designup",
+        "category": "真人国内",
+        "collection": "library",
+        "review_status": "read_error",
+        "http_status": null,
+        "checked_at": "2026-08-30T14:56:14.133Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-171",
+        "name": "Devremote",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:56:03.664Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-105",
+        "name": "devtooljobs",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:56:03.610Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-197",
+        "name": "Digital Ambiance",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:56:07.092Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-202",
+        "name": "Dimensional Innovations",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:56:06.856Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "agent-cn-026",
+        "name": "Dobot 具身智能挑战赛",
+        "category": "Agent 国内",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:56:05.031Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-203",
+        "name": "Dog Studio",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:56:09.520Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-200",
+        "name": "Dpt.",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:56:12.594Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-108",
+        "name": "EmbeddedJobs",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:56:09.794Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-201",
+        "name": "Eness",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:56:18.001Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-061",
+        "name": "ExportData",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:56:12.727Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-111",
+        "name": "findwork.dev",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "read_error",
+        "http_status": null,
+        "checked_at": "2026-08-30T14:56:21.623Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-203",
+        "name": "Float4",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "read_error",
+        "http_status": null,
+        "checked_at": "2026-08-30T14:56:22.823Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-204",
+        "name": "Future Colossal",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:56:15.621Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "agent-cn-012",
+        "name": "Garena AI Agent Hackathon 2026",
+        "category": "Agent 国内",
+        "collection": "library",
+        "review_status": "access_restricted",
+        "http_status": 403,
+        "checked_at": "2026-08-30T14:56:15.756Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-207",
+        "name": "Geeksart",
+        "category": "真人国内",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:56:16.120Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-175",
+        "name": "GermanTech Jobs",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:56:18.798Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-064",
+        "name": "Ghost",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:56:19.791Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-065",
+        "name": "Gigster",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:56:20.548Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-068",
+        "name": "Gitbook",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:56:22.141Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "agent-cn-021",
+        "name": "Gitee Reward",
+        "category": "Agent 国内",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:56:21.597Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-114",
+        "name": "GitJobs",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:56:26.143Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-164",
+        "name": "Gridnaut Recruiting",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:56:26.469Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-075",
+        "name": "Help Scout",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:56:27.315Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-047",
+        "name": "Heroku",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "read_error",
+        "http_status": null,
+        "checked_at": "2026-08-30T14:56:33.336Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-076",
+        "name": "Honeybadger",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:56:27.022Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-077",
+        "name": "Hotjar",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:56:33.668Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-005",
+        "name": "Human Pages",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:56:29.719Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-209",
+        "name": "iart",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "read_error",
+        "http_status": null,
+        "checked_at": "2026-08-30T14:56:37.342Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-048",
+        "name": "Igalia",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:56:38.897Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-253",
+        "name": "Imagination",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "access_restricted",
+        "http_status": 403,
+        "checked_at": "2026-08-30T14:56:39.620Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-049",
+        "name": "Inpsyde GmbH",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:56:37.596Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-210",
+        "name": "Invisible North",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "read_error",
+        "http_status": null,
+        "checked_at": "2026-08-30T14:56:50.864Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-084",
+        "name": "iRonin.IT",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:56:38.881Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-083",
+        "name": "Iterative",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:56:43.960Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-211",
+        "name": "Jack Morton",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:56:42.464Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-214",
+        "name": "Jam3",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:56:44.313Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-087",
+        "name": "Jibble Group",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:56:43.880Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-168",
+        "name": "JobsByCulture",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:56:46.826Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "HG-014",
+        "name": "Jobspresso",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:56:45.809Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-170",
+        "name": "JS Remotely",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:56:55.809Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "HC-023",
+        "name": "Junes 远程",
+        "category": "真人国内",
+        "collection": "library",
+        "review_status": "read_error",
+        "http_status": null,
+        "checked_at": "2026-08-30T14:57:00.812Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "HG-008",
+        "name": "JustRemote",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:56:50.404Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-052",
+        "name": "Keepsafe",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:56:51.455Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-126",
+        "name": "Kube Careers",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:56:53.158Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-054",
+        "name": "Librato",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:56:53.342Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-057",
+        "name": "madewithlove",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:57:04.201Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-212",
+        "name": "Manifold",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:56:58.762Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-058",
+        "name": "MeetEdgar",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:56:57.983Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-101",
+        "name": "Meta",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:57:01.951Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-107",
+        "name": "Mode Analytic",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:57:05.619Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-104",
+        "name": "Modern Tribe",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "read_error",
+        "http_status": null,
+        "checked_at": "2026-08-30T14:57:15.815Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-106",
+        "name": "Modus Create",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "read_error",
+        "http_status": null,
+        "checked_at": "2026-08-30T14:57:14.396Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-113",
+        "name": "Neon Postgres Database",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "read_error",
+        "http_status": null,
+        "checked_at": "2026-08-30T14:57:19.201Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-110",
+        "name": "Netsparker",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:57:11.352Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-132",
+        "name": "Next Level Jobs EU",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:57:20.146Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-224",
+        "name": "Nexus Studios",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:57:17.168Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-216",
+        "name": "Night Kitchen",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:57:24.237Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-060",
+        "name": "NinjaCat",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "read_error",
+        "http_status": null,
+        "checked_at": "2026-08-30T14:57:32.169Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-171",
+        "name": "No Fluff Jobs",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:57:24.827Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-225",
+        "name": "Nohlab",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:57:27.353Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-226",
+        "name": "Normal",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:57:26.771Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-227",
+        "name": "Oat Foundry",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "read_error",
+        "http_status": null,
+        "checked_at": "2026-08-30T14:57:31.252Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-062",
+        "name": "onTheGo Systems",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:57:32.246Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "agent-cn-008",
+        "name": "OPC 黑客松 2026",
+        "category": "Agent 国内",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:57:37.644Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-133",
+        "name": "Open Source Design Jobs",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:57:41.009Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-114",
+        "name": "OpenCraft",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:57:38.678Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-063",
+        "name": "Parsely",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "read_error",
+        "http_status": null,
+        "checked_at": "2026-08-30T14:57:44.447Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "HG-026",
+        "name": "PeoplePerHour",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 202,
+        "checked_at": "2026-08-30T14:57:38.894Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-120",
+        "name": "Pleo",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:57:40.558Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-135",
+        "name": "PredictionJobs",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:57:43.208Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-123",
+        "name": "Prezly",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:57:49.071Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-064",
+        "name": "ProFinda",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "read_error",
+        "http_status": null,
+        "checked_at": "2026-08-30T14:57:46.218Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-230",
+        "name": "Random Studio",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:57:44.607Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-173",
+        "name": "Real Jobs From Anywhere",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:57:48.103Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-139",
+        "name": "Relocate.me",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:57:45.676Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-174",
+        "name": "Remote Frontend Jobs",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:57:48.406Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-180",
+        "name": "remote-jobs",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "read_error",
+        "http_status": null,
+        "checked_at": "2026-08-30T14:57:51.335Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "HG-003",
+        "name": "Remotive",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:58:01.430Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-128",
+        "name": "Riak",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:57:51.979Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-168",
+        "name": "RubyOnRemote",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "access_restricted",
+        "http_status": 403,
+        "checked_at": "2026-08-30T14:57:50.061Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-169",
+        "name": "Rust Jobs",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "rate_limited",
+        "http_status": 429,
+        "checked_at": "2026-08-30T14:57:53.096Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-225",
+        "name": "Set Creative",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:57:55.736Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-226",
+        "name": "SharpEnd",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:57:53.102Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-068",
+        "name": "Shogun",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:57:56.464Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-136",
+        "name": "Signal",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:57:58.161Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-131",
+        "name": "Sketch",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:58:02.479Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AG-017",
+        "name": "SkillExchange",
+        "category": "Agent 国外",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:58:02.285Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-008",
+        "name": "SlashJobs",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:58:01.095Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-137",
+        "name": "SoftwareMill",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:58:06.109Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-236",
+        "name": "Sparks",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:58:02.381Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-227",
+        "name": "Special Projects",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:58:05.963Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-144",
+        "name": "Square",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:58:05.354Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-237",
+        "name": "Staat",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:58:06.436Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-173",
+        "name": "Startup Jobs",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "access_restricted",
+        "http_status": 403,
+        "checked_at": "2026-08-30T14:58:06.025Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-238",
+        "name": "StoreyStudio",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:58:10.413Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-229",
+        "name": "Superfly",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:58:07.398Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-240",
+        "name": "tamschick",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:58:09.711Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AG-027",
+        "name": "TaskForce",
+        "category": "Agent 国外",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:58:10.939Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-148",
+        "name": "TED",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:58:12.217Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-149",
+        "name": "Tesera",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:58:16.684Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-066",
+        "name": "TestGrid",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:58:12.708Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-185",
+        "name": "thatmlopsguy/remote-pt",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:58:15.038Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-245",
+        "name": "The Gathery",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:58:15.431Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-078",
+        "name": "Truelogic",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:58:15.536Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AG-022",
+        "name": "TutuoAI Seller",
+        "category": "Agent 国外",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:58:16.637Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "HG-021",
+        "name": "Twine",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:58:16.197Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-249",
+        "name": "Upswell",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:58:19.133Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-189",
+        "name": "usdevjobs.com",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:58:20.454Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-158",
+        "name": "wemake.services",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:58:18.498Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-159",
+        "name": "Wikimedia",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:58:20.456Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-155",
+        "name": "Work With Indies",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:58:19.335Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-157",
+        "name": "WorkInGreen.jobs",
+        "category": "真人国外",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:58:23.468Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "HC-002",
+        "name": "WUJIEE",
+        "category": "真人国内",
+        "collection": "library",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:58:20.354Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-252",
+        "name": "XORXOR",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "access_restricted",
+        "http_status": 403,
+        "checked_at": "2026-08-30T14:58:24.016Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-160",
+        "name": "You Need a Budget",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-30T14:58:21.560Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AG-021",
+        "name": "Zeus Agent Marketplace",
+        "category": "Agent 国外",
+        "collection": "library",
+        "review_status": "read_error",
+        "http_status": null,
+        "checked_at": "2026-08-30T14:58:26.346Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "OBS-163",
+        "name": "ZipRecruiter",
+        "category": "真人国外",
+        "collection": "watchlist",
+        "review_status": "access_restricted",
+        "http_status": 403,
+        "checked_at": "2026-08-30T14:58:24.251Z",
         "changed_since_previous_check": null
       }
     ]
@@ -103,7 +1896,7 @@
   "source": {
     "manifest": "public/data/manifest.json",
     "monitoring_snapshot": "public/data/monitoring/latest.json",
-    "latest_review": "reports/weekly-review/2026-08-30-2026-08-29T161201412Z-check.json",
+    "latest_review": "reports/weekly-review/2026-08-30-2026-08-30T145826346Z-check.json",
     "note": "公开页面展示已发布快照，不是实时连接；新复核结果需经验证并发布新版本后才会上线。"
   }
 }

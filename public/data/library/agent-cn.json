@@ -844,7 +844,7 @@
     "id": "agent-cn-027",
     "category": "Agent 国内",
     "name": "昌吉州 AI 智能体创新应用大赛",
-    "url": "http://zwfw.xinjiang.gov.cn/zcxw/tzgg/art/2026/art_ed288cc399d14978bd3aa9df65cec8a2.html",
+    "url": "https://zwfw.xinjiang.gov.cn/zcxw/tzgg/art/2026/art_ed288cc399d14978bd3aa9df65cec8a2.html",
     "official": true,
     "reachable": "yes",
     "status": "closed",
@@ -856,9 +856,9 @@
     "automation_api": "无公开投稿 API",
     "current_supply": "公告于 2026-03-13 发布并明确赛事总赛程 62 天；按该日程当前已结束，公开页未给出可继续报名的绝对截止日",
     "evidence_urls": [
-      "http://zwfw.xinjiang.gov.cn/zcxw/tzgg/art/2026/art_ed288cc399d14978bd3aa9df65cec8a2.html"
+      "https://zwfw.xinjiang.gov.cn/zcxw/tzgg/art/2026/art_ed288cc399d14978bd3aa9df65cec8a2.html"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-08-30",
     "confidence": "B",
     "recommendation": "avoid",
     "notes": "地域落地与法人材料门槛高；报名按钮文案仍在不代表 62 天赛程后仍开放。",
@@ -869,7 +869,7 @@
     "automation_level": "API / MCP 可用",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 6,
+    "age_days": 0,
     "derived_facets_version": "2026-08-30-v1"
   },
   {

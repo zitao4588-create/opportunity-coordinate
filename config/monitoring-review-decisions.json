@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "review_snapshot_at": "2026-08-30T14:58:26.346Z",
+  "reviewed_at": "2026-08-30T15:01:48Z",
+  "reviewer": "current-main-thread",
+  "decisions": [
+    {
+      "id": "AUD-HG-009",
+      "decision": "accepted_dynamic_change",
+      "action": "source_updated",
+      "note": "官方职位板仍活跃；将 2026 年 8 月公开职位计数从 114 更新为 113。"
+    },
+    {
+      "id": "AUD-HG-005",
+      "decision": "material_status_change",
+      "action": "source_updated",
+      "note": "官方申请页明确 2026 Fellowship 已关闭；状态改为 closed，建议改为 watch。"
+    },
+    {
+      "id": "AUD-HG-012",
+      "decision": "entry_degraded",
+      "action": "source_updated",
+      "note": "原 Javascript Works 域名跳转后返回 404；改用最终 URL，并降为 unclear、B 级和 watch。"
+    },
+    {
+      "id": "agent-cn-027",
+      "decision": "transport_url_fixed",
+      "action": "source_updated",
+      "note": "赛事仍为已结束；将失效的 HTTP 证据地址改为当前可读的官方 HTTPS 地址。"
+    }
+  ]
+}

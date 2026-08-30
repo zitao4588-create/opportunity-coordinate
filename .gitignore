@@ -38,3 +38,6 @@ next-env.d.ts
 /outputs/
 /work/
 /reports/weekly-review/*.json
+/reports/monitoring/*.json
+/reports/monitoring/*.md
+!/reports/monitoring/README.md

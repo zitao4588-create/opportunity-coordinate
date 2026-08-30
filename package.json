@@ -17,6 +17,8 @@
     "review:dry-run": "node scripts/review-opportunities.mjs --dry-run",
     "review:weekly": "node scripts/review-opportunities.mjs --check",
     "review:smoke": "node scripts/review-opportunities.mjs --check --limit=5",
+    "monitoring:report": "node scripts/build-monitoring-report.mjs",
+    "monitoring:weekly": "npm run review:weekly && npm run test:monitoring && npm run lint && npm run build && npm run monitoring:report",
     "test:monitoring": "node --test tests/*.test.mjs",
     "prebuild": "npm run data:build && npm run data:validate"
   },
