@@ -1,0 +1,68 @@
+[
+  {
+    "id": "OBS-207",
+    "category": "真人国内",
+    "name": "Geeksart",
+    "url": "http://geeks-art.com/",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0077"
+    ],
+    "evidence_urls": [
+      "https://geeks-art.com/join-us/"
+    ],
+    "notes": "GA星辰探索系列展览 中国(北京)航天科学中心 中国航天“无穹”沉浸式艺术展 我们拒绝千篇一律的重复。利用人工智能AI与生成艺术，让我们的装置拥有无限变化的可能。光影的流动不再是预设的录像，而是根据现场氛围实时生成的生命体，最大化强化人的 临场体验 。。",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29",
+    "freshness": "fresh",
+    "freshness_label": "新鲜",
+    "age_days": 1,
+    "derived_facets_version": "2026-08-30-v1"
+  },
+  {
+    "id": "OBS-222",
+    "category": "真人国内",
+    "name": "Motse",
+    "url": "https://www.behance.net/motseart/projects",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0118"
+    ],
+    "evidence_urls": [
+      "https://www.behance.net/motseart/projects"
+    ],
+    "notes": "MOTSE 墨子 - 中国新锐新媒体艺术团队 in Shenzhen, China :: Behance --jobs-page-title-font-size: 1.5rem; /* 24px */ .PrimaryNav-removeAnchorUnderline-hFz:hover,.PrimaryNav-removeAnchorUnderline-hFz:active,.PrimaryNav-removeAnchorUnderline-hFz:visited{text-decoration:none}.PrimaryNav-removeMouseEvents-NTA{cursor:pointer;pointer-events:none}.PrimaryNav-popoverLayout-Owy{display:flex}.PrimaryNav-transparentStrip-u4D .PrimaryNav-activatorButton-D4D:focus-visible .PrimaryNav-chevron-bh7{fill:#fff}.PrimaryNav-transparentStrip-u4D .PrimaryNav-activatorButton-D4D .PrimaryNav-chevron-bh7.PrimaryNav-rotate-tJE{fill:#ff .Profile-root-_4h{--be-profile-bg: var(--be-bg-primary);--be-profile-tab-bg-hover: var(--be-color-grey-200);--be-profile-tab-text: var(--be-color-grey-600);--be-profile-tab-text-private: var(--be-color-grey-600);--be-profile-tab-text-active: var(--be-color-black);--be-profile-tab-divider: var(--be-color-grey-300)}.Profile-followPopup-jIB.Profile-followPopup-jIB{z-index:6}.Profile-followPopup-jIB",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29",
+    "freshness": "fresh",
+    "freshness_label": "新鲜",
+    "age_days": 1,
+    "derived_facets_version": "2026-08-30-v1"
+  },
+  {
+    "id": "OBS-251",
+    "category": "真人国内",
+    "name": "Wonderlabs",
+    "url": "https://www.wonderlabsstudio.com/",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0207"
+    ],
+    "evidence_urls": [
+      "https://www.wonderlabsstudio.com/channels/219.html"
+    ],
+    "notes": "招聘 上海，中国",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29",
+    "freshness": "fresh",
+    "freshness_label": "新鲜",
+    "age_days": 1,
+    "derived_facets_version": "2026-08-30-v1"
+  }
+]

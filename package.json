@@ -9,7 +9,15 @@
     "dev": "vinext dev",
     "build": "vinext build",
     "start": "vinext start",
-    "lint": "eslint . --ignore-pattern dist --ignore-pattern .next"
+    "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
+    "sync:audit": "node scripts/sync-resource-audit.mjs",
+    "data:build": "node scripts/build-site-data.mjs",
+    "data:validate": "node scripts/validate-site-data.mjs",
+    "data:refresh": "npm run sync:audit && npm run data:build && npm run data:validate",
+    "review:dry-run": "node scripts/review-opportunities.mjs --dry-run",
+    "review:weekly": "node scripts/review-opportunities.mjs --check",
+    "review:smoke": "node scripts/review-opportunities.mjs --check --limit=5",
+    "prebuild": "npm run data:build && npm run data:validate"
   },
   "dependencies": {
     "@phosphor-icons/react": "^2.1.10",

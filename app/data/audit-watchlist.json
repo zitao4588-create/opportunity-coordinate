@@ -1,0 +1,4704 @@
+[
+  {
+    "id": "OBS-001",
+    "category": "真人国外",
+    "name": "Crypto Jobs List",
+    "url": "https://cryptojobslist.com/remote",
+    "observation_status": "needs_fallback_or_current_supply",
+    "status_label": "待补验当前供应",
+    "source_record_ids": [
+      "ARJ-0086"
+    ],
+    "evidence_urls": [
+      "https://cryptojobslist.com/remote"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "补读页面正文并确认当前机会数量、申请入口和截止时间。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-002",
+    "category": "真人国外",
+    "name": "Diversify Tech",
+    "url": "https://www.diversifytech.com/job-board",
+    "observation_status": "needs_fallback_or_current_supply",
+    "status_label": "待补验当前供应",
+    "source_record_ids": [
+      "ARJ-0090"
+    ],
+    "evidence_urls": [
+      "https://www.diversifytech.com/job-board"
+    ],
+    "notes": "Diversify Tech - Connecting marginalized folks in tech with career opportunities",
+    "next_step": "补读页面正文并确认当前机会数量、申请入口和截止时间。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-003",
+    "category": "真人国外",
+    "name": "HigherEdJobs",
+    "url": "https://www.higheredjobs.com/search/remote.cfm",
+    "observation_status": "needs_fallback_or_current_supply",
+    "status_label": "待补验当前供应",
+    "source_record_ids": [
+      "ARJ-0102"
+    ],
+    "evidence_urls": [
+      "https://www.higheredjobs.com/search/remote.cfm"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "补读页面正文并确认当前机会数量、申请入口和截止时间。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-004",
+    "category": "真人国外",
+    "name": "HN hiring",
+    "url": "https://www.hnhiring.me",
+    "observation_status": "needs_fallback_or_current_supply",
+    "status_label": "待补验当前供应",
+    "source_record_ids": [
+      "ARJ-0103"
+    ],
+    "evidence_urls": [
+      "https://www.hnhiring.me/"
+    ],
+    "notes": "HN Hiring | who is hiring?",
+    "next_step": "补读页面正文并确认当前机会数量、申请入口和截止时间。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-005",
+    "category": "真人国外",
+    "name": "Human Pages",
+    "url": "https://humanpages.ai",
+    "observation_status": "watchlist",
+    "status_label": "公开任务为 0，继续观察",
+    "source_record_ids": [
+      "ARJ-0104"
+    ],
+    "evidence_urls": [
+      "https://humanpages.ai/",
+      "https://humanpages.ai/listings",
+      "https://humanpages.ai/dev",
+      "https://humanpages.ai/llms.txt",
+      "https://humanpages.ai/api/listings"
+    ],
+    "notes": "Public listings API returned an object with an empty listings array once; a second read timed out, so current supply is recorded as zero observed, not a guarantee that no direct private offers exist.",
+    "next_step": "继续监测公开任务列表；出现可领取任务后重新核验资格与付款。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-006",
+    "category": "真人国外",
+    "name": "DevOpsJobs",
+    "url": "https://devopsprojectshq.com",
+    "observation_status": "needs_fallback_or_current_supply",
+    "status_label": "待补验当前供应",
+    "source_record_ids": [
+      "ARJ-0145"
+    ],
+    "evidence_urls": [
+      "https://devopsprojectshq.com/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "补读页面正文并确认当前机会数量、申请入口和截止时间。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-007",
+    "category": "真人国外",
+    "name": "Google Jobs",
+    "url": "https://www.google.com/search?q=remote&ibp=htl;jobs",
+    "observation_status": "needs_fallback_or_current_supply",
+    "status_label": "待补验当前供应",
+    "source_record_ids": [
+      "ARJ-0151"
+    ],
+    "evidence_urls": [
+      "https://www.google.com/search?q=remote&ibp=htl;jobs"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "补读页面正文并确认当前机会数量、申请入口和截止时间。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-008",
+    "category": "真人国外",
+    "name": "SlashJobs",
+    "url": "https://slashjobs.com",
+    "observation_status": "needs_fallback_or_current_supply",
+    "status_label": "待补验当前供应",
+    "source_record_ids": [
+      "ARJ-0158"
+    ],
+    "evidence_urls": [
+      "https://slashjobs.com/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "补读页面正文并确认当前机会数量、申请入口和截止时间。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-009",
+    "category": "真人国外",
+    "name": "tokenjobs.io",
+    "url": "https://tokenjobs.io/?remote=true",
+    "observation_status": "needs_fallback_or_current_supply",
+    "status_label": "待补验当前供应",
+    "source_record_ids": [
+      "ARJ-0159"
+    ],
+    "evidence_urls": [
+      "https://www.tokenjobs.io/"
+    ],
+    "notes": "Web3, Crypto and Blockchain jobs",
+    "next_step": "补读页面正文并确认当前机会数量、申请入口和截止时间。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-010",
+    "category": "真人国外",
+    "name": "whoishiring.io",
+    "url": "https://whoishiring.io",
+    "observation_status": "needs_fallback_or_current_supply",
+    "status_label": "待补验当前供应",
+    "source_record_ids": [
+      "ARJ-0163"
+    ],
+    "evidence_urls": [
+      "https://whoishiring.io/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "补读页面正文并确认当前机会数量、申请入口和截止时间。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-011",
+    "category": "真人国外",
+    "name": "15Five",
+    "url": "https://www.15five.com/about/careers",
+    "observation_status": "careers_page_without_supply_signal",
+    "status_label": "招聘页无当前岗位信号",
+    "source_record_ids": [
+      "ARJ-0214"
+    ],
+    "evidence_urls": [
+      "https://www.15five.com/about/careers"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-012",
+    "category": "真人国外",
+    "name": "AgentFire",
+    "url": "https://agentfire.com",
+    "observation_status": "career_link_not_found",
+    "status_label": "未找到官方招聘页",
+    "source_record_ids": [
+      "ARJ-0217"
+    ],
+    "evidence_urls": [
+      "https://agentfire.com/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-013",
+    "category": "真人国外",
+    "name": "Affirm",
+    "url": "https://www.affirm.com/careers",
+    "observation_status": "careers_page_without_supply_signal",
+    "status_label": "招聘页无当前岗位信号",
+    "source_record_ids": [
+      "ARJ-0218"
+    ],
+    "evidence_urls": [
+      "https://www.affirm.com/careers"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-014",
+    "category": "真人国外",
+    "name": "Aha!",
+    "url": "https://www.aha.io/company/careers/current-openings",
+    "observation_status": "network_or_parse_error",
+    "status_label": "网络或解析失败",
+    "source_record_ids": [
+      "ARJ-0219"
+    ],
+    "evidence_urls": [
+      "https://www.aha.io/company/careers/current-openings"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-015",
+    "category": "真人国外",
+    "name": "AirTreks",
+    "url": "https://airtreks.com/about",
+    "observation_status": "career_link_not_found",
+    "status_label": "未找到官方招聘页",
+    "source_record_ids": [
+      "ARJ-0220"
+    ],
+    "evidence_urls": [
+      "https://airtreks.com/about"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-016",
+    "category": "真人国外",
+    "name": "Alley",
+    "url": "https://alley.com/careers",
+    "observation_status": "network_or_parse_error",
+    "status_label": "网络或解析失败",
+    "source_record_ids": [
+      "ARJ-0221"
+    ],
+    "evidence_urls": [
+      "https://alley.com/careers"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-017",
+    "category": "真人国外",
+    "name": "amazee.io",
+    "url": "https://www.amazee.io/careers",
+    "observation_status": "network_or_parse_error",
+    "status_label": "网络或解析失败",
+    "source_record_ids": [
+      "ARJ-0222"
+    ],
+    "evidence_urls": [
+      "https://www.amazee.io/careers"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-018",
+    "category": "真人国外",
+    "name": "Arkency",
+    "url": "https://arkency.com/join-our-team",
+    "observation_status": "network_or_parse_error",
+    "status_label": "网络或解析失败",
+    "source_record_ids": [
+      "ARJ-0223"
+    ],
+    "evidence_urls": [
+      "https://arkency.com/join-our-team"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-019",
+    "category": "真人国外",
+    "name": "Array.com",
+    "url": "https://array.com/company/careers",
+    "observation_status": "careers_page_without_supply_signal",
+    "status_label": "招聘页无当前岗位信号",
+    "source_record_ids": [
+      "ARJ-0224"
+    ],
+    "evidence_urls": [
+      "https://array.com/company/careers"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-020",
+    "category": "真人国外",
+    "name": "AT&T",
+    "url": "https://www.att.jobs",
+    "observation_status": "network_or_parse_error",
+    "status_label": "网络或解析失败",
+    "source_record_ids": [
+      "ARJ-0226"
+    ],
+    "evidence_urls": [
+      "https://www.att.jobs"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-021",
+    "category": "真人国外",
+    "name": "Aurora Solar",
+    "url": "https://aurorasolar.com/careers",
+    "observation_status": "careers_page_without_supply_signal",
+    "status_label": "招聘页无当前岗位信号",
+    "source_record_ids": [
+      "ARJ-0227"
+    ],
+    "evidence_urls": [
+      "https://aurorasolar.com/careers"
+    ],
+    "notes": "Fully Remote | We are a remote first team with office options too.",
+    "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-022",
+    "category": "真人国外",
+    "name": "Auth0",
+    "url": "https://www.okta.com/company/careers",
+    "observation_status": "network_or_parse_error",
+    "status_label": "网络或解析失败",
+    "source_record_ids": [
+      "ARJ-0228"
+    ],
+    "evidence_urls": [
+      "https://www.okta.com/company/careers"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-023",
+    "category": "真人国外",
+    "name": "Authentic F & F",
+    "url": "https://authenticff.com",
+    "observation_status": "career_link_not_found",
+    "status_label": "未找到官方招聘页",
+    "source_record_ids": [
+      "ARJ-0229"
+    ],
+    "evidence_urls": [
+      "https://authenticff.com/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-024",
+    "category": "真人国外",
+    "name": "Automattic",
+    "url": "https://automattic.com/work-with-us",
+    "observation_status": "careers_page_without_supply_signal",
+    "status_label": "招聘页无当前岗位信号",
+    "source_record_ids": [
+      "ARJ-0231"
+    ],
+    "evidence_urls": [
+      "https://automattic.com/work-with-us/"
+    ],
+    "notes": "Explore the remote job opportunities at Automattic. | Our hiring process | This is our standard process; however, the hiring steps may differ by role to ensure we choose candidates who will thrive as Automatticians.",
+    "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-025",
+    "category": "真人国外",
+    "name": "Avallain",
+    "url": "https://www.avallain.com",
+    "observation_status": "career_link_not_found",
+    "status_label": "未找到官方招聘页",
+    "source_record_ids": [
+      "ARJ-0233"
+    ],
+    "evidence_urls": [
+      "https://www.avallain.com/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-026",
+    "category": "真人国外",
+    "name": "AvantStay",
+    "url": "https://apply.workable.com/avantstay",
+    "observation_status": "career_link_not_found",
+    "status_label": "未找到官方招聘页",
+    "source_record_ids": [
+      "ARJ-0234"
+    ],
+    "evidence_urls": [
+      "https://apply.workable.com/avantstay"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-027",
+    "category": "真人国外",
+    "name": "BandLab",
+    "url": "https://www.bandlab.com/careers",
+    "observation_status": "careers_page_without_supply_signal",
+    "status_label": "招聘页无当前岗位信号",
+    "source_record_ids": [
+      "ARJ-0236"
+    ],
+    "evidence_urls": [
+      "https://www.bandlab.com/careers"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-028",
+    "category": "真人国外",
+    "name": "Baremetrics",
+    "url": "https://baremetrics.com/about",
+    "observation_status": "careers_page_without_supply_signal",
+    "status_label": "招聘页无当前岗位信号",
+    "source_record_ids": [
+      "ARJ-0237"
+    ],
+    "evidence_urls": [
+      "https://baremetrics.com/about#careers"
+    ],
+    "notes": "And we’re achieving this with a remote team that is spread across the globe.",
+    "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-029",
+    "category": "真人国外",
+    "name": "BaseCamp",
+    "url": "https://basecamp.com/about",
+    "observation_status": "career_link_not_found",
+    "status_label": "未找到官方招聘页",
+    "source_record_ids": [
+      "ARJ-0238"
+    ],
+    "evidence_urls": [
+      "https://basecamp.com/about"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-030",
+    "category": "真人国外",
+    "name": "Baselayer",
+    "url": "https://www.baselayer.com",
+    "observation_status": "network_or_parse_error",
+    "status_label": "网络或解析失败",
+    "source_record_ids": [
+      "ARJ-0239"
+    ],
+    "evidence_urls": [
+      "https://www.baselayer.com"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-031",
+    "category": "真人国外",
+    "name": "BeBanjo",
+    "url": "https://www.bebanjo.com/company/careers",
+    "observation_status": "network_or_parse_error",
+    "status_label": "网络或解析失败",
+    "source_record_ids": [
+      "ARJ-0240"
+    ],
+    "evidence_urls": [
+      "https://www.bebanjo.com/company/careers"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-032",
+    "category": "真人国外",
+    "name": "Bilsteingroup",
+    "url": "https://bilsteingroup.com/en/career",
+    "observation_status": "careers_page_without_supply_signal",
+    "status_label": "招聘页无当前岗位信号",
+    "source_record_ids": [
+      "ARJ-0241"
+    ],
+    "evidence_urls": [
+      "https://bilsteingroup.com/en/career"
+    ],
+    "notes": "Location | Locations | Location",
+    "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-033",
+    "category": "真人国外",
+    "name": "Bluespark Labs",
+    "url": "https://www.bluespark.com/careers",
+    "observation_status": "careers_page_without_supply_signal",
+    "status_label": "招聘页无当前岗位信号",
+    "source_record_ids": [
+      "ARJ-0243"
+    ],
+    "evidence_urls": [
+      "https://www.bluespark.com/careers"
+    ],
+    "notes": "Salary commensurate with location, role, and experience.",
+    "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-034",
+    "category": "真人国外",
+    "name": "Blend",
+    "url": "https://blend.com/company/careers",
+    "observation_status": "network_or_parse_error",
+    "status_label": "网络或解析失败",
+    "source_record_ids": [
+      "ARJ-0244"
+    ],
+    "evidence_urls": [
+      "https://blend.com/company/careers"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-035",
+    "category": "真人国外",
+    "name": "BookingSync",
+    "url": "https://www.smily.com/company/jobs",
+    "observation_status": "careers_page_without_supply_signal",
+    "status_label": "招聘页无当前岗位信号",
+    "source_record_ids": [
+      "ARJ-0245"
+    ],
+    "evidence_urls": [
+      "https://www.smily.com/company/jobs"
+    ],
+    "notes": "Remote | Ella loves where she has lived since her childhood, a very rural location in the South-West of France, yet it's also known for its low employment opportunities. | She wanted to just focus on one thing at the time, being able to be close to her loved ones and be 100% remote.",
+    "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-036",
+    "category": "真人国外",
+    "name": "Brave",
+    "url": "https://brave.com",
+    "observation_status": "network_or_parse_error",
+    "status_label": "网络或解析失败",
+    "source_record_ids": [
+      "ARJ-0246"
+    ],
+    "evidence_urls": [
+      "https://brave.com"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-037",
+    "category": "真人国外",
+    "name": "Buffer",
+    "url": "https://buffer.com/journey",
+    "observation_status": "network_or_parse_error",
+    "status_label": "网络或解析失败",
+    "source_record_ids": [
+      "ARJ-0247"
+    ],
+    "evidence_urls": [
+      "https://buffer.com/journey"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-038",
+    "category": "真人国外",
+    "name": "Bugfender",
+    "url": "https://bugfender.com",
+    "observation_status": "career_link_not_found",
+    "status_label": "未找到官方招聘页",
+    "source_record_ids": [
+      "ARJ-0248"
+    ],
+    "evidence_urls": [
+      "https://bugfender.com/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-039",
+    "category": "真人国外",
+    "name": "ButterCloud",
+    "url": "https://www.buttercloud.com",
+    "observation_status": "network_or_parse_error",
+    "status_label": "网络或解析失败",
+    "source_record_ids": [
+      "ARJ-0249"
+    ],
+    "evidence_urls": [
+      "https://www.buttercloud.com"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-040",
+    "category": "真人国外",
+    "name": "Calm",
+    "url": "https://www.calm.com/careers",
+    "observation_status": "network_or_parse_error",
+    "status_label": "网络或解析失败",
+    "source_record_ids": [
+      "ARJ-0250"
+    ],
+    "evidence_urls": [
+      "https://www.calm.com/careers"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-041",
+    "category": "真人国外",
+    "name": "Canonical",
+    "url": "https://canonical.com/careers/all",
+    "observation_status": "network_or_parse_error",
+    "status_label": "网络或解析失败",
+    "source_record_ids": [
+      "ARJ-0252"
+    ],
+    "evidence_urls": [
+      "https://canonical.com/careers/all"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-042",
+    "category": "真人国外",
+    "name": "Ceros",
+    "url": "https://labs.ceros.com/jobs",
+    "observation_status": "network_or_parse_error",
+    "status_label": "网络或解析失败",
+    "source_record_ids": [
+      "ARJ-0253"
+    ],
+    "evidence_urls": [
+      "https://labs.ceros.com/jobs"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-043",
+    "category": "真人国外",
+    "name": "Codeship",
+    "url": "https://www.cloudbees.com/products/codeship",
+    "observation_status": "careers_page_without_supply_signal",
+    "status_label": "招聘页无当前岗位信号",
+    "source_record_ids": [
+      "ARJ-0258"
+    ],
+    "evidence_urls": [
+      "https://www.cloudbees.com/careers"
+    ],
+    "notes": "Flexible, Remote Work",
+    "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-044",
+    "category": "真人国外",
+    "name": "Collabora",
+    "url": "https://www.collabora.com/careers.html",
+    "observation_status": "careers_page_without_strong_supply_signal",
+    "status_label": "招聘信号不足",
+    "source_record_ids": [
+      "ARJ-0260"
+    ],
+    "evidence_urls": [
+      "https://www.collabora.com/careers.html"
+    ],
+    "notes": "Embedded Linux Consultant Engineer (Remote/Anywhere) | Embedded Linux Consultant Engineer (Remote) | Linux Kernel Consultant (Remote/Anywhere)",
+    "next_step": "确认页面是否列出真实岗位，而不是仅有雇主介绍或人才库。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-045",
+    "category": "真人国外",
+    "name": "ConsenSys",
+    "url": "https://consensys.io/careers",
+    "observation_status": "network_or_parse_error",
+    "status_label": "网络或解析失败",
+    "source_record_ids": [
+      "ARJ-0261"
+    ],
+    "evidence_urls": [
+      "https://consensys.io/careers"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-046",
+    "category": "真人国外",
+    "name": "Coursera",
+    "url": "https://careers.coursera.com/jobs/search",
+    "observation_status": "network_or_parse_error",
+    "status_label": "网络或解析失败",
+    "source_record_ids": [
+      "ARJ-0263"
+    ],
+    "evidence_urls": [
+      "https://careers.coursera.com/jobs/search"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-047",
+    "category": "真人国外",
+    "name": "Crossover",
+    "url": "https://app.crossover.com/x/marketplace/available-jobs",
+    "observation_status": "careers_page_without_supply_signal",
+    "status_label": "招聘页无当前岗位信号",
+    "source_record_ids": [
+      "ARJ-0266"
+    ],
+    "evidence_urls": [
+      "https://app.crossover.com/x/marketplace/available-jobs"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-048",
+    "category": "真人国外",
+    "name": "DataCose",
+    "url": "https://www.datacose.com",
+    "observation_status": "network_or_parse_error",
+    "status_label": "网络或解析失败",
+    "source_record_ids": [
+      "ARJ-0268"
+    ],
+    "evidence_urls": [
+      "https://www.datacose.com"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-049",
+    "category": "真人国外",
+    "name": "Datadog",
+    "url": "https://careers.datadoghq.com",
+    "observation_status": "careers_page_without_supply_signal",
+    "status_label": "招聘页无当前岗位信号",
+    "source_record_ids": [
+      "ARJ-0269"
+    ],
+    "evidence_urls": [
+      "https://careers.datadoghq.com"
+    ],
+    "notes": "Locations Americas | Remote | All Jobs",
+    "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-050",
+    "category": "真人国外",
+    "name": "DataStax",
+    "url": "https://www.datastax.com/company/careers",
+    "observation_status": "employer_domain_redirected_or_rebranded",
+    "status_label": "品牌已迁移或改名",
+    "source_record_ids": [
+      "ARJ-0270"
+    ],
+    "evidence_urls": [
+      "https://www.datastax.com/company/careers"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "核实新品牌、并购关系与当前招聘主体后再归档。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-051",
+    "category": "真人国外",
+    "name": "Deeson",
+    "url": "https://manifesto.co.uk",
+    "observation_status": "careers_page_without_supply_signal",
+    "status_label": "招聘页无当前岗位信号",
+    "source_record_ids": [
+      "ARJ-0271"
+    ],
+    "evidence_urls": [
+      "https://manifesto.co.uk/careers"
+    ],
+    "notes": "Join our team and be part of a company that's helping create positive change. | Our hiring takes place via our parent group, TPXimpact's centralised People Team. | At this stage, it’s time to meet the hiring manager for the role.",
+    "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-052",
+    "category": "真人国外",
+    "name": "Doist",
+    "url": "https://doist.com/careers",
+    "observation_status": "employer_domain_redirected_or_rebranded",
+    "status_label": "品牌已迁移或改名",
+    "source_record_ids": [
+      "ARJ-0276"
+    ],
+    "evidence_urls": [
+      "https://doist.com/careers"
+    ],
+    "notes": "Best Remote Team Culture | By Running Remote | Remote Excellence Awards",
+    "next_step": "核实新品牌、并购关系与当前招聘主体后再归档。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-053",
+    "category": "真人国外",
+    "name": "Dotnetos",
+    "url": "https://dotnetos.org",
+    "observation_status": "career_link_not_found",
+    "status_label": "未找到官方招聘页",
+    "source_record_ids": [
+      "ARJ-0278"
+    ],
+    "evidence_urls": [
+      "https://dotnetos.org/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-054",
+    "category": "真人国外",
+    "name": "Drupal Association",
+    "url": "https://assoc.drupal.org/jobs",
+    "observation_status": "careers_page_without_supply_signal",
+    "status_label": "招聘页无当前岗位信号",
+    "source_record_ids": [
+      "ARJ-0280"
+    ],
+    "evidence_urls": [
+      "https://assoc.drupal.org/jobs"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-055",
+    "category": "真人国外",
+    "name": "DuckDuckGo",
+    "url": "https://duckduckgo.com/duckduckgo-help-pages",
+    "observation_status": "career_link_not_found",
+    "status_label": "未找到官方招聘页",
+    "source_record_ids": [
+      "ARJ-0281"
+    ],
+    "evidence_urls": [
+      "https://duckduckgo.com/duckduckgo-help-pages/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-056",
+    "category": "真人国外",
+    "name": "EasyCommunicationTechnology",
+    "url": "https://www.easycomtec.com/homeoffice/developer",
+    "observation_status": "career_link_not_found",
+    "status_label": "未找到官方招聘页",
+    "source_record_ids": [
+      "ARJ-0282"
+    ],
+    "evidence_urls": [
+      "https://www.easycomtec.com/homeoffice/developer"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-057",
+    "category": "真人国外",
+    "name": "Eloquentix",
+    "url": "https://www.eloquentix.com",
+    "observation_status": "careers_page_without_supply_signal",
+    "status_label": "招聘页无当前岗位信号",
+    "source_record_ids": [
+      "ARJ-0284"
+    ],
+    "evidence_urls": [
+      "https://www.eloquentix.com/join-us.html"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-058",
+    "category": "真人国外",
+    "name": "Envato",
+    "url": "https://www.envato.com/about/careers",
+    "observation_status": "employer_domain_redirected_or_rebranded",
+    "status_label": "品牌已迁移或改名",
+    "source_record_ids": [
+      "ARJ-0285"
+    ],
+    "evidence_urls": [
+      "https://www.envato.com/about/careers"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "核实新品牌、并购关系与当前招聘主体后再归档。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-059",
+    "category": "真人国外",
+    "name": "Ergeon",
+    "url": "https://www.ergeon.com/careers",
+    "observation_status": "careers_page_without_strong_supply_signal",
+    "status_label": "招聘信号不足",
+    "source_record_ids": [
+      "ARJ-0286"
+    ],
+    "evidence_urls": [
+      "https://www.ergeon.com/careers"
+    ],
+    "notes": "We believe everyone has a right to professional growth and respect, no matter their location. | Flexible work hours, team events, and remote happy hours | Strong Remote Practices",
+    "next_step": "确认页面是否列出真实岗位，而不是仅有雇主介绍或人才库。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-060",
+    "category": "真人国外",
+    "name": "Etsy",
+    "url": "https://careers.etsy.com",
+    "observation_status": "careers_page_without_supply_signal",
+    "status_label": "招聘页无当前岗位信号",
+    "source_record_ids": [
+      "ARJ-0287"
+    ],
+    "evidence_urls": [
+      "https://careers.etsy.com"
+    ],
+    "notes": "Search by job title, location, department, category, etc. | All of our locations are environmentally friendly, exceptionally cozy, and showcase items made by Etsy sellers. | Etsy prioritizes hiring to our Office Hubs in Brooklyn, Mexico City and Dublin.",
+    "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-061",
+    "category": "真人国外",
+    "name": "ExportData",
+    "url": "https://www.exportdata.io",
+    "observation_status": "career_link_not_found",
+    "status_label": "未找到官方招聘页",
+    "source_record_ids": [
+      "ARJ-0288"
+    ],
+    "evidence_urls": [
+      "https://www.exportdata.io/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-062",
+    "category": "真人国外",
+    "name": "Feeld",
+    "url": "https://feeld.co",
+    "observation_status": "career_link_not_found",
+    "status_label": "未找到官方招聘页",
+    "source_record_ids": [
+      "ARJ-0290"
+    ],
+    "evidence_urls": [
+      "https://feeld.co/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-063",
+    "category": "真人国外",
+    "name": "Findify",
+    "url": "https://findify.io",
+    "observation_status": "employer_domain_redirected_or_rebranded",
+    "status_label": "品牌已迁移或改名",
+    "source_record_ids": [
+      "ARJ-0291"
+    ],
+    "evidence_urls": [
+      "https://maropost.com/careers"
+    ],
+    "notes": "Careers at Maropost | Open Positions in Canada, India, Australia | See open positions | Explore our open positions to discover how your skills can help us accomplish our mission.",
+    "next_step": "核实新品牌、并购关系与当前招聘主体后再归档。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-064",
+    "category": "真人国外",
+    "name": "Ghost",
+    "url": "https://ghost.org/about",
+    "observation_status": "careers_page_without_supply_signal",
+    "status_label": "招聘页无当前岗位信号",
+    "source_record_ids": [
+      "ARJ-0293"
+    ],
+    "evidence_urls": [
+      "https://careers.ghost.org/"
+    ],
+    "notes": "We've worked remotely since 2013 and, though everyone does it now, the way in which we've done it has always been to give people freedom and trust to do their best work &mdash; and live a fulfilling life beyond work. | Based on role, skill, experience and location. | The top 10 fully remote companies to work for in 2022 www.cnbc.com",
+    "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-065",
+    "category": "真人国外",
+    "name": "Gigster",
+    "url": "https://gigster.com",
+    "observation_status": "careers_page_without_strong_supply_signal",
+    "status_label": "招聘信号不足",
+    "source_record_ids": [
+      "ARJ-0295"
+    ],
+    "evidence_urls": [
+      "https://www.virtasant.com/careers?src=gigster"
+    ],
+    "notes": "We’re a global, fully remote cloud and AI solutions company where autonomy, continuous learning, and meaningful outcomes come first. | Remote-First | Fully Remote",
+    "next_step": "确认页面是否列出真实岗位，而不是仅有雇主介绍或人才库。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-066",
+    "category": "真人国外",
+    "name": "TestGrid",
+    "url": "https://testgrid.io",
+    "observation_status": "careers_page_without_strong_supply_signal",
+    "status_label": "招聘信号不足",
+    "source_record_ids": [
+      "ARJ-0296"
+    ],
+    "evidence_urls": [
+      "https://testgrid.io/careers"
+    ],
+    "notes": "Find Suitable Vacancies for your Qualification Here | DME Digital Marketing Executive Hyderabad / Remote | SMM Social Media Manager India (Remote) / Atlanta, GA",
+    "next_step": "确认页面是否列出真实岗位，而不是仅有雇主介绍或人才库。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-067",
+    "category": "真人国外",
+    "name": "HeadSpin",
+    "url": "https://www.headspin.io",
+    "observation_status": "careers_page_without_supply_signal",
+    "status_label": "招聘页无当前岗位信号",
+    "source_record_ids": [
+      "ARJ-0297"
+    ],
+    "evidence_urls": [
+      "https://www.headspin.io/careers"
+    ],
+    "notes": "ACE New Cloud Test Lite New Cloud Test Go New Cloud Test Pro New Products HeadSpin Platform Cloud Test Lite New Cloud Test Go New Cloud Test Pro New TEM New Accessibility Testing New Image Injection New Solutions Mobile App Testing Cross Browser Testing AV Testing DRM Testing Performance Testing Smart TV Testing Experience & Performance Monitoring Appium & Selenium Test Automation Deployment Models Industries Telcos Media Gaming Banking Retail Digital Natives Automobile Healthcare Travel and Hos | Global network and location coverage | Grafana Dashboards Mini Remote ‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎",
+    "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-068",
+    "category": "真人国外",
+    "name": "Gitbook",
+    "url": "https://gitbook.gitbook.io/join-gitbook",
+    "observation_status": "employer_domain_redirected_or_rebranded",
+    "status_label": "品牌已迁移或改名",
+    "source_record_ids": [
+      "ARJ-0298"
+    ],
+    "evidence_urls": [
+      "https://app.gitbook.com/o/d8f63b60-89ae-11e7-8574-5927d48c4877/s/YmSpYQEfam70efpliUkA/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "核实新品牌、并购关系与当前招聘主体后再归档。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-069",
+    "category": "真人国外",
+    "name": "Gradle",
+    "url": "https://gradle.com/careers",
+    "observation_status": "employer_domain_redirected_or_rebranded",
+    "status_label": "品牌已迁移或改名",
+    "source_record_ids": [
+      "ARJ-0302"
+    ],
+    "evidence_urls": [
+      "https://gradle.com/careers"
+    ],
+    "notes": "Fully remote, truly global | Develocity is one of the original remote-first organizations, founded by two engineers living on opposite sides of the world. | We offer all team members competitive salaries based on geographical location.",
+    "next_step": "核实新品牌、并购关系与当前招聘主体后再归档。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-070",
+    "category": "真人国外",
+    "name": "GrooveHQ",
+    "url": "https://www.groovehq.com/about",
+    "observation_status": "employer_domain_redirected_or_rebranded",
+    "status_label": "品牌已迁移或改名",
+    "source_record_ids": [
+      "ARJ-0303"
+    ],
+    "evidence_urls": [
+      "https://helply.com/careers"
+    ],
+    "notes": "Helply blog About Careers Safety & security No SaaS AI First Helply Community Watch the demo Pricing Sign in Learn more about a Helply demo Careers We're hiring. | 01 Fully remote | Open roles 6 open positions.",
+    "next_step": "核实新品牌、并购关系与当前招聘主体后再归档。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-071",
+    "category": "真人国外",
+    "name": "HashiCorp",
+    "url": "https://www.hashicorp.com/careers",
+    "observation_status": "career_page_unread",
+    "status_label": "招聘页正文未读",
+    "source_record_ids": [
+      "ARJ-0306"
+    ],
+    "evidence_urls": [
+      "https://www.hashicorp.com/careers"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "完整读取招聘页正文，记录岗位、资格和申请入口。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-072",
+    "category": "真人国外",
+    "name": "Hatica",
+    "url": "https://www.hatica.io",
+    "observation_status": "careers_page_without_supply_signal",
+    "status_label": "招聘页无当前岗位信号",
+    "source_record_ids": [
+      "ARJ-0307"
+    ],
+    "evidence_urls": [
+      "https://www.hatica.io/careers/"
+    ],
+    "notes": "Hatica is a remote-first team that is excited about building analytics products for the future of work. | Remote | Remote",
+    "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-073",
+    "category": "真人国外",
+    "name": "Heap",
+    "url": "https://www.heap.io/careers/jobs",
+    "observation_status": "careers_page_without_supply_signal",
+    "status_label": "招聘页无当前岗位信号",
+    "source_record_ids": [
+      "ARJ-0308"
+    ],
+    "evidence_urls": [
+      "https://www.heap.io/careers/jobs"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-074",
+    "category": "真人国外",
+    "name": "Heetch",
+    "url": "https://www.heetch.com/jobs",
+    "observation_status": "careers_page_without_supply_signal",
+    "status_label": "招聘页无当前岗位信号",
+    "source_record_ids": [
+      "ARJ-0309"
+    ],
+    "evidence_urls": [
+      "https://www.heetch.com/jobs"
+    ],
+    "notes": "Filter by location",
+    "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-075",
+    "category": "真人国外",
+    "name": "Help Scout",
+    "url": "https://www.helpscout.com/company/careers",
+    "observation_status": "careers_page_without_supply_signal",
+    "status_label": "招聘页无当前岗位信号",
+    "source_record_ids": [
+      "ARJ-0310"
+    ],
+    "evidence_urls": [
+      "https://www.helpscout.com/company/careers"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-076",
+    "category": "真人国外",
+    "name": "Honeybadger",
+    "url": "https://www.honeybadger.io",
+    "observation_status": "careers_page_without_strong_supply_signal",
+    "status_label": "招聘信号不足",
+    "source_record_ids": [
+      "ARJ-0312"
+    ],
+    "evidence_urls": [
+      "https://www.honeybadger.io/careers/"
+    ],
+    "notes": "Careers at Honeybadger: Remote, 30-hour Weeks, Great Benefits - Honeybadger Honeybadger Open main menu Product Features Error Tracking Logging & Observability Dashboards & APM Uptime Monitoring Cron & Heartbeat Monitoring Status Pages Languages Ruby JavaScript Python Elixir PHP All languages Integrations GitHub Slack Datadog PagerDuty All integrations Pricing Changelog Blog Log in Start free trial Honeybadger Close menu Product Features Error Tracking Logging & Observability Dashboards & APM Upt | We work remotely and independently",
+    "next_step": "确认页面是否列出真实岗位，而不是仅有雇主介绍或人才库。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-077",
+    "category": "真人国外",
+    "name": "Hotjar",
+    "url": "https://www.hotjar.com/careers",
+    "observation_status": "employer_domain_redirected_or_rebranded",
+    "status_label": "品牌已迁移或改名",
+    "source_record_ids": [
+      "ARJ-0313"
+    ],
+    "evidence_urls": [
+      "https://www.hotjar.com/careers"
+    ],
+    "notes": "See open positions See open positions Careers Our values | Our locations | Jump to section Our values Our locations Our commitments Our benefits Our stories Our values",
+    "next_step": "核实新品牌、并购关系与当前招聘主体后再归档。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-078",
+    "category": "真人国外",
+    "name": "Incsub",
+    "url": "https://incsub.com/careers",
+    "observation_status": "careers_page_without_supply_signal",
+    "status_label": "招聘页无当前岗位信号",
+    "source_record_ids": [
+      "ARJ-0315"
+    ],
+    "evidence_urls": [
+      "https://incsub.com/careers"
+    ],
+    "notes": "Department/Location | Remote | Remote",
+    "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-079",
+    "category": "真人国外",
+    "name": "Institute for Nonprofit News",
+    "url": "https://inn.users.membersuite.com/community/career-center/browse-jobs/allJobs/allCities/allStates",
+    "observation_status": "careers_page_without_supply_signal",
+    "status_label": "招聘页无当前岗位信号",
+    "source_record_ids": [
+      "ARJ-0317"
+    ],
+    "evidence_urls": [
+      "https://inn.users.membersuite.com/community/career-center/browse-jobs/allJobs/allCities/allStates"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-080",
+    "category": "真人国外",
+    "name": "Intevity",
+    "url": "https://www.intevity.com",
+    "observation_status": "careers_page_without_supply_signal",
+    "status_label": "招聘页无当前岗位信号",
+    "source_record_ids": [
+      "ARJ-0320"
+    ],
+    "evidence_urls": [
+      "https://www.intevity.com/careers"
+    ],
+    "notes": "Remote Culture | We are a remote organization that completely relies on the commitment and trust of responsible professionals who are self-starters and subscribe to the shared vision and mission of Intevity. | Join Our Team",
+    "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-081",
+    "category": "真人国外",
+    "name": "Intuition Machines, Inc.",
+    "url": "https://apply.workable.com/imachines",
+    "observation_status": "career_link_not_found",
+    "status_label": "未找到官方招聘页",
+    "source_record_ids": [
+      "ARJ-0322"
+    ],
+    "evidence_urls": [
+      "https://apply.workable.com/imachines"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-082",
+    "category": "真人国外",
+    "name": "InVision",
+    "url": "https://www.invisionapp.com/company",
+    "observation_status": "employer_domain_redirected_or_rebranded",
+    "status_label": "品牌已迁移或改名",
+    "source_record_ids": [
+      "ARJ-0323"
+    ],
+    "evidence_urls": [
+      "https://miro.com/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "核实新品牌、并购关系与当前招聘主体后再归档。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-083",
+    "category": "真人国外",
+    "name": "Iterative",
+    "url": "https://iterative.notion.site/Iterative-ai-is-Hiring-852cb978129645e1906e2c9a878a4d22",
+    "observation_status": "career_link_not_found",
+    "status_label": "未找到官方招聘页",
+    "source_record_ids": [
+      "ARJ-0324"
+    ],
+    "evidence_urls": [
+      "https://iterative.notion.site/Iterative-ai-is-Hiring-852cb978129645e1906e2c9a878a4d22"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-084",
+    "category": "真人国外",
+    "name": "iRonin.IT",
+    "url": "https://careers.ironin.it",
+    "observation_status": "careers_page_without_supply_signal",
+    "status_label": "招聘页无当前岗位信号",
+    "source_record_ids": [
+      "ARJ-0325"
+    ],
+    "evidence_urls": [
+      "https://careers.ironin.it"
+    ],
+    "notes": "Remote (Poland + USA) | Remote recruitment process | Remote job offers",
+    "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-085",
+    "category": "真人国外",
+    "name": "Isos Technology",
+    "url": "https://careers.isostech.com",
+    "observation_status": "careers_page_without_supply_signal",
+    "status_label": "招聘页无当前岗位信号",
+    "source_record_ids": [
+      "ARJ-0326"
+    ],
+    "evidence_urls": [
+      "https://careers.isostech.com"
+    ],
+    "notes": "Isos Technology Careers | Join Our Team | We are remote-friendly, outcome-focused, and genuinely collaborative. | In exchange, we are a remote-friendly organization that has a more fluid approach when it comes to work and life integration.",
+    "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-086",
+    "category": "真人国外",
+    "name": "Jackson River",
+    "url": "https://www.jacksonriver.com/about",
+    "observation_status": "career_page_unread",
+    "status_label": "招聘页正文未读",
+    "source_record_ids": [
+      "ARJ-0327"
+    ],
+    "evidence_urls": [
+      "https://boards.greenhouse.io/togetherwork"
+    ],
+    "notes": "It looks like nothing was found at this location.",
+    "next_step": "完整读取招聘页正文，记录岗位、资格和申请入口。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-087",
+    "category": "真人国外",
+    "name": "Jibble Group",
+    "url": "https://careers.jibblegroup.com",
+    "observation_status": "careers_page_without_supply_signal",
+    "status_label": "招聘页无当前岗位信号",
+    "source_record_ids": [
+      "ARJ-0328"
+    ],
+    "evidence_urls": [
+      "https://careers.jibblegroup.com"
+    ],
+    "notes": "%BUTTON_VIEW_OPENINGS% We’re a scale-up in the Workforce Management space that has fully embraced remote work since 2017. | Fully Remote Working Environment - Work from wherever you’re happiest and most productive. | We're a global, remote-first team.",
+    "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-088",
+    "category": "真人国外",
+    "name": "journy.io",
+    "url": "https://www.journy.io/about-us",
+    "observation_status": "career_link_not_found",
+    "status_label": "未找到官方招聘页",
+    "source_record_ids": [
+      "ARJ-0329"
+    ],
+    "evidence_urls": [
+      "https://www.journy.io/about-us"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-089",
+    "category": "真人国外",
+    "name": "Judge.me",
+    "url": "https://judge.me",
+    "observation_status": "career_link_not_found",
+    "status_label": "未找到官方招聘页",
+    "source_record_ids": [
+      "ARJ-0330"
+    ],
+    "evidence_urls": [
+      "https://judge.me/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-090",
+    "category": "真人国外",
+    "name": "Khan Academy",
+    "url": "https://www.khanacademy.org/careers",
+    "observation_status": "careers_page_without_supply_signal",
+    "status_label": "招聘页无当前岗位信号",
+    "source_record_ids": [
+      "ARJ-0332"
+    ],
+    "evidence_urls": [
+      "https://www.khanacademy.org/careers"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-091",
+    "category": "真人国外",
+    "name": "Lincoln Loop",
+    "url": "https://lincolnloop.com",
+    "observation_status": "career_link_not_found",
+    "status_label": "未找到官方招聘页",
+    "source_record_ids": [
+      "ARJ-0337"
+    ],
+    "evidence_urls": [
+      "https://lincolnloop.com/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-092",
+    "category": "真人国外",
+    "name": "log.dog",
+    "url": "https://log.dog",
+    "observation_status": "career_link_not_found",
+    "status_label": "未找到官方招聘页",
+    "source_record_ids": [
+      "ARJ-0340"
+    ],
+    "evidence_urls": [
+      "https://log.dog/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-093",
+    "category": "真人国外",
+    "name": "Logit.io",
+    "url": "https://logit.io/about-us",
+    "observation_status": "career_link_not_found",
+    "status_label": "未找到官方招聘页",
+    "source_record_ids": [
+      "ARJ-0341"
+    ],
+    "evidence_urls": [
+      "https://logit.io/about-us/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-094",
+    "category": "真人国外",
+    "name": "Lullabot",
+    "url": "https://www.lullabot.com/jobs",
+    "observation_status": "career_page_unread",
+    "status_label": "招聘页正文未读",
+    "source_record_ids": [
+      "ARJ-0342"
+    ],
+    "evidence_urls": [
+      "https://www.lullabot.com/jobs"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "完整读取招聘页正文，记录岗位、资格和申请入口。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-095",
+    "category": "真人国外",
+    "name": "Maintainer Mountaineer",
+    "url": "https://maintainer.io",
+    "observation_status": "network_or_parse_error",
+    "status_label": "网络或解析失败",
+    "source_record_ids": [
+      "ARJ-0344"
+    ],
+    "evidence_urls": [
+      "https://maintainer.io"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-096",
+    "category": "真人国外",
+    "name": "MailerLite",
+    "url": "https://www.mailerlite.com",
+    "observation_status": "careers_page_without_supply_signal",
+    "status_label": "招聘页无当前岗位信号",
+    "source_record_ids": [
+      "ARJ-0345"
+    ],
+    "evidence_urls": [
+      "https://www.mailerlite.com/jobs"
+    ],
+    "notes": "We’re a global remote company that puts people first. | Hiring journey | Learn about how we build the world's best remote team.",
+    "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-097",
+    "category": "真人国外",
+    "name": "MariaDB",
+    "url": "https://mariadb.com/about-us/careers",
+    "observation_status": "careers_page_without_supply_signal",
+    "status_label": "招聘页无当前岗位信号",
+    "source_record_ids": [
+      "ARJ-0346"
+    ],
+    "evidence_urls": [
+      "https://mariadb.com/about-us/careers"
+    ],
+    "notes": "It includes default security parameters to enforce account hygiene, block remote root and anonymous access, and set replication parameters to ensure durability. | It includes default security parameters to enforce account hygiene, block remote root and anonymous access, and set replication parameters to ensure durability. | It includes default security parameters to enforce account hygiene, block remote root and anonymous access, and set replication parameters to ensure durability.",
+    "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-098",
+    "category": "真人国外",
+    "name": "MarsBased",
+    "url": "https://marsbased.com",
+    "observation_status": "careers_page_without_supply_signal",
+    "status_label": "招聘页无当前岗位信号",
+    "source_record_ids": [
+      "ARJ-0347"
+    ],
+    "evidence_urls": [
+      "https://marsbased.com/jobs"
+    ],
+    "notes": "We are an all-remote, async-first team and our work culture optimises for wellbeing and top-notch working conditions. | 100% Remote Read more Don't fit any position but still want to apply?",
+    "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-099",
+    "category": "真人国外",
+    "name": "Mapbox",
+    "url": "https://www.mapbox.com/careers",
+    "observation_status": "careers_page_without_supply_signal",
+    "status_label": "招聘页无当前岗位信号",
+    "source_record_ids": [
+      "ARJ-0348"
+    ],
+    "evidence_urls": [
+      "https://www.mapbox.com/careers"
+    ],
+    "notes": "EN Contact us Log in Sign up Go to account Products Maps Navigation Search AI Data Self-Hosted Maps Back Maps Smooth, fast, cross-platform maps Overview → Mapbox GL JS Immersive maps for web Mobile Maps SDK Powerful maps for iOS and Android Studio Beautiful, custom map designs Static Maps Embed map images Add Custom Data With the Mapbox Tiling Service featured Blog Detailed architecture and new design flexibility enhance the latest release of Mapbox Standard Read more → Navigation Back Navigatio",
+    "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-100",
+    "category": "真人国外",
+    "name": "Maxim",
+    "url": "https://www.getmaxim.ai",
+    "observation_status": "career_link_not_found",
+    "status_label": "未找到官方招聘页",
+    "source_record_ids": [
+      "ARJ-0349"
+    ],
+    "evidence_urls": [
+      "https://www.getmaxim.ai/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-101",
+    "category": "真人国外",
+    "name": "Meta",
+    "url": "https://www.metacareers.com/jobs",
+    "observation_status": "careers_page_without_supply_signal",
+    "status_label": "招聘页无当前岗位信号",
+    "source_record_ids": [
+      "ARJ-0351"
+    ],
+    "evidence_urls": [
+      "https://www.metacareers.com/jobs"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-102",
+    "category": "真人国外",
+    "name": "Merico",
+    "url": "https://www.devinsight.ai",
+    "observation_status": "career_link_not_found",
+    "status_label": "未找到官方招聘页",
+    "source_record_ids": [
+      "ARJ-0352"
+    ],
+    "evidence_urls": [
+      "https://www.devinsight.ai/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-103",
+    "category": "真人国外",
+    "name": "Mixmax",
+    "url": "https://www.mixmax.com",
+    "observation_status": "career_link_not_found",
+    "status_label": "未找到官方招聘页",
+    "source_record_ids": [
+      "ARJ-0353"
+    ],
+    "evidence_urls": [
+      "https://www.mixmax.com/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-104",
+    "category": "真人国外",
+    "name": "Modern Tribe",
+    "url": "https://tri.be/careers",
+    "observation_status": "employer_domain_redirected_or_rebranded",
+    "status_label": "品牌已迁移或改名",
+    "source_record_ids": [
+      "ARJ-0354"
+    ],
+    "evidence_urls": [
+      "https://tri.be/careers"
+    ],
+    "notes": "See Open Positions | Current Openings | Modern Tribe is a completely remote team dedicated to quality—in our products, in our relationships, and in our lives.",
+    "next_step": "核实新品牌、并购关系与当前招聘主体后再归档。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-105",
+    "category": "真人国外",
+    "name": "MODLR",
+    "url": "https://modlr.co/au/home",
+    "observation_status": "careers_page_without_strong_supply_signal",
+    "status_label": "招聘信号不足",
+    "source_record_ids": [
+      "ARJ-0355"
+    ],
+    "evidence_urls": [
+      "https://modlr.co/au/careers"
+    ],
+    "notes": "Our Locations | Our Locations | Locations",
+    "next_step": "确认页面是否列出真实岗位，而不是仅有雇主介绍或人才库。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-106",
+    "category": "真人国外",
+    "name": "Modus Create",
+    "url": "https://moduscreate.com",
+    "observation_status": "careers_page_without_supply_signal",
+    "status_label": "招聘页无当前岗位信号",
+    "source_record_ids": [
+      "ARJ-0356"
+    ],
+    "evidence_urls": [
+      "https://www.moduscreate.com/careers"
+    ],
+    "notes": "5 0 + countries 1 0 + years as a remote org 2 0 0 + products launched OUR CULTURE | Our teams work remotely by design, spanning 55+ countries. | Top Companies for Remote Work",
+    "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-107",
+    "category": "真人国外",
+    "name": "Mode Analytic",
+    "url": "https://www.thoughtspot.com/careers",
+    "observation_status": "careers_page_without_supply_signal",
+    "status_label": "招聘页无当前岗位信号",
+    "source_record_ids": [
+      "ARJ-0357"
+    ],
+    "evidence_urls": [
+      "https://www.thoughtspot.com/careers"
+    ],
+    "notes": "Join Our Team | ThoughtSpot Choose language English Deutsch 日本語 French Toggle Toggle main menu Agents Agents Agents AgentSpot",
+    "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-108",
+    "category": "真人国外",
+    "name": "NearForm",
+    "url": "https://www.nearform.com/careers",
+    "observation_status": "careers_page_without_strong_supply_signal",
+    "status_label": "招聘信号不足",
+    "source_record_ids": [
+      "ARJ-0360"
+    ],
+    "evidence_urls": [
+      "https://www.nearform.com/careers"
+    ],
+    "notes": "\\u003c/strong\\u003ePlease note that \\u003cstrong\\u003evisa sponsorship is not available\\u003c/strong\\u003e for this role.\\u003c/p\\u003e\\n\\u003cp\\u003eThis position also requires \\u003cstrong\\u003etraveling to client sites within the U.S.\\u003c/strong\\u003e, with\\u003cstrong\\u003e travel expenses covered by the company\\u003c/strong\\u003e.\\u003c/p\\u003e\\n\\u003cp\\u003e\\u003cstrong\\u003eAbout Nearform\\u003c/strong\\u003e\\u003c/p\\u003e\\n\\u003cp\\u003eNearform is an independent team of data \\u0026 AI ex | \\u003c/li\\u003e\\n\\u003cli\\u003e\\u003cstrong\\u003eWork Remotely and Flexibly -\\u003c/strong\\u003e We have a genuine dedication to work/life balance. | We also offer sick leave, marriage leave and many more.\\u003c/li\\u003e\\n\\u003cli\\u003e\\u003cstrong\\u003eRemote Working Allowance - \\u003c/strong\\u003eEvery 2 years, you will have a budget of up to €1250 (equivalent in USD) to help you set up a comfortable and productive workspace in addition to your essential equipment provided by Nearform when you join.\\u003c/li\\u003e\\n\\u003cli\\u003e\\u003cstrong\\u003eTraining and Development Allowance -\\u003c/strong\\u003e Nearform is committed to supporting and",
+    "next_step": "确认页面是否列出真实岗位，而不是仅有雇主介绍或人才库。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-109",
+    "category": "真人国外",
+    "name": "Netlandish",
+    "url": "https://www.netlandish.com",
+    "observation_status": "career_link_not_found",
+    "status_label": "未找到官方招聘页",
+    "source_record_ids": [
+      "ARJ-0361"
+    ],
+    "evidence_urls": [
+      "https://www.netlandish.com/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-110",
+    "category": "真人国外",
+    "name": "Netsparker",
+    "url": "https://www.invicti.com/careers",
+    "observation_status": "careers_page_without_supply_signal",
+    "status_label": "招聘页无当前岗位信号",
+    "source_record_ids": [
+      "ARJ-0362"
+    ],
+    "evidence_urls": [
+      "https://www.invicti.com/careers"
+    ],
+    "notes": "Hybrid/Remote Work | Explore all jobs | Depending on the position, you will meet your future hiring manager, collaborate with prospective teammates, or chat with our cross-functional global crew across Austin, Boston, Malta, Brno, and Turkey.",
+    "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-111",
+    "category": "真人国外",
+    "name": "NodeSource",
+    "url": "https://nodesource.com/about",
+    "observation_status": "career_link_not_found",
+    "status_label": "未找到官方招聘页",
+    "source_record_ids": [
+      "ARJ-0365"
+    ],
+    "evidence_urls": [
+      "https://nodesource.com/about"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-112",
+    "category": "真人国外",
+    "name": "Nozbe",
+    "url": "https://nozbe.com/careers",
+    "observation_status": "careers_page_without_supply_signal",
+    "status_label": "招聘页无当前岗位信号",
+    "source_record_ids": [
+      "ARJ-0366"
+    ],
+    "evidence_urls": [
+      "https://nozbe.com/careers"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-113",
+    "category": "真人国外",
+    "name": "Neon Postgres Database",
+    "url": "https://neon.tech/careers",
+    "observation_status": "employer_domain_redirected_or_rebranded",
+    "status_label": "品牌已迁移或改名",
+    "source_record_ids": [
+      "ARJ-0367"
+    ],
+    "evidence_urls": [
+      "https://neon.tech/careers"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "核实新品牌、并购关系与当前招聘主体后再归档。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-114",
+    "category": "真人国外",
+    "name": "OpenCraft",
+    "url": "https://opencraft.com",
+    "observation_status": "careers_page_without_strong_supply_signal",
+    "status_label": "招聘信号不足",
+    "source_record_ids": [
+      "ARJ-0370"
+    ],
+    "evidence_urls": [
+      "https://opencraft.com/jobs/"
+    ],
+    "notes": "Learn more Truly Remote | We’ve been remote since our inception. | OpenCraft provides a remote and mostly asynchronous workspace that allows you to truly focus on the things you need to do, when you want to.",
+    "next_step": "确认页面是否列出真实岗位，而不是仅有雇主介绍或人才库。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-115",
+    "category": "真人国外",
+    "name": "Parknav",
+    "url": "https://parknav.com",
+    "observation_status": "careers_page_without_strong_supply_signal",
+    "status_label": "招聘信号不足",
+    "source_record_ids": [
+      "ARJ-0371"
+    ],
+    "evidence_urls": [
+      "https://parknav.com/careers"
+    ],
+    "notes": "Parking Locations | Parking Locations | Location: Remote",
+    "next_step": "确认页面是否列出真实岗位，而不是仅有雇主介绍或人才库。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-116",
+    "category": "真人国外",
+    "name": "Patients Know Best",
+    "url": "https://apply.workable.com/patients",
+    "observation_status": "career_link_not_found",
+    "status_label": "未找到官方招聘页",
+    "source_record_ids": [
+      "ARJ-0374"
+    ],
+    "evidence_urls": [
+      "https://apply.workable.com/patients"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-117",
+    "category": "真人国外",
+    "name": "Paylocity",
+    "url": "https://www.paylocity.com/careers",
+    "observation_status": "careers_page_without_supply_signal",
+    "status_label": "招聘页无当前岗位信号",
+    "source_record_ids": [
+      "ARJ-0375"
+    ],
+    "evidence_urls": [
+      "https://www.paylocity.com/careers"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-118",
+    "category": "真人国外",
+    "name": "Peakforce",
+    "url": "https://www.peakforce.dev",
+    "observation_status": "career_link_not_found",
+    "status_label": "未找到官方招聘页",
+    "source_record_ids": [
+      "ARJ-0376"
+    ],
+    "evidence_urls": [
+      "https://www.peakforce.dev/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-119",
+    "category": "真人国外",
+    "name": "Pilot",
+    "url": "https://plane.com",
+    "observation_status": "career_link_not_found",
+    "status_label": "未找到官方招聘页",
+    "source_record_ids": [
+      "ARJ-0377"
+    ],
+    "evidence_urls": [
+      "https://plane.com/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-120",
+    "category": "真人国外",
+    "name": "Pleo",
+    "url": "https://www.pleo.io/en/careers",
+    "observation_status": "careers_page_without_supply_signal",
+    "status_label": "招聘页无当前岗位信号",
+    "source_record_ids": [
+      "ARJ-0378"
+    ],
+    "evidence_urls": [
+      "https://www.pleo.io/en/careers"
+    ],
+    "notes": "Weekly breakfasts, office lunch, Pleo Dinners, home office supplies for remotes… Just to name a few. | Team Role and Location Commercial Commercial Solution Engineer - UK/I at location: Hybrid - London, Lisbon Commercial Account Executive UK/I at location: Hybrid - London Commercial Account Executive II at location: Hybrid - Amsterdam Commercial Account Executive II DACH at location: Berlin Commercial Manager, Sales UKI (Emerging Market-SMB) at location: Hybrid - Lisbon, London Commercial Solution Engineer II UK/I at location: Remote - London, Denmark, Germany, United Kingdom, Portugal, Spain, Ne",
+    "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-121",
+    "category": "真人国外",
+    "name": "Precision Nutrition",
+    "url": "https://www.precisionnutrition.com",
+    "observation_status": "network_or_parse_error",
+    "status_label": "网络或解析失败",
+    "source_record_ids": [
+      "ARJ-0379"
+    ],
+    "evidence_urls": [
+      "https://www.precisionnutrition.com"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-122",
+    "category": "真人国外",
+    "name": "PreviousNext",
+    "url": "https://www.previousnext.com.au",
+    "observation_status": "career_link_not_found",
+    "status_label": "未找到官方招聘页",
+    "source_record_ids": [
+      "ARJ-0380"
+    ],
+    "evidence_urls": [
+      "https://www.previousnext.com.au/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-123",
+    "category": "真人国外",
+    "name": "Prezly",
+    "url": "https://www.prezly.com",
+    "observation_status": "careers_page_without_supply_signal",
+    "status_label": "招聘页无当前岗位信号",
+    "source_record_ids": [
+      "ARJ-0381"
+    ],
+    "evidence_urls": [
+      "https://careers.prezly.com/"
+    ],
+    "notes": "Sales & Customer Success New Business Sales Representative  Remote | We’re looking for curious, hardworking people to join our team, to help us do the best work of our lives. | The Prezly team is fully remote, spread across 15 different cities around the world.",
+    "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-124",
+    "category": "真人国外",
+    "name": "Prodperfect",
+    "url": "https://prodperfect.com",
+    "observation_status": "career_link_not_found",
+    "status_label": "未找到官方招聘页",
+    "source_record_ids": [
+      "ARJ-0382"
+    ],
+    "evidence_urls": [
+      "https://prodperfect.com/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-125",
+    "category": "真人国外",
+    "name": "Red Hat",
+    "url": "https://www.redhat.com/en/jobs",
+    "observation_status": "careers_page_without_supply_signal",
+    "status_label": "招聘页无当前岗位信号",
+    "source_record_ids": [
+      "ARJ-0386"
+    ],
+    "evidence_urls": [
+      "https://www.redhat.com/en/jobs"
+    ],
+    "notes": "Our hiring process | Explore our hiring process to find out what to expect. | Our hiring process",
+    "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-126",
+    "category": "真人国外",
+    "name": "Relevant Bits",
+    "url": "https://relevantbits.com",
+    "observation_status": "career_link_not_found",
+    "status_label": "未找到官方招聘页",
+    "source_record_ids": [
+      "ARJ-0388"
+    ],
+    "evidence_urls": [
+      "https://relevantbits.com/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-127",
+    "category": "真人国外",
+    "name": "RenoFi",
+    "url": "https://www.renofi.com/careers",
+    "observation_status": "network_or_parse_error",
+    "status_label": "网络或解析失败",
+    "source_record_ids": [
+      "ARJ-0389"
+    ],
+    "evidence_urls": [
+      "https://www.renofi.com/careers"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-128",
+    "category": "真人国外",
+    "name": "Riak",
+    "url": "https://riak.com/careers",
+    "observation_status": "careers_page_without_supply_signal",
+    "status_label": "招聘页无当前岗位信号",
+    "source_record_ids": [
+      "ARJ-0390"
+    ],
+    "evidence_urls": [
+      "https://riak.com/careers"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-129",
+    "category": "真人国外",
+    "name": "RightScale",
+    "url": "https://www.flexera.com/about-us/careers",
+    "observation_status": "network_or_parse_error",
+    "status_label": "网络或解析失败",
+    "source_record_ids": [
+      "ARJ-0391"
+    ],
+    "evidence_urls": [
+      "https://www.flexera.com/about-us/careers"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-130",
+    "category": "真人国外",
+    "name": "SearchApi",
+    "url": "https://www.searchapi.io",
+    "observation_status": "careers_page_without_supply_signal",
+    "status_label": "招聘页无当前岗位信号",
+    "source_record_ids": [
+      "ARJ-0393"
+    ],
+    "evidence_urls": [
+      "https://www.searchapi.io/google-jobs"
+    ],
+    "notes": "-d location=\"New York\" | var h=this||self;function l(){return window.google!==void 0&&window.google.kOPI!==void 0&&window.google.kOPI!==0?window.google.kOPI:null};var m,n=[];function p(a){for(var b;a&&(!a.getAttribute||!(b=a.getAttribute(\"eid\")));)a=a.parentNode;return b||m}function q(a){for(var b=null;a&&(!a.getAttribute||!(b=a.getAttribute(\"leid\")));)a=a.parentNode;return b}function r(a){/^http:/i.test(a)&&window.location.protocol===\"https:\"&&(google.ml&&google.ml(Error(\"a\"),!1,{src:a,glmm:1}),a=\"\");return a} | function N(a){M(a.timeStamp)&&A(document,\"visibilitychange\",N,!0)}google.c.fh=Infinity;z(document,\"visibilitychange\",N,!0);M(0);google.cv=function(a,b,c,d){if(!a||!b&&da(a))return 0;if(!a.getBoundingClientRect)return 1;var f=function(h){return h.getBoundingClientRect()};return!b&&ca(a,d,f)?0:ea(a,b,c,d,f)};function O(a){try{a()}catch(b){google.ml(b,!1)}}function ua(){if(google.aftq!==null){google.tick(\"load\",\"aftqf\",Date.now());for(var a,b=0,c;c=(a=google.aftq)==null?void 0:a[b++];)O(c);google.a",
+    "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-131",
+    "category": "真人国外",
+    "name": "Sketch",
+    "url": "https://www.sketch.com/about-us",
+    "observation_status": "career_link_not_found",
+    "status_label": "未找到官方招聘页",
+    "source_record_ids": [
+      "ARJ-0394"
+    ],
+    "evidence_urls": [
+      "https://www.sketch.com/about-us/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-132",
+    "category": "真人国外",
+    "name": "SerpApi",
+    "url": "https://serpapi.com/team",
+    "observation_status": "network_or_parse_error",
+    "status_label": "网络或解析失败",
+    "source_record_ids": [
+      "ARJ-0395"
+    ],
+    "evidence_urls": [
+      "https://serpapi.com/team"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-133",
+    "category": "真人国外",
+    "name": "ServiceNow",
+    "url": "https://www.jobvite.com/support/job-seeker-support/?invalid=1",
+    "observation_status": "network_or_parse_error",
+    "status_label": "网络或解析失败",
+    "source_record_ids": [
+      "ARJ-0396"
+    ],
+    "evidence_urls": [
+      "https://www.jobvite.com/support/job-seeker-support/?invalid=1"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-134",
+    "category": "真人国外",
+    "name": "ShakaCode",
+    "url": "https://www.shakacode.com/career",
+    "observation_status": "network_or_parse_error",
+    "status_label": "网络或解析失败",
+    "source_record_ids": [
+      "ARJ-0397"
+    ],
+    "evidence_urls": [
+      "https://www.shakacode.com/career"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-135",
+    "category": "真人国外",
+    "name": "Shiphero",
+    "url": "https://shiphero.breezy.hr/?&remote=remote",
+    "observation_status": "career_link_not_found",
+    "status_label": "未找到官方招聘页",
+    "source_record_ids": [
+      "ARJ-0398"
+    ],
+    "evidence_urls": [
+      "https://shiphero.breezy.hr/?&remote=remote"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-136",
+    "category": "真人国外",
+    "name": "Signal",
+    "url": "https://signal.org/workworkwork",
+    "observation_status": "careers_page_without_supply_signal",
+    "status_label": "招聘页无当前岗位信号",
+    "source_record_ids": [
+      "ARJ-0400"
+    ],
+    "evidence_urls": [
+      "https://signal.org/workworkwork/"
+    ],
+    "notes": "Work Remotely",
+    "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-137",
+    "category": "真人国外",
+    "name": "SoftwareMill",
+    "url": "https://softwaremill.com/join-us",
+    "observation_status": "careers_page_without_supply_signal",
+    "status_label": "招聘页无当前岗位信号",
+    "source_record_ids": [
+      "ARJ-0401"
+    ],
+    "evidence_urls": [
+      "https://softwaremill.com/join-us/"
+    ],
+    "notes": "Join the best remote tech company awarded by Great Place to Work. | Visit The best 100% remote company is waiting just for you! | 100% remote forever",
+    "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-138",
+    "category": "真人国外",
+    "name": "Soshace",
+    "url": "https://soshace.com",
+    "observation_status": "careers_page_without_supply_signal",
+    "status_label": "招聘页无当前岗位信号",
+    "source_record_ids": [
+      "ARJ-0402"
+    ],
+    "evidence_urls": [
+      "https://soshace.com/careers"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-139",
+    "category": "真人国外",
+    "name": "Songspace",
+    "url": "https://songspace.com",
+    "observation_status": "network_or_parse_error",
+    "status_label": "网络或解析失败",
+    "source_record_ids": [
+      "ARJ-0403"
+    ],
+    "evidence_urls": [
+      "https://songspace.com"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-140",
+    "category": "真人国外",
+    "name": "Stream Native",
+    "url": "https://streamnative.io",
+    "observation_status": "career_link_not_found",
+    "status_label": "未找到官方招聘页",
+    "source_record_ids": [
+      "ARJ-0407"
+    ],
+    "evidence_urls": [
+      "https://streamnative.io/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-141",
+    "category": "真人国外",
+    "name": "StyleSeat",
+    "url": "http://static.styleseat.com/jobs/index.html",
+    "observation_status": "careers_page_without_supply_signal",
+    "status_label": "招聘页无当前岗位信号",
+    "source_record_ids": [
+      "ARJ-0409"
+    ],
+    "evidence_urls": [
+      "http://static.styleseat.com/jobs/index.html"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-142",
+    "category": "真人国外",
+    "name": "Surevine",
+    "url": "https://surevine.com/careers",
+    "observation_status": "careers_page_without_supply_signal",
+    "status_label": "招聘页无当前岗位信号",
+    "source_record_ids": [
+      "ARJ-0411"
+    ],
+    "evidence_urls": [
+      "https://surevine.com/careers"
+    ],
+    "notes": "Skip to main content Nothing we do is more important than hiring and developing people | A remote (UK based) role. | Remote working",
+    "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-143",
+    "category": "真人国外",
+    "name": "Surge",
+    "url": "https://catalyte.wd1.myworkdayjobs.com/catalyte",
+    "observation_status": "career_page_unread",
+    "status_label": "招聘页正文未读",
+    "source_record_ids": [
+      "ARJ-0412"
+    ],
+    "evidence_urls": [
+      "https://catalyte.wd1.myworkdayjobs.com/catalyte"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "完整读取招聘页正文，记录岗位、资格和申请入口。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-144",
+    "category": "真人国外",
+    "name": "Square",
+    "url": "https://block.xyz/careers/jobs?businessUnits[]=square",
+    "observation_status": "network_or_parse_error",
+    "status_label": "网络或解析失败",
+    "source_record_ids": [
+      "ARJ-0413"
+    ],
+    "evidence_urls": [
+      "https://block.xyz/careers/jobs?businessUnits[]=square"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-145",
+    "category": "真人国外",
+    "name": "Taskade",
+    "url": "https://www.taskade.com/contact",
+    "observation_status": "careers_page_without_supply_signal",
+    "status_label": "招聘页无当前岗位信号",
+    "source_record_ids": [
+      "ARJ-0416"
+    ],
+    "evidence_urls": [
+      "https://www.taskade.com/create"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-146",
+    "category": "真人国外",
+    "name": "TaxJar",
+    "url": "https://www.taxjar.com",
+    "observation_status": "career_link_not_found",
+    "status_label": "未找到官方招聘页",
+    "source_record_ids": [
+      "ARJ-0417"
+    ],
+    "evidence_urls": [
+      "https://www.taxjar.com/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-147",
+    "category": "真人国外",
+    "name": "Teamed.io",
+    "url": "https://www.teamed.io",
+    "observation_status": "careers_page_without_supply_signal",
+    "status_label": "招聘页无当前岗位信号",
+    "source_record_ids": [
+      "ARJ-0418"
+    ],
+    "evidence_urls": [
+      "http://at.teamed.io/join.html"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-148",
+    "category": "真人国外",
+    "name": "TED",
+    "url": "https://www.ted.com/about/our-organization/jobs-at-ted",
+    "observation_status": "careers_page_without_strong_supply_signal",
+    "status_label": "招聘信号不足",
+    "source_record_ids": [
+      "ARJ-0420"
+    ],
+    "evidence_urls": [
+      "https://www.ted.com/about/our-organization/jobs-at-ted"
+    ],
+    "notes": "Our All Hands Meetings are quarterly, produced TED-style in our theater at TED HQ, and shared virtually for employees tuning in remotely.",
+    "next_step": "确认页面是否列出真实岗位，而不是仅有雇主介绍或人才库。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-149",
+    "category": "真人国外",
+    "name": "Tesera",
+    "url": "https://www.tesera.com",
+    "observation_status": "career_link_not_found",
+    "status_label": "未找到官方招聘页",
+    "source_record_ids": [
+      "ARJ-0421"
+    ],
+    "evidence_urls": [
+      "https://www.tesera.com/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-150",
+    "category": "真人国外",
+    "name": "The Grid",
+    "url": "https://thegrid.io",
+    "observation_status": "career_link_not_found",
+    "status_label": "未找到官方招聘页",
+    "source_record_ids": [
+      "ARJ-0422"
+    ],
+    "evidence_urls": [
+      "https://thegrid.io/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-151",
+    "category": "真人国外",
+    "name": "Thermeon",
+    "url": "https://thermeon.com/vacancies",
+    "observation_status": "careers_page_without_strong_supply_signal",
+    "status_label": "招聘信号不足",
+    "source_record_ids": [
+      "ARJ-0423"
+    ],
+    "evidence_urls": [
+      "https://thermeon.com/vacancies"
+    ],
+    "notes": "Vacancies | Vacancies | Vacancies",
+    "next_step": "确认页面是否列出真实岗位，而不是仅有雇主介绍或人才库。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-152",
+    "category": "真人国外",
+    "name": "Toggl",
+    "url": "https://toggl.com/jobs",
+    "observation_status": "careers_page_without_strong_supply_signal",
+    "status_label": "招聘信号不足",
+    "source_record_ids": [
+      "ARJ-0426"
+    ],
+    "evidence_urls": [
+      "https://toggl.com/jobs"
+    ],
+    "notes": "Work with Toggl’s Global Remote Team | Toggl Products | Fully remote since 2014 | As a remote team, we know that virtual calls are not enough and face time is essential.",
+    "next_step": "确认页面是否列出真实岗位，而不是仅有雇主介绍或人才库。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-153",
+    "category": "真人国外",
+    "name": "Tortuga Backpacks",
+    "url": "https://www.tortugabackpacks.com/pages/careers",
+    "observation_status": "careers_page_without_supply_signal",
+    "status_label": "招聘页无当前岗位信号",
+    "source_record_ids": [
+      "ARJ-0428"
+    ],
+    "evidence_urls": [
+      "https://www.tortugabackpacks.com/pages/careers"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-154",
+    "category": "真人国外",
+    "name": "Trello",
+    "url": "https://trello.com/jobs",
+    "observation_status": "employer_domain_redirected_or_rebranded",
+    "status_label": "品牌已迁移或改名",
+    "source_record_ids": [
+      "ARJ-0430"
+    ],
+    "evidence_urls": [
+      "https://trello.com/jobs"
+    ],
+    "notes": "Browse all jobs Browse all jobs We’re looking for people who believe in the power of teamwork and want to join us in accomplishing the impossible, together. | They influence choices in identity, actions, and hiring. | \"As I work remotely, feeling connected is important to me.",
+    "next_step": "核实新品牌、并购关系与当前招聘主体后再归档。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-155",
+    "category": "真人国外",
+    "name": "TRM labs",
+    "url": "https://www.trmlabs.com/careers",
+    "observation_status": "careers_page_without_supply_signal",
+    "status_label": "招聘页无当前岗位信号",
+    "source_record_ids": [
+      "ARJ-0432"
+    ],
+    "evidence_urls": [
+      "https://www.trmlabs.com/careers"
+    ],
+    "notes": "Join our team | We’re distributed because the work demands it — and because we believe great teams aren’t limited to a single location. | Also, the flexibility with our remote work structure allows me to organize my time in a way that respects my work-life balance, while still supporting an international company.”",
+    "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-156",
+    "category": "真人国外",
+    "name": "Vidalingua",
+    "url": "https://www.vidalingua.com/amaze.php",
+    "observation_status": "careers_page_without_supply_signal",
+    "status_label": "招聘页无当前岗位信号",
+    "source_record_ids": [
+      "ARJ-0435"
+    ],
+    "evidence_urls": [
+      "https://vidalingua.com/join"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-157",
+    "category": "真人国外",
+    "name": "Water Lily Pond",
+    "url": "https://waterlilypond.co.uk",
+    "observation_status": "career_link_not_found",
+    "status_label": "未找到官方招聘页",
+    "source_record_ids": [
+      "ARJ-0436"
+    ],
+    "evidence_urls": [
+      "https://waterlilypond.co.uk/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-158",
+    "category": "真人国外",
+    "name": "wemake.services",
+    "url": "https://wemake.services/meta",
+    "observation_status": "career_link_not_found",
+    "status_label": "未找到官方招聘页",
+    "source_record_ids": [
+      "ARJ-0437"
+    ],
+    "evidence_urls": [
+      "https://wemake.services/meta"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-159",
+    "category": "真人国外",
+    "name": "Wikimedia",
+    "url": "https://wikimediafoundation.org/about/jobs",
+    "observation_status": "careers_page_without_supply_signal",
+    "status_label": "招聘页无当前岗位信号",
+    "source_record_ids": [
+      "ARJ-0439"
+    ],
+    "evidence_urls": [
+      "https://wikimediafoundation.org/about/jobs"
+    ],
+    "notes": "Current Hiring Locations | Remote | Remote",
+    "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-160",
+    "category": "真人国外",
+    "name": "You Need a Budget",
+    "url": "https://www.ynab.com/careers",
+    "observation_status": "careers_page_without_supply_signal",
+    "status_label": "招聘页无当前岗位信号",
+    "source_record_ids": [
+      "ARJ-0440"
+    ],
+    "evidence_urls": [
+      "https://www.ynab.com/careers"
+    ],
+    "notes": "Please confirm your location and we’ll send you to the appropriate site! | We've always been a fully remote team. | We love remote work around here, but we also love getting together in person.",
+    "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-161",
+    "category": "真人国外",
+    "name": "Quora",
+    "url": "https://www.careers.quora.com",
+    "observation_status": "career_page_unread",
+    "status_label": "招聘页正文未读",
+    "source_record_ids": [
+      "ARJ-0441"
+    ],
+    "evidence_urls": [
+      "https://www.careers.quora.com"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "完整读取招聘页正文，记录岗位、资格和申请入口。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-162",
+    "category": "真人国外",
+    "name": "Zamphyr",
+    "url": "https://zamphyr.com",
+    "observation_status": "career_link_not_found",
+    "status_label": "未找到官方招聘页",
+    "source_record_ids": [
+      "ARJ-0442"
+    ],
+    "evidence_urls": [
+      "https://zamphyr.com/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-163",
+    "category": "真人国外",
+    "name": "ZipRecruiter",
+    "url": "https://www.ziprecruiter.com/careers",
+    "observation_status": "career_page_unread",
+    "status_label": "招聘页正文未读",
+    "source_record_ids": [
+      "ARJ-0444"
+    ],
+    "evidence_urls": [
+      "https://www.ziprecruiter.com/careers"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "完整读取招聘页正文，记录岗位、资格和申请入口。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-164",
+    "category": "真人国外",
+    "name": "GMI Jobs",
+    "url": "https://gmijobs.com",
+    "observation_status": "needs_fallback_or_current_supply",
+    "status_label": "待补验当前供应",
+    "source_record_ids": [
+      "AJB-0023"
+    ],
+    "evidence_urls": [
+      "https://gmijobs.com/"
+    ],
+    "notes": "GMI Jobs — Crypto Hiring Signal",
+    "next_step": "补读页面正文并确认当前机会数量、申请入口和截止时间。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-165",
+    "category": "真人国外",
+    "name": "AIGA",
+    "url": "https://designcareers.aiga.org/",
+    "observation_status": "needs_fallback_or_current_supply",
+    "status_label": "待补验当前供应",
+    "source_record_ids": [
+      "AJB-0026"
+    ],
+    "evidence_urls": [
+      "https://designcareers.aiga.org/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "补读页面正文并确认当前机会数量、申请入口和截止时间。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-166",
+    "category": "真人国外",
+    "name": "UX Jobs Board",
+    "url": "https://www.uxjobsboard.com",
+    "observation_status": "needs_fallback_or_current_supply",
+    "status_label": "待补验当前供应",
+    "source_record_ids": [
+      "AJB-0032"
+    ],
+    "evidence_urls": [
+      "https://www.uxjobsboard.com/"
+    ],
+    "notes": "Job board unavailable - Niceboard | This job board is unavailable.",
+    "next_step": "补读页面正文并确认当前机会数量、申请入口和截止时间。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-167",
+    "category": "真人国外",
+    "name": "UI & UX Designer Jobs",
+    "url": "https://uiuxdesignerjobs.com/",
+    "observation_status": "needs_fallback_or_current_supply",
+    "status_label": "待补验当前供应",
+    "source_record_ids": [
+      "AJB-0033"
+    ],
+    "evidence_urls": [
+      "https://weworkremotely.com/categories/remote-ux-ui-design-jobs"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "补读页面正文并确认当前机会数量、申请入口和截止时间。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-168",
+    "category": "真人国外",
+    "name": "RubyOnRemote",
+    "url": "https://rubyonremote.com",
+    "observation_status": "needs_fallback_or_current_supply",
+    "status_label": "待补验当前供应",
+    "source_record_ids": [
+      "AJB-0061"
+    ],
+    "evidence_urls": [
+      "https://rubyonremote.com/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "补读页面正文并确认当前机会数量、申请入口和截止时间。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-169",
+    "category": "真人国外",
+    "name": "Rust Jobs",
+    "url": "https://rustjobs.dev",
+    "observation_status": "needs_fallback_or_current_supply",
+    "status_label": "待补验当前供应",
+    "source_record_ids": [
+      "AJB-0063"
+    ],
+    "evidence_urls": [
+      "https://rustjobs.dev/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "补读页面正文并确认当前机会数量、申请入口和截止时间。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-170",
+    "category": "真人国外",
+    "name": "Scala Jobs",
+    "url": "https://scalajobs.com",
+    "observation_status": "needs_fallback_or_current_supply",
+    "status_label": "待补验当前供应",
+    "source_record_ids": [
+      "AJB-0064"
+    ],
+    "evidence_urls": [
+      "https://scalajobs.com/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "补读页面正文并确认当前机会数量、申请入口和截止时间。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-171",
+    "category": "真人国外",
+    "name": "Devremote",
+    "url": "https://devremote.io/",
+    "observation_status": "needs_fallback_or_current_supply",
+    "status_label": "待补验当前供应",
+    "source_record_ids": [
+      "AJB-0072"
+    ],
+    "evidence_urls": [
+      "https://devremote.io/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "补读页面正文并确认当前机会数量、申请入口和截止时间。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-172",
+    "category": "真人国外",
+    "name": "whoishiring.io",
+    "url": "https://whoishiring.io/",
+    "observation_status": "needs_fallback_or_current_supply",
+    "status_label": "待补验当前供应",
+    "source_record_ids": [
+      "AJB-0078"
+    ],
+    "evidence_urls": [
+      "https://whoishiring.io/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "补读页面正文并确认当前机会数量、申请入口和截止时间。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-173",
+    "category": "真人国外",
+    "name": "Startup Jobs",
+    "url": "https://startup.jobs/",
+    "observation_status": "needs_fallback_or_current_supply",
+    "status_label": "待补验当前供应",
+    "source_record_ids": [
+      "AJB-0083"
+    ],
+    "evidence_urls": [
+      "https://startup.jobs/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "补读页面正文并确认当前机会数量、申请入口和截止时间。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-174",
+    "category": "真人国外",
+    "name": "LeadJobs.dev",
+    "url": "https://leadjobs.dev",
+    "observation_status": "needs_fallback_or_current_supply",
+    "status_label": "待补验当前供应",
+    "source_record_ids": [
+      "AJB-0090"
+    ],
+    "evidence_urls": [
+      "https://leadjobs.dev/"
+    ],
+    "notes": "Leadjobs.dev",
+    "next_step": "补读页面正文并确认当前机会数量、申请入口和截止时间。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-175",
+    "category": "真人国外",
+    "name": "GermanTech Jobs",
+    "url": "https://germantechjobs.de/",
+    "observation_status": "needs_fallback_or_current_supply",
+    "status_label": "待补验当前供应",
+    "source_record_ids": [
+      "AJB-0094"
+    ],
+    "evidence_urls": [
+      "https://germantechjobs.de/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "补读页面正文并确认当前机会数量、申请入口和截止时间。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-176",
+    "category": "真人国外",
+    "name": "SwissDev Jobs",
+    "url": "https://swissdevjobs.ch/",
+    "observation_status": "needs_fallback_or_current_supply",
+    "status_label": "待补验当前供应",
+    "source_record_ids": [
+      "AJB-0095"
+    ],
+    "evidence_urls": [
+      "https://swissdevjobs.ch/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "补读页面正文并确认当前机会数量、申请入口和截止时间。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-177",
+    "category": "真人国外",
+    "name": "ClimateTechList",
+    "url": "https://www.climatetechlist.com/",
+    "observation_status": "needs_fallback_or_current_supply",
+    "status_label": "待补验当前供应",
+    "source_record_ids": [
+      "AJB-0104"
+    ],
+    "evidence_urls": [
+      "https://www.climatetechlist.com/"
+    ],
+    "notes": "ClimateTechList: the web's most comprehensive climate, climate tech, clean tech, and green jobs site",
+    "next_step": "补读页面正文并确认当前机会数量、申请入口和截止时间。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-178",
+    "category": "真人国外",
+    "name": "1024 Architecture",
+    "url": "https://www.1024architecture.net/",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0001"
+    ],
+    "evidence_urls": [
+      "https://www.1024architecture.net/"
+    ],
+    "notes": "Jobs / Internships",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-179",
+    "category": "真人国外",
+    "name": "Acronym",
+    "url": "https://acronym.lol/",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0004"
+    ],
+    "evidence_urls": [
+      "https://acronym.lol/jobs"
+    ],
+    "notes": "0 FAQs Can I work remotely?",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-180",
+    "category": "真人国外",
+    "name": "Acrylicize",
+    "url": "https://www.acrylicize.com/",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0005"
+    ],
+    "evidence_urls": [
+      "https://www.acrylicize.com/"
+    ],
+    "notes": "A global creative studio that unlocks the full potential of space and culture - through art, design, strategy and experience working as one.",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-181",
+    "category": "真人国外",
+    "name": "Adirondack Studios",
+    "url": "https://www.adkstudios.com/",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0007"
+    ],
+    "evidence_urls": [
+      "https://www.adkstudios.com/team/#careers"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-182",
+    "category": "真人国外",
+    "name": "Art Processors",
+    "url": "https://www.artprocessors.net",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0014"
+    ],
+    "evidence_urls": [
+      "https://artprocessors.net/job-opportunities"
+    ],
+    "notes": "Careers Wurundjeri Country Palawa Country Please feel free to send us your CV or Folio if you think you have something special that we should consider.",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-183",
+    "category": "真人国外",
+    "name": "Augmented Magic",
+    "url": "https://www.augmented-magic.com/",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0016"
+    ],
+    "evidence_urls": [
+      "https://www.augmented-magic.com/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-184",
+    "category": "真人国外",
+    "name": "AV Controls",
+    "url": "https://www.av-controls.com/",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0017"
+    ],
+    "evidence_urls": [
+      "https://www.av-controls.com/jobs-current"
+    ],
+    "notes": "Jobs &mdash; AV&C Jobs",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-185",
+    "category": "真人国外",
+    "name": "Bakken & Bæck",
+    "url": "https://bakkenbaeck.com",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0019"
+    ],
+    "evidence_urls": [
+      "https://bakkenbaeck.com/join"
+    ],
+    "notes": "Role Contract Team Location Design Director — Digital Permanent Web (amsterdam) (barcelona) (berlin) (bonn) (london) (oslo) Lead Product Designer Permanent Product (amsterdam) (barcelona) (berlin) (bonn) (london) (oslo) Product Designer Permanent Product (amsterdam) (barcelona) (berlin) (bonn) (london) (oslo) Senior Brand Designer Permanent Brand (amsterdam) (barcelona) (berlin) (bonn) (london) (oslo) Strategists and Copywriters Freelance Brand, Web (remote) Product Designers Freelance Product (",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-186",
+    "category": "真人国外",
+    "name": "Blackbow",
+    "url": "https://www.blackbow.cn/",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0024"
+    ],
+    "evidence_urls": [
+      "https://www.blackbow.cn/career/"
+    ],
+    "notes": "CAREER",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-187",
+    "category": "真人国外",
+    "name": "Blublu",
+    "url": "http://www.blu-blu.com/",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0025"
+    ],
+    "evidence_urls": [
+      "https://blu-blu.com/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-188",
+    "category": "真人国外",
+    "name": "Bluecadet",
+    "url": "https://www.bluecadet.com/",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0026"
+    ],
+    "evidence_urls": [
+      "https://www.bluecadet.com/contact/careers"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-189",
+    "category": "真人国外",
+    "name": "BRDG Studios",
+    "url": "https://www.brdg.co/",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0029"
+    ],
+    "evidence_urls": [
+      "https://brdg.co/careers/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-190",
+    "category": "真人国外",
+    "name": "BREAKFAST",
+    "url": "https://breakfastny.com/",
+    "observation_status": "source_job_link_points_to_other_employer",
+    "status_label": "链接指向其他雇主",
+    "source_record_ids": [
+      "ACT-0030"
+    ],
+    "evidence_urls": [
+      "https://theartistbreakfast.com/jobs"
+    ],
+    "notes": "Commissions Freelance · On-site, Brooklyn Navy Yard · $130–$165k annualized Freelance Production Technician The work is reaching major museums, high-level collectors, and global public spaces — and we are just getting started. Now we are looking for the person who can build the next phase of this rise: grow BREAKFAST into a globally known creative figure — using storytelling, modern media, and strategic brand building. This is not just a content job. Craft a video presence that feels premium, thoughtful, cinematic Apply for this role",
+    "next_step": "找到该机构自己的官方招聘页，避免使用错配链接。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-191",
+    "category": "真人国外",
+    "name": "Bright",
+    "url": "https://brig.ht/",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0032"
+    ],
+    "evidence_urls": [
+      "https://brig.ht/contact"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-192",
+    "category": "真人国外",
+    "name": "Charcoalblue",
+    "url": "https://www.charcoalblue.com/",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0035"
+    ],
+    "evidence_urls": [
+      "https://www.charcoalblue.com/join-our-team/"
+    ],
+    "notes": "With teams working across global time zones, flexibility is built into how we work. Our hybrid model supports work‑life balance while keeping strong connections to a local studio and our wider global community. Our People Team supports development through mentoring, training, industry events, and regular check‑ins to help you grow in line with your career goals.",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-193",
+    "category": "真人国外",
+    "name": "Cinimod Studio",
+    "url": "https://www.cinimodstudio.com",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0036"
+    ],
+    "evidence_urls": [
+      "https://www.cinimodstudio.com/about"
+    ],
+    "notes": "}@font-face {font-family: 'caudex'; font-style: normal; font-weight: 700; src: url('//static.parastorage.com/tag-bundler/api/v1/fonts-cache/googlefont/woff2/s/caudex/v9/esDT311QOP6BJUrwdteUnp8DOJKuGPLB.woff2') format('woff2'); unicode-range: U+1F00-1FFF;font-display: swap; @font-face {font-family: 'caudex'; font-style: italic; font-weight: 700; src: url('//static.parastorage.com/tag-bundler/api/v1/fonts-cache/googlefont/woff2/s/caudex/v9/esDV311QOP6BJUr4yMo4kK8NMpWMGsLAjdA.woff2') format('woff2'); unicode-range: U+1F00-1FFF;font-display: swap; @font-face {font-family: 'caudex'; font-style: italic; font-weight: 400; src: url('//static.parastorage.com/tag-bundler/api/v1/fonts-cache/googlefont/woff2/s/caudex/v9/esDS311QOP6BJUr4yMKPtbosEJimIMs.woff2') format('woff2'); unicode-range: U+1F00-1FFF;font-display: swap; @font-face {font-family: 'caudex'; font-style: normal; font-weight: 400; src: url('//static.parastorage.com/tag-bundler/api/v1/fonts-cache/googlefont/woff2/s/caudex/v9/esDQ311QOP",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-194",
+    "category": "真人国外",
+    "name": "Cognition",
+    "url": "https://cognitionlabs.io/",
+    "observation_status": "source_job_link_points_to_other_employer",
+    "status_label": "链接指向其他雇主",
+    "source_record_ids": [
+      "ACT-0039"
+    ],
+    "evidence_urls": [
+      "https://www.codeandtheory.com/careers"
+    ],
+    "notes": "Careers - Code and Theory | Code and Theory Careers at Code and Theory play “Nothing is more important than creating the conditions where ambitious people feel supported and empowered to do the best work of their careers.” Finance | Manila, National Capital District, Philippines Apply for Client Finance Coordinator (Manila) Apply Program Director, Product (US) Program Director, Product (US) Apply for Program Director, Product (US) Apply Associate Director, Production, Marcom (US) Associate Director, Production, Marcom (US) Apply for Associate Director, Production, Marcom (US) Apply Client Engagement Director (US) Client Engagement Director (US) Growth | New York, New York, United States; Remote Apply for Client Engagement Director (US) Apply Associate Director, Security & Compliance (US) Associate Director, Security & Compliance (US)",
+    "next_step": "找到该机构自己的官方招聘页，避免使用错配链接。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-195",
+    "category": "真人国外",
+    "name": "Cosm",
+    "url": "https://www.cosm.com/",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0042"
+    ],
+    "evidence_urls": [
+      "https://www.cosm.com/careers"
+    ],
+    "notes": "Careers | Cosm",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-196",
+    "category": "真人国外",
+    "name": "DE-YAN",
+    "url": "https://de-yan.com/",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0045"
+    ],
+    "evidence_urls": [
+      "https://www.de-yan.com/"
+    ],
+    "notes": "DE-YAN — Global brand experience studio Skip to content We use cookies to understand how visitors use our site. Decline Accept DE-YAN Home About Capabilities Work News View all Work World Cup Halftime Show Motion Louis Vuitton X Experiential Miracle Broth Experiential Louis Vuitton X NBA Experiential League Of Legends Experiential House of Hype Experiential Lemme Brand Identity Creative Strategy Meta Lab Experiential Snap x Vogue Experiential Versace Shanghai Experiential Moncler Genius Motion Ferragamo SoHo Flagship Experiential By Far Retail Experiential Puma World Cup Live SNL x Travis Scott Motion Ico",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-197",
+    "category": "真人国外",
+    "name": "Digital Ambiance",
+    "url": "https://www.digitalambiance.com/",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0049"
+    ],
+    "evidence_urls": [
+      "https://digitalambiance.com/careers/"
+    ],
+    "notes": "Careers at Digital Ambiance | Art, Tech & Architecture Careers We’re a community driven by a passion for public art, working flexible schedules, mostly remote, with in-office meetings as needed. Explore Career Opportunities Full-time or Contract We’re seeking a high-agency, hyper-organised Project Manager to lead complex, multi-disciplinary projects from concept through final commissioning. Own the full project lifecycle, driving milestones, budgets, and schedules from kickoff through final commissioning. Full-time or contract — we’re open to structure for the right person.",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-198",
+    "category": "真人国外",
+    "name": "dotdotdash",
+    "url": "https://dotdotdash.io/",
+    "observation_status": "source_job_link_points_to_other_employer",
+    "status_label": "链接指向其他雇主",
+    "source_record_ids": [
+      "ACT-0056"
+    ],
+    "evidence_urls": [
+      "https://dotdotdash.com/careers"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "找到该机构自己的官方招聘页，避免使用错配链接。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-199",
+    "category": "真人国外",
+    "name": "Downstream",
+    "url": "https://downstream.com/",
+    "observation_status": "source_job_link_points_to_other_employer",
+    "status_label": "链接指向其他雇主",
+    "source_record_ids": [
+      "ACT-0057"
+    ],
+    "evidence_urls": [
+      "https://www.oneelevate.com/?ref=downstream/careers"
+    ],
+    "notes": "Elevate: A global agency network helping clients worldwide Careers Elevate is an award-winning global sports and entertainment agency founded in 2018 Browse our latest work to see how we blend fan-first strategies with data-driven insights to forge deeper connections and drive measurable growth for our global partners. Discover Case Studies Careers About Us News & Insights GA | An Elevate Company Legal Terms of Use Privacy Notice Your Privacy Choices",
+    "next_step": "找到该机构自己的官方招聘页，避免使用错配链接。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-200",
+    "category": "真人国外",
+    "name": "Dpt.",
+    "url": "https://dpt.co/",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0058"
+    ],
+    "evidence_urls": [
+      "https://dpt.co/en/contact-us/"
+    ],
+    "notes": "We're hiring",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-201",
+    "category": "真人国外",
+    "name": "Eness",
+    "url": "https://www.eness.com/",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0060"
+    ],
+    "evidence_urls": [
+      "https://www.eness.com/jobs"
+    ],
+    "notes": "JOBS",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-202",
+    "category": "真人国外",
+    "name": "ESI Design",
+    "url": "https://esidesign.nbbj.com/",
+    "observation_status": "source_job_link_points_to_other_employer",
+    "status_label": "链接指向其他雇主",
+    "source_record_ids": [
+      "ACT-0063"
+    ],
+    "evidence_urls": [
+      "https://esi.nbbj.com/about"
+    ],
+    "notes": "We design the stories, systems and spaces that make every encounter feel more meaningful and every place more alive. Concept Development for Immersive Environments Concept Development for Immersive Environments Concept Development for Immersive Environments Creative concept development is where strategy begins to take shape—translating imagination into the look, feel and experiential identity of a space. Interactive Experience Design Interactive Experience Design Interactive Experience Design The most powerful experiences are deeply considered but never feel overthought. Leadership Meet the passionate visionaries shaping the future of experience design. Experience Practice Leader | Management & Operations Read Bio Careers Read More Interested in a career with ESI? Job Openings Experience something different. © 2026 NBBJ ESI is a studio of global design and architecture firm NBBJ",
+    "next_step": "找到该机构自己的官方招聘页，避免使用错配链接。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-203",
+    "category": "真人国外",
+    "name": "Float4",
+    "url": "https://float4.com/en/",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0070"
+    ],
+    "evidence_urls": [
+      "https://www.float4.com/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-204",
+    "category": "真人国外",
+    "name": "Future Colossal",
+    "url": "https://www.futurecolossal.com/",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0073"
+    ],
+    "evidence_urls": [
+      "https://www.futurecolossal.com/contact"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-205",
+    "category": "真人国外",
+    "name": "Gallagher & Associates",
+    "url": "https://www.gallagherdesign.com/",
+    "observation_status": "source_job_link_points_to_other_employer",
+    "status_label": "链接指向其他雇主",
+    "source_record_ids": [
+      "ACT-0075"
+    ],
+    "evidence_urls": [
+      "https://www.futurecolossal.com/contact"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "找到该机构自己的官方招聘页，避免使用错配链接。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-206",
+    "category": "真人国外",
+    "name": "Game Seven",
+    "url": "https://www.gamesevenmktg.com/",
+    "observation_status": "source_job_link_points_to_other_employer",
+    "status_label": "链接指向其他雇主",
+    "source_record_ids": [
+      "ACT-0076"
+    ],
+    "evidence_urls": [
+      "https://gameseven.agency/careers"
+    ],
+    "notes": "Careers",
+    "next_step": "找到该机构自己的官方招聘页，避免使用错配链接。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-207",
+    "category": "真人国内",
+    "name": "Geeksart",
+    "url": "http://geeks-art.com/",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0077"
+    ],
+    "evidence_urls": [
+      "https://geeks-art.com/join-us/"
+    ],
+    "notes": "GA星辰探索系列展览 中国(北京)航天科学中心 中国航天“无穹”沉浸式艺术展 我们拒绝千篇一律的重复。利用人工智能AI与生成艺术，让我们的装置拥有无限变化的可能。光影的流动不再是预设的录像，而是根据现场氛围实时生成的生命体，最大化强化人的 临场体验 。。",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-208",
+    "category": "真人国外",
+    "name": "Giant Spoon",
+    "url": "https://giantspoon.com/",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0078"
+    ],
+    "evidence_urls": [
+      "https://giantspoon.com/"
+    ],
+    "notes": "Careers careers @ giantspoon.com → Global Network of careers @ giantspoon.com",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-209",
+    "category": "真人国外",
+    "name": "Hirsch & Mann",
+    "url": "https://www.hirschandmann.com/",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0082"
+    ],
+    "evidence_urls": [
+      "https://www.hirschandmann.com/jobs/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-210",
+    "category": "真人国外",
+    "name": "Hotel Creative",
+    "url": "https://hotelcreative.com/",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0083"
+    ],
+    "evidence_urls": [
+      "https://hotelcreative.com/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-211",
+    "category": "真人国外",
+    "name": "Hovercraft",
+    "url": "https://www.hovercraftstudio.com/",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0084"
+    ],
+    "evidence_urls": [
+      "https://www.hovercraftstudio.com/careers?job&"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-212",
+    "category": "真人国外",
+    "name": "IMG SRC",
+    "url": "https://www.imgsrc.co.jp/",
+    "observation_status": "source_job_link_points_to_other_employer",
+    "status_label": "链接指向其他雇主",
+    "source_record_ids": [
+      "ACT-0088"
+    ],
+    "evidence_urls": [
+      "https://www.d2cid.co.jp/en/careers/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "找到该机构自己的官方招聘页，避免使用错配链接。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-213",
+    "category": "真人国外",
+    "name": "Intergalactic",
+    "url": "https://intergalactic.com",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0091"
+    ],
+    "evidence_urls": [
+      "https://intergalactic.com/careers"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-214",
+    "category": "真人国外",
+    "name": "Jam3",
+    "url": "https://www.jam3.com",
+    "observation_status": "source_job_link_points_to_other_employer",
+    "status_label": "链接指向其他雇主",
+    "source_record_ids": [
+      "ACT-0093"
+    ],
+    "evidence_urls": [
+      "https://www.monks.com/careers"
+    ],
+    "notes": "Careers | Monks Careers Shaping the future of our industry. We are a global community committed to continuous growth, building a collective that doesn’t just adapt to change, but helps shape it. +6000 Monks worldwide Locations Explore all locations An S4 Capital Company",
+    "next_step": "找到该机构自己的官方招聘页，避免使用错配链接。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-215",
+    "category": "真人国外",
+    "name": "Left Field Labs",
+    "url": "https://www.leftfieldlabs.com/",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0097"
+    ],
+    "evidence_urls": [
+      "https://www.leftfieldlabs.com/"
+    ],
+    "notes": "Building the AI Startup Reshaping Insurance Compliance Careers",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-216",
+    "category": "真人国外",
+    "name": "LG2 - Digital Experience",
+    "url": "https://digital-xp.lg2.com/",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0098"
+    ],
+    "evidence_urls": [
+      "https://lg2.com/carrieres"
+    ],
+    "notes": "C’est la force d’une équipe de 450 personnes et la rapidité décisionnelle d’associés qui travaillent avec elles, sur le plancher.",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-217",
+    "category": "真人国外",
+    "name": "Magnopus",
+    "url": "https://www.magnopus.com/",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0104"
+    ],
+    "evidence_urls": [
+      "https://www.magnopus.com/current-openings"
+    ],
+    "notes": "Job Opportunities Location Job Type",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-218",
+    "category": "真人国外",
+    "name": "Map",
+    "url": "http://mapprojectoffice.com/",
+    "observation_status": "source_job_link_points_to_other_employer",
+    "status_label": "链接指向其他雇主",
+    "source_record_ids": [
+      "ACT-0106"
+    ],
+    "evidence_urls": [
+      "https://universal.pinpointhq.com/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "找到该机构自己的官方招聘页，避免使用错配链接。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-219",
+    "category": "真人国外",
+    "name": "Marshmallow Laser Feast",
+    "url": "https://www.marshmallowlaserfeast.com/",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0107"
+    ],
+    "evidence_urls": [
+      "https://marshmallowlaserfeast.com/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-220",
+    "category": "真人国外",
+    "name": "Moment Factory",
+    "url": "https://momentfactory.com/home",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0115"
+    ],
+    "evidence_urls": [
+      "https://momentfactory.com/pages/careers"
+    ],
+    "notes": "Careers at Moment Factory Careers",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-221",
+    "category": "真人国外",
+    "name": "Momentum Worldwide",
+    "url": "https://www.momentumww.com/",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0116"
+    ],
+    "evidence_urls": [
+      "https://www.momentumww.com/opportunities/"
+    ],
+    "notes": "Work Brand Activation Partnerships & Sponsorships Experiential Commerce B2H Specialty Stack Make It Matter People Careers News Contact Us Careers © 2026 Momentum Worldwide",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-222",
+    "category": "真人国内",
+    "name": "Motse",
+    "url": "https://www.behance.net/motseart/projects",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0118"
+    ],
+    "evidence_urls": [
+      "https://www.behance.net/motseart/projects"
+    ],
+    "notes": "MOTSE 墨子 - 中国新锐新媒体艺术团队 in Shenzhen, China :: Behance --jobs-page-title-font-size: 1.5rem; /* 24px */ .PrimaryNav-removeAnchorUnderline-hFz:hover,.PrimaryNav-removeAnchorUnderline-hFz:active,.PrimaryNav-removeAnchorUnderline-hFz:visited{text-decoration:none}.PrimaryNav-removeMouseEvents-NTA{cursor:pointer;pointer-events:none}.PrimaryNav-popoverLayout-Owy{display:flex}.PrimaryNav-transparentStrip-u4D .PrimaryNav-activatorButton-D4D:focus-visible .PrimaryNav-chevron-bh7{fill:#fff}.PrimaryNav-transparentStrip-u4D .PrimaryNav-activatorButton-D4D .PrimaryNav-chevron-bh7.PrimaryNav-rotate-tJE{fill:#ff .Profile-root-_4h{--be-profile-bg: var(--be-bg-primary);--be-profile-tab-bg-hover: var(--be-color-grey-200);--be-profile-tab-text: var(--be-color-grey-600);--be-profile-tab-text-private: var(--be-color-grey-600);--be-profile-tab-text-active: var(--be-color-black);--be-profile-tab-divider: var(--be-color-grey-300)}.Profile-followPopup-jIB.Profile-followPopup-jIB{z-index:6}.Profile-followPopup-jIB",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-223",
+    "category": "真人国外",
+    "name": "Mousetrappe Media",
+    "url": "https://www.mousetrappe.com/",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0119"
+    ],
+    "evidence_urls": [
+      "https://www.mousetrappe.com/244-2/jobs/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-224",
+    "category": "真人国外",
+    "name": "Nexus Studios",
+    "url": "https://nexusstudios.com/",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0128"
+    ],
+    "evidence_urls": [
+      "https://apply.workable.com/nexusstudios/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-225",
+    "category": "真人国外",
+    "name": "Nohlab",
+    "url": "https://nohlab.com/works",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0132"
+    ],
+    "evidence_urls": [
+      "https://nohlab.com/works"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-226",
+    "category": "真人国外",
+    "name": "Normal",
+    "url": "https://normal.studio/en/",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0134"
+    ],
+    "evidence_urls": [
+      "https://normal.studio/en/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-227",
+    "category": "真人国外",
+    "name": "Oat Foundry",
+    "url": "https://www.oatfoundry.com/",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0136"
+    ],
+    "evidence_urls": [
+      "https://www.oatfoundry.com/careers/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-228",
+    "category": "真人国外",
+    "name": "Optimist",
+    "url": "https://optimistinc.com/",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0140"
+    ],
+    "evidence_urls": [
+      "https://optimistinc.com/job-openings.html"
+    ],
+    "notes": "Optimist Careers - Optimist Inc. Optimist Career Openings — we always land on our feet.",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-229",
+    "category": "真人国外",
+    "name": "Potion Design",
+    "url": "https://www.potiondesign.com/",
+    "observation_status": "source_job_link_points_to_other_employer",
+    "status_label": "链接指向其他雇主",
+    "source_record_ids": [
+      "ACT-0145"
+    ],
+    "evidence_urls": [
+      "https://www.hyperquake.com/careers"
+    ],
+    "notes": "Hyperquake Careers WORK ABOUT services Experiences Brand NEWS + Careers + Contact our Newsletter + Click to Subscribe Site links Home Work About Clients Press History News Careers Contact 513-563-6555 hello@hyperquake.com jobs@hyperquake.com Social Media Instagram Linkedin Behance Locations Cincinnati Salt Lake City Brooklyn Portland © 2026 Hyperquake.",
+    "next_step": "找到该机构自己的官方招聘页，避免使用错配链接。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-230",
+    "category": "真人国外",
+    "name": "Random Studio",
+    "url": "https://random.studio/",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0148"
+    ],
+    "evidence_urls": [
+      "https://random.studio/studio"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-231",
+    "category": "真人国外",
+    "name": "RGI Creative",
+    "url": "https://www.rgicreative.com/",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0154"
+    ],
+    "evidence_urls": [
+      "http://rgicreative.com/contactform"
+    ],
+    "notes": "Careers",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-232",
+    "category": "真人国外",
+    "name": "Schnelle Bunte Bilder",
+    "url": "https://schnellebuntebilder.de/",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0159"
+    ],
+    "evidence_urls": [
+      "https://schnellebuntebilder.de/jobs/"
+    ],
+    "notes": "SCHNELLE BUNTE BILDER — Jobs Jobs",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-233",
+    "category": "真人国外",
+    "name": "Second Story",
+    "url": "https://secondstory.com/",
+    "observation_status": "source_job_link_points_to_other_employer",
+    "status_label": "链接指向其他雇主",
+    "source_record_ids": [
+      "ACT-0160"
+    ],
+    "evidence_urls": [
+      "https://jobs.smartrecruiters.com/"
+    ],
+    "notes": "SmartRecruiters Job Search SmartRecruiters Jobs",
+    "next_step": "找到该机构自己的官方招聘页，避免使用错配链接。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-234",
+    "category": "真人国外",
+    "name": "SOSO",
+    "url": "https://www.sosolimited.com/",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0164"
+    ],
+    "evidence_urls": [
+      "https://www.sosolimited.com/careers/"
+    ],
+    "notes": "Page not found: /careers/",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-235",
+    "category": "真人国外",
+    "name": "space150",
+    "url": "https://www.space150.com/",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0165"
+    ],
+    "evidence_urls": [
+      "https://www.space150.com/careers"
+    ],
+    "notes": "Careers - v56 - space150 v56 Work Healthcare AI About Careers Contact v56 Work Healthcare AI About Careers Contact Careers Loading Jobs... We are 100% committed to making sure space150 is a safe, collaborative, and inclusive space where everyone feels comfortable being themselves.",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-236",
+    "category": "真人国外",
+    "name": "Sparks",
+    "url": "https://www.wearesparks.com/",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0166"
+    ],
+    "evidence_urls": [
+      "https://www.wearesparks.com/contact/"
+    ],
+    "notes": "Contact Sparks | Global Brand Experience Agency Careers – agency GLOBAL REACH Subscribe for our curated feed of the latest industry trends delivered straight to your inbox.",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-237",
+    "category": "真人国外",
+    "name": "Staat",
+    "url": "https://www.staat.com/",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0171"
+    ],
+    "evidence_urls": [
+      "https://www.staat.com/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-238",
+    "category": "真人国外",
+    "name": "StoreyStudio",
+    "url": "https://www.storeystudio.com/",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0173"
+    ],
+    "evidence_urls": [
+      "https://storeystudio.com/content/vacancies"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-239",
+    "category": "真人国外",
+    "name": "TAD",
+    "url": "https://technologyarchitecturedesign.com/",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0181"
+    ],
+    "evidence_urls": [
+      "https://technologyarchitecturedesign.com/home/opportunities"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-240",
+    "category": "真人国外",
+    "name": "tamschick",
+    "url": "https://tamschick.com/",
+    "observation_status": "source_job_link_points_to_other_employer",
+    "status_label": "链接指向其他雇主",
+    "source_record_ids": [
+      "ACT-0182"
+    ],
+    "evidence_urls": [
+      "https://tamschick.factorialhr.com/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "找到该机构自己的官方招聘页，避免使用错配链接。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-241",
+    "category": "真人国外",
+    "name": "Team Epiphany",
+    "url": "https://www.teamepiphany.com/",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0183"
+    ],
+    "evidence_urls": [
+      "https://www.teamepiphany.com/"
+    ],
+    "notes": "WELCOME TO TEAM EPIPHANY Work About Careers CONTACT Menu Close We are a culture-first marketing agency, servicing iconic brands and building icons in the making. Time Goes Here Social Instagram LinkedIn LINKS WORK About CAREERS CONTACT ©2024 TEAM EPIPHANY® Back to top",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-242",
+    "category": "真人国外",
+    "name": "Tellart",
+    "url": "https://www.tellart.com/",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0184"
+    ],
+    "evidence_urls": [
+      "https://www.tellart.com/"
+    ],
+    "notes": "Careers",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-243",
+    "category": "真人国外",
+    "name": "Territory Studio",
+    "url": "https://territorystudio.com/project-category/experiential/",
+    "observation_status": "source_job_link_points_to_other_employer",
+    "status_label": "链接指向其他雇主",
+    "source_record_ids": [
+      "ACT-0185"
+    ],
+    "evidence_urls": [
+      "https://territorystudio.teamtailor.com/"
+    ],
+    "notes": "Jobs - Territory Studio Career menu Jobs Locations Job openings Current job openings No matching jobs All jobs",
+    "next_step": "找到该机构自己的官方招聘页，避免使用错配链接。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-244",
+    "category": "真人国外",
+    "name": "Tetro",
+    "url": "https://tetro.fr/en",
+    "observation_status": "source_job_link_points_to_other_employer",
+    "status_label": "链接指向其他雇主",
+    "source_record_ids": [
+      "ACT-0186"
+    ],
+    "evidence_urls": [
+      "https://tetro.typeform.com/talents"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "找到该机构自己的官方招聘页，避免使用错配链接。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-245",
+    "category": "真人国外",
+    "name": "The Gathery",
+    "url": "http://www.thegathery.com/",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0188"
+    ],
+    "evidence_urls": [
+      "https://thegathery.com/careers"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-246",
+    "category": "真人国外",
+    "name": "Thinkwell",
+    "url": "https://thinkwellgroup.com/",
+    "observation_status": "source_job_link_points_to_other_employer",
+    "status_label": "链接指向其他雇主",
+    "source_record_ids": [
+      "ACT-0193"
+    ],
+    "evidence_urls": [
+      "https://www.taittowers.com/thinkwell"
+    ],
+    "notes": "GET IN TOUCH Country --None-- Argentina Australia Austria Azerbaijan Bahamas Bahrain Belgium Bolivia, Plurinational State of Bonaire, Sint Eustatius and Saba Bouvet Island Brazil Bulgaria Cambodia Cameroon Canada Cayman Islands China Colombia Congo, the Democratic Republic of the Cook Islands Costa Rica Croatia Czech Republic Denmark Djibouti Dominica Dominican Republic Egypt Eritrea Estonia Faroe Islands Fiji Finland France Germany Greece Guernsey Hong Kong Hungary Iceland India Indonesia Irela Sitemap Home Work About TAIT Products Innovation Careers Announcements Follow us on social LinkedIn Instagram YouTube Facebook General inquiries US: +1-717-626-9571 UK: +44-208-208-6000 MENA: +971 4 422 6889 APAC: +852 39748628 General support for existing clients Submit Support Ticket Training Urgent support for existing clients Technical Support Legal Anti-Bribery and Anti-Corruption Statement GDPR Policy CCPA Policy Contractor’s Licenses Modern Slavery & Supply Chain Values EEOC Know Your Ri",
+    "next_step": "找到该机构自己的官方招聘页，避免使用错配链接。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-247",
+    "category": "真人国外",
+    "name": "Trivium Interactive",
+    "url": "https://www.triviuminteractive.com/",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0196"
+    ],
+    "evidence_urls": [
+      "https://www.triviuminteractive.com/careers/"
+    ],
+    "notes": "Careers – Trivium Interactive Our benefits include unlimited paid vacation, limited personal and sick days, paid holidays, a hybrid schedule with remote flexibility, subsidized medical coverage, generous parental leave, a 401(k), voluntary pet, vision, and dental insurance, Trivium-sponsored life insurance, and more. Trivium Interactive is committed to building an inclusive workplace where people of all backgrounds, identities, and perspectives feel welcomed, respected, and empowered to do their best work boston, ma 02114 Work Approach Team About Us Connect info@triviuminteractive.com Careers © 2026 All Rights Reserved",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-248",
+    "category": "真人国外",
+    "name": "Unified Field",
+    "url": "https://www.unifiedfield.com/",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0198"
+    ],
+    "evidence_urls": [
+      "https://www.unifiedfield.com/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-249",
+    "category": "真人国外",
+    "name": "Upswell",
+    "url": "https://hello-upswell.com/",
+    "observation_status": "source_job_link_points_to_other_employer",
+    "status_label": "链接指向其他雇主",
+    "source_record_ids": [
+      "ACT-0201"
+    ],
+    "evidence_urls": [
+      "https://upswell.studio/contact"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "找到该机构自己的官方招聘页，避免使用错配链接。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-250",
+    "category": "真人国外",
+    "name": "We Are Royale",
+    "url": "https://weareroyale.com/",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0203"
+    ],
+    "evidence_urls": [
+      "https://weareroyale.com/"
+    ],
+    "notes": "WAR Locations",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-251",
+    "category": "真人国内",
+    "name": "Wonderlabs",
+    "url": "https://www.wonderlabsstudio.com/",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0207"
+    ],
+    "evidence_urls": [
+      "https://www.wonderlabsstudio.com/channels/219.html"
+    ],
+    "notes": "招聘 上海，中国",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-252",
+    "category": "真人国外",
+    "name": "XORXOR",
+    "url": "https://www.xorxor.hu",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0209"
+    ],
+    "evidence_urls": [
+      "https://www.xorxor.hu/jobs.html"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-253",
+    "category": "真人国外",
+    "name": "Imagination",
+    "url": "https://imagination.com/",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0238"
+    ],
+    "evidence_urls": [
+      "https://imagination.com/careers/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-254",
+    "category": "真人国外",
+    "name": "Bridgewater Studio",
+    "url": "https://www.bridgewaterstudio.net",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0246"
+    ],
+    "evidence_urls": [
+      "https://www.bridgewaterstudio.net/about"
+    ],
+    "notes": "Location Based Entertainment Careers What started in a small West Loop loft has grown into three locations across Chicago, with more than 70,000 square feet of production and creative space. Dedicated to workforce development, Eric works with local organizations to provide job training and create opportunities for the next generation of skilled professionals. Prior to that, he spent his long and varied career at the intersection of storytelling, technology, art, and science, while bringing world-class experiences to audiences of all kinds. His ability to help businesses navigate the financial system in support of their growth through access to capital, cash management and other banking solutions makes him the ideal person for this job. His experience allows him to think quick on his feet and solve problems that arise during the creative process. She is looking forward to applying all the tips and tricks she has learned over the years to make this team the best we can be.",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-255",
+    "category": "真人国外",
+    "name": "Frog",
+    "url": "https://frog.co/",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0268"
+    ],
+    "evidence_urls": [
+      "https://www.frog.co/careers"
+    ],
+    "notes": "Work with us | Career Opportunities | frog, part of Capgemini Invent Insights Work Services Culture Make Your Mark Contact Us Global Global EN France FR China CN Insights Work Services Culture Make Your Mark Contact Us Global Global EN France FR China CN Careers & Internships Since joining Capgemini Invent, frog has grown to a team of over 2000 designers, technologists, data scientists, consultants and digital strategists, and has expanded its global footprint to 70+ design and innovation studios and offices. Career growth Our global network of studios and portfolio of clients across industries ensures that every frog has the opportunity to hone their skills and build new ones through collaboration and iteration. Our commitment to hiring hybrid talents ensures that frogs learn from each other and provides opportunities for growth as new challenges emerge. Community events in each of our global studios are informed by the local culture and history as well as the passions of its frogs. f",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-256",
+    "category": "真人国外",
+    "name": "Stink Studios",
+    "url": "https://stinkstudios.com/",
+    "observation_status": "job_channel_unconfirmed",
+    "status_label": "招聘入口未确认",
+    "source_record_ids": [
+      "ACT-0279"
+    ],
+    "evidence_urls": [
+      "https://www.stinkstudios.com/careers"
+    ],
+    "notes": "Careers | Stink Studios Skip to main content Stink studios menu Work Careers We have recently become aware of individuals claiming to be from Stink Studios and promoting job roles. Don’t see the job you’re looking for?",
+    "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-257",
+    "category": "真人国外",
+    "name": "Acumen Academy Fellowship",
+    "url": "https://acumenacademy.org/fellowship",
+    "observation_status": "program_page_without_current_apply_signal",
+    "status_label": "项目页无当前申请信号",
+    "source_record_ids": [
+      "ASE-0002"
+    ],
+    "evidence_urls": [
+      "https://acumenacademy.org/fellowship"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "等待新一轮申请开放或找到当前申请公告。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-258",
+    "category": "真人国外",
+    "name": "100x Impact Accelerator",
+    "url": "https://www.100ximpact.org/",
+    "observation_status": "program_page_without_current_apply_signal",
+    "status_label": "项目页无当前申请信号",
+    "source_record_ids": [
+      "ASE-0007"
+    ],
+    "evidence_urls": [
+      "https://www.100ximpact.org/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "等待新一轮申请开放或找到当前申请公告。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-259",
+    "category": "真人国外",
+    "name": "Radical Partners",
+    "url": "https://www.radical.partners",
+    "observation_status": "program_page_without_current_apply_signal",
+    "status_label": "项目页无当前申请信号",
+    "source_record_ids": [
+      "ASE-0010"
+    ],
+    "evidence_urls": [
+      "https://www.radical.partners/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "等待新一轮申请开放或找到当前申请公告。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-260",
+    "category": "真人国外",
+    "name": "Seaworthy Collective",
+    "url": "https://www.seaworthycollective.com",
+    "observation_status": "program_page_without_current_apply_signal",
+    "status_label": "项目页无当前申请信号",
+    "source_record_ids": [
+      "ASE-0011"
+    ],
+    "evidence_urls": [
+      "https://www.seaworthycollective.com/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "等待新一轮申请开放或找到当前申请公告。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  },
+  {
+    "id": "OBS-261",
+    "category": "真人国外",
+    "name": "CA RISE",
+    "url": "https://redf.org/ca-rise/",
+    "observation_status": "program_page_without_current_apply_signal",
+    "status_label": "项目页无当前申请信号",
+    "source_record_ids": [
+      "ASE-0013"
+    ],
+    "evidence_urls": [
+      "https://redefinealliance.org/ca-rise/"
+    ],
+    "notes": "当前证据不足以进入正式机会库。",
+    "next_step": "等待新一轮申请开放或找到当前申请公告。",
+    "last_checked": "2026-08-29",
+    "source_batch": "resource-audit-2026-08-29"
+  }
+]

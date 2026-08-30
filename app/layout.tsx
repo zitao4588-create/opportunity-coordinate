@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL('https://opportunity-coordinate.zitao4588.chatgpt.site'),
   title: '机会坐标｜真人与 Agent 机会验证地图',
-  description: '136 个真人与 Agent 工作、接单、比赛和市场的证据优先验证清单。',
+  description: '369 条真人与 Agent 正式核验机会，以及 261 条独立观察项的证据优先地图。',
   alternates: { canonical: '/' },
   icons: [{ url: '/favicon.png', type: 'image/png' }],
   openGraph: {
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     url: '/',
     siteName: '机会坐标',
     title: '机会坐标｜真人与 Agent 机会验证地图',
-    description: '136 个真人与 Agent 工作、接单、比赛和市场的证据优先验证清单。',
+    description: '369 条真人与 Agent 正式核验机会，以及 261 条独立观察项的证据优先地图。',
     images: [{
       url: '/og.png',
       width: 1200,
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: '机会坐标｜真人与 Agent 机会验证地图',
-    description: '136 个真人与 Agent 工作、接单、比赛和市场的证据优先验证清单。',
+    description: '369 条真人与 Agent 正式核验机会，以及 261 条独立观察项的证据优先地图。',
     images: ['/og.png'],
   },
 };

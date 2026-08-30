@@ -1,0 +1,25 @@
+{
+  "audit_date": "2026-08-29",
+  "total_classified_records": 3137,
+  "existing_verified": 136,
+  "new_verified": 233,
+  "verified_library": 369,
+  "featured": 18,
+  "index": 215,
+  "watchlist": 261,
+  "existing_matches_excluded": 28,
+  "new_quadrants": {
+    "human_cn": 0,
+    "human_global": 233,
+    "agent_cn": 0,
+    "agent_global": 0
+  },
+  "important_negative_findings": [
+    "All 514 handbook chapters are ideas/cases, not verified paid opportunities.",
+    "All 981 public datasets are supporting resources; 713 do not state a license in the matched metadata.",
+    "Human Pages is a real agent-to-human marketplace, but its public listings API returned zero open listings during this audit.",
+    "aimljobs.fyi has been repurposed and no longer serves the job board described by the source collection.",
+    "No newly extracted opportunity met the evidence bar for autonomous Agent domestic/global earning; Agent quadrants remain empty."
+  ],
+  "source_report": "../research/resource-audit-2026-08-29/REPORT.md"
+}

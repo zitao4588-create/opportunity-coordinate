@@ -64,3 +64,60 @@ No actionable P0, P1, or P2 differences remain.
 - [P3] Default quick filters remain off so the visible result count always represents the full selected quadrant.
 
 final result: passed
+
+---
+
+## 2026-08-29 resource-audit integration
+
+### Scope and evidence
+
+- Change class: medium UI update; the existing visual system, sidebar, table density, evidence panel, tokens, and breakpoints were preserved.
+- Formal library: 369 records (`136` existing + `233` newly verified, with `28` source matches excluded before import).
+- Evidence layers: `18` A-grade featured records, `215` B-grade index records, and `261` separately modelled watchlist records.
+- Desktop library screenshot: `/Users/qzt/Developer/agent-opportunity-workspace/research/ui-update-2026-08-29/desktop-library-1440x1024.png`.
+- Desktop watchlist screenshot: `/Users/qzt/Developer/agent-opportunity-workspace/research/ui-update-2026-08-29/desktop-watchlist-1440x1024.png`.
+- Mobile library screenshot: `/Users/qzt/Developer/agent-opportunity-workspace/research/ui-update-2026-08-29/mobile-library-390x843.png`.
+
+### Visual and interaction verification
+
+- Desktop `1440 x 1024`: the four evidence-layer controls, 390 px sidebar, list, and detail panel render without horizontal overflow or an error overlay.
+- Mobile `390 x 843`: evidence layers and quadrants become two-column grids, the workspace becomes one column, and no horizontal overflow occurs.
+- Featured view: `18` rows in 真人国外; all other quadrants truthfully show `0`.
+- Search: `n8n` returns exactly one featured record and displays the `合集新增 · 精选` provenance badge.
+- Watchlist: 真人国外 shows `258` rows and 真人国内 shows `3`; Agent quadrants show `0`. Quick opportunity filters are replaced by an explicit watchlist rule card.
+- Watchlist detail: `Human Pages` returns one observation with its zero-public-supply finding and source record `ARJ-0104`.
+- Empty state: selecting Agent 国外 in 本轮精选 shows `0 条结果` and explains that the quadrant may genuinely be empty.
+- Guide: the modal explains evidence layering and that zero newly extracted Agent channels does not remove the existing Agent library.
+- Data-cleaning fix: empty and placeholder watchlist notes, including `{}`, are replaced by a truthful evidence-insufficient statement.
+- App console: no warnings or errors from `localhost:4173`; unrelated browser-extension warnings were excluded from the app result.
+
+### Result
+
+No actionable P0, P1, or P2 visual or interaction issue remains. The formal library and watchlist are visually and semantically separated.
+
+2026-08-29 result: passed
+
+---
+
+## 2026-08-30 decision and performance upgrade
+
+### Browser verification
+
+- Desktop target: `1440 x 1024`; mobile target: `390 x 843`. The in-app browser reports a device-scaled render surface, so overflow was checked from DOM dimensions rather than inferred from image pixels.
+- Default library: 32 真人国内 results, 30 visible rows, page summary `1–30 / 32`.
+- Top 10: featured view restores 真人国外 automatically, shows exactly 10 ranked rows, and displays a 100-point breakdown with evidence, supply, China fit, payout, cost, automation, and risk transparency.
+- Featured all: switching to all 18 and enabling 中国可参与 produces 15 results. The URL records `view=featured`, `category=human-global`, `china=1`, and `featured=all`; reload restores both the pressed filter and 15 results.
+- Pagination: direct URL `category=human-global&page=2` displays indices 31–60 of 269 and a 2/9 page indicator.
+- Search across the loaded category: searching `Toptal` from page 2 resets pagination and returns exactly one result.
+- Watchlist: 真人国外 contains 258 observations; filtering by `公开任务为 0，继续观察` returns exactly one result and persists the reason in the URL.
+- Mobile: document `scrollWidth` equals `innerWidth`; the stacked filter controls, list rows, pagination, and detail header remain usable without horizontal overflow.
+- Browser console: no app warnings or errors.
+
+### Build and data verification
+
+- `npm run data:validate`: passed with 369 unique formal records, 261 observations, 18 featured, 215 indexed, and Top 10 ranks 1–10.
+- `npm run lint`: passed.
+- `npm run build`: passed.
+- Business page chunk: `91,721 bytes`, down from the prior `669,798 bytes` baseline; no page chunk exceeds the 500 KB warning threshold.
+
+2026-08-30 result: passed
