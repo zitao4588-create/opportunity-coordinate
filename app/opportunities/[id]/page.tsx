@@ -73,7 +73,6 @@ export default async function OpportunityPage({ params }: PageProps) {
       />
       <nav className="public-opportunity-nav">
         <Link href="/">← 返回机会库</Link>
-        <Link href="/monitoring">数据健康</Link>
       </nav>
 
       <article className="public-opportunity-article">

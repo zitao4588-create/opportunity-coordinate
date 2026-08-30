@@ -4,8 +4,8 @@ import { fileURLToPath } from 'node:url';
 
 const siteRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const publicRoot = path.join(siteRoot, 'public/data');
-const reportRoot = path.join(siteRoot, 'reports/weekly-review');
-const outputPath = path.join(publicRoot, 'monitoring/latest.json');
+const weeklyReportRoot = path.join(siteRoot, 'reports/weekly-review');
+const outputPath = path.join(siteRoot, 'reports/monitoring/source-snapshot.json');
 const categorySlugs = ['human-cn', 'human-global', 'agent-cn', 'agent-global'];
 
 function readJson(targetPath) {
@@ -25,13 +25,13 @@ function countBy(records, field) {
 }
 
 function latestCheckedReport() {
-  if (!fs.existsSync(reportRoot)) return null;
-  const candidates = fs.readdirSync(reportRoot)
+  if (!fs.existsSync(weeklyReportRoot)) return null;
+  const candidates = fs.readdirSync(weeklyReportRoot)
     .filter((name) => name.endsWith('-check.json'))
     .sort()
     .reverse();
   return candidates.length
-    ? { name: candidates[0], report: readJson(path.join(reportRoot, candidates[0])) }
+    ? { name: candidates[0], report: readJson(path.join(weeklyReportRoot, candidates[0])) }
     : null;
 }
 
@@ -85,9 +85,9 @@ const snapshot = {
   },
   source: {
     manifest: 'public/data/manifest.json',
-    monitoring_snapshot: 'public/data/monitoring/latest.json',
+    monitoring_snapshot: 'reports/monitoring/source-snapshot.json',
     latest_review: latestReview ? `reports/weekly-review/${latestReview.name}` : null,
-    note: '公开页面展示已发布快照，不是实时连接；新复核结果需经验证并发布新版本后才会上线。',
+    note: '仅用于内部内容复核报告，不发布为网站路由或公开数据接口。',
   },
 };
 

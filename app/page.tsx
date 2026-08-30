@@ -16,7 +16,6 @@ import {
   Crosshair,
   Flag,
   GlobeHemisphereEast,
-  Heartbeat,
   MagnifyingGlass,
   Question,
   Rows,
@@ -483,7 +482,6 @@ export default function Home() {
         </form>
 
         <div className="topbar-actions">
-          <Link className="monitoring-link" href="/monitoring" aria-label="查看数据健康监控"><Heartbeat size={20} aria-hidden="true" /><span>数据健康</span></Link>
           <button className={favoritesOnly ? 'active' : ''} type="button" onClick={() => { if (view === 'watchlist') setView('library'); setFavoritesOnly((value) => !value); resetResultPosition(); }} aria-pressed={favoritesOnly} aria-label={favoritesOnly ? '显示全部机会' : '只显示收藏的机会'}>
             <BookmarkSimple size={20} weight={favoritesOnly ? 'fill' : 'regular'} aria-hidden="true" />
             <span>收藏夹</span>

@@ -20,6 +20,13 @@
 - 发布门：`candidate`；已精确提交、推送、保存为 Sites v6 并成功部署。
 - 线上 postflight：首页、监控页、两条详情页、robots 和 sitemap 均为 HTTP 200；sitemap 共 371 个 URL。
 
+## 下一发布候选
+
+- 按用户最新决定移除公开 `/monitoring` 数据健康页、首页入口及详情页入口。
+- 删除公开 `public/data/monitoring` 快照；内部内容复核报告继续保留在忽略目录。
+- sitemap 移除监控页，目标数量从 371 调整为 370。
+- 外部访问统计与 Search Console 接入代码保留，生产环境仍未配置统计变量。
+
 ## 发布步骤
 
 1. 运行 `npm run data:validate && npm run test:monitoring && npm run lint && npm run build && npm run monitoring:report`。

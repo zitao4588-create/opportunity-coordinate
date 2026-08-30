@@ -3,8 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const siteRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const snapshotPath = path.join(siteRoot, 'public/data/monitoring/latest.json');
-const sourcesPath = path.join(siteRoot, 'config/monitoring-sources.json');
+const snapshotPath = path.join(siteRoot, 'reports/monitoring/source-snapshot.json');
 const decisionsPath = path.join(siteRoot, 'config/monitoring-review-decisions.json');
 const reportRoot = path.join(siteRoot, 'reports/monitoring');
 
@@ -17,7 +16,6 @@ function statusCount(review, key) {
 }
 
 const snapshot = readJson(snapshotPath);
-const sourceConfig = readJson(sourcesPath);
 const decisionConfig = fs.existsSync(decisionsPath) ? readJson(decisionsPath) : null;
 const review = snapshot.review;
 const decisionsApply = decisionConfig?.review_snapshot_at === snapshot.snapshot_at;
@@ -41,7 +39,6 @@ const report = {
   generated_at: generatedAt,
   snapshot_at: snapshot.snapshot_at,
   status: releaseState === 'blocked' ? 'partial' : 'ready',
-  sources: sourceConfig.sources,
   population: snapshot.population,
   freshness: snapshot.freshness,
   review: {
@@ -69,13 +66,10 @@ const report = {
 const statusRows = Object.entries(review.statuses)
   .map(([key, value]) => `| ${key} | ${value} |`)
   .join('\n') || '| 无结果 | 0 |';
-const sourceRows = sourceConfig.sources
-  .map((source) => `| ${source.label} | ${source.status_label} | ${source.note} |`)
-  .join('\n');
 const attentionRows = report.review.attention_items.length
   ? report.review.attention_items.map((item) => `- ${item.id} · ${item.name}：${item.review_status}${item.http_status ? ` / HTTP ${item.http_status}` : ''}${item.resolution ? ` · 已处置：${item.resolution.note}` : ''}`).join('\n')
   : '- 无';
-const markdown = `# 机会坐标监控周报\n\n` +
+const markdown = `# 机会坐标内容复核周报\n\n` +
   `生成时间：${generatedAt}\n\n` +
   `快照时间：${snapshot.snapshot_at}\n\n` +
   `## 执行摘要\n\n` +
@@ -86,9 +80,8 @@ const markdown = `# 机会坐标监控周报\n\n` +
   `- 发布门状态：${releaseState}。${report.release_gate.reason}\n\n` +
   `## 复核状态\n\n| 状态 | 数量 |\n|---|---:|\n${statusRows}\n\n` +
   `## 需要关注\n\n${attentionRows}\n\n` +
-  `## 监控来源\n\n| 来源 | 状态 | 说明 |\n|---|---|---|\n${sourceRows}\n\n` +
   `## 安全与发布边界\n\n` +
-  `本报告来自公开页面的只读复核。读取失败不等于机会关闭；报告不会修改机会记录，也不会自动提交 Git、保存 Sites 版本或部署生产站点。\n`;
+  `本报告仅供内部内容维护，不是访问量统计。读取失败不等于机会关闭；报告不会修改机会记录，也不会自动提交 Git、保存 Sites 版本或部署生产站点。\n`;
 
 fs.mkdirSync(reportRoot, { recursive: true });
 const jsonPath = path.join(reportRoot, `${dateText}-monitoring-report.json`);

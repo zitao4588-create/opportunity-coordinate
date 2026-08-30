@@ -42,23 +42,11 @@ if (top10.length !== 10) errors.push(`top10: expected 10, got ${top10.length}`);
 if (top10.map((item) => item.top10_rank).join(',') !== '1,2,3,4,5,6,7,8,9,10') errors.push('top10: ranks are not 1-10');
 if (top10.some((item) => !item.decision_score || !item.score_breakdown || !item.top10_reason)) errors.push('top10: missing score evidence');
 
-const monitoringSources = readJson(path.join(siteRoot, 'config/monitoring-sources.json'));
-const sourceIds = monitoringSources.sources?.map((source) => source.id) ?? [];
-if (sourceIds.join(',') !== 'data_health,search_console,visitor_analytics') errors.push('monitoring sources: expected data_health, search_console, visitor_analytics');
-if (new Set(sourceIds).size !== sourceIds.length) errors.push('monitoring sources: duplicate ids');
-
 const reviewDecisions = readJson(path.join(siteRoot, 'config/monitoring-review-decisions.json'));
 const reviewDecisionIds = reviewDecisions.decisions?.map((decision) => decision.id) ?? [];
 if (!reviewDecisions.review_snapshot_at || !reviewDecisions.reviewed_at) errors.push('monitoring decisions: missing review timestamps');
 if (new Set(reviewDecisionIds).size !== reviewDecisionIds.length) errors.push('monitoring decisions: duplicate ids');
 if (reviewDecisions.decisions?.some((decision) => decision.action !== 'source_updated')) errors.push('monitoring decisions: unsupported action');
-
-const monitoring = readJson(path.join(publicRoot, 'monitoring/latest.json'));
-if (monitoring.population.formal !== expected.library) errors.push('monitoring: formal count does not reconcile');
-if (monitoring.population.watchlist !== expected.watchlist) errors.push('monitoring: watchlist count does not reconcile');
-if (monitoring.population.unique_total !== expected.library + expected.watchlist) errors.push('monitoring: unique total does not reconcile');
-if (Object.values(monitoring.freshness).reduce((sum, value) => sum + value, 0) !== expected.library + expected.watchlist) errors.push('monitoring: freshness total does not reconcile');
-if (!monitoring.source?.note?.includes('不是实时连接')) errors.push('monitoring: snapshot caveat is missing');
 
 for (const [view, total] of Object.entries(expected)) {
   if (manifest.totals[view] !== total) errors.push(`manifest ${view}: expected ${total}, got ${manifest.totals[view]}`);
@@ -75,6 +63,4 @@ console.log(JSON.stringify({
   unique_library_ids: libraryIds.size,
   records_with_freshness: Object.values(viewRecords).flat().length,
   top10_scores: top10.map((item) => item.decision_score),
-  monitoring_snapshot_at: monitoring.snapshot_at,
-  monitoring_reviewed_count: monitoring.review.reviewed_count,
 }, null, 2));
