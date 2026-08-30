@@ -7,17 +7,18 @@
 - Sites 项目：`appgprj_6a8b431c94a48191a9426604e0e04e5f`
 - 名称：`机会坐标`
 - 正式地址：`https://opportunity-coordinate.zitao4588.chatgpt.site`
-- 当前生产版本：`v5`
-- 当前生产 commit：`05a78d0424d69e8bc5c83b5ca7881dfa24e99e91`
+- 当前生产版本：`v6`
+- 当前生产 commit：`62ef50fc7a12fd96a6a2ba879e9784edcb3ac66b`
 - 当前访问范围：公开。
 - OpenAI Sites 没有独立无影响预览 URL；部署动作会改变正式地址。
 
-## 当前发布候选
+## 当前发布结果
 
 - 新增 369 个可索引机会详情页、`robots.txt`、`sitemap.xml`。
 - 数据健康页扩展为三路监控来源状态面板。
 - 完成本周 184 条队列复核、四条人工处置和发布候选报告。
-- 发布门：`candidate`；仍需把 Git commit、Sites 保存版本和部署结果分别记录。
+- 发布门：`candidate`；已精确提交、推送、保存为 Sites v6 并成功部署。
+- 线上 postflight：首页、监控页、两条详情页、robots 和 sitemap 均为 HTTP 200；sitemap 共 371 个 URL。
 
 ## 发布步骤
 
@@ -33,6 +34,7 @@
 
 当前已知生产回滚基线：
 
+- `v6`：commit `62ef50fc7a12fd96a6a2ba879e9784edcb3ac66b`
 - `v5`：commit `05a78d0424d69e8bc5c83b5ca7881dfa24e99e91`
 - 更早版本保留在 Sites 版本历史中，回滚前必须重新只读列出精确版本 ID。
 
