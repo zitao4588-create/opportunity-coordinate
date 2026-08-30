@@ -1,6 +1,14 @@
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
+import { SearchConsoleVerification, UmamiScript } from '../lib/monitoring-components.mjs';
+import { resolveMonitoringConfig } from '../lib/monitoring-config.mjs';
 import './globals.css';
+
+const monitoringConfig = resolveMonitoringConfig({
+  NEXT_PUBLIC_UMAMI_SCRIPT_URL: process.env.NEXT_PUBLIC_UMAMI_SCRIPT_URL,
+  NEXT_PUBLIC_UMAMI_WEBSITE_ID: process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID,
+  GOOGLE_SITE_VERIFICATION: process.env.GOOGLE_SITE_VERIFICATION,
+});
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -47,10 +55,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="zh-CN">
+      <head>
+        <SearchConsoleVerification token={monitoringConfig.googleVerification} />
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         {children}
+        <UmamiScript umami={monitoringConfig.umami} />
       </body>
     </html>
   );

@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.0",
+  "snapshot_at": "2026-08-29T16:12:01.412Z",
+  "published_data_at": "2026-08-30T00:00:00+08:00",
+  "data_version": "2026-08-30-v1",
+  "status": "ready",
+  "population": {
+    "formal": 369,
+    "watchlist": 261,
+    "unique_total": 630,
+    "featured": 18,
+    "top10": 10
+  },
+  "freshness": {
+    "新鲜": 630
+  },
+  "quadrants": {
+    "真人国内": 35,
+    "真人国外": 527,
+    "Agent 国内": 30,
+    "Agent 国外": 38
+  },
+  "evidence": {
+    "A": 116,
+    "B": 248,
+    "C": 5
+  },
+  "review": {
+    "schedule": "每周一 09:00（Asia/Shanghai）",
+    "mode": "check",
+    "rotation_bucket": "4/4",
+    "full_queue_size": 184,
+    "reviewed_count": 5,
+    "coverage_rate": 0.02717391304347826,
+    "limited": true,
+    "statuses": {
+      "access_restricted": 2,
+      "reachable": 3
+    },
+    "changed": 0,
+    "safety": {
+      "read_only": true,
+      "login": false,
+      "cookies": false,
+      "applications": false,
+      "submissions": false,
+      "deployment": false,
+      "rule": "读取失败仅记为 read_error，不自动修改机会开放状态。"
+    },
+    "items": [
+      {
+        "id": "AUD-HG-009",
+        "name": "Crypto Jobs List",
+        "category": "真人国外",
+        "collection": "featured",
+        "review_status": "access_restricted",
+        "http_status": 403,
+        "checked_at": "2026-08-29T16:11:59.408Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-010",
+        "name": "DataScienceJobs",
+        "category": "真人国外",
+        "collection": "featured",
+        "review_status": "access_restricted",
+        "http_status": 403,
+        "checked_at": "2026-08-29T16:11:59.528Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-005",
+        "name": "Echoing Green Fellowship",
+        "category": "真人国外",
+        "collection": "featured",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-29T16:12:00.748Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-006",
+        "name": "Fast Forward Accelerator",
+        "category": "真人国外",
+        "collection": "featured",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-29T16:12:01.412Z",
+        "changed_since_previous_check": null
+      },
+      {
+        "id": "AUD-HG-011",
+        "name": "FindADataJob",
+        "category": "真人国外",
+        "collection": "featured",
+        "review_status": "reachable",
+        "http_status": 200,
+        "checked_at": "2026-08-29T16:12:00.974Z",
+        "changed_since_previous_check": null
+      }
+    ]
+  },
+  "source": {
+    "manifest": "public/data/manifest.json",
+    "monitoring_snapshot": "public/data/monitoring/latest.json",
+    "latest_review": "reports/weekly-review/2026-08-30-2026-08-29T161201412Z-check.json",
+    "note": "公开页面展示已发布快照，不是实时连接；新复核结果需经验证并发布新版本后才会上线。"
+  }
+}

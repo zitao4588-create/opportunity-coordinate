@@ -11,12 +11,13 @@
     "start": "vinext start",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
     "sync:audit": "node scripts/sync-resource-audit.mjs",
-    "data:build": "node scripts/build-site-data.mjs",
+    "data:build": "node scripts/build-site-data.mjs && node scripts/build-monitoring-snapshot.mjs",
     "data:validate": "node scripts/validate-site-data.mjs",
     "data:refresh": "npm run sync:audit && npm run data:build && npm run data:validate",
     "review:dry-run": "node scripts/review-opportunities.mjs --dry-run",
     "review:weekly": "node scripts/review-opportunities.mjs --check",
     "review:smoke": "node scripts/review-opportunities.mjs --check --limit=5",
+    "test:monitoring": "node --test tests/*.test.mjs",
     "prebuild": "npm run data:build && npm run data:validate"
   },
   "dependencies": {

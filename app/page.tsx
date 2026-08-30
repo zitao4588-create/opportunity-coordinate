@@ -1,6 +1,7 @@
 'use client';
 
 import { FormEvent, useEffect, useMemo, useRef, useState } from 'react';
+import Link from 'next/link';
 import {
   ArrowCounterClockwise,
   ArrowLeft,
@@ -15,6 +16,7 @@ import {
   Crosshair,
   Flag,
   GlobeHemisphereEast,
+  Heartbeat,
   MagnifyingGlass,
   Question,
   Rows,
@@ -26,6 +28,7 @@ import {
   Warning,
   X,
 } from '@phosphor-icons/react';
+import { getQueryLengthBucket, trackMonitoringEvent } from '../lib/monitoring.mjs';
 
 type Category = '真人国内' | '真人国外' | 'Agent 国内' | 'Agent 国外';
 type Status = 'open' | 'rolling' | 'closed' | 'waitlist' | 'login_required' | 'unclear';
@@ -214,6 +217,7 @@ export default function Home() {
   const [page, setPage] = useState(1);
   const [urlReady, setUrlReady] = useState(false);
   const guideCloseRef = useRef<HTMLButtonElement>(null);
+  const lastTrackedQuery = useRef('');
 
   useEffect(() => {
     let active = true;
@@ -370,6 +374,22 @@ export default function Home() {
     ? [observationReason, freshness].filter(Boolean).length
     : [openOnly, chinaOnly, freeOnly, aOnly, facetType, incomeModel, automationLevel, freshness].filter(Boolean).length;
 
+  useEffect(() => {
+    if (!urlReady) return;
+    const normalized = query.trim();
+    const queryLengthBucket = getQueryLengthBucket(normalized);
+    if (!queryLengthBucket) {
+      lastTrackedQuery.current = '';
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      if (lastTrackedQuery.current === normalized) return;
+      trackMonitoringEvent('search_used', { query_length_bucket: queryLengthBucket, result_count: allResults.length });
+      lastTrackedQuery.current = normalized;
+    }, 700);
+    return () => window.clearTimeout(timer);
+  }, [allResults.length, query, urlReady]);
+
   function submitSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setQuery(queryDraft.trim());
@@ -382,6 +402,7 @@ export default function Home() {
   }
 
   function clearFilters() {
+    trackMonitoringEvent('filter_apply', { filter: 'reset', value: 'defaults' });
     setQueryDraft('');
     setQuery('');
     setOpenOnly(false);
@@ -399,6 +420,7 @@ export default function Home() {
   }
 
   function changeView(nextView: ViewMode) {
+    trackMonitoringEvent('filter_apply', { filter: 'evidence_layer', value: nextView });
     setView(nextView);
     setSelectedId('');
     setPage(1);
@@ -418,12 +440,27 @@ export default function Home() {
   }
 
   function toggleFavorite(id: string) {
+    trackMonitoringEvent('save_toggle', {
+      opportunity_id: id,
+      state: favorites.has(id) ? 'removed' : 'added',
+      entry: 'detail',
+    });
     setFavorites((current) => {
       const next = new Set(current);
       if (next.has(id)) next.delete(id);
       else next.add(id);
       return next;
     });
+  }
+
+  function selectRecord(id: string) {
+    trackMonitoringEvent('opportunity_open', {
+      opportunity_id: id,
+      category,
+      evidence_layer: view,
+      entry: query ? 'search' : 'list',
+    });
+    setSelectedId(id);
   }
 
   return (
@@ -446,6 +483,7 @@ export default function Home() {
         </form>
 
         <div className="topbar-actions">
+          <Link className="monitoring-link" href="/monitoring" aria-label="查看数据健康监控"><Heartbeat size={20} aria-hidden="true" /><span>数据健康</span></Link>
           <button className={favoritesOnly ? 'active' : ''} type="button" onClick={() => { if (view === 'watchlist') setView('library'); setFavoritesOnly((value) => !value); resetResultPosition(); }} aria-pressed={favoritesOnly} aria-label={favoritesOnly ? '显示全部机会' : '只显示收藏的机会'}>
             <BookmarkSimple size={20} weight={favoritesOnly ? 'fill' : 'regular'} aria-hidden="true" />
             <span>收藏夹</span>
@@ -469,7 +507,7 @@ export default function Home() {
             <div className="section-heading"><div><h2>四象限导航</h2><p>当前统计仅对应“{activeView.label}”</p></div></div>
             <div className="quadrant-grid">
               {categories.map((item) => (
-                <button className={category === item ? 'active' : ''} type="button" key={item} onClick={() => { setCategory(item); setSelectedId(''); setPage(1); }} aria-pressed={category === item}>
+                <button className={category === item ? 'active' : ''} type="button" key={item} onClick={() => { trackMonitoringEvent('filter_apply', { filter: 'category', value: item }); setCategory(item); setSelectedId(''); setPage(1); }} aria-pressed={category === item}>
                   <span>{item}</span><strong>{categoryCounts[item]}</strong><small>条</small>
                 </button>
               ))}
@@ -482,10 +520,10 @@ export default function Home() {
               <section className="sidebar-section quick-filter-section">
                 <div className="section-heading inline"><div><h2>快速筛选</h2></div><button className="clear-button" type="button" onClick={clearFilters} disabled={activeFilterCount === 0 && !query && !favoritesOnly}>清空 <ArrowCounterClockwise size={15} aria-hidden="true" /></button></div>
                 <div className="quick-filters">
-                  <FilterToggle icon={<CheckCircle size={23} weight="duotone" />} title="当前开放" description="机构或活动仍在接受申请" active={openOnly} onClick={() => { setOpenOnly((value) => !value); resetResultPosition(); }} tone="green" />
-                  <FilterToggle icon={<GlobeHemisphereEast size={23} weight="duotone" />} title="中国可参与" description="公开证据支持中国个人或团队" active={chinaOnly} onClick={() => { setChinaOnly((value) => !value); resetResultPosition(); }} />
-                  <FilterToggle icon={<Tag size={23} weight="duotone" />} title="无前置费用" description="公开说明无需报名费或押金" active={freeOnly} onClick={() => { setFreeOnly((value) => !value); resetResultPosition(); }} tone="yellow" />
-                  <FilterToggle icon={<ShieldCheck size={23} weight="duotone" />} title="A级证据" description="官方原始页面或权威公告" active={aOnly} onClick={() => { setAOnly((value) => !value); resetResultPosition(); }} tone="green" />
+                  <FilterToggle icon={<CheckCircle size={23} weight="duotone" />} title="当前开放" description="机构或活动仍在接受申请" active={openOnly} onClick={() => { trackMonitoringEvent('filter_apply', { filter: 'open_only', value: !openOnly }); setOpenOnly((value) => !value); resetResultPosition(); }} tone="green" />
+                  <FilterToggle icon={<GlobeHemisphereEast size={23} weight="duotone" />} title="中国可参与" description="公开证据支持中国个人或团队" active={chinaOnly} onClick={() => { trackMonitoringEvent('filter_apply', { filter: 'china_only', value: !chinaOnly }); setChinaOnly((value) => !value); resetResultPosition(); }} />
+                  <FilterToggle icon={<Tag size={23} weight="duotone" />} title="无前置费用" description="公开说明无需报名费或押金" active={freeOnly} onClick={() => { trackMonitoringEvent('filter_apply', { filter: 'free_only', value: !freeOnly }); setFreeOnly((value) => !value); resetResultPosition(); }} tone="yellow" />
+                  <FilterToggle icon={<ShieldCheck size={23} weight="duotone" />} title="A级证据" description="官方原始页面或权威公告" active={aOnly} onClick={() => { trackMonitoringEvent('filter_apply', { filter: 'grade_a', value: !aOnly }); setAOnly((value) => !value); resetResultPosition(); }} tone="green" />
                 </div>
               </section>
               <section className="sidebar-section facet-section">
@@ -542,12 +580,12 @@ export default function Home() {
 
           {loading && <LoadingState />}
           {!loading && loadError && <LoadError message={loadError} onRetry={() => setRetryNonce((value) => value + 1)} />}
-          {!loading && !loadError && view === 'watchlist' && <ObservationTable items={pageObservations} selectedId={selectedObservation?.id} onSelect={setSelectedId} onClear={clearFilters} category={category} total={filteredObservations.length} start={pageStart} />}
-          {!loading && !loadError && view !== 'watchlist' && <OpportunityTable items={pageOpportunities} selectedId={selected?.id} onSelect={setSelectedId} onClear={clearFilters} category={category} total={filtered.length} start={pageStart} />}
+          {!loading && !loadError && view === 'watchlist' && <ObservationTable items={pageObservations} selectedId={selectedObservation?.id} onSelect={selectRecord} onClear={clearFilters} category={category} total={filteredObservations.length} start={pageStart} />}
+          {!loading && !loadError && view !== 'watchlist' && <OpportunityTable items={pageOpportunities} selectedId={selected?.id} onSelect={selectRecord} onClear={clearFilters} category={category} total={filtered.length} start={pageStart} />}
 
           {!loading && !loadError && allResults.length > 0 && <Pagination page={safePage} pageCount={pageCount} total={allResults.length} pageSize={pageSize} onPage={setPage} />}
-          {!loading && !loadError && view === 'watchlist' && selectedObservation && <ObservationDetail item={selectedObservation} />}
-          {!loading && !loadError && view !== 'watchlist' && selected && <OpportunityDetail item={selected} saved={favorites.has(selected.id)} onFavorite={() => toggleFavorite(selected.id)} />}
+          {!loading && !loadError && view === 'watchlist' && selectedObservation && <ObservationDetail item={selectedObservation} onSourceClick={(sourceType) => trackMonitoringEvent('source_click', { opportunity_id: selectedObservation.id, source_type: sourceType, entry: 'observation_detail' })} />}
+          {!loading && !loadError && view !== 'watchlist' && selected && <OpportunityDetail item={selected} saved={favorites.has(selected.id)} onFavorite={() => toggleFavorite(selected.id)} onSourceClick={(sourceType) => trackMonitoringEvent('source_click', { opportunity_id: selected.id, source_type: sourceType, entry: 'opportunity_detail' })} />}
 
           <p className="legal-note">提示：正式库与观察区严格分层。评分用于排序信息质量与可执行性，不构成收入预测；行动前请回到原始页面复核。</p>
         </section>
@@ -589,24 +627,24 @@ function Pagination({ page, pageCount, total, pageSize, onPage }: { page: number
   return <nav className="pagination" aria-label="结果分页"><button type="button" onClick={() => onPage(Math.max(1, page - 1))} disabled={page === 1}><ArrowLeft size={16} />上一页</button><span>第 <strong>{page}</strong> / {pageCount} 页 · 每页 {pageSize} 条 · 共 {total} 条</span><button type="button" onClick={() => onPage(Math.min(pageCount, page + 1))} disabled={page === pageCount}>下一页<ArrowRight size={16} /></button></nav>;
 }
 
-function OpportunityDetail({ item, saved, onFavorite }: { item: Opportunity; saved: boolean; onFavorite: () => void }) {
-  return <article className="detail-panel" aria-labelledby="detail-title"><div className="detail-header"><div className="detail-title-group"><div className="title-with-save"><h2 id="detail-title">{item.name}</h2><button className={saved ? 'saved' : ''} type="button" title={saved ? '取消收藏' : '加入收藏'} aria-label={saved ? '取消收藏' : '加入收藏'} onClick={onFavorite}><BookmarkSimple size={24} weight={saved ? 'fill' : 'regular'} /></button></div><div className="detail-meta"><span>{item.facet_type} · {item.income_model}</span><span className={`source-badge ${item.source_batch ? 'new' : ''}`}>{sourceLabel(item)}</span><span className={`row-status status-${item.status}`}><i aria-hidden="true" />{statusLabels[item.status]}</span><b className={`grade grade-${item.confidence}`}>{item.confidence} 级证据</b><FreshnessBadge item={item} /></div></div><div className="detail-actions"><a href={item.url} target="_blank" rel="noreferrer">查看原始页面 <ArrowSquareOut size={17} /></a><button type="button" className={saved ? 'saved' : ''} onClick={onFavorite}><BookmarkSimple size={18} weight={saved ? 'fill' : 'regular'} />{saved ? '已收藏' : '加入收藏'}</button></div></div>{item.top10_rank && item.score_breakdown && <ScoreOverview item={item} />}<div className="detail-grid"><DetailBlock icon={<Flag size={23} weight="fill" />} title="结论"><p>{displayText(item.current_supply)}</p></DetailBlock><DetailBlock icon={<User size={23} weight="fill" />} title="中国资格"><p>{displayText(item.china_eligibility)}</p></DetailBlock><DetailBlock icon={<Coins size={23} weight="fill" />} title="费用与收益"><p>{displayText(item.fees_payout)}</p></DetailBlock><DetailBlock icon={<Warning size={23} weight="fill" />} title="风险"><p>{displayText(item.notes)}</p></DetailBlock><DetailBlock icon={<ClipboardText size={23} weight="fill" />} title="下一步"><ol><li>打开原始页面，确认入口仍有效</li><li>对照身份要求、费用与结算条件</li><li>行动前按本页核验日期再次检查</li></ol></DetailBlock><DetailBlock icon={<ShieldCheck size={23} weight="fill" />} title="官方证据"><p className="source-note">{confidenceLabels[item.confidence]} · {item.freshness_label} · 核验于 {item.last_checked}</p><EvidenceLinks urls={item.evidence_urls} /></DetailBlock></div></article>;
+function OpportunityDetail({ item, saved, onFavorite, onSourceClick }: { item: Opportunity; saved: boolean; onFavorite: () => void; onSourceClick: (sourceType: string) => void }) {
+  return <article className="detail-panel" aria-labelledby="detail-title"><div className="detail-header"><div className="detail-title-group"><div className="title-with-save"><h2 id="detail-title">{item.name}</h2><button className={saved ? 'saved' : ''} type="button" title={saved ? '取消收藏' : '加入收藏'} aria-label={saved ? '取消收藏' : '加入收藏'} onClick={onFavorite}><BookmarkSimple size={24} weight={saved ? 'fill' : 'regular'} /></button></div><div className="detail-meta"><span>{item.facet_type} · {item.income_model}</span><span className={`source-badge ${item.source_batch ? 'new' : ''}`}>{sourceLabel(item)}</span><span className={`row-status status-${item.status}`}><i aria-hidden="true" />{statusLabels[item.status]}</span><b className={`grade grade-${item.confidence}`}>{item.confidence} 级证据</b><FreshnessBadge item={item} /></div></div><div className="detail-actions"><a href={item.url} target="_blank" rel="noreferrer" onClick={() => onSourceClick('primary')}>查看原始页面 <ArrowSquareOut size={17} /></a><button type="button" className={saved ? 'saved' : ''} onClick={onFavorite}><BookmarkSimple size={18} weight={saved ? 'fill' : 'regular'} />{saved ? '已收藏' : '加入收藏'}</button></div></div>{item.top10_rank && item.score_breakdown && <ScoreOverview item={item} />}<div className="detail-grid"><DetailBlock icon={<Flag size={23} weight="fill" />} title="结论"><p>{displayText(item.current_supply)}</p></DetailBlock><DetailBlock icon={<User size={23} weight="fill" />} title="中国资格"><p>{displayText(item.china_eligibility)}</p></DetailBlock><DetailBlock icon={<Coins size={23} weight="fill" />} title="费用与收益"><p>{displayText(item.fees_payout)}</p></DetailBlock><DetailBlock icon={<Warning size={23} weight="fill" />} title="风险"><p>{displayText(item.notes)}</p></DetailBlock><DetailBlock icon={<ClipboardText size={23} weight="fill" />} title="下一步"><ol><li>打开原始页面，确认入口仍有效</li><li>对照身份要求、费用与结算条件</li><li>行动前按本页核验日期再次检查</li></ol></DetailBlock><DetailBlock icon={<ShieldCheck size={23} weight="fill" />} title="官方证据"><p className="source-note">{confidenceLabels[item.confidence]} · {item.freshness_label} · 核验于 {item.last_checked}</p><EvidenceLinks urls={item.evidence_urls} onSourceClick={() => onSourceClick('evidence')} /></DetailBlock></div></article>;
 }
 
 function ScoreOverview({ item }: { item: Opportunity }) {
   return <section className="score-overview" aria-label="推荐评分"><div className="score-total"><span>TOP {item.top10_rank}</span><strong>{item.decision_score}</strong><small>/ 100</small></div><div className="score-copy"><h3>为什么进入优先榜</h3><p>{item.top10_reason}</p><div className="score-breakdown">{Object.entries(item.score_breakdown ?? {}).map(([key, value]) => <span key={key}><b>{scoreLabel(key as keyof ScoreBreakdown)}</b>{value}</span>)}</div></div></section>;
 }
 
-function ObservationDetail({ item }: { item: Observation }) {
-  return <article className="detail-panel observation-detail" aria-labelledby="detail-title"><div className="detail-header"><div className="detail-title-group"><span className="observation-label">观察项 · 不计入正式库</span><h2 id="detail-title">{item.name}</h2><div className="detail-meta"><span>{domainOf(item.url)}</span><span className="observation-status"><Warning size={14} weight="fill" />{item.status_label}</span><FreshnessBadge item={item} /><span>核验于 {item.last_checked}</span></div></div><div className="detail-actions"><a href={item.url} target="_blank" rel="noreferrer">查看来源页面 <ArrowSquareOut size={17} /></a></div></div><div className="detail-grid observation-grid"><DetailBlock icon={<Warning size={23} weight="fill" />} title="为什么未进入正式库"><p>{item.status_label}。{item.notes}</p></DetailBlock><DetailBlock icon={<ClipboardText size={23} weight="fill" />} title="下一步核验"><p>{item.next_step}</p></DetailBlock><DetailBlock icon={<ShieldCheck size={23} weight="fill" />} title="现有证据"><EvidenceLinks urls={item.evidence_urls} /></DetailBlock><DetailBlock icon={<Flag size={23} weight="fill" />} title="来源记录"><p>{item.source_record_ids.length ? item.source_record_ids.join(' · ') : '未提供来源记录 ID'}</p></DetailBlock></div></article>;
+function ObservationDetail({ item, onSourceClick }: { item: Observation; onSourceClick: (sourceType: string) => void }) {
+  return <article className="detail-panel observation-detail" aria-labelledby="detail-title"><div className="detail-header"><div className="detail-title-group"><span className="observation-label">观察项 · 不计入正式库</span><h2 id="detail-title">{item.name}</h2><div className="detail-meta"><span>{domainOf(item.url)}</span><span className="observation-status"><Warning size={14} weight="fill" />{item.status_label}</span><FreshnessBadge item={item} /><span>核验于 {item.last_checked}</span></div></div><div className="detail-actions"><a href={item.url} target="_blank" rel="noreferrer" onClick={() => onSourceClick('primary')}>查看来源页面 <ArrowSquareOut size={17} /></a></div></div><div className="detail-grid observation-grid"><DetailBlock icon={<Warning size={23} weight="fill" />} title="为什么未进入正式库"><p>{item.status_label}。{item.notes}</p></DetailBlock><DetailBlock icon={<ClipboardText size={23} weight="fill" />} title="下一步核验"><p>{item.next_step}</p></DetailBlock><DetailBlock icon={<ShieldCheck size={23} weight="fill" />} title="现有证据"><EvidenceLinks urls={item.evidence_urls} onSourceClick={() => onSourceClick('evidence')} /></DetailBlock><DetailBlock icon={<Flag size={23} weight="fill" />} title="来源记录"><p>{item.source_record_ids.length ? item.source_record_ids.join(' · ') : '未提供来源记录 ID'}</p></DetailBlock></div></article>;
 }
 
 function FreshnessBadge({ item }: { item: { freshness: Freshness; freshness_label: string } }) {
   return <span className={`freshness-badge freshness-${item.freshness}`}>{item.freshness_label}</span>;
 }
 
-function EvidenceLinks({ urls }: { urls: string[] }) {
-  return <div className="evidence-list">{urls.map((url, index) => <a href={url} target="_blank" rel="noreferrer" key={`${url}-${index}`}>{index === 0 ? '主要页面' : domainOf(url)} <ArrowSquareOut size={15} /></a>)}</div>;
+function EvidenceLinks({ urls, onSourceClick }: { urls: string[]; onSourceClick?: () => void }) {
+  return <div className="evidence-list">{urls.map((url, index) => <a href={url} target="_blank" rel="noreferrer" key={`${url}-${index}`} onClick={onSourceClick}>{index === 0 ? '主要页面' : domainOf(url)} <ArrowSquareOut size={15} /></a>)}</div>;
 }
 
 function FilterSelect({ label, value, onChange, options, optionLabels = {} }: { label: string; value: string; onChange: (value: string) => void; options: string[]; optionLabels?: Record<string, string> }) {
