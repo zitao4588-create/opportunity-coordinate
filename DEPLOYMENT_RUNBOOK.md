@@ -7,8 +7,8 @@
 - Sites 项目：`appgprj_6a8b431c94a48191a9426604e0e04e5f`
 - 名称：`机会坐标`
 - 正式地址：`https://opportunity-coordinate.zitao4588.chatgpt.site`
-- 当前生产版本：`v6`
-- 当前生产 commit：`62ef50fc7a12fd96a6a2ba879e9784edcb3ac66b`
+- 当前生产版本：`v7`
+- 当前生产 commit：`08f196410374c68adf114058284f8837999df047`
 - 当前访问范围：公开。
 - OpenAI Sites 没有独立无影响预览 URL；部署动作会改变正式地址。
 
@@ -20,12 +20,13 @@
 - 发布门：`candidate`；已精确提交、推送、保存为 Sites v6 并成功部署。
 - 线上 postflight：首页、监控页、两条详情页、robots 和 sitemap 均为 HTTP 200；sitemap 共 371 个 URL。
 
-## 下一发布候选
+## 数据健康页移除结果
 
-- 按用户最新决定移除公开 `/monitoring` 数据健康页、首页入口及详情页入口。
+- 已按用户最新决定移除公开 `/monitoring` 数据健康页、首页入口及详情页入口。
 - 删除公开 `public/data/monitoring` 快照；内部内容复核报告继续保留在忽略目录。
-- sitemap 移除监控页，目标数量从 371 调整为 370。
+- sitemap 已移除监控页，数量从 371 调整为 370。
 - 外部访问统计与 Search Console 接入代码保留，生产环境仍未配置统计变量。
+- 线上 postflight：主站、详情页、robots、sitemap 均为 HTTP 200；`/monitoring` 与原公开监控 JSON 均为 404；访问范围仍为 public。
 
 ## 发布步骤
 
@@ -41,6 +42,7 @@
 
 当前已知生产回滚基线：
 
+- `v7`：commit `08f196410374c68adf114058284f8837999df047`
 - `v6`：commit `62ef50fc7a12fd96a6a2ba879e9784edcb3ac66b`
 - `v5`：commit `05a78d0424d69e8bc5c83b5ca7881dfa24e99e91`
 - 更早版本保留在 Sites 版本历史中，回滚前必须重新只读列出精确版本 ID。
