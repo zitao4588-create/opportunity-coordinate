@@ -8,9 +8,9 @@
 
 核心阶段进度：`100%`
 
-外部统计与搜索扩展进度：`85%`
+外部统计与搜索扩展进度：`100%`
 
-当前阶段：`E3 Search Console 仍待处理`
+当前阶段：`E1–E5 已全部完成`
 
 ## 目标
 
@@ -25,8 +25,8 @@
 - 当前视觉基线已经通过 `1440 x 1024` 与 `390 x 843` 浏览器验收。
 - 优化前业务页面分包约 654 KB，生产构建存在超过 500 KB 的非阻断警告。
 - 优化后业务页面 chunk 为 91,721 bytes，未再出现单页 500 KB 警告。
-- 当前生产版本为 Sites `v8`，commit `86215e233ce9127f891d287c0e1c0ba0406f658c`，访问范围为公开。
-- Cloudflare 运行时代码已提交、推送、保存并部署；Git 仍无持久 remote。
+- 当前生产版本为 Sites `v9`，commit `acd6df38904d16541c16699ed76f5bd01015d3df`，访问范围为公开。
+- Cloudflare 与 Search Console 配置均已保存并部署；Git 仍无持久 remote。
 
 ## 进度口径
 
@@ -59,9 +59,9 @@
 |---|---:|---|---|---|
 | E1 搜索可发现性 | 25% | 完成 | robots、sitemap、369 个详情页 | 生产 sitemap 为 370 个 URL |
 | E2 内部内容审查 | 30% | 完成 | 184 条复核、4 条人工处置、candidate 周报 | 仅生成内部报告，不提供公开数据健康页 |
-| E3 Search Console | 15% | 阻断 | URL-prefix 属性、站点验证、sitemap 提交 | 需要可连接且已登录的用户浏览器 |
-| E4 独立访客分析 | 15% | 完成 | Cloudflare beacon、域名专属标识、外部统计控制台 | Sites v8 已部署；首批访问、页面浏览和 Web Vitals 已出现 |
-| E5 发布与线上验收 | 15% | 完成 | 精确 commit、Sites v8、生产 postflight | `/monitoring` 为 404，访问范围保持公开 |
+| E3 Search Console | 15% | 完成 | URL-prefix 属性、HTML 标签验证、sitemap 提交 | 所有权已核实；sitemap 状态成功并发现 370 个页面 |
+| E4 独立访客分析 | 15% | 完成 | Cloudflare beacon、域名专属标识、外部统计控制台 | Sites v9 保留单 beacon；首批访问、页面浏览和 Web Vitals 已出现 |
+| E5 发布与线上验收 | 15% | 完成 | 精确 commit、Sites v9、生产 postflight | 验证标签与 Cloudflare 单 beacon 并存，访问范围保持公开 |
 
 ## 冻结的产品决策
 
@@ -78,10 +78,10 @@
 | Gate | 动作 | 当前授权 |
 |---|---|---|
 | G1 | 本地代码、数据、测试和文档修改 | 已授权 |
-| G2 | commit | 已完成：`86215e233ce9127f891d287c0e1c0ba0406f658c` |
+| G2 | commit | 已完成：生产 v9 使用 `acd6df38904d16541c16699ed76f5bd01015d3df` |
 | G3 | push | 已完成：Sites 绑定仓库 `main` |
-| G4 | 保存 Sites 新版本 | 已完成：v8，绑定同一 commit |
-| G5 | 正式发布或覆盖现有站点 | 已完成：现有正式地址，公开访问 |
+| G4 | 保存 Sites 新版本 | 已完成：v9，绑定同一 commit |
+| G5 | 正式发布或覆盖现有站点 | 已完成：v9 已部署到现有正式地址，公开访问 |
 | G6 | 激活周期自动化 | 已激活：`automation-2`，每周一 09:00（本地时区） |
 
 ## 范围外
@@ -181,6 +181,17 @@
 - 线上统计脚本：Cloudflare script 标签 1 个、token 形状有效、SPA 模式开启、Umami 未加载。
 - Cloudflare 控制台过去 24 小时已显示访问 2、页面浏览 10 和 Core Web Vitals；首批数字包含上线验收访问，不作为自然流量基线。
 - E4 已完成；外部统计与搜索扩展完成权重从 70% 更新为 85%，剩余 E3 Search Console 仍需单独处理。
+
+### 2026-09-01 — Google Search Console 验证与 sitemap 提交
+
+- 只读核对确认账号原有属性仅覆盖 `opensource-commercial-radar.zitao4588.chatgpt.site`，不覆盖“机会坐标”。
+- 新增 URL-prefix 属性 `https://opportunity-coordinate.zitao4588.chatgpt.site/`，通过首页 HTML 标签完成所有权验证。
+- 验证值以 Sites secret 保存；生产环境变量修订号更新为 2，未在文档、日志或源码中记录真实值。
+- `npm run test:monitoring`：7/7；`npm run lint`：通过；固定参考日期的完整生产构建：通过；工作区构建后保持干净。
+- 精确 commit `acd6df38904d16541c16699ed76f5bd01015d3df` 已推送，保存 Sites v9 并成功公开部署。
+- 线上确认验证 meta 标签 1 个且与 Search Console 匹配；Cloudflare beacon 仍为 1 个、SPA 模式开启、Umami 未加载。
+- `/sitemap.xml` 已提交；Search Console 状态为“成功”，发现 370 个页面。
+- E3 完成；外部统计与搜索扩展进度由 85% 更新为 100%，E1–E5 全部完成。
 
 ## 固定进度汇报格式
 

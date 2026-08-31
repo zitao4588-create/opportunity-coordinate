@@ -1,6 +1,6 @@
 # Opportunity Radar External Analytics Runbook
 
-更新日期：`2026-08-31`
+更新日期：`2026-09-01`
 
 ## 产品边界
 
@@ -27,15 +27,19 @@ Cloudflare 与 Umami 同时配置时以 Cloudflare 为准，避免重复计数�
 
 两项缺一时 Umami 完全禁用。事件层只允许五种固定事件和白名单属性，不发送搜索词、邮箱、账号、Cookie 或完整来源 URL。
 
-Cloudflare Analytics 站点已精确绑定 `opportunity-coordinate.zitao4588.chatgpt.site`，域名专属 beacon 标识已作为 Sites 生产环境变量保存（修订号 1，不回显真实值）。Sites v8 已公开部署；线上 HTML 确认只加载一个 Cloudflare beacon、开启 SPA 模式且未加载 Umami。过去 24 小时已出现访问 2、页面浏览 10 和 Core Web Vitals，证明采集链路生效；首批数字包含上线验收访问，不作为自然流量基线。
+Cloudflare Analytics 站点已精确绑定 `opportunity-coordinate.zitao4588.chatgpt.site`，域名专属 beacon 标识已作为 Sites 生产环境变量保存（不回显真实值）。Sites v9 已公开部署；线上 HTML 确认只加载一个 Cloudflare beacon、开启 SPA 模式且未加载 Umami。过去 24 小时已出现访问 2、页面浏览 10 和 Core Web Vitals，证明采集链路生效；首批数字包含上线验收访问，不作为自然流量基线。
 
 Cloudflare 使用无 Cookie 的 RUM beacon，不在本站新增数据库、统计 API 或公开仪表盘。若后续需要程序化拉取聚合数据，必须另行创建最小权限的 Analytics Read API token，并先通过 Cloudflare GraphQL schema 核对本账号可用数据集；该 API token 不属于本次 beacon 接入范围。
 
 ## 外部搜索表现
 
-Google Search Console 验证由 `GOOGLE_SITE_VERIFICATION` 控制。完成 URL-prefix 属性验证后提交：
+Google Search Console 验证由 `GOOGLE_SITE_VERIFICATION` 控制。URL-prefix 属性已于 2026-09-01 通过首页 HTML 标签完成所有权验证，验证值作为 Sites secret 保存，环境变量修订号为 2。
+
+已提交：
 
 `https://opportunity-coordinate.zitao4588.chatgpt.site/sitemap.xml`
+
+Search Console 已返回“成功”，并发现 370 个页面。新属性的搜索表现与索引报告仍需等待 Google 后续处理，不把“数据正在处理中”误报为异常。
 
 公开 SEO 结构保留：
 
