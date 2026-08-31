@@ -1,10 +1,16 @@
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
-import { SearchConsoleVerification, UmamiScript } from '../lib/monitoring-components.mjs';
+import {
+  CloudflareWebAnalyticsScript,
+  SearchConsoleVerification,
+  UmamiScript,
+} from '../lib/monitoring-components.mjs';
 import { resolveMonitoringConfig } from '../lib/monitoring-config.mjs';
 import './globals.css';
 
 const monitoringConfig = resolveMonitoringConfig({
+  NEXT_PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN:
+    process.env.NEXT_PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN,
   NEXT_PUBLIC_UMAMI_SCRIPT_URL: process.env.NEXT_PUBLIC_UMAMI_SCRIPT_URL,
   NEXT_PUBLIC_UMAMI_WEBSITE_ID: process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID,
   GOOGLE_SITE_VERIFICATION: process.env.GOOGLE_SITE_VERIFICATION,
@@ -62,6 +68,7 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         {children}
+        <CloudflareWebAnalyticsScript cloudflare={monitoringConfig.cloudflare} />
         <UmamiScript umami={monitoringConfig.umami} />
       </body>
     </html>

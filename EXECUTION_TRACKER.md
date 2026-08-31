@@ -10,7 +10,7 @@
 
 外部统计与搜索扩展进度：`70%`
 
-当前阶段：`E3 / E4 外部账号接入阻断`
+当前阶段：`E4 Cloudflare Sites 发布`
 
 ## 目标
 
@@ -60,7 +60,7 @@
 | E1 搜索可发现性 | 25% | 完成 | robots、sitemap、369 个详情页 | 生产 sitemap 为 370 个 URL |
 | E2 内部内容审查 | 30% | 完成 | 184 条复核、4 条人工处置、candidate 周报 | 仅生成内部报告，不提供公开数据健康页 |
 | E3 Search Console | 15% | 阻断 | URL-prefix 属性、站点验证、sitemap 提交 | 需要可连接且已登录的用户浏览器 |
-| E4 独立访客分析 | 15% | 阻断 | 独立站点 ID、隐私事件或替代分析服务 | Umami 额度已满；不得混用或删除旧站点 |
+| E4 独立访客分析 | 15% | 进行中 | Cloudflare beacon、域名专属标识、外部统计控制台 | 代码、建站和生产变量已验收；待 Sites 部署与首批线上数据 |
 | E5 发布与线上验收 | 15% | 完成 | 精确 commit、Sites v7、生产 postflight | `/monitoring` 为 404，访问范围保持公开 |
 
 ## 冻结的产品决策
@@ -154,6 +154,24 @@
 - 已提交并推送 commit `08f196410374c68adf114058284f8837999df047`，保存 Sites v7 并成功部署。
 - 线上结果：主站、详情页、robots、sitemap 为 HTTP 200；`/monitoring` 与原公开监控 JSON 为 HTTP 404；sitemap 为 370 个 URL；访问策略仍为 public。
 - 自动化已更名为“机会坐标每周内容复核与发布候选”，并明确禁止创建公开数据健康页或站内访问统计仪表盘。
+
+### 2026-08-31 — Cloudflare Web Analytics 代码候选
+
+- 用户确认采用 Cloudflare，仅使用外部统计服务；不恢复公开数据健康页或站内统计接口。
+- 新增 Cloudflare Web Analytics 环境变量、单 beacon 注入和 SPA 路由统计；Cloudflare 与 Umami 同时存在时只启用 Cloudflare。
+- `npm run test:monitoring`：7/7；`npm run lint`：通过；生产构建：通过。
+- 本机生产 HTTP 检查：HTTP 200；实际 Cloudflare script 标签 1 个；`data-cf-beacon` 与 SPA 配置存在；Umami 未加载。
+- Wrangler 4.92.0 可用但未登录；首次官方 OAuth 等待超时，未创建站点或凭据。
+- Chrome、Codex 扩展和 Native Messaging 配置均存在且启用，但当次浏览器扩展会话未连接；当前阻断为完成一次 Cloudflare 网页登录并复制目标域名的 JS snippet。
+- 尚未 commit、push、保存 Sites 新版本或部署；生产保持 v7。
+
+### 2026-08-31 — Cloudflare Web Analytics 账号接入
+
+- Chrome 登录态已确认，用户在最终提交前确认创建；Cloudflare Web Analytics 站点已精确绑定 `opportunity-coordinate.zitao4588.chatgpt.site`。
+- 域名专属 beacon 标识已保存为 Sites 生产环境变量修订号 1，并按不回显方式管理；未创建 Analytics Read API token。
+- 无真实标识的生产构建通过；使用测试标识进行运行时注入检查：HTTP 200、Cloudflare script 标签 1 个、SPA 模式存在、Umami 未加载。
+- `npm run test:monitoring`：7/7；`npm run lint`：通过。
+- 当前待完成：精确 commit、push、保存 Sites 新版本、公开部署和线上入站检查；生产在部署前仍为 v7。
 
 ## 固定进度汇报格式
 

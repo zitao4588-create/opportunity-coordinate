@@ -1,6 +1,6 @@
 # Opportunity Radar Deployment Runbook
 
-更新日期：`2026-08-30`
+更新日期：`2026-08-31`
 
 ## 当前线上基线
 
@@ -52,5 +52,14 @@
 ## 未纳入本次自动动作
 
 - 不删除旧 Umami 站点，不购买额度，不混用站点 ID。
-- 不自动创建 Search Console 或分析服务的持久凭据。
+- 不自动创建 Search Console 凭据或 Cloudflare Analytics Read API token；Web Analytics 的公开域名标识单独处理。
 - 不让每周任务自动 commit、push、保存版本或部署。
+
+## Cloudflare Web Analytics 待发布候选
+
+- 已新增 `NEXT_PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN`，变量为空时零注入。
+- Cloudflare 优先于备用 Umami，防止双 beacon 重复计数。
+- Cloudflare Web Analytics 站点已创建并精确绑定 `opportunity-coordinate.zitao4588.chatgpt.site`；未创建 Analytics Read API token。
+- 域名专属 beacon 标识已保存为 Sites 生产环境变量修订号 1，读取时不回显真实值。
+- 单元测试 7/7、lint、完整生产构建和本机运行时 HTTP 检查均通过；实际 script 标签为 1 个，SPA 模式已启用，Umami 未加载。
+- 尚未 commit、push、保存 Sites 新版本或部署；生产仍为 v7。

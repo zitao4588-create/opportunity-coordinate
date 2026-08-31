@@ -6,7 +6,11 @@ import test from 'node:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { resolveMonitoringConfig } from '../lib/monitoring-config.mjs';
-import { SearchConsoleVerification, UmamiScript } from '../lib/monitoring-components.mjs';
+import {
+  CloudflareWebAnalyticsScript,
+  SearchConsoleVerification,
+  UmamiScript,
+} from '../lib/monitoring-components.mjs';
 import {
   MONITORING_EVENTS,
   getQueryLengthBucket,
@@ -17,7 +21,8 @@ import { resolveMonitoringDefines } from '../build/monitoring-env.mjs';
 
 test('monitoring stays disabled without explicit configuration', () => {
   const config = resolveMonitoringConfig({});
-  assert.deepEqual(config, { umami: null, googleVerification: null });
+  assert.deepEqual(config, { cloudflare: null, umami: null, googleVerification: null });
+  assert.equal(renderToStaticMarkup(createElement(CloudflareWebAnalyticsScript, { cloudflare: config.cloudflare })), '');
   assert.equal(renderToStaticMarkup(createElement(UmamiScript, { umami: config.umami })), '');
   assert.equal(renderToStaticMarkup(createElement(SearchConsoleVerification, { token: config.googleVerification })), '');
   assert.equal(trackMonitoringEvent('opportunity_open', { opportunity_id: 'example' }, {}), false);
@@ -25,21 +30,45 @@ test('monitoring stays disabled without explicit configuration', () => {
 
 test('valid explicit configuration renders privacy-safe tags', () => {
   const config = resolveMonitoringConfig({
+    NEXT_PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN: 'cloudflare-test-token',
     NEXT_PUBLIC_UMAMI_SCRIPT_URL: 'https://analytics.example.test/script.js',
     NEXT_PUBLIC_UMAMI_WEBSITE_ID: 'test-website-id',
     GOOGLE_SITE_VERIFICATION: 'test_google_token',
   });
+  const cloudflareScript = renderToStaticMarkup(createElement(CloudflareWebAnalyticsScript, {
+    cloudflare: config.cloudflare,
+  }));
   const script = renderToStaticMarkup(createElement(UmamiScript, { umami: config.umami }));
   const verification = renderToStaticMarkup(createElement(SearchConsoleVerification, { token: config.googleVerification }));
-  assert.match(script, /data-do-not-track="true"/);
-  assert.match(script, /data-exclude-search="true"/);
+  assert.match(cloudflareScript, /static\.cloudflareinsights\.com\/beacon\.min\.js/);
+  assert.match(cloudflareScript, /type="module"/);
+  assert.match(cloudflareScript, /&quot;spa&quot;:true/);
+  assert.equal(script, '');
   assert.match(verification, /name="google-site-verification"/);
 });
 
-test('Vite exposes only the three approved public monitoring variables', () => {
+test('Umami remains an explicit fallback when Cloudflare is absent', () => {
+  const config = resolveMonitoringConfig({
+    NEXT_PUBLIC_UMAMI_SCRIPT_URL: 'https://analytics.example.test/script.js',
+    NEXT_PUBLIC_UMAMI_WEBSITE_ID: 'test-website-id',
+  });
+  const script = renderToStaticMarkup(createElement(UmamiScript, { umami: config.umami }));
+  assert.match(script, /data-do-not-track="true"/);
+  assert.match(script, /data-exclude-search="true"/);
+});
+
+test('invalid Cloudflare token is rejected instead of injected', () => {
+  const config = resolveMonitoringConfig({
+    NEXT_PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN: '\"/><script>alert(1)</script>',
+  });
+  assert.equal(config.cloudflare, null);
+});
+
+test('Vite exposes only the four approved public monitoring variables', () => {
   const envDir = fs.mkdtempSync(path.join(os.tmpdir(), 'opportunity-monitoring-env-'));
   try {
     fs.writeFileSync(path.join(envDir, '.env.local'), [
+      'NEXT_PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN=file-cloudflare-token',
       'NEXT_PUBLIC_UMAMI_SCRIPT_URL=https://analytics.example.test/script.js',
       'NEXT_PUBLIC_UMAMI_WEBSITE_ID=file-website-id',
       'GOOGLE_SITE_VERIFICATION=file_google_token',
@@ -53,6 +82,7 @@ test('Vite exposes only the three approved public monitoring variables', () => {
     });
     assert.deepEqual(Object.keys(defines).sort(), [
       'process.env.GOOGLE_SITE_VERIFICATION',
+      'process.env.NEXT_PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN',
       'process.env.NEXT_PUBLIC_UMAMI_SCRIPT_URL',
       'process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID',
     ]);

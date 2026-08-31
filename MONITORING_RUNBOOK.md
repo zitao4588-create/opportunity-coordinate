@@ -1,6 +1,6 @@
 # Opportunity Radar External Analytics Runbook
 
-更新日期：`2026-08-30`
+更新日期：`2026-08-31`
 
 ## 产品边界
 
@@ -8,16 +8,28 @@
 
 访问量、来源、访问页面、搜索表现等指标只通过外部统计服务获取。站内不新增数据库、用户画像或自建统计仪表盘。
 
-## 外部访问统计
+## 外部访问统计：Cloudflare Web Analytics
 
-现有代码支持独立 Umami 站点：
+生产方案已确定为 Cloudflare Web Analytics，使用非代理站点的手动 beacon：
+
+- `NEXT_PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN`
+
+变量为空或格式异常时不注入脚本；配置成功时只加载一个
+`https://static.cloudflareinsights.com/beacon.min.js`，并启用 SPA 路由统计。
+Cloudflare 与 Umami 同时配置时以 Cloudflare 为准，避免重复计数。
+
+可在 Cloudflare 外部控制台查看：访问次数、页面浏览量、来源、页面路径、国家、设备、浏览器和 Core Web Vitals。Cloudflare Web Analytics 不支持自定义事件，因此站内搜索、筛选、收藏和来源点击不会被 Cloudflare 记录为事件漏斗。
+
+旧 Umami 代码仅作为未启用的备用方案：
 
 - `NEXT_PUBLIC_UMAMI_SCRIPT_URL`
 - `NEXT_PUBLIC_UMAMI_WEBSITE_ID`
 
-两项缺一时统计脚本完全禁用。事件层只允许五种固定事件和白名单属性，不发送搜索词、邮箱、账号、Cookie 或完整来源 URL。
+两项缺一时 Umami 完全禁用。事件层只允许五种固定事件和白名单属性，不发送搜索词、邮箱、账号、Cookie 或完整来源 URL。
 
-当前生产环境尚未配置统计变量；参考站的 Website ID 不得复用。Umami 免费账户已经达到独立站点额度，因此后续需要选择独立额度或外部替代服务。
+Cloudflare Analytics 站点已精确绑定 `opportunity-coordinate.zitao4588.chatgpt.site`，域名专属 beacon 标识已作为 Sites 生产环境变量保存（修订号 1，不回显真实值）。代码、本地生产构建和运行时变量注入均已验证；等待精确提交、保存 Sites 新版本并部署后开始接收真实访问数据。
+
+Cloudflare 使用无 Cookie 的 RUM beacon，不在本站新增数据库、统计 API 或公开仪表盘。若后续需要程序化拉取聚合数据，必须另行创建最小权限的 Analytics Read API token，并先通过 Cloudflare GraphQL schema 核对本账号可用数据集；该 API token 不属于本次 beacon 接入范围。
 
 ## 外部搜索表现
 
@@ -48,5 +60,7 @@ npm run monitoring:weekly
 2. `npm run test:monitoring`
 3. `npm run lint`
 4. `npm run build`
-5. 核对 `/monitoring` 返回 404。
-6. 核对首页、详情页、robots 和 sitemap；sitemap 应为 370 个 URL。
+5. 确认页面 HTML 只有一个 Cloudflare beacon，且未同时加载 Umami。
+6. 核对 `/monitoring` 返回 404。
+7. 核对首页、详情页、robots 和 sitemap；sitemap 应为 370 个 URL。
+8. 首次真实访问后在 Cloudflare 控制台等待数据处理，再核对访问量与页面路径；脚本存在不等于统计数据已经入库。
