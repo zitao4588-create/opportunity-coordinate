@@ -7,8 +7,8 @@
 - Sites 项目：`appgprj_6a8b431c94a48191a9426604e0e04e5f`
 - 名称：`机会坐标`
 - 正式地址：`https://opportunity-coordinate.zitao4588.chatgpt.site`
-- 当前生产版本：`v7`
-- 当前生产 commit：`08f196410374c68adf114058284f8837999df047`
+- 当前生产版本：`v8`
+- 当前生产 commit：`86215e233ce9127f891d287c0e1c0ba0406f658c`
 - 当前访问范围：公开。
 - OpenAI Sites 没有独立无影响预览 URL；部署动作会改变正式地址。
 
@@ -42,6 +42,7 @@
 
 当前已知生产回滚基线：
 
+- `v8`：commit `86215e233ce9127f891d287c0e1c0ba0406f658c`
 - `v7`：commit `08f196410374c68adf114058284f8837999df047`
 - `v6`：commit `62ef50fc7a12fd96a6a2ba879e9784edcb3ac66b`
 - `v5`：commit `05a78d0424d69e8bc5c83b5ca7881dfa24e99e91`
@@ -55,11 +56,13 @@
 - 不自动创建 Search Console 凭据或 Cloudflare Analytics Read API token；Web Analytics 的公开域名标识单独处理。
 - 不让每周任务自动 commit、push、保存版本或部署。
 
-## Cloudflare Web Analytics 待发布候选
+## Cloudflare Web Analytics 发布结果
 
 - 已新增 `NEXT_PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN`，变量为空时零注入。
 - Cloudflare 优先于备用 Umami，防止双 beacon 重复计数。
 - Cloudflare Web Analytics 站点已创建并精确绑定 `opportunity-coordinate.zitao4588.chatgpt.site`；未创建 Analytics Read API token。
 - 域名专属 beacon 标识已保存为 Sites 生产环境变量修订号 1，读取时不回显真实值。
 - 单元测试 7/7、lint、完整生产构建和本机运行时 HTTP 检查均通过；实际 script 标签为 1 个，SPA 模式已启用，Umami 未加载。
-- 尚未 commit、push、保存 Sites 新版本或部署；生产仍为 v7。
+- 已提交并推送 commit `86215e233ce9127f891d287c0e1c0ba0406f658c`，保存 Sites v8 并成功公开部署；环境变量修订号 1 已绑定到该部署。
+- 线上 postflight：首页 HTTP 200、`/monitoring` HTTP 404、sitemap HTTP 200 且包含 370 个 URL；Cloudflare script 标签 1 个、token 形状有效、SPA 模式开启、Umami 未加载。
+- Cloudflare 控制台已打开并保留；首次真实访问数据仍需等待 Cloudflare 处理，脚本上线不等于统计数字已经出现。

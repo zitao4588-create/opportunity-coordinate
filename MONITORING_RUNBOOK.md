@@ -27,7 +27,7 @@ Cloudflare 与 Umami 同时配置时以 Cloudflare 为准，避免重复计数�
 
 两项缺一时 Umami 完全禁用。事件层只允许五种固定事件和白名单属性，不发送搜索词、邮箱、账号、Cookie 或完整来源 URL。
 
-Cloudflare Analytics 站点已精确绑定 `opportunity-coordinate.zitao4588.chatgpt.site`，域名专属 beacon 标识已作为 Sites 生产环境变量保存（修订号 1，不回显真实值）。代码、本地生产构建和运行时变量注入均已验证；等待精确提交、保存 Sites 新版本并部署后开始接收真实访问数据。
+Cloudflare Analytics 站点已精确绑定 `opportunity-coordinate.zitao4588.chatgpt.site`，域名专属 beacon 标识已作为 Sites 生产环境变量保存（修订号 1，不回显真实值）。Sites v8 已公开部署；线上 HTML 确认只加载一个 Cloudflare beacon、开启 SPA 模式且未加载 Umami。首次统计数字仍需等待 Cloudflare 完成数据处理。
 
 Cloudflare 使用无 Cookie 的 RUM beacon，不在本站新增数据库、统计 API 或公开仪表盘。若后续需要程序化拉取聚合数据，必须另行创建最小权限的 Analytics Read API token，并先通过 Cloudflare GraphQL schema 核对本账号可用数据集；该 API token 不属于本次 beacon 接入范围。
 

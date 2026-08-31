@@ -10,7 +10,7 @@
 
 外部统计与搜索扩展进度：`70%`
 
-当前阶段：`E4 Cloudflare Sites 发布`
+当前阶段：`E4 Cloudflare 首批数据确认`
 
 ## 目标
 
@@ -25,8 +25,8 @@
 - 当前视觉基线已经通过 `1440 x 1024` 与 `390 x 843` 浏览器验收。
 - 优化前业务页面分包约 654 KB，生产构建存在超过 500 KB 的非阻断警告。
 - 优化后业务页面 chunk 为 91,721 bytes，未再出现单页 500 KB 警告。
-- 当前生产版本为 Sites `v5`，commit `05a78d0424d69e8bc5c83b5ca7881dfa24e99e91`，访问范围为公开。
-- 当前扩展改动尚未 commit、push、保存为 Sites 新版本或部署；Git 仍无持久 remote。
+- 当前生产版本为 Sites `v8`，commit `86215e233ce9127f891d287c0e1c0ba0406f658c`，访问范围为公开。
+- Cloudflare 运行时代码已提交、推送、保存并部署；Git 仍无持久 remote。
 
 ## 进度口径
 
@@ -60,8 +60,8 @@
 | E1 搜索可发现性 | 25% | 完成 | robots、sitemap、369 个详情页 | 生产 sitemap 为 370 个 URL |
 | E2 内部内容审查 | 30% | 完成 | 184 条复核、4 条人工处置、candidate 周报 | 仅生成内部报告，不提供公开数据健康页 |
 | E3 Search Console | 15% | 阻断 | URL-prefix 属性、站点验证、sitemap 提交 | 需要可连接且已登录的用户浏览器 |
-| E4 独立访客分析 | 15% | 进行中 | Cloudflare beacon、域名专属标识、外部统计控制台 | 代码、建站和生产变量已验收；待 Sites 部署与首批线上数据 |
-| E5 发布与线上验收 | 15% | 完成 | 精确 commit、Sites v7、生产 postflight | `/monitoring` 为 404，访问范围保持公开 |
+| E4 独立访客分析 | 15% | 待验收 | Cloudflare beacon、域名专属标识、外部统计控制台 | Sites v8 已部署并注入 beacon；待 Cloudflare 首批统计数据 |
+| E5 发布与线上验收 | 15% | 完成 | 精确 commit、Sites v8、生产 postflight | `/monitoring` 为 404，访问范围保持公开 |
 
 ## 冻结的产品决策
 
@@ -78,9 +78,9 @@
 | Gate | 动作 | 当前授权 |
 |---|---|---|
 | G1 | 本地代码、数据、测试和文档修改 | 已授权 |
-| G2 | commit | 已完成：`62ef50fc7a12fd96a6a2ba879e9784edcb3ac66b` |
+| G2 | commit | 已完成：`86215e233ce9127f891d287c0e1c0ba0406f658c` |
 | G3 | push | 已完成：Sites 绑定仓库 `main` |
-| G4 | 保存 Sites 新版本 | 已完成：v6，绑定同一 commit |
+| G4 | 保存 Sites 新版本 | 已完成：v8，绑定同一 commit |
 | G5 | 正式发布或覆盖现有站点 | 已完成：现有正式地址，公开访问 |
 | G6 | 激活周期自动化 | 已激活：`automation-2`，每周一 09:00（本地时区） |
 
@@ -172,6 +172,14 @@
 - 无真实标识的生产构建通过；使用测试标识进行运行时注入检查：HTTP 200、Cloudflare script 标签 1 个、SPA 模式存在、Umami 未加载。
 - `npm run test:monitoring`：7/7；`npm run lint`：通过。
 - 当前待完成：精确 commit、push、保存 Sites 新版本、公开部署和线上入站检查；生产在部署前仍为 v7。
+
+### 2026-08-31 — Cloudflare Web Analytics 公开部署
+
+- 精确提交并推送 commit `86215e233ce9127f891d287c0e1c0ba0406f658c`；保存 Sites v8 并成功部署到现有公开地址。
+- Sites postflight：最新版本 8、访问范围 public、环境变量修订号 1、Cloudflare 环境值读取时为脱敏状态。
+- 线上 postflight：首页 HTTP 200、`/monitoring` HTTP 404、sitemap HTTP 200 且为 370 个 URL。
+- 线上统计脚本：Cloudflare script 标签 1 个、token 形状有效、SPA 模式开启、Umami 未加载。
+- Cloudflare 控制台已保留给用户；首次统计数字尚未确认，等待 Cloudflare 处理后再把 E4 标为完成。
 
 ## 固定进度汇报格式
 
