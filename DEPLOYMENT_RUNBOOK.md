@@ -65,4 +65,4 @@
 - 单元测试 7/7、lint、完整生产构建和本机运行时 HTTP 检查均通过；实际 script 标签为 1 个，SPA 模式已启用，Umami 未加载。
 - 已提交并推送 commit `86215e233ce9127f891d287c0e1c0ba0406f658c`，保存 Sites v8 并成功公开部署；环境变量修订号 1 已绑定到该部署。
 - 线上 postflight：首页 HTTP 200、`/monitoring` HTTP 404、sitemap HTTP 200 且包含 370 个 URL；Cloudflare script 标签 1 个、token 形状有效、SPA 模式开启、Umami 未加载。
-- Cloudflare 控制台已打开并保留；首次真实访问数据仍需等待 Cloudflare 处理，脚本上线不等于统计数字已经出现。
+- Cloudflare 控制台已打开并保留；过去 24 小时已出现访问 2、页面浏览 10 和 Core Web Vitals，证明采集链路生效。首批数字包含上线验收访问，不作为自然流量基线。

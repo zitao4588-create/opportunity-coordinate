@@ -8,9 +8,9 @@
 
 核心阶段进度：`100%`
 
-外部统计与搜索扩展进度：`70%`
+外部统计与搜索扩展进度：`85%`
 
-当前阶段：`E4 Cloudflare 首批数据确认`
+当前阶段：`E3 Search Console 仍待处理`
 
 ## 目标
 
@@ -60,7 +60,7 @@
 | E1 搜索可发现性 | 25% | 完成 | robots、sitemap、369 个详情页 | 生产 sitemap 为 370 个 URL |
 | E2 内部内容审查 | 30% | 完成 | 184 条复核、4 条人工处置、candidate 周报 | 仅生成内部报告，不提供公开数据健康页 |
 | E3 Search Console | 15% | 阻断 | URL-prefix 属性、站点验证、sitemap 提交 | 需要可连接且已登录的用户浏览器 |
-| E4 独立访客分析 | 15% | 待验收 | Cloudflare beacon、域名专属标识、外部统计控制台 | Sites v8 已部署并注入 beacon；待 Cloudflare 首批统计数据 |
+| E4 独立访客分析 | 15% | 完成 | Cloudflare beacon、域名专属标识、外部统计控制台 | Sites v8 已部署；首批访问、页面浏览和 Web Vitals 已出现 |
 | E5 发布与线上验收 | 15% | 完成 | 精确 commit、Sites v8、生产 postflight | `/monitoring` 为 404，访问范围保持公开 |
 
 ## 冻结的产品决策
@@ -179,7 +179,8 @@
 - Sites postflight：最新版本 8、访问范围 public、环境变量修订号 1、Cloudflare 环境值读取时为脱敏状态。
 - 线上 postflight：首页 HTTP 200、`/monitoring` HTTP 404、sitemap HTTP 200 且为 370 个 URL。
 - 线上统计脚本：Cloudflare script 标签 1 个、token 形状有效、SPA 模式开启、Umami 未加载。
-- Cloudflare 控制台已保留给用户；首次统计数字尚未确认，等待 Cloudflare 处理后再把 E4 标为完成。
+- Cloudflare 控制台过去 24 小时已显示访问 2、页面浏览 10 和 Core Web Vitals；首批数字包含上线验收访问，不作为自然流量基线。
+- E4 已完成；外部统计与搜索扩展完成权重从 70% 更新为 85%，剩余 E3 Search Console 仍需单独处理。
 
 ## 固定进度汇报格式
 
