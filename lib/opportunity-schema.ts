@@ -1,6 +1,6 @@
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, '') ||
-  'https://jihui.zitao4588.workers.dev';
+  'https://jihui.fyi';
 
 export type Category = '真人国内' | '真人国外' | 'Agent 国内' | 'Agent 国外';
 export type Status = 'open' | 'rolling' | 'closed' | 'waitlist' | 'login_required' | 'unclear';

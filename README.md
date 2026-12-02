@@ -1,5 +1,7 @@
 # 机会坐标（Opportunity Coordinate）
 
+线上地址：https://jihui.fyi
+
 AI 自动赚钱渠道与真人远程接单平台实测导航 —— 基于 **Next.js (`vinext`) + Cloudflare Workers + GitHub Actions** 构建与自动巡检更新。
 
 ## 核心栏目

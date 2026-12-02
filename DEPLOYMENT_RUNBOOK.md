@@ -47,6 +47,6 @@ npm run data:build
 npm run data:validate
 npm run test:monitoring
 npm run lint
-npm run build
+NEXT_PUBLIC_SITE_URL=https://jihui.fyi npm run build
 npx wrangler deploy --config dist/server/wrangler.json
 ```
