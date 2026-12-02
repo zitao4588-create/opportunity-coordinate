@@ -1,0 +1,1635 @@
+{
+  "schema_version": "1.0",
+  "reference_date": "2026-12-01",
+  "description": "Verified 2026-12-01 reachability and shutdown corrections from live audit (WAF 403/429 and timeouts omitted honestly).",
+  "overrides": {
+    "AG-030": {
+      "last_checked": "2026-12-01"
+    },
+    "AG-031": {
+      "last_checked": "2026-12-01"
+    },
+    "AG-032": {
+      "last_checked": "2026-12-01"
+    },
+    "AG-033": {
+      "last_checked": "2026-12-01"
+    },
+    "AG-034": {
+      "last_checked": "2026-12-01"
+    },
+    "AG-035": {
+      "last_checked": "2026-12-01"
+    },
+    "AG-036": {
+      "last_checked": "2026-12-01"
+    },
+    "AG-NEW-001": {
+      "last_checked": "2026-12-01"
+    },
+    "AG-NEW-002": {
+      "last_checked": "2026-12-01"
+    },
+    "AG-NEW-003": {
+      "last_checked": "2026-12-01"
+    },
+    "AG-NEW-004": {
+      "last_checked": "2026-12-01"
+    },
+    "AG-NEW-005": {
+      "last_checked": "2026-12-01"
+    },
+    "AG-NEW-006": {
+      "last_checked": "2026-12-01"
+    },
+    "AG-NEW-007": {
+      "last_checked": "2026-12-01"
+    },
+    "AG-NEW-008": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-001": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-002": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-004": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-006": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-007": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-008": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-011": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-013": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-014": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-017": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-019": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-020": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-021": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-022": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-023": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-024": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-025": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-026": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-027": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-028": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-029": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-030": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-031": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-032": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-033": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-034": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-035": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-036": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-037": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-038": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-039": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-040": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-041": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-042": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-043": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-044": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-045": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-046": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-047": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-048": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-049": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-050": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-051": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-052": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-053": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-054": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-055": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-056": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-057": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-058": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-059": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-060": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-061": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-062": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-063": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-064": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-065": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-066": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-067": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-068": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-069": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-070": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-071": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-072": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-073": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-074": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-075": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-076": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-077": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-078": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-079": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-080": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-081": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-082": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-083": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-084": {
+      "reachable": "no",
+      "status": "closed",
+      "recommendation": "avoid",
+      "last_checked": "2026-12-01",
+      "notes": "2026-12-01 实测：官网返回 HTTP 404: NOT_FOUND，站点已下线。"
+    },
+    "AUD-HG-085": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-086": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-087": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-088": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-089": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-091": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-092": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-093": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-094": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-095": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-096": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-098": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-099": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-100": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-101": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-102": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-103": {
+      "reachable": "no",
+      "status": "closed",
+      "recommendation": "avoid",
+      "last_checked": "2026-12-01",
+      "notes": "2026-12-01 实测：官网返回 HTTP 402 Deployment Paused（托管已暂停服务）。"
+    },
+    "AUD-HG-105": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-107": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-108": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-109": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-110": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-111": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-112": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-113": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-114": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-115": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-116": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-117": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-118": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-119": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-120": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-121": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-122": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-123": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-124": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-125": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-126": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-127": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-128": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-130": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-131": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-132": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-133": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-134": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-135": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-136": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-137": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-138": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-139": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-140": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-141": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-142": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-143": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-144": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-145": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-146": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-147": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-148": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-150": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-151": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-152": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-153": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-154": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-155": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-156": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-157": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-158": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-159": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-161": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-162": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-163": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-164": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-165": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-166": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-167": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-168": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-169": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-170": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-171": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-172": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-173": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-175": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-176": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-177": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-178": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-179": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-180": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-182": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-183": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-184": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-185": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-187": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-189": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-190": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-191": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-192": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-193": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-194": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-195": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-196": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-197": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-198": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-199": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-201": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-202": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-203": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-204": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-205": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-206": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-207": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-208": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-209": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-210": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-211": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-212": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-213": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-215": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-216": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-217": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-218": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-219": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-220": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-221": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-222": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-223": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-224": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-225": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-226": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-227": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-228": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-229": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-230": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-231": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-232": {
+      "last_checked": "2026-12-01"
+    },
+    "AUD-HG-233": {
+      "last_checked": "2026-12-01"
+    },
+    "HC-001": {
+      "last_checked": "2026-12-01"
+    },
+    "HC-002": {
+      "last_checked": "2026-12-01"
+    },
+    "HC-003": {
+      "url": "https://www.epwk.com/",
+      "evidence_urls": [
+        "https://www.epwk.com/"
+      ],
+      "last_checked": "2026-12-01",
+      "notes": "2026-12-01 实测：原 epwk.cn 安全证书已过期，官方主站已切换为 https://www.epwk.com/ 并正常在线。"
+    },
+    "HC-004": {
+      "last_checked": "2026-12-01"
+    },
+    "HC-005": {
+      "last_checked": "2026-12-01"
+    },
+    "HC-006": {
+      "last_checked": "2026-12-01"
+    },
+    "HC-007": {
+      "last_checked": "2026-12-01"
+    },
+    "HC-008": {
+      "reachable": "no",
+      "status": "closed",
+      "recommendation": "avoid",
+      "last_checked": "2026-12-01",
+      "notes": "2026-12-01 实测：官网 https://www.designup.cn/ 安全证书已过期且 HTTP/HTTPS 均访问超时，暂无法打开。"
+    },
+    "HC-009": {
+      "last_checked": "2026-12-01"
+    },
+    "HC-010": {
+      "last_checked": "2026-12-01"
+    },
+    "HC-011": {
+      "last_checked": "2026-12-01"
+    },
+    "HC-012": {
+      "last_checked": "2026-12-01"
+    },
+    "HC-013": {
+      "last_checked": "2026-12-01"
+    },
+    "HC-014": {
+      "last_checked": "2026-12-01"
+    },
+    "HC-015": {
+      "last_checked": "2026-12-01"
+    },
+    "HC-016": {
+      "last_checked": "2026-12-01"
+    },
+    "HC-017": {
+      "last_checked": "2026-12-01"
+    },
+    "HC-018": {
+      "last_checked": "2026-12-01"
+    },
+    "HC-020": {
+      "last_checked": "2026-12-01"
+    },
+    "HC-021": {
+      "url": "https://joinbrix.com/",
+      "evidence_urls": [
+        "https://joinbrix.com/",
+        "https://joinbrix.com.cn/"
+      ],
+      "reachable": "partial",
+      "status": "unclear",
+      "recommendation": "watch",
+      "last_checked": "2026-12-01",
+      "notes": "2026-12-01 实测：原中文子站 zh.joinbrix.com.cn 返回 404，主站 joinbrix.com 仍可访问。"
+    },
+    "HC-023": {
+      "last_checked": "2026-12-01"
+    },
+    "HC-024": {
+      "last_checked": "2026-12-01"
+    },
+    "HC-025": {
+      "reachable": "partial",
+      "status": "unclear",
+      "recommendation": "watch",
+      "last_checked": "2026-12-01",
+      "notes": "2026-12-01 实测：HTTPS 安全证书已过期（浏览器会警示不安全），仅 HTTP 页面仍返回「链客 · 自由职业平台」。"
+    },
+    "HC-026": {
+      "last_checked": "2026-12-01"
+    },
+    "HC-027": {
+      "last_checked": "2026-12-01"
+    },
+    "HC-028": {
+      "last_checked": "2026-12-01"
+    },
+    "HC-029": {
+      "last_checked": "2026-12-01"
+    },
+    "HC-031": {
+      "last_checked": "2026-12-01"
+    },
+    "HC-032": {
+      "reachable": "no",
+      "status": "closed",
+      "recommendation": "avoid",
+      "last_checked": "2026-12-01",
+      "notes": "2026-12-01 实测：官网 https://suton.com/ 返回 HTTP 410 Gone，页面已永久下线。"
+    },
+    "HG-002": {
+      "last_checked": "2026-12-01"
+    },
+    "HG-003": {
+      "last_checked": "2026-12-01"
+    },
+    "HG-005": {
+      "last_checked": "2026-12-01"
+    },
+    "HG-006": {
+      "last_checked": "2026-12-01"
+    },
+    "HG-007": {
+      "last_checked": "2026-12-01"
+    },
+    "HG-008": {
+      "last_checked": "2026-12-01"
+    },
+    "HG-009": {
+      "last_checked": "2026-12-01"
+    },
+    "HG-010": {
+      "last_checked": "2026-12-01"
+    },
+    "HG-012": {
+      "last_checked": "2026-12-01"
+    },
+    "HG-014": {
+      "last_checked": "2026-12-01"
+    },
+    "HG-015": {
+      "last_checked": "2026-12-01"
+    },
+    "HG-016": {
+      "last_checked": "2026-12-01"
+    },
+    "HG-017": {
+      "last_checked": "2026-12-01"
+    },
+    "HG-020": {
+      "last_checked": "2026-12-01"
+    },
+    "HG-021": {
+      "last_checked": "2026-12-01"
+    },
+    "HG-023": {
+      "last_checked": "2026-12-01"
+    },
+    "HG-024": {
+      "last_checked": "2026-12-01"
+    },
+    "HG-027": {
+      "last_checked": "2026-12-01"
+    },
+    "HG-028": {
+      "last_checked": "2026-12-01"
+    },
+    "HG-029": {
+      "last_checked": "2026-12-01"
+    },
+    "HG-030": {
+      "last_checked": "2026-12-01"
+    },
+    "HG-031": {
+      "last_checked": "2026-12-01"
+    },
+    "HG-032": {
+      "last_checked": "2026-12-01"
+    },
+    "HG-033": {
+      "last_checked": "2026-12-01"
+    },
+    "HG-034": {
+      "last_checked": "2026-12-01"
+    },
+    "HG-035": {
+      "last_checked": "2026-12-01"
+    },
+    "HG-036": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-002": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-003": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-004": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-005": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-006": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-007": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-009": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-011": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-012": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-013": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-014": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-015": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-016": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-017": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-018": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-019": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-021": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-022": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-023": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-024": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-025": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-026": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-027": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-028": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-029": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-030": {
+      "last_checked": "2026-12-01",
+      "notes": "2026-12-01 实测：www 子域证书不匹配（ERR_TLS_CERT_ALTNAME_INVALID），但根域名 baselayer.com 仍可访问；且定位为企业身份核验 SaaS，非个人接单平台。"
+    },
+    "OBS-031": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-032": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-033": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-034": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-035": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-036": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-037": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-038": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-039": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-041": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-042": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-043": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-044": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-045": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-046": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-047": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-048": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-049": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-050": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-051": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-052": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-053": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-055": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-056": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-057": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-058": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-059": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-060": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-062": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-063": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-064": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-065": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-066": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-067": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-068": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-069": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-070": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-072": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-073": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-074": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-075": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-076": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-077": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-078": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-079": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-080": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-081": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-082": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-083": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-084": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-085": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-086": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-087": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-088": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-089": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-091": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-092": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-093": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-096": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-097": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-098": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-099": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-100": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-102": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-103": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-104": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-105": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-106": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-107": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-108": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-109": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-110": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-111": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-112": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-113": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-114": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-115": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-116": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-118": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-119": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-120": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-121": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-122": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-123": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-124": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-125": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-126": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-127": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-128": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-129": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-130": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-131": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-132": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-133": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-134": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-135": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-136": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-137": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-138": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-140": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-141": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-142": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-145": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-146": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-147": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-148": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-149": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-150": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-151": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-152": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-153": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-154": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-155": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-156": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-157": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-158": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-159": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-160": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-162": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-164": {
+      "last_checked": "2026-12-01",
+      "notes": "2026-12-01 实测：官网返回 HTTP 404 Not Found（Railway 域名未部署/已下线）。"
+    },
+    "OBS-166": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-167": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-174": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-175": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-176": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-177": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-178": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-179": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-180": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-182": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-183": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-184": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-185": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-186": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-187": {
+      "last_checked": "2026-12-01",
+      "notes": "2026-12-01 实测：官网返回 HTTP 404 Squarespace - Website Expired（托管已过期）。"
+    },
+    "OBS-188": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-189": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-190": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-191": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-192": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-193": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-194": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-195": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-196": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-197": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-198": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-199": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-200": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-201": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-202": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-203": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-204": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-205": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-206": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-207": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-208": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-210": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-211": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-212": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-213": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-214": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-215": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-216": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-217": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-218": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-219": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-220": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-221": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-223": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-224": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-226": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-228": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-229": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-230": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-231": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-232": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-233": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-234": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-235": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-236": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-237": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-238": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-239": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-240": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-241": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-242": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-243": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-244": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-245": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-246": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-247": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-248": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-249": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-250": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-251": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-254": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-255": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-256": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-257": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-258": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-259": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-260": {
+      "last_checked": "2026-12-01"
+    },
+    "OBS-261": {
+      "last_checked": "2026-12-01"
+    },
+    "agent-cn-001": {
+      "last_checked": "2026-12-01"
+    },
+    "agent-cn-004": {
+      "last_checked": "2026-12-01"
+    },
+    "agent-cn-007": {
+      "last_checked": "2026-12-01"
+    },
+    "agent-cn-008": {
+      "last_checked": "2026-12-01",
+      "notes": "2026-12-01 实测赛事原页面已返回 HTTP 404；作为已结束赛事留档。"
+    },
+    "agent-cn-009": {
+      "last_checked": "2026-12-01"
+    },
+    "agent-cn-011": {
+      "last_checked": "2026-12-01"
+    },
+    "agent-cn-013": {
+      "last_checked": "2026-12-01"
+    },
+    "agent-cn-014": {
+      "last_checked": "2026-12-01"
+    },
+    "agent-cn-015": {
+      "last_checked": "2026-12-01"
+    },
+    "agent-cn-016": {
+      "last_checked": "2026-12-01"
+    },
+    "agent-cn-017": {
+      "last_checked": "2026-12-01"
+    },
+    "agent-cn-018": {
+      "last_checked": "2026-12-01"
+    },
+    "agent-cn-022": {
+      "last_checked": "2026-12-01"
+    },
+    "agent-cn-023": {
+      "last_checked": "2026-12-01"
+    },
+    "agent-cn-024": {
+      "last_checked": "2026-12-01"
+    },
+    "agent-cn-025": {
+      "last_checked": "2026-12-01"
+    },
+    "agent-cn-026": {
+      "last_checked": "2026-12-01"
+    },
+    "agent-cn-029": {
+      "last_checked": "2026-12-01"
+    }
+  }
+}

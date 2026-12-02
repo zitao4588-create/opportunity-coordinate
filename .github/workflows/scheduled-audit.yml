@@ -1,0 +1,133 @@
+name: Scheduled Tiered Opportunity Audit
+
+on:
+  schedule:
+    # Weekly Thu 09:00 Asia/Shanghai (01:00 UTC): fast tier (AI channels)
+    - cron: '0 1 * * 4'
+    # Weekly Mon 09:00 Asia/Shanghai (01:00 UTC): weekly tier (AI + human-cn + core/bucket human-global)
+    - cron: '0 1 * * 1'
+    # Monthly 1st 10:00 Asia/Shanghai (02:00 UTC): monthly tier (all 646 records)
+    - cron: '0 2 1 * *'
+  workflow_dispatch:
+    inputs:
+      tier:
+        description: 'Audit tier to execute'
+        required: true
+        default: 'fast'
+        type: choice
+        options:
+          - fast
+          - weekly
+          - monthly
+
+concurrency:
+  group: scheduled-opportunity-audit
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      should_deploy: ${{ steps.route.outputs.should_deploy }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Resolve audit tier
+        id: tier
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            TIER="${{ inputs.tier }}"
+          elif [ "${{ github.event.schedule }}" = "0 2 1 * *" ]; then
+            TIER="monthly"
+          elif [ "${{ github.event.schedule }}" = "0 1 * * 1" ]; then
+            TIER="weekly"
+          else
+            TIER="fast"
+          fi
+          DATE_SH="$(TZ=Asia/Shanghai date +%F)"
+          echo "tier=${TIER}" >> "$GITHUB_OUTPUT"
+          echo "date=${DATE_SH}" >> "$GITHUB_OUTPUT"
+
+      - name: Run tiered live URL verification
+        run: node scripts/auto-update-opportunities.mjs --tier="${{ steps.tier.outputs.tier }}" --apply
+
+      - name: Rebuild static JSON, validate, test, and lint
+        env:
+          OPPORTUNITY_REFERENCE_DATE: ${{ steps.tier.outputs.date }}
+          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+          NEXT_PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN: ${{ vars.NEXT_PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN }}
+          GOOGLE_SITE_VERIFICATION: ${{ secrets.GOOGLE_SITE_VERIFICATION }}
+        run: |
+          npm run data:build
+          npm run data:validate
+          npm run test:monitoring
+          npm run lint
+          npm run build
+
+      - name: Publish job summary
+        shell: bash
+        run: cat reports/weekly-review/latest-auto-summary.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Route auto-commit or PR review
+        id: route
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          if [ -z "$(git status --porcelain app/data/ public/data/)" ]; then
+            echo "No data changes after audit."
+            echo "should_deploy=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          NEEDS_PR="$(node -e "const d=require('./reports/weekly-review/latest-auto-summary.json'); console.log(Boolean(d.needs_pr_review));")"
+          TIER="${{ steps.tier.outputs.tier }}"
+          DATE_SH="${{ steps.tier.outputs.date }}"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if [ "${NEEDS_PR}" = "false" ]; then
+            git add app/data/live-check-overrides.json public/data/
+            git commit -m "chore(data): auto-audit ${TIER} (${DATE_SH})"
+            git push origin HEAD:main
+            echo "should_deploy=true" >> "$GITHUB_OUTPUT"
+          else
+            BRANCH="auto-audit/${DATE_SH}-${TIER}"
+            git checkout -B "${BRANCH}"
+            git add app/data/live-check-overrides.json public/data/
+            git commit -m "chore(data): audit review required (${TIER} ${DATE_SH})"
+            git push --force origin "${BRANCH}"
+            if gh pr view "${BRANCH}" >/dev/null 2>&1; then
+              gh pr edit "${BRANCH}" --body-file reports/weekly-review/latest-auto-summary.md
+            else
+              gh pr create \
+                --base main \
+                --head "${BRANCH}" \
+                --title "待审批：自动巡检发现关键异动 (${TIER} · ${DATE_SH})" \
+                --body-file reports/weekly-review/latest-auto-summary.md
+            fi
+            echo "should_deploy=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  deploy:
+    needs: audit
+    if: needs.audit.outputs.should_deploy == 'true'
+    uses: ./.github/workflows/deploy-cloudflare.yml
+    secrets: inherit

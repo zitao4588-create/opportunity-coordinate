@@ -16,10 +16,10 @@
     "next_step": "补读页面正文并确认当前机会数量、申请入口和截止时间。",
     "last_checked": "2026-08-29",
     "source_batch": "resource-audit-2026-08-29",
-    "freshness": "fresh",
-    "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "freshness": "stale",
+    "freshness_label": "已陈旧",
+    "age_days": 94,
+    "derived_facets_version": "2026-08-29-v2"
   },
   {
     "id": "OBS-002",
@@ -36,12 +36,12 @@
     ],
     "notes": "Diversify Tech - Connecting marginalized folks in tech with career opportunities",
     "next_step": "补读页面正文并确认当前机会数量、申请入口和截止时间。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-003",
@@ -58,12 +58,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "补读页面正文并确认当前机会数量、申请入口和截止时间。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-004",
@@ -80,12 +80,12 @@
     ],
     "notes": "HN Hiring | who is hiring?",
     "next_step": "补读页面正文并确认当前机会数量、申请入口和截止时间。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-005",
@@ -106,12 +106,12 @@
     ],
     "notes": "Public listings API returned an object with an empty listings array once; a second read timed out, so current supply is recorded as zero observed, not a guarantee that no direct private offers exist.",
     "next_step": "继续监测公开任务列表；出现可领取任务后重新核验资格与付款。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-006",
@@ -128,12 +128,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "补读页面正文并确认当前机会数量、申请入口和截止时间。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-007",
@@ -150,12 +150,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "补读页面正文并确认当前机会数量、申请入口和截止时间。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-008",
@@ -174,10 +174,10 @@
     "next_step": "补读页面正文并确认当前机会数量、申请入口和截止时间。",
     "last_checked": "2026-08-29",
     "source_batch": "resource-audit-2026-08-29",
-    "freshness": "fresh",
-    "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "freshness": "stale",
+    "freshness_label": "已陈旧",
+    "age_days": 94,
+    "derived_facets_version": "2026-08-29-v2"
   },
   {
     "id": "OBS-009",
@@ -194,12 +194,12 @@
     ],
     "notes": "Web3, Crypto and Blockchain jobs",
     "next_step": "补读页面正文并确认当前机会数量、申请入口和截止时间。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-010",
@@ -218,10 +218,10 @@
     "next_step": "补读页面正文并确认当前机会数量、申请入口和截止时间。",
     "last_checked": "2026-08-29",
     "source_batch": "resource-audit-2026-08-29",
-    "freshness": "fresh",
-    "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "freshness": "stale",
+    "freshness_label": "已陈旧",
+    "age_days": 94,
+    "derived_facets_version": "2026-08-29-v2"
   },
   {
     "id": "OBS-011",
@@ -238,12 +238,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-012",
@@ -260,12 +260,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-013",
@@ -282,12 +282,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-014",
@@ -304,12 +304,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-015",
@@ -326,12 +326,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-016",
@@ -348,12 +348,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-017",
@@ -370,12 +370,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-018",
@@ -392,12 +392,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-019",
@@ -414,12 +414,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-020",
@@ -438,10 +438,10 @@
     "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
     "last_checked": "2026-08-29",
     "source_batch": "resource-audit-2026-08-29",
-    "freshness": "fresh",
-    "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "freshness": "stale",
+    "freshness_label": "已陈旧",
+    "age_days": 94,
+    "derived_facets_version": "2026-08-29-v2"
   },
   {
     "id": "OBS-021",
@@ -458,12 +458,12 @@
     ],
     "notes": "Fully Remote | We are a remote first team with office options too.",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-022",
@@ -480,12 +480,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-023",
@@ -502,12 +502,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-024",
@@ -524,12 +524,12 @@
     ],
     "notes": "Explore the remote job opportunities at Automattic. | Our hiring process | This is our standard process; however, the hiring steps may differ by role to ensure we choose candidates who will thrive as Automatticians.",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-025",
@@ -546,12 +546,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-026",
@@ -568,12 +568,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-027",
@@ -590,12 +590,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-028",
@@ -612,12 +612,12 @@
     ],
     "notes": "And we’re achieving this with a remote team that is spread across the globe.",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-029",
@@ -634,12 +634,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-030",
@@ -654,14 +654,14 @@
     "evidence_urls": [
       "https://www.baselayer.com"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "2026-12-01 实测：www 子域证书不匹配（ERR_TLS_CERT_ALTNAME_INVALID），但根域名 baselayer.com 仍可访问；且定位为企业身份核验 SaaS，非个人接单平台。",
     "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-031",
@@ -678,12 +678,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-032",
@@ -700,12 +700,12 @@
     ],
     "notes": "Location | Locations | Location",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-033",
@@ -722,12 +722,12 @@
     ],
     "notes": "Salary commensurate with location, role, and experience.",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-034",
@@ -744,12 +744,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-035",
@@ -766,12 +766,12 @@
     ],
     "notes": "Remote | Ella loves where she has lived since her childhood, a very rural location in the South-West of France, yet it's also known for its low employment opportunities. | She wanted to just focus on one thing at the time, being able to be close to her loved ones and be 100% remote.",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-036",
@@ -788,12 +788,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-037",
@@ -810,12 +810,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-038",
@@ -832,12 +832,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-039",
@@ -854,12 +854,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-040",
@@ -878,10 +878,10 @@
     "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
     "last_checked": "2026-08-29",
     "source_batch": "resource-audit-2026-08-29",
-    "freshness": "fresh",
-    "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "freshness": "stale",
+    "freshness_label": "已陈旧",
+    "age_days": 94,
+    "derived_facets_version": "2026-08-29-v2"
   },
   {
     "id": "OBS-041",
@@ -898,12 +898,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-042",
@@ -920,12 +920,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-043",
@@ -942,12 +942,12 @@
     ],
     "notes": "Flexible, Remote Work",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-044",
@@ -964,12 +964,12 @@
     ],
     "notes": "Embedded Linux Consultant Engineer (Remote/Anywhere) | Embedded Linux Consultant Engineer (Remote) | Linux Kernel Consultant (Remote/Anywhere)",
     "next_step": "确认页面是否列出真实岗位，而不是仅有雇主介绍或人才库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-045",
@@ -986,12 +986,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-046",
@@ -1008,12 +1008,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-047",
@@ -1030,12 +1030,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-048",
@@ -1052,12 +1052,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-049",
@@ -1074,12 +1074,12 @@
     ],
     "notes": "Locations Americas | Remote | All Jobs",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-050",
@@ -1096,12 +1096,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "核实新品牌、并购关系与当前招聘主体后再归档。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-051",
@@ -1118,12 +1118,12 @@
     ],
     "notes": "Join our team and be part of a company that's helping create positive change. | Our hiring takes place via our parent group, TPXimpact's centralised People Team. | At this stage, it’s time to meet the hiring manager for the role.",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-052",
@@ -1140,12 +1140,12 @@
     ],
     "notes": "Best Remote Team Culture | By Running Remote | Remote Excellence Awards",
     "next_step": "核实新品牌、并购关系与当前招聘主体后再归档。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-053",
@@ -1162,12 +1162,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-054",
@@ -1186,10 +1186,10 @@
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
     "last_checked": "2026-08-29",
     "source_batch": "resource-audit-2026-08-29",
-    "freshness": "fresh",
-    "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "freshness": "stale",
+    "freshness_label": "已陈旧",
+    "age_days": 94,
+    "derived_facets_version": "2026-08-29-v2"
   },
   {
     "id": "OBS-055",
@@ -1206,12 +1206,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-056",
@@ -1228,12 +1228,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-057",
@@ -1250,12 +1250,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-058",
@@ -1272,12 +1272,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "核实新品牌、并购关系与当前招聘主体后再归档。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-059",
@@ -1294,12 +1294,12 @@
     ],
     "notes": "We believe everyone has a right to professional growth and respect, no matter their location. | Flexible work hours, team events, and remote happy hours | Strong Remote Practices",
     "next_step": "确认页面是否列出真实岗位，而不是仅有雇主介绍或人才库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-060",
@@ -1316,12 +1316,12 @@
     ],
     "notes": "Search by job title, location, department, category, etc. | All of our locations are environmentally friendly, exceptionally cozy, and showcase items made by Etsy sellers. | Etsy prioritizes hiring to our Office Hubs in Brooklyn, Mexico City and Dublin.",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-061",
@@ -1340,10 +1340,10 @@
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
     "last_checked": "2026-08-29",
     "source_batch": "resource-audit-2026-08-29",
-    "freshness": "fresh",
-    "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "freshness": "stale",
+    "freshness_label": "已陈旧",
+    "age_days": 94,
+    "derived_facets_version": "2026-08-29-v2"
   },
   {
     "id": "OBS-062",
@@ -1360,12 +1360,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-063",
@@ -1382,12 +1382,12 @@
     ],
     "notes": "Careers at Maropost | Open Positions in Canada, India, Australia | See open positions | Explore our open positions to discover how your skills can help us accomplish our mission.",
     "next_step": "核实新品牌、并购关系与当前招聘主体后再归档。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-064",
@@ -1404,12 +1404,12 @@
     ],
     "notes": "We've worked remotely since 2013 and, though everyone does it now, the way in which we've done it has always been to give people freedom and trust to do their best work &mdash; and live a fulfilling life beyond work. | Based on role, skill, experience and location. | The top 10 fully remote companies to work for in 2022 www.cnbc.com",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-065",
@@ -1426,12 +1426,12 @@
     ],
     "notes": "We’re a global, fully remote cloud and AI solutions company where autonomy, continuous learning, and meaningful outcomes come first. | Remote-First | Fully Remote",
     "next_step": "确认页面是否列出真实岗位，而不是仅有雇主介绍或人才库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-066",
@@ -1448,12 +1448,12 @@
     ],
     "notes": "Find Suitable Vacancies for your Qualification Here | DME Digital Marketing Executive Hyderabad / Remote | SMM Social Media Manager India (Remote) / Atlanta, GA",
     "next_step": "确认页面是否列出真实岗位，而不是仅有雇主介绍或人才库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-067",
@@ -1470,12 +1470,12 @@
     ],
     "notes": "ACE New Cloud Test Lite New Cloud Test Go New Cloud Test Pro New Products HeadSpin Platform Cloud Test Lite New Cloud Test Go New Cloud Test Pro New TEM New Accessibility Testing New Image Injection New Solutions Mobile App Testing Cross Browser Testing AV Testing DRM Testing Performance Testing Smart TV Testing Experience & Performance Monitoring Appium & Selenium Test Automation Deployment Models Industries Telcos Media Gaming Banking Retail Digital Natives Automobile Healthcare Travel and Hos | Global network and location coverage | Grafana Dashboards Mini Remote ‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-068",
@@ -1492,12 +1492,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "核实新品牌、并购关系与当前招聘主体后再归档。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-069",
@@ -1514,12 +1514,12 @@
     ],
     "notes": "Fully remote, truly global | Develocity is one of the original remote-first organizations, founded by two engineers living on opposite sides of the world. | We offer all team members competitive salaries based on geographical location.",
     "next_step": "核实新品牌、并购关系与当前招聘主体后再归档。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-070",
@@ -1536,12 +1536,12 @@
     ],
     "notes": "Helply blog About Careers Safety & security No SaaS AI First Helply Community Watch the demo Pricing Sign in Learn more about a Helply demo Careers We're hiring. | 01 Fully remote | Open roles 6 open positions.",
     "next_step": "核实新品牌、并购关系与当前招聘主体后再归档。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-071",
@@ -1560,10 +1560,10 @@
     "next_step": "完整读取招聘页正文，记录岗位、资格和申请入口。",
     "last_checked": "2026-08-29",
     "source_batch": "resource-audit-2026-08-29",
-    "freshness": "fresh",
-    "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "freshness": "stale",
+    "freshness_label": "已陈旧",
+    "age_days": 94,
+    "derived_facets_version": "2026-08-29-v2"
   },
   {
     "id": "OBS-072",
@@ -1580,12 +1580,12 @@
     ],
     "notes": "Hatica is a remote-first team that is excited about building analytics products for the future of work. | Remote | Remote",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-073",
@@ -1602,12 +1602,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-074",
@@ -1624,12 +1624,12 @@
     ],
     "notes": "Filter by location",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-075",
@@ -1646,12 +1646,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-076",
@@ -1668,12 +1668,12 @@
     ],
     "notes": "Careers at Honeybadger: Remote, 30-hour Weeks, Great Benefits - Honeybadger Honeybadger Open main menu Product Features Error Tracking Logging & Observability Dashboards & APM Uptime Monitoring Cron & Heartbeat Monitoring Status Pages Languages Ruby JavaScript Python Elixir PHP All languages Integrations GitHub Slack Datadog PagerDuty All integrations Pricing Changelog Blog Log in Start free trial Honeybadger Close menu Product Features Error Tracking Logging & Observability Dashboards & APM Upt | We work remotely and independently",
     "next_step": "确认页面是否列出真实岗位，而不是仅有雇主介绍或人才库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-077",
@@ -1690,12 +1690,12 @@
     ],
     "notes": "See open positions See open positions Careers Our values | Our locations | Jump to section Our values Our locations Our commitments Our benefits Our stories Our values",
     "next_step": "核实新品牌、并购关系与当前招聘主体后再归档。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-078",
@@ -1712,12 +1712,12 @@
     ],
     "notes": "Department/Location | Remote | Remote",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-079",
@@ -1734,12 +1734,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-080",
@@ -1756,12 +1756,12 @@
     ],
     "notes": "Remote Culture | We are a remote organization that completely relies on the commitment and trust of responsible professionals who are self-starters and subscribe to the shared vision and mission of Intevity. | Join Our Team",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-081",
@@ -1778,12 +1778,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-082",
@@ -1800,12 +1800,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "核实新品牌、并购关系与当前招聘主体后再归档。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-083",
@@ -1822,12 +1822,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-084",
@@ -1844,12 +1844,12 @@
     ],
     "notes": "Remote (Poland + USA) | Remote recruitment process | Remote job offers",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-085",
@@ -1866,12 +1866,12 @@
     ],
     "notes": "Isos Technology Careers | Join Our Team | We are remote-friendly, outcome-focused, and genuinely collaborative. | In exchange, we are a remote-friendly organization that has a more fluid approach when it comes to work and life integration.",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-086",
@@ -1888,12 +1888,12 @@
     ],
     "notes": "It looks like nothing was found at this location.",
     "next_step": "完整读取招聘页正文，记录岗位、资格和申请入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-087",
@@ -1910,12 +1910,12 @@
     ],
     "notes": "%BUTTON_VIEW_OPENINGS% We’re a scale-up in the Workforce Management space that has fully embraced remote work since 2017. | Fully Remote Working Environment - Work from wherever you’re happiest and most productive. | We're a global, remote-first team.",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-088",
@@ -1932,12 +1932,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-089",
@@ -1954,12 +1954,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-090",
@@ -1978,10 +1978,10 @@
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
     "last_checked": "2026-08-29",
     "source_batch": "resource-audit-2026-08-29",
-    "freshness": "fresh",
-    "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "freshness": "stale",
+    "freshness_label": "已陈旧",
+    "age_days": 94,
+    "derived_facets_version": "2026-08-29-v2"
   },
   {
     "id": "OBS-091",
@@ -1998,12 +1998,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-092",
@@ -2020,12 +2020,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-093",
@@ -2042,12 +2042,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-094",
@@ -2066,10 +2066,10 @@
     "next_step": "完整读取招聘页正文，记录岗位、资格和申请入口。",
     "last_checked": "2026-08-29",
     "source_batch": "resource-audit-2026-08-29",
-    "freshness": "fresh",
-    "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "freshness": "stale",
+    "freshness_label": "已陈旧",
+    "age_days": 94,
+    "derived_facets_version": "2026-08-29-v2"
   },
   {
     "id": "OBS-095",
@@ -2088,10 +2088,10 @@
     "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
     "last_checked": "2026-08-29",
     "source_batch": "resource-audit-2026-08-29",
-    "freshness": "fresh",
-    "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "freshness": "stale",
+    "freshness_label": "已陈旧",
+    "age_days": 94,
+    "derived_facets_version": "2026-08-29-v2"
   },
   {
     "id": "OBS-096",
@@ -2108,12 +2108,12 @@
     ],
     "notes": "We’re a global remote company that puts people first. | Hiring journey | Learn about how we build the world's best remote team.",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-097",
@@ -2130,12 +2130,12 @@
     ],
     "notes": "It includes default security parameters to enforce account hygiene, block remote root and anonymous access, and set replication parameters to ensure durability. | It includes default security parameters to enforce account hygiene, block remote root and anonymous access, and set replication parameters to ensure durability. | It includes default security parameters to enforce account hygiene, block remote root and anonymous access, and set replication parameters to ensure durability.",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-098",
@@ -2152,12 +2152,12 @@
     ],
     "notes": "We are an all-remote, async-first team and our work culture optimises for wellbeing and top-notch working conditions. | 100% Remote Read more Don't fit any position but still want to apply?",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-099",
@@ -2174,12 +2174,12 @@
     ],
     "notes": "EN Contact us Log in Sign up Go to account Products Maps Navigation Search AI Data Self-Hosted Maps Back Maps Smooth, fast, cross-platform maps Overview → Mapbox GL JS Immersive maps for web Mobile Maps SDK Powerful maps for iOS and Android Studio Beautiful, custom map designs Static Maps Embed map images Add Custom Data With the Mapbox Tiling Service featured Blog Detailed architecture and new design flexibility enhance the latest release of Mapbox Standard Read more → Navigation Back Navigatio",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-100",
@@ -2196,12 +2196,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-101",
@@ -2220,10 +2220,10 @@
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
     "last_checked": "2026-08-29",
     "source_batch": "resource-audit-2026-08-29",
-    "freshness": "fresh",
-    "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "freshness": "stale",
+    "freshness_label": "已陈旧",
+    "age_days": 94,
+    "derived_facets_version": "2026-08-29-v2"
   },
   {
     "id": "OBS-102",
@@ -2240,12 +2240,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-103",
@@ -2262,12 +2262,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-104",
@@ -2284,12 +2284,12 @@
     ],
     "notes": "See Open Positions | Current Openings | Modern Tribe is a completely remote team dedicated to quality—in our products, in our relationships, and in our lives.",
     "next_step": "核实新品牌、并购关系与当前招聘主体后再归档。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-105",
@@ -2306,12 +2306,12 @@
     ],
     "notes": "Our Locations | Our Locations | Locations",
     "next_step": "确认页面是否列出真实岗位，而不是仅有雇主介绍或人才库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-106",
@@ -2328,12 +2328,12 @@
     ],
     "notes": "5 0 + countries 1 0 + years as a remote org 2 0 0 + products launched OUR CULTURE | Our teams work remotely by design, spanning 55+ countries. | Top Companies for Remote Work",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-107",
@@ -2350,12 +2350,12 @@
     ],
     "notes": "Join Our Team | ThoughtSpot Choose language English Deutsch 日本語 French Toggle Toggle main menu Agents Agents Agents AgentSpot",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-108",
@@ -2372,12 +2372,12 @@
     ],
     "notes": "\\u003c/strong\\u003ePlease note that \\u003cstrong\\u003evisa sponsorship is not available\\u003c/strong\\u003e for this role.\\u003c/p\\u003e\\n\\u003cp\\u003eThis position also requires \\u003cstrong\\u003etraveling to client sites within the U.S.\\u003c/strong\\u003e, with\\u003cstrong\\u003e travel expenses covered by the company\\u003c/strong\\u003e.\\u003c/p\\u003e\\n\\u003cp\\u003e\\u003cstrong\\u003eAbout Nearform\\u003c/strong\\u003e\\u003c/p\\u003e\\n\\u003cp\\u003eNearform is an independent team of data \\u0026 AI ex | \\u003c/li\\u003e\\n\\u003cli\\u003e\\u003cstrong\\u003eWork Remotely and Flexibly -\\u003c/strong\\u003e We have a genuine dedication to work/life balance. | We also offer sick leave, marriage leave and many more.\\u003c/li\\u003e\\n\\u003cli\\u003e\\u003cstrong\\u003eRemote Working Allowance - \\u003c/strong\\u003eEvery 2 years, you will have a budget of up to €1250 (equivalent in USD) to help you set up a comfortable and productive workspace in addition to your essential equipment provided by Nearform when you join.\\u003c/li\\u003e\\n\\u003cli\\u003e\\u003cstrong\\u003eTraining and Development Allowance -\\u003c/strong\\u003e Nearform is committed to supporting and",
     "next_step": "确认页面是否列出真实岗位，而不是仅有雇主介绍或人才库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-109",
@@ -2394,12 +2394,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-110",
@@ -2416,12 +2416,12 @@
     ],
     "notes": "Hybrid/Remote Work | Explore all jobs | Depending on the position, you will meet your future hiring manager, collaborate with prospective teammates, or chat with our cross-functional global crew across Austin, Boston, Malta, Brno, and Turkey.",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-111",
@@ -2438,12 +2438,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-112",
@@ -2460,12 +2460,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-113",
@@ -2482,12 +2482,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "核实新品牌、并购关系与当前招聘主体后再归档。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-114",
@@ -2504,12 +2504,12 @@
     ],
     "notes": "Learn more Truly Remote | We’ve been remote since our inception. | OpenCraft provides a remote and mostly asynchronous workspace that allows you to truly focus on the things you need to do, when you want to.",
     "next_step": "确认页面是否列出真实岗位，而不是仅有雇主介绍或人才库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-115",
@@ -2526,12 +2526,12 @@
     ],
     "notes": "Parking Locations | Parking Locations | Location: Remote",
     "next_step": "确认页面是否列出真实岗位，而不是仅有雇主介绍或人才库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-116",
@@ -2548,12 +2548,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-117",
@@ -2572,10 +2572,10 @@
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
     "last_checked": "2026-08-29",
     "source_batch": "resource-audit-2026-08-29",
-    "freshness": "fresh",
-    "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "freshness": "stale",
+    "freshness_label": "已陈旧",
+    "age_days": 94,
+    "derived_facets_version": "2026-08-29-v2"
   },
   {
     "id": "OBS-118",
@@ -2592,12 +2592,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-119",
@@ -2614,12 +2614,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-120",
@@ -2636,12 +2636,12 @@
     ],
     "notes": "Weekly breakfasts, office lunch, Pleo Dinners, home office supplies for remotes… Just to name a few. | Team Role and Location Commercial Commercial Solution Engineer - UK/I at location: Hybrid - London, Lisbon Commercial Account Executive UK/I at location: Hybrid - London Commercial Account Executive II at location: Hybrid - Amsterdam Commercial Account Executive II DACH at location: Berlin Commercial Manager, Sales UKI (Emerging Market-SMB) at location: Hybrid - Lisbon, London Commercial Solution Engineer II UK/I at location: Remote - London, Denmark, Germany, United Kingdom, Portugal, Spain, Ne",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-121",
@@ -2658,12 +2658,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-122",
@@ -2680,12 +2680,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-123",
@@ -2702,12 +2702,12 @@
     ],
     "notes": "Sales & Customer Success New Business Sales Representative  Remote | We’re looking for curious, hardworking people to join our team, to help us do the best work of our lives. | The Prezly team is fully remote, spread across 15 different cities around the world.",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-124",
@@ -2724,12 +2724,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-125",
@@ -2746,12 +2746,12 @@
     ],
     "notes": "Our hiring process | Explore our hiring process to find out what to expect. | Our hiring process",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-126",
@@ -2768,12 +2768,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-127",
@@ -2790,12 +2790,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-128",
@@ -2812,12 +2812,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-129",
@@ -2834,12 +2834,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-130",
@@ -2856,12 +2856,12 @@
     ],
     "notes": "-d location=\"New York\" | var h=this||self;function l(){return window.google!==void 0&&window.google.kOPI!==void 0&&window.google.kOPI!==0?window.google.kOPI:null};var m,n=[];function p(a){for(var b;a&&(!a.getAttribute||!(b=a.getAttribute(\"eid\")));)a=a.parentNode;return b||m}function q(a){for(var b=null;a&&(!a.getAttribute||!(b=a.getAttribute(\"leid\")));)a=a.parentNode;return b}function r(a){/^http:/i.test(a)&&window.location.protocol===\"https:\"&&(google.ml&&google.ml(Error(\"a\"),!1,{src:a,glmm:1}),a=\"\");return a} | function N(a){M(a.timeStamp)&&A(document,\"visibilitychange\",N,!0)}google.c.fh=Infinity;z(document,\"visibilitychange\",N,!0);M(0);google.cv=function(a,b,c,d){if(!a||!b&&da(a))return 0;if(!a.getBoundingClientRect)return 1;var f=function(h){return h.getBoundingClientRect()};return!b&&ca(a,d,f)?0:ea(a,b,c,d,f)};function O(a){try{a()}catch(b){google.ml(b,!1)}}function ua(){if(google.aftq!==null){google.tick(\"load\",\"aftqf\",Date.now());for(var a,b=0,c;c=(a=google.aftq)==null?void 0:a[b++];)O(c);google.a",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-131",
@@ -2878,12 +2878,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-132",
@@ -2900,12 +2900,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-133",
@@ -2922,12 +2922,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-134",
@@ -2944,12 +2944,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-135",
@@ -2966,12 +2966,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-136",
@@ -2988,12 +2988,12 @@
     ],
     "notes": "Work Remotely",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-137",
@@ -3010,12 +3010,12 @@
     ],
     "notes": "Join the best remote tech company awarded by Great Place to Work. | Visit The best 100% remote company is waiting just for you! | 100% remote forever",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-138",
@@ -3032,12 +3032,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-139",
@@ -3056,10 +3056,10 @@
     "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
     "last_checked": "2026-08-29",
     "source_batch": "resource-audit-2026-08-29",
-    "freshness": "fresh",
-    "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "freshness": "stale",
+    "freshness_label": "已陈旧",
+    "age_days": 94,
+    "derived_facets_version": "2026-08-29-v2"
   },
   {
     "id": "OBS-140",
@@ -3076,12 +3076,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-141",
@@ -3098,12 +3098,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-142",
@@ -3120,12 +3120,12 @@
     ],
     "notes": "Skip to main content Nothing we do is more important than hiring and developing people | A remote (UK based) role. | Remote working",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-143",
@@ -3144,10 +3144,10 @@
     "next_step": "完整读取招聘页正文，记录岗位、资格和申请入口。",
     "last_checked": "2026-08-29",
     "source_batch": "resource-audit-2026-08-29",
-    "freshness": "fresh",
-    "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "freshness": "stale",
+    "freshness_label": "已陈旧",
+    "age_days": 94,
+    "derived_facets_version": "2026-08-29-v2"
   },
   {
     "id": "OBS-144",
@@ -3166,10 +3166,10 @@
     "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
     "last_checked": "2026-08-29",
     "source_batch": "resource-audit-2026-08-29",
-    "freshness": "fresh",
-    "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "freshness": "stale",
+    "freshness_label": "已陈旧",
+    "age_days": 94,
+    "derived_facets_version": "2026-08-29-v2"
   },
   {
     "id": "OBS-145",
@@ -3186,12 +3186,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-146",
@@ -3208,12 +3208,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-147",
@@ -3230,12 +3230,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-148",
@@ -3252,12 +3252,12 @@
     ],
     "notes": "Our All Hands Meetings are quarterly, produced TED-style in our theater at TED HQ, and shared virtually for employees tuning in remotely.",
     "next_step": "确认页面是否列出真实岗位，而不是仅有雇主介绍或人才库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-149",
@@ -3274,12 +3274,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-150",
@@ -3296,12 +3296,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-151",
@@ -3318,12 +3318,12 @@
     ],
     "notes": "Vacancies | Vacancies | Vacancies",
     "next_step": "确认页面是否列出真实岗位，而不是仅有雇主介绍或人才库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-152",
@@ -3340,12 +3340,12 @@
     ],
     "notes": "Work with Toggl’s Global Remote Team | Toggl Products | Fully remote since 2014 | As a remote team, we know that virtual calls are not enough and face time is essential.",
     "next_step": "确认页面是否列出真实岗位，而不是仅有雇主介绍或人才库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-153",
@@ -3362,12 +3362,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-154",
@@ -3384,12 +3384,12 @@
     ],
     "notes": "Browse all jobs Browse all jobs We’re looking for people who believe in the power of teamwork and want to join us in accomplishing the impossible, together. | They influence choices in identity, actions, and hiring. | \"As I work remotely, feeling connected is important to me.",
     "next_step": "核实新品牌、并购关系与当前招聘主体后再归档。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-155",
@@ -3406,12 +3406,12 @@
     ],
     "notes": "Join our team | We’re distributed because the work demands it — and because we believe great teams aren’t limited to a single location. | Also, the flexibility with our remote work structure allows me to organize my time in a way that respects my work-life balance, while still supporting an international company.”",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-156",
@@ -3428,12 +3428,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-157",
@@ -3450,12 +3450,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-158",
@@ -3472,12 +3472,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-159",
@@ -3494,12 +3494,12 @@
     ],
     "notes": "Current Hiring Locations | Remote | Remote",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-160",
@@ -3516,12 +3516,12 @@
     ],
     "notes": "Please confirm your location and we’ll send you to the appropriate site! | We've always been a fully remote team. | We love remote work around here, but we also love getting together in person.",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-161",
@@ -3540,10 +3540,10 @@
     "next_step": "完整读取招聘页正文，记录岗位、资格和申请入口。",
     "last_checked": "2026-08-29",
     "source_batch": "resource-audit-2026-08-29",
-    "freshness": "fresh",
-    "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "freshness": "stale",
+    "freshness_label": "已陈旧",
+    "age_days": 94,
+    "derived_facets_version": "2026-08-29-v2"
   },
   {
     "id": "OBS-162",
@@ -3560,12 +3560,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-163",
@@ -3584,10 +3584,10 @@
     "next_step": "完整读取招聘页正文，记录岗位、资格和申请入口。",
     "last_checked": "2026-08-29",
     "source_batch": "resource-audit-2026-08-29",
-    "freshness": "fresh",
-    "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "freshness": "stale",
+    "freshness_label": "已陈旧",
+    "age_days": 94,
+    "derived_facets_version": "2026-08-29-v2"
   },
   {
     "id": "OBS-164",
@@ -3602,14 +3602,14 @@
     "evidence_urls": [
       "https://gmijobs.com/"
     ],
-    "notes": "GMI Jobs — Crypto Hiring Signal",
+    "notes": "2026-12-01 实测：官网返回 HTTP 404 Not Found（Railway 域名未部署/已下线）。",
     "next_step": "补读页面正文并确认当前机会数量、申请入口和截止时间。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-165",
@@ -3628,10 +3628,10 @@
     "next_step": "补读页面正文并确认当前机会数量、申请入口和截止时间。",
     "last_checked": "2026-08-29",
     "source_batch": "resource-audit-2026-08-29",
-    "freshness": "fresh",
-    "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "freshness": "stale",
+    "freshness_label": "已陈旧",
+    "age_days": 94,
+    "derived_facets_version": "2026-08-29-v2"
   },
   {
     "id": "OBS-166",
@@ -3648,12 +3648,12 @@
     ],
     "notes": "Job board unavailable - Niceboard | This job board is unavailable.",
     "next_step": "补读页面正文并确认当前机会数量、申请入口和截止时间。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-167",
@@ -3670,12 +3670,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "补读页面正文并确认当前机会数量、申请入口和截止时间。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-168",
@@ -3694,10 +3694,10 @@
     "next_step": "补读页面正文并确认当前机会数量、申请入口和截止时间。",
     "last_checked": "2026-08-29",
     "source_batch": "resource-audit-2026-08-29",
-    "freshness": "fresh",
-    "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "freshness": "stale",
+    "freshness_label": "已陈旧",
+    "age_days": 94,
+    "derived_facets_version": "2026-08-29-v2"
   },
   {
     "id": "OBS-169",
@@ -3716,10 +3716,10 @@
     "next_step": "补读页面正文并确认当前机会数量、申请入口和截止时间。",
     "last_checked": "2026-08-29",
     "source_batch": "resource-audit-2026-08-29",
-    "freshness": "fresh",
-    "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "freshness": "stale",
+    "freshness_label": "已陈旧",
+    "age_days": 94,
+    "derived_facets_version": "2026-08-29-v2"
   },
   {
     "id": "OBS-170",
@@ -3738,10 +3738,10 @@
     "next_step": "补读页面正文并确认当前机会数量、申请入口和截止时间。",
     "last_checked": "2026-08-29",
     "source_batch": "resource-audit-2026-08-29",
-    "freshness": "fresh",
-    "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "freshness": "stale",
+    "freshness_label": "已陈旧",
+    "age_days": 94,
+    "derived_facets_version": "2026-08-29-v2"
   },
   {
     "id": "OBS-171",
@@ -3760,10 +3760,10 @@
     "next_step": "补读页面正文并确认当前机会数量、申请入口和截止时间。",
     "last_checked": "2026-08-29",
     "source_batch": "resource-audit-2026-08-29",
-    "freshness": "fresh",
-    "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "freshness": "stale",
+    "freshness_label": "已陈旧",
+    "age_days": 94,
+    "derived_facets_version": "2026-08-29-v2"
   },
   {
     "id": "OBS-172",
@@ -3782,10 +3782,10 @@
     "next_step": "补读页面正文并确认当前机会数量、申请入口和截止时间。",
     "last_checked": "2026-08-29",
     "source_batch": "resource-audit-2026-08-29",
-    "freshness": "fresh",
-    "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "freshness": "stale",
+    "freshness_label": "已陈旧",
+    "age_days": 94,
+    "derived_facets_version": "2026-08-29-v2"
   },
   {
     "id": "OBS-173",
@@ -3804,10 +3804,10 @@
     "next_step": "补读页面正文并确认当前机会数量、申请入口和截止时间。",
     "last_checked": "2026-08-29",
     "source_batch": "resource-audit-2026-08-29",
-    "freshness": "fresh",
-    "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "freshness": "stale",
+    "freshness_label": "已陈旧",
+    "age_days": 94,
+    "derived_facets_version": "2026-08-29-v2"
   },
   {
     "id": "OBS-174",
@@ -3824,12 +3824,12 @@
     ],
     "notes": "Leadjobs.dev",
     "next_step": "补读页面正文并确认当前机会数量、申请入口和截止时间。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-175",
@@ -3846,12 +3846,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "补读页面正文并确认当前机会数量、申请入口和截止时间。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-176",
@@ -3868,12 +3868,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "补读页面正文并确认当前机会数量、申请入口和截止时间。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-177",
@@ -3890,12 +3890,12 @@
     ],
     "notes": "ClimateTechList: the web's most comprehensive climate, climate tech, clean tech, and green jobs site",
     "next_step": "补读页面正文并确认当前机会数量、申请入口和截止时间。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-178",
@@ -3912,12 +3912,12 @@
     ],
     "notes": "Jobs / Internships",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-179",
@@ -3934,12 +3934,12 @@
     ],
     "notes": "0 FAQs Can I work remotely?",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-180",
@@ -3956,12 +3956,12 @@
     ],
     "notes": "A global creative studio that unlocks the full potential of space and culture - through art, design, strategy and experience working as one.",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-181",
@@ -3980,10 +3980,10 @@
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
     "last_checked": "2026-08-29",
     "source_batch": "resource-audit-2026-08-29",
-    "freshness": "fresh",
-    "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "freshness": "stale",
+    "freshness_label": "已陈旧",
+    "age_days": 94,
+    "derived_facets_version": "2026-08-29-v2"
   },
   {
     "id": "OBS-182",
@@ -4000,12 +4000,12 @@
     ],
     "notes": "Careers Wurundjeri Country Palawa Country Please feel free to send us your CV or Folio if you think you have something special that we should consider.",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-183",
@@ -4022,12 +4022,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-184",
@@ -4044,12 +4044,12 @@
     ],
     "notes": "Jobs &mdash; AV&C Jobs",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-185",
@@ -4066,12 +4066,12 @@
     ],
     "notes": "Role Contract Team Location Design Director — Digital Permanent Web (amsterdam) (barcelona) (berlin) (bonn) (london) (oslo) Lead Product Designer Permanent Product (amsterdam) (barcelona) (berlin) (bonn) (london) (oslo) Product Designer Permanent Product (amsterdam) (barcelona) (berlin) (bonn) (london) (oslo) Senior Brand Designer Permanent Brand (amsterdam) (barcelona) (berlin) (bonn) (london) (oslo) Strategists and Copywriters Freelance Brand, Web (remote) Product Designers Freelance Product (",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-186",
@@ -4088,12 +4088,12 @@
     ],
     "notes": "CAREER",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-187",
@@ -4108,14 +4108,14 @@
     "evidence_urls": [
       "https://blu-blu.com/"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "2026-12-01 实测：官网返回 HTTP 404 Squarespace - Website Expired（托管已过期）。",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-188",
@@ -4132,12 +4132,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-189",
@@ -4154,12 +4154,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-190",
@@ -4176,12 +4176,12 @@
     ],
     "notes": "Commissions Freelance · On-site, Brooklyn Navy Yard · $130–$165k annualized Freelance Production Technician The work is reaching major museums, high-level collectors, and global public spaces — and we are just getting started. Now we are looking for the person who can build the next phase of this rise: grow BREAKFAST into a globally known creative figure — using storytelling, modern media, and strategic brand building. This is not just a content job. Craft a video presence that feels premium, thoughtful, cinematic Apply for this role",
     "next_step": "找到该机构自己的官方招聘页，避免使用错配链接。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-191",
@@ -4198,12 +4198,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-192",
@@ -4220,12 +4220,12 @@
     ],
     "notes": "With teams working across global time zones, flexibility is built into how we work. Our hybrid model supports work‑life balance while keeping strong connections to a local studio and our wider global community. Our People Team supports development through mentoring, training, industry events, and regular check‑ins to help you grow in line with your career goals.",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-193",
@@ -4242,12 +4242,12 @@
     ],
     "notes": "}@font-face {font-family: 'caudex'; font-style: normal; font-weight: 700; src: url('//static.parastorage.com/tag-bundler/api/v1/fonts-cache/googlefont/woff2/s/caudex/v9/esDT311QOP6BJUrwdteUnp8DOJKuGPLB.woff2') format('woff2'); unicode-range: U+1F00-1FFF;font-display: swap; @font-face {font-family: 'caudex'; font-style: italic; font-weight: 700; src: url('//static.parastorage.com/tag-bundler/api/v1/fonts-cache/googlefont/woff2/s/caudex/v9/esDV311QOP6BJUr4yMo4kK8NMpWMGsLAjdA.woff2') format('woff2'); unicode-range: U+1F00-1FFF;font-display: swap; @font-face {font-family: 'caudex'; font-style: italic; font-weight: 400; src: url('//static.parastorage.com/tag-bundler/api/v1/fonts-cache/googlefont/woff2/s/caudex/v9/esDS311QOP6BJUr4yMKPtbosEJimIMs.woff2') format('woff2'); unicode-range: U+1F00-1FFF;font-display: swap; @font-face {font-family: 'caudex'; font-style: normal; font-weight: 400; src: url('//static.parastorage.com/tag-bundler/api/v1/fonts-cache/googlefont/woff2/s/caudex/v9/esDQ311QOP",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-194",
@@ -4264,12 +4264,12 @@
     ],
     "notes": "Careers - Code and Theory | Code and Theory Careers at Code and Theory play “Nothing is more important than creating the conditions where ambitious people feel supported and empowered to do the best work of their careers.” Finance | Manila, National Capital District, Philippines Apply for Client Finance Coordinator (Manila) Apply Program Director, Product (US) Program Director, Product (US) Apply for Program Director, Product (US) Apply Associate Director, Production, Marcom (US) Associate Director, Production, Marcom (US) Apply for Associate Director, Production, Marcom (US) Apply Client Engagement Director (US) Client Engagement Director (US) Growth | New York, New York, United States; Remote Apply for Client Engagement Director (US) Apply Associate Director, Security & Compliance (US) Associate Director, Security & Compliance (US)",
     "next_step": "找到该机构自己的官方招聘页，避免使用错配链接。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-195",
@@ -4286,12 +4286,12 @@
     ],
     "notes": "Careers | Cosm",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-196",
@@ -4308,12 +4308,12 @@
     ],
     "notes": "DE-YAN — Global brand experience studio Skip to content We use cookies to understand how visitors use our site. Decline Accept DE-YAN Home About Capabilities Work News View all Work World Cup Halftime Show Motion Louis Vuitton X Experiential Miracle Broth Experiential Louis Vuitton X NBA Experiential League Of Legends Experiential House of Hype Experiential Lemme Brand Identity Creative Strategy Meta Lab Experiential Snap x Vogue Experiential Versace Shanghai Experiential Moncler Genius Motion Ferragamo SoHo Flagship Experiential By Far Retail Experiential Puma World Cup Live SNL x Travis Scott Motion Ico",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-197",
@@ -4330,12 +4330,12 @@
     ],
     "notes": "Careers at Digital Ambiance | Art, Tech & Architecture Careers We’re a community driven by a passion for public art, working flexible schedules, mostly remote, with in-office meetings as needed. Explore Career Opportunities Full-time or Contract We’re seeking a high-agency, hyper-organised Project Manager to lead complex, multi-disciplinary projects from concept through final commissioning. Own the full project lifecycle, driving milestones, budgets, and schedules from kickoff through final commissioning. Full-time or contract — we’re open to structure for the right person.",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-198",
@@ -4352,12 +4352,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "找到该机构自己的官方招聘页，避免使用错配链接。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-199",
@@ -4374,12 +4374,12 @@
     ],
     "notes": "Elevate: A global agency network helping clients worldwide Careers Elevate is an award-winning global sports and entertainment agency founded in 2018 Browse our latest work to see how we blend fan-first strategies with data-driven insights to forge deeper connections and drive measurable growth for our global partners. Discover Case Studies Careers About Us News & Insights GA | An Elevate Company Legal Terms of Use Privacy Notice Your Privacy Choices",
     "next_step": "找到该机构自己的官方招聘页，避免使用错配链接。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-200",
@@ -4396,12 +4396,12 @@
     ],
     "notes": "We're hiring",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-201",
@@ -4418,12 +4418,12 @@
     ],
     "notes": "JOBS",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-202",
@@ -4440,12 +4440,12 @@
     ],
     "notes": "We design the stories, systems and spaces that make every encounter feel more meaningful and every place more alive. Concept Development for Immersive Environments Concept Development for Immersive Environments Concept Development for Immersive Environments Creative concept development is where strategy begins to take shape—translating imagination into the look, feel and experiential identity of a space. Interactive Experience Design Interactive Experience Design Interactive Experience Design The most powerful experiences are deeply considered but never feel overthought. Leadership Meet the passionate visionaries shaping the future of experience design. Experience Practice Leader | Management & Operations Read Bio Careers Read More Interested in a career with ESI? Job Openings Experience something different. © 2026 NBBJ ESI is a studio of global design and architecture firm NBBJ",
     "next_step": "找到该机构自己的官方招聘页，避免使用错配链接。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-203",
@@ -4462,12 +4462,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-204",
@@ -4484,12 +4484,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-205",
@@ -4506,12 +4506,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "找到该机构自己的官方招聘页，避免使用错配链接。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-206",
@@ -4528,12 +4528,12 @@
     ],
     "notes": "Careers",
     "next_step": "找到该机构自己的官方招聘页，避免使用错配链接。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-208",
@@ -4550,12 +4550,12 @@
     ],
     "notes": "Careers careers @ giantspoon.com → Global Network of careers @ giantspoon.com",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-209",
@@ -4574,10 +4574,10 @@
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
     "last_checked": "2026-08-29",
     "source_batch": "resource-audit-2026-08-29",
-    "freshness": "fresh",
-    "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "freshness": "stale",
+    "freshness_label": "已陈旧",
+    "age_days": 94,
+    "derived_facets_version": "2026-08-29-v2"
   },
   {
     "id": "OBS-210",
@@ -4594,12 +4594,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-211",
@@ -4616,12 +4616,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-212",
@@ -4638,12 +4638,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "找到该机构自己的官方招聘页，避免使用错配链接。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-213",
@@ -4660,12 +4660,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-214",
@@ -4682,12 +4682,12 @@
     ],
     "notes": "Careers | Monks Careers Shaping the future of our industry. We are a global community committed to continuous growth, building a collective that doesn’t just adapt to change, but helps shape it. +6000 Monks worldwide Locations Explore all locations An S4 Capital Company",
     "next_step": "找到该机构自己的官方招聘页，避免使用错配链接。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-215",
@@ -4704,12 +4704,12 @@
     ],
     "notes": "Building the AI Startup Reshaping Insurance Compliance Careers",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-216",
@@ -4726,12 +4726,12 @@
     ],
     "notes": "C’est la force d’une équipe de 450 personnes et la rapidité décisionnelle d’associés qui travaillent avec elles, sur le plancher.",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-217",
@@ -4748,12 +4748,12 @@
     ],
     "notes": "Job Opportunities Location Job Type",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-218",
@@ -4770,12 +4770,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "找到该机构自己的官方招聘页，避免使用错配链接。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-219",
@@ -4792,12 +4792,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-220",
@@ -4814,12 +4814,12 @@
     ],
     "notes": "Careers at Moment Factory Careers",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-221",
@@ -4836,12 +4836,12 @@
     ],
     "notes": "Work Brand Activation Partnerships & Sponsorships Experiential Commerce B2H Specialty Stack Make It Matter People Careers News Contact Us Careers © 2026 Momentum Worldwide",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-223",
@@ -4858,12 +4858,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-224",
@@ -4880,12 +4880,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-225",
@@ -4904,10 +4904,10 @@
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
     "last_checked": "2026-08-29",
     "source_batch": "resource-audit-2026-08-29",
-    "freshness": "fresh",
-    "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "freshness": "stale",
+    "freshness_label": "已陈旧",
+    "age_days": 94,
+    "derived_facets_version": "2026-08-29-v2"
   },
   {
     "id": "OBS-226",
@@ -4924,12 +4924,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-227",
@@ -4948,10 +4948,10 @@
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
     "last_checked": "2026-08-29",
     "source_batch": "resource-audit-2026-08-29",
-    "freshness": "fresh",
-    "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "freshness": "stale",
+    "freshness_label": "已陈旧",
+    "age_days": 94,
+    "derived_facets_version": "2026-08-29-v2"
   },
   {
     "id": "OBS-228",
@@ -4968,12 +4968,12 @@
     ],
     "notes": "Optimist Careers - Optimist Inc. Optimist Career Openings — we always land on our feet.",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-229",
@@ -4990,12 +4990,12 @@
     ],
     "notes": "Hyperquake Careers WORK ABOUT services Experiences Brand NEWS + Careers + Contact our Newsletter + Click to Subscribe Site links Home Work About Clients Press History News Careers Contact 513-563-6555 hello@hyperquake.com jobs@hyperquake.com Social Media Instagram Linkedin Behance Locations Cincinnati Salt Lake City Brooklyn Portland © 2026 Hyperquake.",
     "next_step": "找到该机构自己的官方招聘页，避免使用错配链接。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-230",
@@ -5012,12 +5012,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-231",
@@ -5034,12 +5034,12 @@
     ],
     "notes": "Careers",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-232",
@@ -5056,12 +5056,12 @@
     ],
     "notes": "SCHNELLE BUNTE BILDER — Jobs Jobs",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-233",
@@ -5078,12 +5078,12 @@
     ],
     "notes": "SmartRecruiters Job Search SmartRecruiters Jobs",
     "next_step": "找到该机构自己的官方招聘页，避免使用错配链接。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-234",
@@ -5100,12 +5100,12 @@
     ],
     "notes": "Page not found: /careers/",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-235",
@@ -5122,12 +5122,12 @@
     ],
     "notes": "Careers - v56 - space150 v56 Work Healthcare AI About Careers Contact v56 Work Healthcare AI About Careers Contact Careers Loading Jobs... We are 100% committed to making sure space150 is a safe, collaborative, and inclusive space where everyone feels comfortable being themselves.",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-236",
@@ -5144,12 +5144,12 @@
     ],
     "notes": "Contact Sparks | Global Brand Experience Agency Careers – agency GLOBAL REACH Subscribe for our curated feed of the latest industry trends delivered straight to your inbox.",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-237",
@@ -5166,12 +5166,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-238",
@@ -5188,12 +5188,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-239",
@@ -5210,12 +5210,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-240",
@@ -5232,12 +5232,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "找到该机构自己的官方招聘页，避免使用错配链接。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-241",
@@ -5254,12 +5254,12 @@
     ],
     "notes": "WELCOME TO TEAM EPIPHANY Work About Careers CONTACT Menu Close We are a culture-first marketing agency, servicing iconic brands and building icons in the making. Time Goes Here Social Instagram LinkedIn LINKS WORK About CAREERS CONTACT ©2024 TEAM EPIPHANY® Back to top",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-242",
@@ -5276,12 +5276,12 @@
     ],
     "notes": "Careers",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-243",
@@ -5298,12 +5298,12 @@
     ],
     "notes": "Jobs - Territory Studio Career menu Jobs Locations Job openings Current job openings No matching jobs All jobs",
     "next_step": "找到该机构自己的官方招聘页，避免使用错配链接。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-244",
@@ -5320,12 +5320,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "找到该机构自己的官方招聘页，避免使用错配链接。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-245",
@@ -5342,12 +5342,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-246",
@@ -5364,12 +5364,12 @@
     ],
     "notes": "GET IN TOUCH Country --None-- Argentina Australia Austria Azerbaijan Bahamas Bahrain Belgium Bolivia, Plurinational State of Bonaire, Sint Eustatius and Saba Bouvet Island Brazil Bulgaria Cambodia Cameroon Canada Cayman Islands China Colombia Congo, the Democratic Republic of the Cook Islands Costa Rica Croatia Czech Republic Denmark Djibouti Dominica Dominican Republic Egypt Eritrea Estonia Faroe Islands Fiji Finland France Germany Greece Guernsey Hong Kong Hungary Iceland India Indonesia Irela Sitemap Home Work About TAIT Products Innovation Careers Announcements Follow us on social LinkedIn Instagram YouTube Facebook General inquiries US: +1-717-626-9571 UK: +44-208-208-6000 MENA: +971 4 422 6889 APAC: +852 39748628 General support for existing clients Submit Support Ticket Training Urgent support for existing clients Technical Support Legal Anti-Bribery and Anti-Corruption Statement GDPR Policy CCPA Policy Contractor’s Licenses Modern Slavery & Supply Chain Values EEOC Know Your Ri",
     "next_step": "找到该机构自己的官方招聘页，避免使用错配链接。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-247",
@@ -5386,12 +5386,12 @@
     ],
     "notes": "Careers – Trivium Interactive Our benefits include unlimited paid vacation, limited personal and sick days, paid holidays, a hybrid schedule with remote flexibility, subsidized medical coverage, generous parental leave, a 401(k), voluntary pet, vision, and dental insurance, Trivium-sponsored life insurance, and more. Trivium Interactive is committed to building an inclusive workplace where people of all backgrounds, identities, and perspectives feel welcomed, respected, and empowered to do their best work boston, ma 02114 Work Approach Team About Us Connect info@triviuminteractive.com Careers © 2026 All Rights Reserved",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-248",
@@ -5408,12 +5408,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-249",
@@ -5430,12 +5430,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "找到该机构自己的官方招聘页，避免使用错配链接。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-250",
@@ -5452,12 +5452,12 @@
     ],
     "notes": "WAR Locations",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-252",
@@ -5476,10 +5476,10 @@
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
     "last_checked": "2026-08-29",
     "source_batch": "resource-audit-2026-08-29",
-    "freshness": "fresh",
-    "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "freshness": "stale",
+    "freshness_label": "已陈旧",
+    "age_days": 94,
+    "derived_facets_version": "2026-08-29-v2"
   },
   {
     "id": "OBS-253",
@@ -5498,10 +5498,10 @@
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
     "last_checked": "2026-08-29",
     "source_batch": "resource-audit-2026-08-29",
-    "freshness": "fresh",
-    "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "freshness": "stale",
+    "freshness_label": "已陈旧",
+    "age_days": 94,
+    "derived_facets_version": "2026-08-29-v2"
   },
   {
     "id": "OBS-254",
@@ -5518,12 +5518,12 @@
     ],
     "notes": "Location Based Entertainment Careers What started in a small West Loop loft has grown into three locations across Chicago, with more than 70,000 square feet of production and creative space. Dedicated to workforce development, Eric works with local organizations to provide job training and create opportunities for the next generation of skilled professionals. Prior to that, he spent his long and varied career at the intersection of storytelling, technology, art, and science, while bringing world-class experiences to audiences of all kinds. His ability to help businesses navigate the financial system in support of their growth through access to capital, cash management and other banking solutions makes him the ideal person for this job. His experience allows him to think quick on his feet and solve problems that arise during the creative process. She is looking forward to applying all the tips and tricks she has learned over the years to make this team the best we can be.",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-255",
@@ -5540,12 +5540,12 @@
     ],
     "notes": "Work with us | Career Opportunities | frog, part of Capgemini Invent Insights Work Services Culture Make Your Mark Contact Us Global Global EN France FR China CN Insights Work Services Culture Make Your Mark Contact Us Global Global EN France FR China CN Careers & Internships Since joining Capgemini Invent, frog has grown to a team of over 2000 designers, technologists, data scientists, consultants and digital strategists, and has expanded its global footprint to 70+ design and innovation studios and offices. Career growth Our global network of studios and portfolio of clients across industries ensures that every frog has the opportunity to hone their skills and build new ones through collaboration and iteration. Our commitment to hiring hybrid talents ensures that frogs learn from each other and provides opportunities for growth as new challenges emerge. Community events in each of our global studios are informed by the local culture and history as well as the passions of its frogs. f",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-256",
@@ -5562,12 +5562,12 @@
     ],
     "notes": "Careers | Stink Studios Skip to main content Stink studios menu Work Careers We have recently become aware of individuals claiming to be from Stink Studios and promoting job roles. Don’t see the job you’re looking for?",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-257",
@@ -5584,12 +5584,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "等待新一轮申请开放或找到当前申请公告。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-258",
@@ -5606,12 +5606,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "等待新一轮申请开放或找到当前申请公告。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-259",
@@ -5628,12 +5628,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "等待新一轮申请开放或找到当前申请公告。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-260",
@@ -5650,12 +5650,12 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "等待新一轮申请开放或找到当前申请公告。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-261",
@@ -5672,11 +5672,11 @@
     ],
     "notes": "当前证据不足以进入正式机会库。",
     "next_step": "等待新一轮申请开放或找到当前申请公告。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   }
 ]

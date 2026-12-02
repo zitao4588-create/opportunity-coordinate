@@ -38,24 +38,31 @@ function latestCheckedReport() {
 const manifest = readJson(path.join(publicRoot, 'manifest.json'));
 const library = readView('library');
 const watchlist = readView('watchlist');
+const agentRadar = readJson(path.join(publicRoot, 'agent-radar.json'));
 const population = [...library, ...watchlist];
 const latestReview = latestCheckedReport();
 const review = latestReview?.report ?? null;
 const reviewStatuses = review?.summary?.statuses ?? {};
 const fullQueueSize = review?.full_queue_size ?? 0;
 const reviewedCount = review?.summary?.queued ?? 0;
+const reachableCount = reviewStatuses.reachable ?? 0;
+const attemptedRate = fullQueueSize ? reviewedCount / fullQueueSize : 0;
+const successfulReadRate = reviewedCount ? reachableCount / reviewedCount : 0;
+const manifestHash = manifest.content_hash ?? null;
+const reviewHash = review?.data_content_hash ?? null;
 
 const snapshot = {
-  schema_version: '1.0',
+  schema_version: '1.1',
   snapshot_at: review?.generated_at ?? manifest.generated_at,
   published_data_at: manifest.generated_at,
   data_version: manifest.data_version,
+  data_content_hash: manifestHash,
   status: review ? 'ready' : 'partial',
   population: {
+    agent_radar: agentRadar.length,
     formal: library.length,
     watchlist: watchlist.length,
     unique_total: population.length,
-    featured: manifest.totals.featured,
     top10: manifest.totals.top10,
   },
   freshness: countBy(population, 'freshness_label'),
@@ -63,12 +70,16 @@ const snapshot = {
   evidence: countBy(library, 'confidence'),
   review: {
     schedule: '每周一 09:00（Asia/Shanghai）',
+    scope: review?.scope ?? null,
     mode: review?.mode ?? null,
+    data_content_hash: reviewHash,
+    manifest_hash_matched: Boolean(manifestHash && reviewHash && manifestHash === reviewHash),
     rotation_bucket: review?.rotation?.bucket_label ?? null,
     full_queue_size: fullQueueSize,
     reviewed_count: reviewedCount,
-    coverage_rate: fullQueueSize ? reviewedCount / fullQueueSize : 0,
-    limited: Boolean(fullQueueSize && reviewedCount < fullQueueSize),
+    attempted_rate: attemptedRate,
+    successful_read_rate: successfulReadRate,
+    limited: Boolean(review?.limited_to || (fullQueueSize && reviewedCount < fullQueueSize)),
     statuses: reviewStatuses,
     changed: review?.summary?.changed ?? 0,
     safety: review?.safety ?? null,
@@ -97,7 +108,10 @@ fs.writeFileSync(outputPath, `${JSON.stringify(snapshot, null, 2)}\n`);
 console.log(JSON.stringify({
   monitoring_snapshot: path.relative(siteRoot, outputPath),
   snapshot_at: snapshot.snapshot_at,
+  data_content_hash: snapshot.data_content_hash,
+  manifest_hash_matched: snapshot.review.manifest_hash_matched,
   population: snapshot.population,
   reviewed_count: snapshot.review.reviewed_count,
+  successful_read_rate: snapshot.review.successful_read_rate,
   review_statuses: snapshot.review.statuses,
 }, null, 2));

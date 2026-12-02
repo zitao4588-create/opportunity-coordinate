@@ -14,12 +14,12 @@
     ],
     "notes": "GA星辰探索系列展览 中国(北京)航天科学中心 中国航天“无穹”沉浸式艺术展 我们拒绝千篇一律的重复。利用人工智能AI与生成艺术，让我们的装置拥有无限变化的可能。光影的流动不再是预设的录像，而是根据现场氛围实时生成的生命体，最大化强化人的 临场体验 。。",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   },
   {
     "id": "OBS-222",
@@ -38,10 +38,10 @@
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
     "last_checked": "2026-08-29",
     "source_batch": "resource-audit-2026-08-29",
-    "freshness": "fresh",
-    "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "freshness": "stale",
+    "freshness_label": "已陈旧",
+    "age_days": 94,
+    "derived_facets_version": "2026-08-29-v2"
   },
   {
     "id": "OBS-251",
@@ -58,11 +58,11 @@
     ],
     "notes": "招聘 上海，中国",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-01",
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "2026-12-01-v2"
   }
 ]

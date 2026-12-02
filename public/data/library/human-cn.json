@@ -17,10 +17,13 @@
     "evidence_urls": [
       "https://www.proginn.com/"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-01",
     "confidence": "A",
     "recommendation": "priority",
     "notes": "机制、认证和托管流程由官网直接说明；入驻后任务量与会员价值仍需账号内核验。",
+    "is_agent_radar": false,
+    "money_direction": "income",
+    "monetization_paradigm": "真人参考",
     "facet_type": "职位与雇主招聘",
     "income_model": "项目报酬",
     "china_access": "可参与",
@@ -28,8 +31,8 @@
     "automation_level": "仅真人流程",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 6,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "fresh-2026-12-01"
   },
   {
     "id": "HC-002",
@@ -49,10 +52,13 @@
     "evidence_urls": [
       "https://wujiee.com/"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-01",
     "confidence": "A",
     "recommendation": "priority",
     "notes": "平台免费但不托管资金，必须使用书面合同、里程碑和分期付款降低违约风险。",
+    "is_agent_radar": false,
+    "money_direction": "income",
+    "monetization_paradigm": "真人参考",
     "facet_type": "自由职业与接单",
     "income_model": "项目报酬",
     "china_access": "可参与",
@@ -60,14 +66,14 @@
     "automation_level": "仅真人流程",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 6,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "fresh-2026-12-01"
   },
   {
     "id": "HC-003",
     "category": "真人国内",
     "name": "一品威客 EPWK",
-    "url": "https://www.epwk.cn/",
+    "url": "https://www.epwk.com/",
     "official": true,
     "reachable": "yes",
     "status": "rolling",
@@ -79,12 +85,15 @@
     "automation_api": "not_found",
     "current_supply": "官网仍在运营并展示创意交易服务入口；公开首页未给出实时任务清单",
     "evidence_urls": [
-      "https://www.epwk.cn/"
+      "https://www.epwk.com/"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-01",
     "confidence": "B",
     "recommendation": "watch",
-    "notes": "官网可访问，但入驻、收费和当前国内项目供给需进入具体交易页继续核验。",
+    "notes": "2026-12-01 实测：原 epwk.cn 安全证书已过期，官方主站已切换为 https://www.epwk.com/ 并正常在线。",
+    "is_agent_radar": false,
+    "money_direction": "income",
+    "monetization_paradigm": "真人参考",
     "facet_type": "其他机会",
     "income_model": "项目报酬",
     "china_access": "可参与",
@@ -92,8 +101,8 @@
     "automation_level": "未说明",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 6,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "fresh-2026-12-01"
   },
   {
     "id": "HC-004",
@@ -113,10 +122,13 @@
     "evidence_urls": [
       "https://c.zbj.com/"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-01",
     "confidence": "A",
     "recommendation": "priority",
     "notes": "有公开实时需求和托管链路；接单前核实保证金、服务商等级和争议处理费用。",
+    "is_agent_radar": false,
+    "money_direction": "income",
+    "monetization_paradigm": "真人参考",
     "facet_type": "赏金与任务",
     "income_model": "项目报酬",
     "china_access": "可参与",
@@ -124,8 +136,8 @@
     "automation_level": "仅真人流程",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 6,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "fresh-2026-12-01"
   },
   {
     "id": "HC-005",
@@ -145,10 +157,13 @@
     "evidence_urls": [
       "https://www.sikuu.com/"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-01",
     "confidence": "A",
     "recommendation": "priority",
     "notes": "当前供给可见，但大量低价设计竞标；涉及AI作品时应先取得需求方明确许可。",
+    "is_agent_radar": false,
+    "money_direction": "income",
+    "monetization_paradigm": "真人参考",
     "facet_type": "赏金与任务",
     "income_model": "项目报酬",
     "china_access": "可参与",
@@ -156,8 +171,8 @@
     "automation_level": "Agent 可辅助",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 6,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "fresh-2026-12-01"
   },
   {
     "id": "HC-006",
@@ -178,10 +193,13 @@
       "https://www.yuanjisong.com/",
       "https://www.yuanjisong.com/job"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-01",
     "confidence": "A",
     "recommendation": "priority",
     "notes": "适合资深开发者；收入和实际匹配率仍受人工筛选影响。",
+    "is_agent_radar": false,
+    "money_direction": "income",
+    "monetization_paradigm": "真人参考",
     "facet_type": "职位与雇主招聘",
     "income_model": "项目报酬",
     "china_access": "可参与",
@@ -189,8 +207,8 @@
     "automation_level": "仅真人流程",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 6,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "fresh-2026-12-01"
   },
   {
     "id": "HC-007",
@@ -210,10 +228,13 @@
     "evidence_urls": [
       "https://www.gitwork.cn/"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-01",
     "confidence": "B",
     "recommendation": "watch",
     "notes": "流程存在但公开活跃度信号弱，注册前先通过官方客服核实真实项目量。",
+    "is_agent_radar": false,
+    "money_direction": "income",
+    "monetization_paradigm": "真人参考",
     "facet_type": "其他机会",
     "income_model": "项目报酬",
     "china_access": "可参与",
@@ -221,8 +242,8 @@
     "automation_level": "未说明",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 6,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "fresh-2026-12-01"
   },
   {
     "id": "HC-008",
@@ -230,8 +251,8 @@
     "name": "Designup",
     "url": "https://www.designup.cn/",
     "official": true,
-    "reachable": "yes",
-    "status": "rolling",
+    "reachable": "no",
+    "status": "closed",
     "opportunity_type": "精选设计师远程项目",
     "china_eligibility": "面向国内及全球设计师，具体地区限制未找到",
     "identity_requirements": "设计师需经过筛选并申请入驻；具体实名、作品和经验门槛未在首页完整披露",
@@ -242,19 +263,22 @@
     "evidence_urls": [
       "https://www.designup.cn/"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-01",
     "confidence": "B",
-    "recommendation": "watch",
-    "notes": "更偏筛选制高质量设计服务，先核入驻是否仍开放及平台抽佣。",
+    "recommendation": "avoid",
+    "notes": "2026-12-01 实测：官网 https://www.designup.cn/ 安全证书已过期且 HTTP/HTTPS 均访问超时，暂无法打开。",
+    "is_agent_radar": false,
+    "money_direction": "income",
+    "monetization_paradigm": "真人参考",
     "facet_type": "其他机会",
     "income_model": "项目报酬",
-    "china_access": "可参与",
+    "china_access": "需核验",
     "fee_model": "未说明",
     "automation_level": "仅真人流程",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 6,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "fresh-2026-12-01"
   },
   {
     "id": "HC-009",
@@ -275,10 +299,13 @@
       "https://www.58tlg.com/",
       "https://www.58tlg.com/task/taskList/tasklist.html"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-01",
     "confidence": "B",
     "recommendation": "watch",
     "notes": "页面可访问但公开统计异常，投入作品和身份资料前先核实活跃任务与运营主体。",
+    "is_agent_radar": false,
+    "money_direction": "income",
+    "monetization_paradigm": "真人参考",
     "facet_type": "自由职业与接单",
     "income_model": "项目报酬",
     "china_access": "可参与",
@@ -286,8 +313,8 @@
     "automation_level": "未说明",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 6,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "fresh-2026-12-01"
   },
   {
     "id": "HC-010",
@@ -307,10 +334,13 @@
     "evidence_urls": [
       "https://www.68design.net/do/"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-01",
     "confidence": "A",
     "recommendation": "priority",
     "notes": "认证和托管机制清楚，适合有两年以上经验且作品集成熟的设计师。",
+    "is_agent_radar": false,
+    "money_direction": "income",
+    "monetization_paradigm": "真人参考",
     "facet_type": "职位与雇主招聘",
     "income_model": "项目报酬",
     "china_access": "可参与",
@@ -318,8 +348,8 @@
     "automation_level": "仅真人流程",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 6,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "fresh-2026-12-01"
   },
   {
     "id": "HC-011",
@@ -339,10 +369,13 @@
     "evidence_urls": [
       "https://ibrief.cn/"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-01",
     "confidence": "A",
     "recommendation": "priority",
     "notes": "当前供给、预算和截止可见；部分项目仅公司可报或要求坐班，须逐条筛选。",
+    "is_agent_radar": false,
+    "money_direction": "income",
+    "monetization_paradigm": "真人参考",
     "facet_type": "自由职业与接单",
     "income_model": "项目报酬",
     "china_access": "可参与",
@@ -350,8 +383,8 @@
     "automation_level": "仅真人流程",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 6,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "fresh-2026-12-01"
   },
   {
     "id": "HC-012",
@@ -371,19 +404,22 @@
     "evidence_urls": [
       "https://www.shejibang.net/cn/"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-01",
     "confidence": "B",
     "recommendation": "watch",
     "notes": "更像统一交付的设计服务商而非开放接单市场，不能确认个人当前可直接接单。",
+    "is_agent_radar": false,
+    "money_direction": "income",
+    "monetization_paradigm": "真人参考",
     "facet_type": "自由职业与接单",
-    "income_model": "项目报酬",
-    "china_access": "可参与",
+    "income_model": "未说明",
+    "china_access": "需核验",
     "fee_model": "未说明",
     "automation_level": "仅真人流程",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 6,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "fresh-2026-12-01"
   },
   {
     "id": "HC-013",
@@ -403,10 +439,13 @@
     "evidence_urls": [
       "https://www.osogoo.com/trade/index.html"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-01",
     "confidence": "A",
     "recommendation": "watch",
     "notes": "平台机制存在但公开任务供给陈旧；不要仅凭“报名”按钮判断仍可参加。",
+    "is_agent_radar": false,
+    "money_direction": "income",
+    "monetization_paradigm": "真人参考",
     "facet_type": "自由职业与接单",
     "income_model": "项目报酬",
     "china_access": "可参与",
@@ -414,8 +453,8 @@
     "automation_level": "未说明",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 6,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "fresh-2026-12-01"
   },
   {
     "id": "HC-014",
@@ -435,10 +474,13 @@
     "evidence_urls": [
       "https://www.shejidna.com/"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-01",
     "confidence": "B",
     "recommendation": "watch",
     "notes": "原创责任较重；AI辅助作品必须确认版权和客户许可。",
+    "is_agent_radar": false,
+    "money_direction": "income",
+    "monetization_paradigm": "真人参考",
     "facet_type": "其他机会",
     "income_model": "项目报酬",
     "china_access": "可参与",
@@ -446,8 +488,8 @@
     "automation_level": "Agent 可辅助",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 6,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "fresh-2026-12-01"
   },
   {
     "id": "HC-015",
@@ -467,19 +509,22 @@
     "evidence_urls": [
       "https://yuancheng.work/"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-01",
     "confidence": "A",
     "recommendation": "priority",
     "notes": "有当前岗位，但部分发布方要求加微信；必须反查公司主体、合同和付款，不经私聊发送证件。",
+    "is_agent_radar": false,
+    "money_direction": "income",
+    "monetization_paradigm": "真人参考",
     "facet_type": "职位与雇主招聘",
-    "income_model": "项目报酬",
+    "income_model": "工资或时薪",
     "china_access": "可参与",
     "fee_model": "未说明",
     "automation_level": "Agent 可辅助",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 6,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "fresh-2026-12-01"
   },
   {
     "id": "HC-016",
@@ -499,10 +544,13 @@
     "evidence_urls": [
       "https://remotecn.com/"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-01",
     "confidence": "A",
     "recommendation": "priority",
     "notes": "高供给但属于聚合入口，申请前必须回到雇主原始页面核实。",
+    "is_agent_radar": false,
+    "money_direction": "income",
+    "monetization_paradigm": "真人参考",
     "facet_type": "职位与雇主招聘",
     "income_model": "项目报酬",
     "china_access": "可参与",
@@ -510,8 +558,8 @@
     "automation_level": "Agent 可辅助",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 6,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "fresh-2026-12-01"
   },
   {
     "id": "HC-017",
@@ -531,19 +579,22 @@
     "evidence_urls": [
       "https://eleduck.com/"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-01",
     "confidence": "A",
     "recommendation": "priority",
     "notes": "适合发现线索但缺统一托管；必须核雇主、合同和付款节点。",
+    "is_agent_radar": false,
+    "money_direction": "income",
+    "monetization_paradigm": "真人参考",
     "facet_type": "职位与雇主招聘",
-    "income_model": "未说明",
+    "income_model": "工资或时薪",
     "china_access": "可参与",
     "fee_model": "未说明",
     "automation_level": "仅真人流程",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 6,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "fresh-2026-12-01"
   },
   {
     "id": "HC-018",
@@ -563,10 +614,13 @@
     "evidence_urls": [
       "https://remote-china.com/"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-01",
     "confidence": "A",
     "recommendation": "priority",
     "notes": "存在当前岗位，但多为聚合信息，需进入原始招聘来源。",
+    "is_agent_radar": false,
+    "money_direction": "income",
+    "monetization_paradigm": "真人参考",
     "facet_type": "职位与雇主招聘",
     "income_model": "工资或时薪",
     "china_access": "可参与",
@@ -574,8 +628,8 @@
     "automation_level": "未说明",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 6,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "fresh-2026-12-01"
   },
   {
     "id": "HC-019",
@@ -599,15 +653,18 @@
     "confidence": "A",
     "recommendation": "priority",
     "notes": "网站自己声明岗位为人工收集且可靠性需自行判断，只能作为发现入口。",
+    "is_agent_radar": false,
+    "money_direction": "income",
+    "monetization_paradigm": "真人参考",
     "facet_type": "职位与雇主招聘",
     "income_model": "工资或时薪",
     "china_access": "可参与",
     "fee_model": "未说明",
     "automation_level": "未说明",
-    "freshness": "fresh",
-    "freshness_label": "新鲜",
-    "age_days": 6,
-    "derived_facets_version": "2026-08-30-v1"
+    "freshness": "stale",
+    "freshness_label": "已陈旧",
+    "age_days": 99,
+    "derived_facets_version": "stale-2026-08-24"
   },
   {
     "id": "HC-020",
@@ -627,10 +684,13 @@
     "evidence_urls": [
       "https://easynomad.cn/"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-01",
     "confidence": "A",
     "recommendation": "watch",
     "notes": "付费前先用免费聚合站验证同类岗位覆盖，并核隐私政策和退款条款。",
+    "is_agent_radar": false,
+    "money_direction": "income",
+    "monetization_paradigm": "真人参考",
     "facet_type": "职位与雇主招聘",
     "income_model": "未说明",
     "china_access": "可参与",
@@ -638,17 +698,17 @@
     "automation_level": "未说明",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 6,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "fresh-2026-12-01"
   },
   {
     "id": "HC-021",
     "category": "真人国内",
     "name": "Brix 中文站",
-    "url": "https://zh.joinbrix.com.cn/",
+    "url": "https://joinbrix.com/",
     "official": true,
     "reachable": "partial",
-    "status": "open",
+    "status": "unclear",
     "opportunity_type": "跨境远程工程岗位、人才匹配和EOR雇佣",
     "china_eligibility": "明确服务中国互联网人才并通过EOR处理国内合同、税务和五险一金",
     "identity_requirements": "进入人才库并通过测试后申请岗位；具体KYC材料未在公开页完整列出",
@@ -657,12 +717,16 @@
     "automation_api": "not_found",
     "current_supply": "动态页可读到Designer、Senior Front-end Engineer等职位，但部分公司介绍和字段为空，职位更新时间未明确",
     "evidence_urls": [
-      "https://zh.joinbrix.com.cn/"
+      "https://joinbrix.com/",
+      "https://joinbrix.com.cn/"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-01",
     "confidence": "A",
-    "recommendation": "priority",
-    "notes": "EOR和求职免费说明清楚；具体职位是否仍开放需在申请前确认。",
+    "recommendation": "watch",
+    "notes": "2026-12-01 实测：原中文子站 zh.joinbrix.com.cn 返回 404，主站 joinbrix.com 仍可访问。",
+    "is_agent_radar": false,
+    "money_direction": "income",
+    "monetization_paradigm": "真人参考",
     "facet_type": "职位与雇主招聘",
     "income_model": "工资或时薪",
     "china_access": "可参与",
@@ -670,8 +734,8 @@
     "automation_level": "仅真人流程",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 6,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "fresh-2026-12-01"
   },
   {
     "id": "HC-022",
@@ -695,15 +759,18 @@
     "confidence": "B",
     "recommendation": "watch",
     "notes": "加密行业占比高且供给数字为平台自述，必须回到公司官网核岗位和薪资。",
+    "is_agent_radar": false,
+    "money_direction": "income",
+    "monetization_paradigm": "真人参考",
     "facet_type": "职位与雇主招聘",
     "income_model": "工资或时薪",
     "china_access": "可参与",
     "fee_model": "无前置费用",
     "automation_level": "Agent 可辅助",
-    "freshness": "fresh",
-    "freshness_label": "新鲜",
-    "age_days": 6,
-    "derived_facets_version": "2026-08-30-v1"
+    "freshness": "stale",
+    "freshness_label": "已陈旧",
+    "age_days": 99,
+    "derived_facets_version": "stale-2026-08-24"
   },
   {
     "id": "HC-023",
@@ -723,10 +790,13 @@
     "evidence_urls": [
       "https://remotework.asia/"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-01",
     "confidence": "A",
     "recommendation": "avoid",
     "notes": "网站在线但当前没有公开供给，不应投入注册或社群成本，待有新岗位再复核。",
+    "is_agent_radar": false,
+    "money_direction": "income",
+    "monetization_paradigm": "真人参考",
     "facet_type": "其他机会",
     "income_model": "未说明",
     "china_access": "可参与",
@@ -734,8 +804,8 @@
     "automation_level": "未说明",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 6,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "fresh-2026-12-01"
   },
   {
     "id": "HC-024",
@@ -755,19 +825,22 @@
     "evidence_urls": [
       "https://fintegrity.cn/"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-01",
     "confidence": "A",
     "recommendation": "watch",
     "notes": "新平台且当前供给集中，先核运营主体、合同、付款和真实外部客户。",
+    "is_agent_radar": false,
+    "money_direction": "income",
+    "monetization_paradigm": "真人参考",
     "facet_type": "职位与雇主招聘",
-    "income_model": "未说明",
+    "income_model": "工资或时薪",
     "china_access": "可参与",
     "fee_model": "未说明",
     "automation_level": "未说明",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 6,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "fresh-2026-12-01"
   },
   {
     "id": "HC-025",
@@ -775,8 +848,8 @@
     "name": "链客",
     "url": "https://linkfreelance.com/",
     "official": true,
-    "reachable": "yes",
-    "status": "rolling",
+    "reachable": "partial",
+    "status": "unclear",
     "opportunity_type": "自由职业名片、共建项目和雇主任务",
     "china_eligibility": "中文平台，技能价格使用人民币日薪",
     "identity_requirements": "手机号注册并完善头像、技能、城市和期望日薪；实名要求未公开找到",
@@ -787,10 +860,13 @@
     "evidence_urls": [
       "https://linkfreelance.com/"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-01",
     "confidence": "A",
     "recommendation": "watch",
-    "notes": "联系能力依赖会员且无托管；不要在看不到真实任务量时先付会员费。",
+    "notes": "2026-12-01 实测：HTTPS 安全证书已过期（浏览器会警示不安全），仅 HTTP 页面仍返回「链客 · 自由职业平台」。",
+    "is_agent_radar": false,
+    "money_direction": "income",
+    "monetization_paradigm": "真人参考",
     "facet_type": "自由职业与接单",
     "income_model": "项目报酬",
     "china_access": "可参与",
@@ -798,8 +874,8 @@
     "automation_level": "仅真人流程",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 6,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "fresh-2026-12-01"
   },
   {
     "id": "HC-026",
@@ -819,10 +895,13 @@
     "evidence_urls": [
       "https://www.zuodao.com/crowdsourcing/homePage.html"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-01",
     "confidence": "A",
     "recommendation": "priority",
     "notes": "官方机制清楚；注册前仍需核提现方式以及任务是否允许机器翻译或AI辅助。",
+    "is_agent_radar": false,
+    "money_direction": "income",
+    "monetization_paradigm": "真人参考",
     "facet_type": "其他机会",
     "income_model": "项目报酬",
     "china_access": "可参与",
@@ -830,8 +909,8 @@
     "automation_level": "Agent 可辅助",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 6,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "fresh-2026-12-01"
   },
   {
     "id": "HC-027",
@@ -851,10 +930,13 @@
     "evidence_urls": [
       "https://zhongce.baidu.com/"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-01",
     "confidence": "A",
     "recommendation": "priority",
     "notes": "仅认唯一官网；官方特别警告假冒兼职、下载APP和付费骗局。",
+    "is_agent_radar": false,
+    "money_direction": "income",
+    "monetization_paradigm": "真人参考",
     "facet_type": "其他机会",
     "income_model": "项目报酬",
     "china_access": "可参与",
@@ -862,8 +944,8 @@
     "automation_level": "仅真人流程",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 6,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "fresh-2026-12-01"
   },
   {
     "id": "HC-028",
@@ -883,19 +965,22 @@
     "evidence_urls": [
       "https://biao.jd.com/"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-01",
     "confidence": "B",
     "recommendation": "watch",
     "notes": "官网可访问但个人赚钱入口和供给未确认，不应直接按普通众包兼职推荐。",
+    "is_agent_radar": false,
+    "money_direction": "income",
+    "monetization_paradigm": "真人参考",
     "facet_type": "自由职业与接单",
-    "income_model": "项目报酬",
+    "income_model": "未说明",
     "china_access": "可参与",
     "fee_model": "未说明",
     "automation_level": "未说明",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 6,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "fresh-2026-12-01"
   },
   {
     "id": "HC-029",
@@ -915,19 +1000,22 @@
     "evidence_urls": [
       "https://youshuai.cn/"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-01",
     "confidence": "C",
     "recommendation": "avoid",
     "notes": "未在页面看到充分运营主体和规则证据，高额累计数字与“全国唯一”等宣传未独立验证；不要提交证件或付费。",
+    "is_agent_radar": false,
+    "money_direction": "income",
+    "monetization_paradigm": "真人参考",
     "facet_type": "其他机会",
-    "income_model": "项目报酬",
+    "income_model": "未说明",
     "china_access": "可参与",
     "fee_model": "未说明",
     "automation_level": "Agent 可辅助",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 6,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "fresh-2026-12-01"
   },
   {
     "id": "HC-030",
@@ -951,15 +1039,18 @@
     "confidence": "A",
     "recommendation": "priority",
     "notes": "运营活跃且反诈、转包和隐私公告较完整；禁止转包分包，不能用自动化代替本人任务。",
+    "is_agent_radar": false,
+    "money_direction": "income",
+    "monetization_paradigm": "真人参考",
     "facet_type": "其他机会",
-    "income_model": "项目报酬",
+    "income_model": "未说明",
     "china_access": "可参与",
     "fee_model": "未说明",
     "automation_level": "Agent 可辅助",
-    "freshness": "fresh",
-    "freshness_label": "新鲜",
-    "age_days": 6,
-    "derived_facets_version": "2026-08-30-v1"
+    "freshness": "stale",
+    "freshness_label": "已陈旧",
+    "age_days": 99,
+    "derived_facets_version": "stale-2026-08-24"
   },
   {
     "id": "HC-031",
@@ -979,10 +1070,13 @@
     "evidence_urls": [
       "https://new.longmaosoft.com/zhongbao"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-01",
     "confidence": "B",
     "recommendation": "watch",
     "notes": "先在官方渠道核对单价、隐私授权和结算周期；采集任务可能涉及人脸、声音和位置等敏感数据。",
+    "is_agent_radar": false,
+    "money_direction": "income",
+    "monetization_paradigm": "真人参考",
     "facet_type": "自由职业与接单",
     "income_model": "项目报酬",
     "china_access": "可参与",
@@ -990,8 +1084,8 @@
     "automation_level": "仅真人流程",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 6,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "fresh-2026-12-01"
   },
   {
     "id": "HC-032",
@@ -999,8 +1093,8 @@
     "name": "suton",
     "url": "https://suton.com/",
     "official": "unknown",
-    "reachable": "yes",
-    "status": "open",
+    "reachable": "no",
+    "status": "closed",
     "opportunity_type": "短视频剪辑和创作接单",
     "china_eligibility": "使用人民币、微信或抖音授权及国内灵活用工税务描述，推定面向国内创作者；明确资格未公开找到",
     "identity_requirements": "微信或抖音授权登录；电子合同、完工确认和代缴个税意味着可能需要实名，具体材料未公开找到",
@@ -1011,10 +1105,13 @@
     "evidence_urls": [
       "https://suton.com/"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-01",
     "confidence": "C",
-    "recommendation": "watch",
-    "notes": "页面缺少清晰运营主体、服务条款和隐私入口，且T+1与秒级到账等表述并存；注册前先核合同与支付机构。",
+    "recommendation": "avoid",
+    "notes": "2026-12-01 实测：官网 https://suton.com/ 返回 HTTP 410 Gone，页面已永久下线。",
+    "is_agent_radar": false,
+    "money_direction": "income",
+    "monetization_paradigm": "真人参考",
     "facet_type": "自由职业与接单",
     "income_model": "项目报酬",
     "china_access": "可参与",
@@ -1022,7 +1119,7 @@
     "automation_level": "仅真人流程",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 6,
-    "derived_facets_version": "2026-08-30-v1"
+    "age_days": 0,
+    "derived_facets_version": "fresh-2026-12-01"
   }
 ]

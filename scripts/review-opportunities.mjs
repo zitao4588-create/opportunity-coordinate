@@ -7,16 +7,23 @@ const siteRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'
 const publicRoot = path.join(siteRoot, 'public/data');
 const reportRoot = path.join(siteRoot, 'reports/weekly-review');
 const categorySlugs = ['human-cn', 'human-global', 'agent-cn', 'agent-global'];
+
+const MAX_RESPONSE_BYTES = 524288;
 const checkMode = process.argv.includes('--check');
 const dryRun = !checkMode || process.argv.includes('--dry-run');
 const limitArgument = process.argv.find((argument) => argument.startsWith('--limit='));
 const bucketArgument = process.argv.find((argument) => argument.startsWith('--bucket='));
+const scopeArgument = process.argv.find((argument) => argument.startsWith('--scope='));
 const outputArgument = process.argv.find((argument) => argument.startsWith('--output='));
 const requestedLimit = limitArgument ? Number(limitArgument.split('=')[1]) : Number.POSITIVE_INFINITY;
+const scope = scopeArgument ? scopeArgument.split('=')[1] : 'agent';
 const now = new Date();
 const dateText = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Shanghai' }).format(now);
 const isoWeekBucket = bucketArgument ? Number(bucketArgument.split('=')[1]) : getIsoWeek(now) % 4;
 
+if (!['agent', 'all'].includes(scope)) {
+  throw new Error('--scope 必须是 agent 或 all');
+}
 if (!Number.isInteger(isoWeekBucket) || isoWeekBucket < 0 || isoWeekBucket > 3) {
   throw new Error('--bucket 必须是 0、1、2 或 3');
 }
@@ -53,10 +60,7 @@ function latestCheckedReport() {
 }
 
 function buildQueue() {
-  const library = readView('library');
-  const featured = readView('featured');
-  const watchlist = readView('watchlist');
-  const featuredIds = new Set(featured.map((item) => item.id));
+  const agentRadar = readJson(path.join(publicRoot, 'agent-radar.json'));
   const queue = new Map();
 
   function add(item, collection, reason) {
@@ -71,6 +75,7 @@ function buildQueue() {
       url: item.url,
       category: item.category,
       collection,
+      lifecycle_stage: item.lifecycle_stage ?? null,
       confidence: item.confidence ?? null,
       opportunity_status: item.status ?? item.observation_status ?? null,
       last_checked: item.last_checked,
@@ -79,23 +84,58 @@ function buildQueue() {
     });
   }
 
-  for (const item of featured) add(item, 'featured', '每周固定复核精选 18 条');
+  if (scope === 'agent') {
+    for (const item of agentRadar) {
+      if (item.lifecycle_stage === 'S1') {
+        add(item, 'agent-hot', 'S1 实战渠道每周固定核验');
+      } else if (['S2', 'S3', 'pending_review'].includes(item.lifecycle_stage)) {
+        if (item.freshness !== 'fresh' || stableBucket(item.id) === isoWeekBucket) {
+          add(item, 'agent-warm', `S2/S3/待核验轮换第 ${isoWeekBucket + 1} 组`);
+        }
+      } else if (item.lifecycle_stage === 'S5' && item.lifecycle_reason !== 'campaign_ended') {
+        if (stableBucket(item.id) === isoWeekBucket) {
+          add(item, 'agent-pitfall', '核心避坑平台状态抽检');
+        }
+      }
+    }
+    return {
+      population: {
+        agent_radar: agentRadar.length,
+        unique_total: agentRadar.length,
+      },
+      items: [...queue.values()].sort((a, b) => {
+        const order = { 'agent-hot': 0, 'agent-warm': 1, 'agent-pitfall': 2 };
+        const diff = (order[a.collection] ?? 9) - (order[b.collection] ?? 9);
+        return diff || a.name.localeCompare(b.name, 'zh-CN');
+      }),
+    };
+  }
+
+  const library = readView('library');
+  const watchlist = readView('watchlist');
+  for (const item of agentRadar) {
+    add(item, 'agent-radar', '全库复核：Agent 主舞台渠道');
+  }
   for (const item of library) {
-    if (item.freshness !== 'fresh') add(item, 'library', '已到复核阈值');
-    if (!featuredIds.has(item.id) && stableBucket(item.id) === isoWeekBucket) add(item, 'library', `四周轮换第 ${isoWeekBucket + 1} 组`);
+    if (item.category.startsWith('Agent')) continue;
+    if (item.freshness !== 'fresh' || stableBucket(item.id) === isoWeekBucket) {
+      add(item, 'human-archive', `真人底库四周轮换第 ${isoWeekBucket + 1} 组`);
+    }
   }
   for (const item of watchlist) {
-    if (item.freshness !== 'fresh') add(item, 'watchlist', '已到复核阈值');
-    if (stableBucket(item.id) === isoWeekBucket) add(item, 'watchlist', `四周轮换第 ${isoWeekBucket + 1} 组`);
+    if (item.freshness !== 'fresh' || stableBucket(item.id) === isoWeekBucket) {
+      add(item, 'watchlist', `观察区四周轮换第 ${isoWeekBucket + 1} 组`);
+    }
   }
 
   return {
-    population: { library: library.length, featured: featured.length, watchlist: watchlist.length, unique_total: library.length + watchlist.length },
-    items: [...queue.values()].sort((a, b) => {
-      const aPriority = a.collection === 'featured' ? 0 : a.freshness === 'stale' ? 1 : a.freshness === 'due' ? 2 : 3;
-      const bPriority = b.collection === 'featured' ? 0 : b.freshness === 'stale' ? 1 : b.freshness === 'due' ? 2 : 3;
-      return aPriority - bPriority || a.name.localeCompare(b.name, 'zh-CN');
-    }),
+    population: {
+      agent_radar: agentRadar.length,
+      library: library.length,
+      watchlist: watchlist.length,
+      unique_total: library.length + watchlist.length,
+    },
+    items: [...queue.values()].sort((a, b) => a.name.localeCompare(b.name, 'zh-CN')),
   };
 }
 
@@ -107,6 +147,32 @@ function classifyHttpStatus(status) {
   return 'http_error';
 }
 
+async function readBodyCapped(response, maxBytes) {
+  if (!response.body) return Buffer.alloc(0);
+  const reader = response.body.getReader();
+  const chunks = [];
+  let total = 0;
+  try {
+    while (total < maxBytes) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      const chunk = Buffer.from(value);
+      const remaining = maxBytes - total;
+      if (chunk.length > remaining) {
+        chunks.push(chunk.subarray(0, remaining));
+        total += remaining;
+        await reader.cancel();
+        break;
+      }
+      chunks.push(chunk);
+      total += chunk.length;
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  return Buffer.concat(chunks);
+}
+
 async function checkUrl(item, previousById) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 15000);
@@ -116,10 +182,10 @@ async function checkUrl(item, previousById) {
       signal: controller.signal,
       headers: {
         Accept: 'text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.5',
-        'User-Agent': 'OpportunityRadarReadOnlyReview/1.0 (+public-page-check; no-login; no-cookies)',
+        'User-Agent': 'OpportunityRadarReadOnlyReview/1.1 (+public-page-check; no-login; no-cookies)',
       },
     });
-    const body = Buffer.from(await response.arrayBuffer()).subarray(0, 524288);
+    const body = await readBodyCapped(response, MAX_RESPONSE_BYTES);
     const contentSha256 = crypto.createHash('sha256').update(body).digest('hex');
     const previous = previousById.get(item.id);
     return {
@@ -175,6 +241,7 @@ function summarize(results) {
   return { queued: results.length, statuses, changed };
 }
 
+const manifest = readJson(path.join(publicRoot, 'manifest.json'));
 const queue = buildQueue();
 const selectedItems = queue.items.slice(0, requestedLimit);
 const previous = latestCheckedReport();
@@ -184,8 +251,11 @@ const results = dryRun
   : await mapConcurrent(selectedItems, 4, (item) => checkUrl(item, previousById));
 const stamp = new Date().toISOString().replaceAll(':', '').replaceAll('.', '');
 const report = {
-  schema_version: '1.0',
+  schema_version: '1.1',
   generated_at: new Date().toISOString(),
+  data_version: manifest.data_version,
+  data_content_hash: manifest.content_hash ?? null,
+  scope,
   mode: dryRun ? 'dry-run' : 'check',
   safety: {
     read_only: true,
@@ -210,7 +280,9 @@ fs.writeFileSync(outputPath, `${JSON.stringify(report, null, 2)}\n`);
 
 console.log(JSON.stringify({
   report: path.relative(siteRoot, outputPath),
+  scope: report.scope,
   mode: report.mode,
+  data_content_hash: report.data_content_hash,
   population: report.population,
   rotation: report.rotation,
   full_queue_size: report.full_queue_size,

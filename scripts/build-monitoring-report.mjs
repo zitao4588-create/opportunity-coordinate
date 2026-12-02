@@ -7,6 +7,8 @@ const snapshotPath = path.join(siteRoot, 'reports/monitoring/source-snapshot.jso
 const decisionsPath = path.join(siteRoot, 'config/monitoring-review-decisions.json');
 const reportRoot = path.join(siteRoot, 'reports/monitoring');
 
+const MAX_LIMITATION_RATIO = 0.2;
+
 function readJson(targetPath) {
   return JSON.parse(fs.readFileSync(targetPath, 'utf8'));
 }
@@ -15,86 +17,155 @@ function statusCount(review, key) {
   return review.statuses?.[key] ?? 0;
 }
 
-const snapshot = readJson(snapshotPath);
-const decisionConfig = fs.existsSync(decisionsPath) ? readJson(decisionsPath) : null;
-const review = snapshot.review;
-const decisionsApply = decisionConfig?.review_snapshot_at === snapshot.snapshot_at;
-const decisions = decisionsApply ? decisionConfig.decisions : [];
-const decisionsById = new Map(decisions.map((decision) => [decision.id, decision]));
-const reviewItems = review.items.map((item) => ({ ...item, resolution: decisionsById.get(item.id) ?? null }));
-const blockingItems = reviewItems.filter((item) => item.changed_since_previous_check || ['missing', 'http_error'].includes(item.review_status));
-const unresolvedBlockingItems = blockingItems.filter((item) => !item.resolution);
-const coverageLimitationCount = statusCount(review, 'read_error') + statusCount(review, 'access_restricted') + statusCount(review, 'rate_limited');
-const reviewRequired = unresolvedBlockingItems.length > 0;
-const releaseState = review.reviewed_count === 0
-  ? 'blocked'
-  : reviewRequired
-    ? 'needs_review'
-    : 'candidate';
-const generatedAt = new Date().toISOString();
-const dateText = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Shanghai' }).format(new Date());
+export function evaluateReleaseGate(snapshot, decisionConfig = null) {
+  const review = snapshot.review ?? { reviewed_count: 0, statuses: {}, items: [] };
+  const decisionsApply = Boolean(decisionConfig?.review_snapshot_at && decisionConfig.review_snapshot_at === snapshot.snapshot_at);
+  const decisions = decisionsApply && Array.isArray(decisionConfig.decisions) ? decisionConfig.decisions : [];
+  const decisionsById = new Map(decisions.map((decision) => [decision.id, decision]));
+  const reviewItems = (review.items ?? []).map((item) => ({ ...item, resolution: decisionsById.get(item.id) ?? null }));
 
-const report = {
-  schema_version: '1.0',
-  generated_at: generatedAt,
-  snapshot_at: snapshot.snapshot_at,
-  status: releaseState === 'blocked' ? 'partial' : 'ready',
-  population: snapshot.population,
-  freshness: snapshot.freshness,
-  review: {
-    full_queue_size: review.full_queue_size,
-    reviewed_count: review.reviewed_count,
-    limited: review.limited,
-    statuses: review.statuses,
-    changed: review.changed,
-    attention_items: reviewItems.filter((item) => item.review_status !== 'reachable' || item.changed_since_previous_check),
-    decisions_applied: decisions.length,
-    coverage_limitation_count: coverageLimitationCount,
-    unresolved_blocking_items: unresolvedBlockingItems,
-  },
-  release_gate: {
-    state: releaseState,
+  const blockingItems = reviewItems.filter((item) => item.changed_since_previous_check || ['missing', 'http_error'].includes(item.review_status));
+  const unresolvedBlockingItems = blockingItems.filter((item) => !item.resolution);
+
+  const readErrorCount = statusCount(review, 'read_error');
+  const accessRestrictedCount = statusCount(review, 'access_restricted');
+  const rateLimitedCount = statusCount(review, 'rate_limited');
+  const reachableCount = statusCount(review, 'reachable');
+  const coverageLimitationCount = readErrorCount + accessRestrictedCount + rateLimitedCount;
+  const reviewedCount = review.reviewed_count ?? 0;
+  const limitationRatio = reviewedCount > 0 ? coverageLimitationCount / reviewedCount : 1;
+  const hashMismatch = Boolean(
+    snapshot.data_content_hash
+    && review.data_content_hash !== snapshot.data_content_hash,
+  );
+
+  const blockReasons = [];
+  if (reviewedCount === 0) blockReasons.push('没有可用的联网复核结果');
+  if (review.limited) blockReasons.push('仅运行了部分队列（--limit 烟雾测试或截断）');
+  if (reviewedCount > 0 && reachableCount === 0) blockReasons.push(`全部 ${reviewedCount} 条均不可达（reachable=0）`);
+  if (reviewedCount > 0 && limitationRatio > MAX_LIMITATION_RATIO) {
+    blockReasons.push(`失明/受限占比 ${(limitationRatio * 100).toFixed(1)}% 超过阈值 ${(MAX_LIMITATION_RATIO * 100).toFixed(0)}%`);
+  }
+  if (hashMismatch) {
+    blockReasons.push(`周检报告哈希 (${review.data_content_hash ?? 'none'}) 与当前数据哈希 (${snapshot.data_content_hash}) 不匹配`);
+  }
+
+  const reviewRequired = unresolvedBlockingItems.length > 0;
+  const state = blockReasons.length > 0
+    ? 'blocked'
+    : reviewRequired
+      ? 'needs_review'
+      : 'candidate';
+
+  const reason = state === 'blocked'
+    ? `发布门禁已阻断：${blockReasons.join('；')}。`
+    : state === 'needs_review'
+      ? `仍有 ${unresolvedBlockingItems.length} 条页面缺失、错误或内容变化未完成人工处置。`
+      : `本轮 ${blockingItems.length} 条关键变化均已人工处置；${coverageLimitationCount} 条受限/失败在允许阈值内，可作为发布候选（仍需人工确认部署）。`;
+
+  return {
+    state,
     public_deploy_requires_confirmation: true,
-    reason: releaseState === 'blocked'
-      ? '没有可用的联网复核结果。'
-      : reviewRequired
-        ? `仍有 ${unresolvedBlockingItems.length} 条页面缺失或内容变化未完成处置。`
-        : `本轮 ${blockingItems.length} 条关键变化均已人工处置；${coverageLimitationCount} 条访问限制或读取失败仅作为覆盖局限保留。可作为发布候选，仍需人工确认生产部署。`,
-  },
-};
+    reason,
+    block_reasons: blockReasons,
+    metrics: {
+      reviewed_count: reviewedCount,
+      reachable_count: reachableCount,
+      coverage_limitation_count: coverageLimitationCount,
+      limitation_ratio: Number(limitationRatio.toFixed(4)),
+      hash_mismatch: hashMismatch,
+    },
+    reviewItems,
+    blockingItems,
+    unresolvedBlockingItems,
+    decisions,
+    coverageLimitationCount,
+  };
+}
 
-const statusRows = Object.entries(review.statuses)
-  .map(([key, value]) => `| ${key} | ${value} |`)
-  .join('\n') || '| 无结果 | 0 |';
-const attentionRows = report.review.attention_items.length
-  ? report.review.attention_items.map((item) => `- ${item.id} · ${item.name}：${item.review_status}${item.http_status ? ` / HTTP ${item.http_status}` : ''}${item.resolution ? ` · 已处置：${item.resolution.note}` : ''}`).join('\n')
-  : '- 无';
-const markdown = `# 机会坐标内容复核周报\n\n` +
-  `生成时间：${generatedAt}\n\n` +
-  `快照时间：${snapshot.snapshot_at}\n\n` +
-  `## 执行摘要\n\n` +
-  `- 公开范围：${snapshot.population.unique_total} 条（正式库 ${snapshot.population.formal}，观察区 ${snapshot.population.watchlist}）。\n` +
-  `- 本轮队列：${review.full_queue_size} 条；实际复核 ${review.reviewed_count} 条。\n` +
-  `- 内容变化：${review.changed} 条；需人工处置：${blockingItems.length} 条；已处置 ${decisions.length} 条；未处置 ${unresolvedBlockingItems.length} 条。\n` +
-  `- 覆盖局限：${coverageLimitationCount} 条访问受限、限流或读取失败；这些状态不等于机会关闭。\n` +
-  `- 发布门状态：${releaseState}。${report.release_gate.reason}\n\n` +
-  `## 复核状态\n\n| 状态 | 数量 |\n|---|---:|\n${statusRows}\n\n` +
-  `## 需要关注\n\n${attentionRows}\n\n` +
-  `## 安全与发布边界\n\n` +
-  `本报告仅供内部内容维护，不是访问量统计。读取失败不等于机会关闭；报告不会修改机会记录，也不会自动提交 Git、保存 Sites 版本或部署生产站点。\n`;
+export function buildMonitoringReport({ write = true, strict = false } = {}) {
+  const snapshot = readJson(snapshotPath);
+  const decisionConfig = fs.existsSync(decisionsPath) ? readJson(decisionsPath) : null;
+  const gate = evaluateReleaseGate(snapshot, decisionConfig);
+  const review = snapshot.review;
+  const generatedAt = new Date().toISOString();
+  const dateText = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Shanghai' }).format(new Date());
 
-fs.mkdirSync(reportRoot, { recursive: true });
-const jsonPath = path.join(reportRoot, `${dateText}-monitoring-report.json`);
-const markdownPath = path.join(reportRoot, `${dateText}-monitoring-report.md`);
-fs.writeFileSync(jsonPath, `${JSON.stringify(report, null, 2)}\n`);
-fs.writeFileSync(markdownPath, markdown);
-fs.writeFileSync(path.join(reportRoot, 'latest.json'), `${JSON.stringify(report, null, 2)}\n`);
-fs.writeFileSync(path.join(reportRoot, 'latest.md'), markdown);
+  const report = {
+    schema_version: '1.1',
+    generated_at: generatedAt,
+    snapshot_at: snapshot.snapshot_at,
+    data_content_hash: snapshot.data_content_hash ?? null,
+    status: gate.state === 'blocked' ? 'blocked' : gate.state === 'needs_review' ? 'partial' : 'ready',
+    population: snapshot.population,
+    freshness: snapshot.freshness,
+    review: {
+      scope: review.scope ?? null,
+      full_queue_size: review.full_queue_size,
+      reviewed_count: review.reviewed_count,
+      limited: review.limited,
+      statuses: review.statuses,
+      changed: review.changed,
+      attention_items: gate.reviewItems.filter((item) => item.review_status !== 'reachable' || item.changed_since_previous_check),
+      decisions_applied: gate.decisions.length,
+      coverage_limitation_count: gate.coverageLimitationCount,
+      unresolved_blocking_items: gate.unresolvedBlockingItems,
+    },
+    release_gate: {
+      state: gate.state,
+      public_deploy_requires_confirmation: true,
+      reason: gate.reason,
+      block_reasons: gate.block_reasons,
+      metrics: gate.metrics,
+    },
+  };
 
-console.log(JSON.stringify({
-  report_json: path.relative(siteRoot, jsonPath),
-  report_markdown: path.relative(siteRoot, markdownPath),
-  release_gate: report.release_gate,
-  reviewed_count: review.reviewed_count,
-  attention_count: report.review.attention_items.length,
-}, null, 2));
+  const statusRows = Object.entries(review.statuses ?? {})
+    .map(([key, value]) => `| ${key} | ${value} |`)
+    .join('\n') || '| 无结果 | 0 |';
+  const attentionRows = report.review.attention_items.length
+    ? report.review.attention_items.map((item) => `- ${item.id} · ${item.name}：${item.review_status}${item.http_status ? ` / HTTP ${item.http_status}` : ''}${item.resolution ? ` · 已处置：${item.resolution.note}` : ''}`).join('\n')
+    : '- 无';
+  const markdown = `# 机会坐标内容复核周报\n\n` +
+    `生成时间：${generatedAt}\n\n` +
+    `快照时间：${snapshot.snapshot_at}\n\n` +
+    `## 执行摘要\n\n` +
+    `- 公开范围：${snapshot.population.unique_total} 条（Agent 雷达 ${snapshot.population.agent_radar}，正式库 ${snapshot.population.formal}，观察区 ${snapshot.population.watchlist}）。\n` +
+    `- 本轮队列：${review.full_queue_size} 条；实际复核 ${review.reviewed_count} 条；可达 ${gate.metrics.reachable_count} 条。\n` +
+    `- 内容变化：${review.changed} 条；需人工处置：${gate.blockingItems.length} 条；已处置 ${gate.decisions.length} 条；未处置 ${gate.unresolvedBlockingItems.length} 条。\n` +
+    `- 覆盖局限：${gate.coverageLimitationCount} 条访问受限、限流或读取失败（占比 ${(gate.metrics.limitation_ratio * 100).toFixed(1)}%）；读取失败不等于机会关闭。\n` +
+    `- 发布门状态：**${gate.state}**。${gate.reason}\n\n` +
+    `## 复核状态\n\n| 状态 | 数量 |\n|---|---:|\n${statusRows}\n\n` +
+    `## 需要关注\n\n${attentionRows}\n\n` +
+    `## 安全与发布边界\n\n` +
+    `本报告仅供内部内容维护，不是访问量统计。读取失败不等于机会关闭；报告不会修改机会记录，也不会自动提交 Git、保存 Sites 版本或部署生产站点。\n`;
+
+  if (write) {
+    fs.mkdirSync(reportRoot, { recursive: true });
+    const jsonPath = path.join(reportRoot, `${dateText}-monitoring-report.json`);
+    const markdownPath = path.join(reportRoot, `${dateText}-monitoring-report.md`);
+    fs.writeFileSync(jsonPath, `${JSON.stringify(report, null, 2)}\n`);
+    fs.writeFileSync(markdownPath, markdown);
+    fs.writeFileSync(path.join(reportRoot, 'latest.json'), `${JSON.stringify(report, null, 2)}\n`);
+    fs.writeFileSync(path.join(reportRoot, 'latest.md'), markdown);
+    console.log(JSON.stringify({
+      report_json: path.relative(siteRoot, jsonPath),
+      report_markdown: path.relative(siteRoot, markdownPath),
+      release_gate: report.release_gate,
+      reviewed_count: review.reviewed_count,
+      attention_count: report.review.attention_items.length,
+    }, null, 2));
+  }
+
+  if (strict && gate.state !== 'candidate') {
+    process.exitCode = 1;
+  }
+
+  return report;
+}
+
+const isEntry = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isEntry) {
+  const strict = process.argv.includes('--strict');
+  buildMonitoringReport({ write: true, strict });
+}

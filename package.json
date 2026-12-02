@@ -1,5 +1,5 @@
 {
-  "name": "sites-project",
+  "name": "opportunity-coordinate",
   "version": "0.1.0",
   "private": true,
   "engines": {
@@ -15,15 +15,21 @@
     "data:validate": "node scripts/validate-site-data.mjs",
     "data:refresh": "npm run sync:audit && npm run data:build && npm run data:validate",
     "review:dry-run": "node scripts/review-opportunities.mjs --dry-run",
-    "review:weekly": "node scripts/review-opportunities.mjs --check",
-    "review:smoke": "node scripts/review-opportunities.mjs --check --limit=5",
+    "review:weekly": "node scripts/review-opportunities.mjs --check --scope=agent",
+    "review:all": "node scripts/review-opportunities.mjs --check --scope=all",
+    "review:smoke": "node scripts/review-opportunities.mjs --check --scope=agent --limit=5",
     "monitoring:report": "node scripts/build-monitoring-snapshot.mjs && node scripts/build-monitoring-report.mjs",
-    "monitoring:weekly": "npm run review:weekly && npm run test:monitoring && npm run lint && npm run build && npm run monitoring:report",
+    "monitoring:weekly": "npm run data:build && npm run data:validate && npm run review:weekly && npm run test:monitoring && npm run lint && npm run build && node scripts/build-monitoring-snapshot.mjs && node scripts/build-monitoring-report.mjs --strict",
+    "audit:fast": "node scripts/auto-update-opportunities.mjs --tier=fast --apply",
+    "audit:weekly": "node scripts/auto-update-opportunities.mjs --tier=weekly --apply",
+    "audit:monthly": "node scripts/auto-update-opportunities.mjs --tier=monthly --apply",
+    "audit:fast:dry": "node scripts/auto-update-opportunities.mjs --tier=fast",
+    "deploy:cf": "npm run build && npx wrangler deploy --config dist/server/wrangler.json",
     "test:monitoring": "node --test tests/*.test.mjs",
     "prebuild": "npm run data:build && npm run data:validate"
   },
   "dependencies": {
-    "@phosphor-icons/react": "^2.1.10",
+    "lucide-react": "^1.85.0",
     "next": "^16.3.2",
     "react": "19.2.6",
     "react-dom": "19.2.6"
@@ -31,7 +37,6 @@
   "devDependencies": {
     "@cloudflare/vite-plugin": "1.37.1",
     "@cloudflare/workers-types": "4.20260515.1",
-    "@openai/sites-vite-plugin": "^0.1.0 || ^0.2.0",
     "@tailwindcss/postcss": "4.2.1",
     "@types/node": "22.19.19",
     "@types/react": "19.2.14",

@@ -27,7 +27,8 @@
     "recommendation": "priority",
     "notes": "要求 PayPal；月结且余额至少 EUR 100；禁止付费广告。Agent 可辅助内容/模板制作，但账户与收款由真人控制。",
     "source_batch": "resource-audit-2026-08-29",
-    "collection_tier": "featured"
+    "collection_tier": "featured",
+    "automation_level": "Agent 可辅助"
   },
   {
     "id": "AUD-HG-002",

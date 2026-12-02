@@ -1,32 +1,49 @@
 {
-  "generated_at": "2026-08-30T00:00:00+08:00",
-  "data_version": "2026-08-30-v1",
+  "generated_at": "2026-12-01T00:00:00+08:00",
+  "reference_date": "2026-12-01",
+  "data_version": "2026-12-01-e8781e6e",
+  "content_hash": "e8781e6e912bb675",
   "page_size": 30,
   "totals": {
-    "library": 369,
-    "featured": 18,
-    "index": 215,
+    "agent_radar": 84,
+    "top10": 8,
+    "human": 301,
+    "library": 385,
     "watchlist": 261,
-    "top10": 10
+    "lifecycle": {
+      "S1": 8,
+      "S2": 9,
+      "S3": 16,
+      "S5": 43,
+      "spend": 2,
+      "pending_review": 6
+    }
   },
   "counts": {
+    "agent_radar": {
+      "region": {
+        "Agent 国内": 39,
+        "Agent 国外": 45
+      },
+      "paradigm": {
+        "Skill / MCP / API 按次与订阅": 30,
+        "自动化内容与微应用": 9,
+        "Agent 任务与悬赏": 45
+      },
+      "lifecycle": {
+        "S1": 8,
+        "S2": 9,
+        "S3": 16,
+        "S5": 43,
+        "spend": 2,
+        "pending_review": 6
+      }
+    },
     "library": {
       "真人国内": 32,
       "真人国外": 269,
-      "Agent 国内": 30,
-      "Agent 国外": 38
-    },
-    "featured": {
-      "真人国内": 0,
-      "真人国外": 18,
-      "Agent 国内": 0,
-      "Agent 国外": 0
-    },
-    "index": {
-      "真人国内": 0,
-      "真人国外": 215,
-      "Agent 国内": 0,
-      "Agent 国外": 0
+      "Agent 国内": 39,
+      "Agent 国外": 45
     },
     "watchlist": {
       "真人国内": 3,
@@ -36,16 +53,58 @@
     }
   },
   "facet_options": {
+    "paradigm": [
+      "自动化内容与微应用",
+      "Agent 任务与悬赏",
+      "Skill / MCP / API 按次与订阅"
+    ],
+    "payout_rail_cn": [
+      "不可提现",
+      "待核验",
+      "国内银行/微信合规",
+      "仅链上加密",
+      "仅Stripe/需海外主体",
+      "需企业/个体户主体",
+      "支付宝实时直达",
+      "PayPal/电汇可行"
+    ],
+    "liquidity_signal": [
+      "成熟自带流量",
+      "待核验",
+      "低流动性/少量单",
+      "反向花钱端",
+      "零成交/空壳",
+      "收款基建需自引流",
+      "已停服/失效"
+    ],
+    "lifecycle": [
+      "S1",
+      "S2",
+      "S3",
+      "S5",
+      "pending_review"
+    ],
     "type": [
       "搬迁与税务",
+      "低代码智能体与插件分发平台",
       "竞赛与挑战",
+      "开发者微 API 订阅与超额按量市场",
+      "开放式 HTTP 402 机器按次支付协议",
       "联盟与分成",
       "其他机会",
       "赏金与任务",
+      "搜索意图分发型 Agent 变现",
       "职位与雇主招聘",
+      "智能体创作与公众号分发平台（已停服）",
+      "中文 MCP 托管与分发广场",
       "资助与加速器",
       "自由职业与接单",
-      "Agent 市场与协议"
+      "Agent 市场与协议",
+      "AI 网页/移动应用与微工具收款",
+      "API / MCP Tool 按次机器微支付",
+      "Bot 按消息与订阅分成",
+      "MCP Server 托管与订阅市场",
+      "Skill / MCP 按次与订阅变现"
     ],
     "income": [
       "补贴与抵免",

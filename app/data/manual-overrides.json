@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "description": "Immutable replayable manual corrections that must survive sync:audit and data:refresh.",
+  "overrides": {
+    "AUD-HG-001": {
+      "automation_api": "affiliate link and approved template attribution; no autonomous earning API found",
+      "automation_level": "Agent 可辅助",
+      "notes": "要求 PayPal；月结且余额至少 EUR 100；禁止付费广告。Agent 可辅助内容/模板制作，但账户与收款由真人控制。"
+    },
+    "AUD-HG-005": {
+      "status": "closed",
+      "recommendation": "watch",
+      "current_supply": "官方申请页明确写明 2026 Fellowship 申请已经关闭；可登记接收下一轮开放通知。入选项目提供 18 个月共 100,000 美元津贴。",
+      "evidence_urls": [
+        "https://echoinggreen.org/fellowship/",
+        "https://echoinggreen.org/fellowship/apply/"
+      ],
+      "last_checked": "2026-08-30",
+      "notes": "2026 轮次已关闭，当前只能登记后续通知；下一轮日期、资格与资金条款仍需在重新开放时复核。"
+    },
+    "AUD-HG-009": {
+      "current_supply": "{\"observed_supply\":\"113 new jobs in Aug 2026\",\"risk\":\"crypto/Web3 employers and compensation require enhanced due diligence\"}",
+      "last_checked": "2026-08-30"
+    },
+    "AUD-HG-012": {
+      "url": "https://works-hub.com/jobs/search",
+      "reachable": "partial",
+      "status": "unclear",
+      "confidence": "B",
+      "recommendation": "watch",
+      "current_supply": "2026-12-01 实测：原 Javascript Works 跳转的 works-hub.com/jobs/search 仍返回 404（Role closed），主站 works-hub.com 首页仍在线但岗位计数未恢复。",
+      "evidence_urls": [
+        "https://javascript.works-hub.com/",
+        "https://works-hub.com/jobs/search",
+        "https://works-hub.com/"
+      ],
+      "last_checked": "2026-12-01",
+      "notes": "原专站与搜索子页持续返回 404；确认有效岗位聚合入口前不应据旧计数投入时间。"
+    },
+    "agent-cn-027": {
+      "url": "https://zwfw.xinjiang.gov.cn/zcxw/tzgg/art/2026/art_ed288cc399d14978bd3aa9df65cec8a2.html",
+      "evidence_urls": [
+        "https://zwfw.xinjiang.gov.cn/zcxw/tzgg/art/2026/art_ed288cc399d14978bd3aa9df65cec8a2.html"
+      ],
+      "last_checked": "2026-12-01",
+      "notes": "2026-12-01 实测公告原页已返回 HTTP 404；作为已结束赛事留档。"
+    }
+  }
+}

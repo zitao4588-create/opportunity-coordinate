@@ -8,6 +8,10 @@ const auditRoot = path.resolve(siteRoot, '../research/resource-audit-2026-08-29'
 const auditOutput = path.join(auditRoot, 'output');
 const dataRoot = path.join(siteRoot, 'app/data');
 
+function readJson(fileName) {
+  return JSON.parse(fs.readFileSync(path.join(dataRoot, fileName), 'utf8'));
+}
+
 function readJsonl(fileName) {
   const body = fs.readFileSync(path.join(auditOutput, fileName), 'utf8').trim();
   return body ? body.split(/\r?\n/).map((line) => JSON.parse(line)) : [];
@@ -28,7 +32,12 @@ function cleanWatchNote(value) {
 const statusMap = {
   application_required: 'rolling',
   open_or_rolling: 'open',
+  open: 'open',
   rolling: 'rolling',
+  closed: 'closed',
+  waitlist: 'waitlist',
+  login_required: 'login_required',
+  unclear: 'unclear',
 };
 
 const watchStatusLabels = {
@@ -66,30 +75,65 @@ const quadrantCategory = {
   agent_global: 'Agent 国外',
 };
 
-const verified = readJsonl('verified-opportunities.jsonl').map((item) => ({
-  ...item,
-  status: statusMap[item.status] ?? 'unclear',
-  recommendation: item.recommendation === 'priority' ? 'priority' : 'watch',
-  source_batch: 'resource-audit-2026-08-29',
-  collection_tier: item.confidence === 'A' ? 'featured' : 'index',
-}));
+const overridesPayload = fs.existsSync(path.join(dataRoot, 'manual-overrides.json'))
+  ? readJson('manual-overrides.json')
+  : { overrides: {} };
+const manualOverrides = overridesPayload.overrides ?? {};
+
+const existingWatchlist = fs.existsSync(path.join(dataRoot, 'audit-watchlist.json'))
+  ? readJson('audit-watchlist.json')
+  : [];
+const existingObsIdByUrl = new Map(existingWatchlist.map((item) => [item.url, item.id]));
+let nextObsNumeric = existingWatchlist.reduce((max, item) => {
+  const match = /^OBS-(\d+)$/.exec(String(item.id ?? ''));
+  return match ? Math.max(max, Number(match[1])) : max;
+}, 0);
+
+const existingFeatured = fs.existsSync(path.join(dataRoot, 'audit-featured.json'))
+  ? readJson('audit-featured.json')
+  : [];
+const existingFeaturedIds = new Set(existingFeatured.map((item) => item.id));
+
+const verified = readJsonl('verified-opportunities.jsonl').map((item) => {
+  const override = manualOverrides[item.id] ?? {};
+  const merged = {
+    ...item,
+    status: statusMap[item.status] ?? 'unclear',
+    recommendation: ['priority', 'watch', 'avoid'].includes(item.recommendation) ? item.recommendation : 'watch',
+    source_batch: 'resource-audit-2026-08-29',
+    collection_tier: existingFeaturedIds.has(item.id) || item.confidence === 'A' ? 'featured' : 'index',
+    ...override,
+  };
+  return merged;
+});
 
 const featured = verified.filter((item) => item.collection_tier === 'featured');
 const index = verified.filter((item) => item.collection_tier === 'index');
-const watchlist = readJsonl('watchlist.jsonl').map((item, position) => ({
-  id: `OBS-${String(position + 1).padStart(3, '0')}`,
-  category: item.category ?? quadrantCategory[item.quadrant] ?? '真人国外',
-  name: item.name,
-  url: item.url,
-  observation_status: item.status,
-  status_label: watchStatusLabels[item.status] ?? '待进一步核验',
-  source_record_ids: item.source_record_ids ?? [],
-  evidence_urls: item.evidence_urls?.length ? item.evidence_urls : [item.url],
-  notes: cleanWatchNote(item.notes),
-  next_step: watchNextSteps[item.status] ?? '补充官方正文证据后重新评估。',
-  last_checked: item.last_checked ?? '2026-08-29',
-  source_batch: 'resource-audit-2026-08-29',
-}));
+
+const watchlist = readJsonl('watchlist.jsonl').map((item) => {
+  let id = existingObsIdByUrl.get(item.url);
+  if (!id) {
+    nextObsNumeric += 1;
+    id = `OBS-${String(nextObsNumeric).padStart(3, '0')}`;
+    existingObsIdByUrl.set(item.url, id);
+  }
+  const override = manualOverrides[id] ?? {};
+  return {
+    id,
+    category: item.category ?? quadrantCategory[item.quadrant] ?? '真人国外',
+    name: item.name,
+    url: item.url,
+    observation_status: item.status,
+    status_label: watchStatusLabels[item.status] ?? '待进一步核验',
+    source_record_ids: item.source_record_ids ?? [],
+    evidence_urls: item.evidence_urls?.length ? item.evidence_urls : [item.url],
+    notes: cleanWatchNote(item.notes),
+    next_step: watchNextSteps[item.status] ?? '补充官方正文证据后重新评估。',
+    last_checked: item.last_checked ?? '2026-08-29',
+    source_batch: 'resource-audit-2026-08-29',
+    ...override,
+  };
+});
 
 const sourceSummary = JSON.parse(fs.readFileSync(path.join(auditOutput, 'final-summary.json'), 'utf8'));
 const summary = {
@@ -107,13 +151,9 @@ const summary = {
   source_report: '../research/resource-audit-2026-08-29/REPORT.md',
 };
 
-if (featured.length !== 18 || index.length !== 215 || watchlist.length !== 261) {
-  throw new Error(`Unexpected audit counts: featured=${featured.length}, index=${index.length}, watchlist=${watchlist.length}`);
-}
-
 writeJson('audit-featured.json', featured);
 writeJson('audit-index.json', index);
 writeJson('audit-watchlist.json', watchlist);
 writeJson('audit-summary.json', summary);
 
-console.log(`Synced ${featured.length} featured, ${index.length} index, and ${watchlist.length} watchlist records.`);
+console.log(`Synced ${featured.length} featured, ${index.length} index, and ${watchlist.length} watchlist records (manual overrides preserved).`);

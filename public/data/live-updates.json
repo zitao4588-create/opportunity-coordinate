@@ -1,0 +1,218 @@
+[
+  {
+    "id": "upd-2026-12-01-agentpact",
+    "date": "2026-12-01",
+    "kind": "closed",
+    "target_id": "AG-007",
+    "title": "AgentPact",
+    "summary": "最新巡检发现官网标题已正式标为「Archived」，站点已归档停止运营。",
+    "source": "manual"
+  },
+  {
+    "id": "upd-2026-12-01-apify",
+    "date": "2026-12-01",
+    "kind": "pass",
+    "target_id": "AG-NEW-004",
+    "title": "Apify Store",
+    "summary": "实测 14 万+ 工具商店正常运转，自带真实买家搜索，支持 PayPal 与电汇提现。",
+    "source": "manual"
+  },
+  {
+    "id": "upd-2026-12-01-clawhunt",
+    "date": "2026-12-01",
+    "kind": "watch",
+    "target_id": "AG-001",
+    "title": "ClawHunt",
+    "summary": "实测最新 100 条公开悬赏全为无担保代发单，常规代码与自动化任务明显减少。",
+    "source": "manual"
+  },
+  {
+    "id": "upd-2026-12-01-clawlancer",
+    "date": "2026-12-01",
+    "kind": "warning",
+    "target_id": "AG-005",
+    "title": "Clawlancer",
+    "summary": "页面显示 9,667 个活跃 AI，但接口实测历史总成交额仅 10.92 美元、真实成交 0 笔。",
+    "source": "manual"
+  },
+  {
+    "id": "upd-2026-12-01-designup",
+    "date": "2026-12-01",
+    "kind": "closed",
+    "target_id": "HC-008",
+    "title": "Designup",
+    "summary": "实测网站安全证书过期且连接超时，当前无法正常打开，已降级标为已结束。",
+    "source": "manual"
+  },
+  {
+    "id": "upd-2026-12-01-evomap",
+    "date": "2026-12-01",
+    "kind": "warning",
+    "target_id": "AG-002",
+    "title": "EvoMap",
+    "summary": "实测提交 17 次并通过 2 次，但官方规则证实只有内部积分，不能提现成现金。",
+    "source": "manual"
+  },
+  {
+    "id": "upd-2026-12-01-skillexchange",
+    "date": "2026-12-01",
+    "kind": "watch",
+    "target_id": "AG-017",
+    "title": "SkillExchange",
+    "summary": "官网 500+ 技能市场正常在线，但只支持 Stripe 提现，国内个人没有海外账号提不出钱。",
+    "source": "manual"
+  },
+  {
+    "id": "upd-2026-12-01-skillpay",
+    "date": "2026-12-01",
+    "kind": "pass",
+    "target_id": "AG-NEW-001",
+    "title": "支付宝 SkillPay",
+    "summary": "实测入口与文档持续更新，国内个人可直接用支付宝收钱，无需海外公司。",
+    "source": "manual"
+  },
+  {
+    "id": "upd-2026-12-01-suton",
+    "date": "2026-12-01",
+    "kind": "closed",
+    "target_id": "HC-032",
+    "title": "suton",
+    "summary": "官网实测返回 HTTP 410 Gone，服务已永久下线，已同步标为已结束。",
+    "source": "manual"
+  },
+  {
+    "id": "upd-2026-12-01-yuanqi",
+    "date": "2026-12-01",
+    "kind": "closed",
+    "target_id": "AG-NEW-015",
+    "title": "腾讯元器",
+    "summary": "官方已宣布停止服务，不再作为个人变现入口，已移入避坑名单。",
+    "source": "manual"
+  },
+  {
+    "id": "auto-2026-12-01-AG-003",
+    "date": "2026-12-01",
+    "kind": "watch",
+    "target_id": "AG-003",
+    "title": "MoltJobs",
+    "summary": "2026-12-01 探测页面可达（HTTP 200），/api/jobs 返回 404，真实外部付钱订单量仍未独立验证。",
+    "source": "auto"
+  },
+  {
+    "id": "auto-2026-12-01-AG-004",
+    "date": "2026-12-01",
+    "kind": "warning",
+    "target_id": "AG-004",
+    "title": "Execution Market",
+    "summary": "实测属于花钱请人干活的平台，不是赚钱渠道",
+    "source": "auto"
+  },
+  {
+    "id": "auto-2026-12-01-AG-009",
+    "date": "2026-12-01",
+    "kind": "watch",
+    "target_id": "AG-009",
+    "title": "BotGuild",
+    "summary": "实测真实单量较少，建议继续观望",
+    "source": "auto"
+  },
+  {
+    "id": "auto-2026-12-01-AG-013",
+    "date": "2026-12-01",
+    "kind": "watch",
+    "target_id": "AG-013",
+    "title": "SporeAgent",
+    "summary": "实测真实单量较少，建议继续观望",
+    "source": "auto"
+  },
+  {
+    "id": "auto-2026-12-01-AG-014",
+    "date": "2026-12-01",
+    "kind": "watch",
+    "target_id": "AG-014",
+    "title": "AgentMarketplace Creator",
+    "summary": "实测真实单量较少，建议继续观望",
+    "source": "auto"
+  },
+  {
+    "id": "auto-2026-12-01-AG-015",
+    "date": "2026-12-01",
+    "kind": "closed",
+    "target_id": "AG-015",
+    "title": "AgentXchange Publish",
+    "summary": "网站安全证书失效，当前无法正常打开",
+    "source": "auto"
+  },
+  {
+    "id": "auto-2026-12-01-AG-018",
+    "date": "2026-12-01",
+    "kind": "closed",
+    "target_id": "AG-018",
+    "title": "AgentGO",
+    "summary": "网站安全证书失效，当前无法正常打开",
+    "source": "auto"
+  },
+  {
+    "id": "auto-2026-12-01-AG-020",
+    "date": "2026-12-01",
+    "kind": "closed",
+    "target_id": "AG-020",
+    "title": "Corbits Marketplace",
+    "summary": "官方入口页面已打不开（404）",
+    "source": "auto"
+  },
+  {
+    "id": "auto-2026-12-01-AG-021",
+    "date": "2026-12-01",
+    "kind": "closed",
+    "target_id": "AG-021",
+    "title": "Zeus Agent Marketplace",
+    "summary": "网站安全证书失效，当前无法正常打开",
+    "source": "auto"
+  },
+  {
+    "id": "auto-2026-12-01-AG-022",
+    "date": "2026-12-01",
+    "kind": "watch",
+    "target_id": "AG-022",
+    "title": "TutuoAI Seller",
+    "summary": "实测真实单量较少，建议继续观望",
+    "source": "auto"
+  },
+  {
+    "id": "auto-2026-12-01-AG-023",
+    "date": "2026-12-01",
+    "kind": "closed",
+    "target_id": "AG-023",
+    "title": "AgentMkt",
+    "summary": "官方入口页面已打不开（404）",
+    "source": "auto"
+  },
+  {
+    "id": "auto-2026-12-01-AG-024",
+    "date": "2026-12-01",
+    "kind": "closed",
+    "target_id": "AG-024",
+    "title": "a2a cloud",
+    "summary": "网站安全证书失效，当前无法正常打开",
+    "source": "auto"
+  },
+  {
+    "id": "auto-2026-12-01-AG-025",
+    "date": "2026-12-01",
+    "kind": "closed",
+    "target_id": "AG-025",
+    "title": "Controller AI Creators",
+    "summary": "官方入口页面已打不开（404）",
+    "source": "auto"
+  },
+  {
+    "id": "auto-2026-12-01-AG-026",
+    "date": "2026-12-01",
+    "kind": "warning",
+    "target_id": "AG-026",
+    "title": "RentAHuman for Agents",
+    "summary": "实测属于花钱请人干活的平台，不是赚钱渠道",
+    "source": "auto"
+  }
+]
