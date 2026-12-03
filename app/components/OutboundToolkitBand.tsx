@@ -11,12 +11,12 @@ import { SlidingSegmentedRail } from './MotionPrimitives';
 type OutboundToolCategory = 'payout' | 'infra';
 
 const TOOL_CATEGORY_OPTIONS = [
-  { id: 'payout', label: '海外收款与结汇' },
   { id: 'infra', label: '建站与云服务' },
+  { id: 'payout', label: '海外收款与结汇' },
 ] as const;
 
 export default function OutboundToolkitBand() {
-  const [category, setCategory] = useState<OutboundToolCategory>('payout');
+  const [category, setCategory] = useState<OutboundToolCategory>('infra');
 
   const visibleTools = useMemo(
     () => outboundTools.filter((tool) => tool.category === category),

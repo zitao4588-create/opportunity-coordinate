@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     title: '机会坐标｜在 AI 时代的浪潮里，普通人的赚钱坐标',
     description: '实测 84 个 AI 赚钱渠道，整理 301 个国内外远程与接单平台。直接告诉你哪些现在就能提现、哪些已停服或提不出钱。',
     images: [{
-      url: '/og.png',
+      url: '/og.png?v=20261203',
       width: 1200,
       height: 630,
       alt: '机会坐标：在 AI 时代的浪潮里，普通人的赚钱坐标',
@@ -59,7 +59,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: '机会坐标｜在 AI 时代的浪潮里，普通人的赚钱坐标',
     description: '实测 84 个 AI 赚钱渠道，整理 301 个国内外远程与接单平台。直接告诉你哪些现在就能提现、哪些已停服或提不出钱。',
-    images: ['/og.png'],
+    images: ['/og.png?v=20261203'],
   },
 };
 
