@@ -46,8 +46,8 @@
     "use_case": "国内低门槛部署小程序后端、Agent 接口、数据库与备案域名的常用入口。",
     "requirement": "国内大陆实名即可购买，境内节点部署网页或小程序须先办理 ICP 备案",
     "official_url": "https://cloud.tencent.com/",
-    "affiliate_url": null,
-    "is_affiliate": false,
+    "affiliate_url": "https://cloud.tencent.com/act/cps/redirect?redirect=2446&cps_key=d566a715d85adf3599b54dd70b36eb99&from=console",
+    "is_affiliate": true,
     "disclosure": "含云产品推广链接，不影响本站评测与评级。",
     "match_scopes": ["domestic"]
   },
@@ -59,8 +59,8 @@
     "use_case": "搭配百炼大模型接口、云市场 API 与国内服务端运行环境，适配国内 AI 变现渠道。",
     "requirement": "个人实名即可使用大模型与云产品；上线境内公开 Web/小程序服务须完成备案",
     "official_url": "https://www.aliyun.com/",
-    "affiliate_url": null,
-    "is_affiliate": false,
+    "affiliate_url": "https://www.aliyun.com/minisite/goods?userCode=bzxj79gd",
+    "is_affiliate": true,
     "disclosure": "含云大使推广链接，不影响本站评测与评级。",
     "match_scopes": ["domestic"]
   },

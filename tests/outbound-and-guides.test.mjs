@@ -30,20 +30,53 @@ test('every S1 cashable channel has a verified 3-step quickstart guide', () => {
   assert.equal(getQuickstartGuide('DOES-NOT-EXIST'), null);
 });
 
-test('outbound tools default to safe HTTPS official links with zero fake affiliates', () => {
+test('outbound tools enforce strict HTTPS & truthful affiliate disclosures', () => {
   assert.ok(Array.isArray(outboundTools) && outboundTools.length >= 6);
   const slugs = new Set();
+  const bySlug = new Map();
   for (const tool of outboundTools) {
     assert.match(tool.slug, /^[a-z0-9-]+$/);
     assert.equal(slugs.has(tool.slug), false, `Duplicate slug ${tool.slug}`);
     slugs.add(tool.slug);
-    assert.equal(tool.is_affiliate, false);
-    assert.equal(tool.affiliate_url, null);
+    bySlug.set(tool.slug, tool);
+    assert.ok(typeof tool.official_url === 'string' && tool.official_url.startsWith('https://'));
+
     const resolved = resolveOutboundTarget(tool);
     assert.ok(resolved);
-    assert.equal(resolved.isAffiliate, false);
-    assert.equal(resolved.rel, 'noopener noreferrer');
     assert.ok(resolved.url.startsWith('https://'));
+
+    if (tool.is_affiliate === true) {
+      assert.ok(
+        typeof tool.affiliate_url === 'string' && tool.affiliate_url.startsWith('https://'),
+        `Active affiliate ${tool.slug} must have valid HTTPS affiliate_url`,
+      );
+      assert.equal(resolved.url, new URL(tool.affiliate_url).href);
+      assert.equal(resolved.isAffiliate, true);
+      assert.equal(resolved.rel, 'noopener noreferrer nofollow sponsored');
+      assert.ok(resolved.disclosure.length > 0);
+    } else {
+      assert.equal(tool.is_affiliate, false);
+      assert.equal(tool.affiliate_url, null);
+      assert.equal(resolved.url, new URL(tool.official_url).href);
+      assert.equal(resolved.isAffiliate, false);
+      assert.equal(resolved.rel, 'noopener noreferrer');
+    }
+  }
+
+  const aliyunResolved = resolveOutboundTarget(bySlug.get('aliyun'));
+  assert.equal(aliyunResolved?.isAffiliate, true);
+  assert.ok(aliyunResolved?.url.startsWith('https://www.aliyun.com/') && aliyunResolved.url.includes('userCode='));
+
+  const tencentResolved = resolveOutboundTarget(bySlug.get('tencent-cloud'));
+  assert.equal(tencentResolved?.isAffiliate, true);
+  assert.ok(
+    tencentResolved?.url.startsWith('https://cloud.tencent.com/act/cps/redirect')
+      && tencentResolved.url.includes('cps_key='),
+  );
+
+  for (const nonAffiliateSlug of ['payoneer', 'wise', 'pingpong', 'cloudflare']) {
+    const resolved = resolveOutboundTarget(bySlug.get(nonAffiliateSlug));
+    assert.equal(resolved?.isAffiliate, false, `${nonAffiliateSlug} must remain non-affiliate until enrolled`);
   }
 
   assert.ok(findOutboundTool('PAYONEER'));
