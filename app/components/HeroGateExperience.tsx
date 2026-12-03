@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { ArrowRight, ArrowUpRight, ChevronDown } from 'lucide-react';
+import { SlidingSegmentedRail } from './MotionPrimitives';
 
 export type ShowcaseChannelItem = {
   id: string;
@@ -11,9 +12,19 @@ export type ShowcaseChannelItem = {
   rightLabel: string;
   current_supply: string;
   decision_score?: number | null;
+  quickstart?: {
+    prerequisite: string;
+    steps: string[];
+  } | null;
 };
 
 type ScenarioMode = 'ai' | 'cn' | 'global';
+
+const SCENARIO_OPTIONS = [
+  { id: 'ai', label: 'AI 自动赚钱' },
+  { id: 'cn', label: '真人 · 国内' },
+  { id: 'global', label: '真人 · 海外' },
+] as const;
 
 export default function HeroGateExperience({
   aiItems,
@@ -66,28 +77,15 @@ export default function HeroGateExperience({
       <div className="s1-header-row">
         <h2 id="s1-heading">精选能直接上手的渠道</h2>
 
-        <div className="segmented-rail" role="group" aria-label="按赚钱场景切换">
-          {(
-            [
-              { id: 'ai', label: 'AI 自动赚钱' },
-              { id: 'cn', label: '真人 · 国内' },
-              { id: 'global', label: '真人 · 海外' },
-            ] as const
-          ).map((opt) => (
-            <button
-              key={opt.id}
-              type="button"
-              aria-pressed={scenario === opt.id}
-              className={`segmented-rail-btn btn-press ${scenario === opt.id ? 'is-active' : ''}`}
-              onClick={() => {
-                setScenario(opt.id);
-                setExpandedId('');
-              }}
-            >
-              {opt.label}
-            </button>
-          ))}
-        </div>
+        <SlidingSegmentedRail
+          ariaLabel="按赚钱场景切换"
+          options={SCENARIO_OPTIONS}
+          value={scenario}
+          onChange={(next) => {
+            setScenario(next);
+            setExpandedId('');
+          }}
+        />
       </div>
 
       <div className="s1-list">
@@ -125,7 +123,22 @@ export default function HeroGateExperience({
               <div className="accordion-collapse" data-open={expanded ? 'true' : 'false'}>
                 <div className="accordion-inner">
                   <div className="s1-expanded-box">
-                    <p>{item.current_supply}</p>
+                    <div className="s1-expanded-main">
+                      <p>{item.current_supply}</p>
+                      {item.quickstart ? (
+                        <div className="s1-quickstart">
+                          <div className="s1-quickstart-prereq">
+                            <strong>前置条件：</strong>
+                            <span>{item.quickstart.prerequisite}</span>
+                          </div>
+                          <ol className="s1-quickstart-steps tabular">
+                            {item.quickstart.steps.map((step, index) => (
+                              <li key={index}>{step}</li>
+                            ))}
+                          </ol>
+                        </div>
+                      ) : null}
+                    </div>
                     <a
                       href={`/opportunities/${encodeURIComponent(item.id)}`}
                       className="s1-detail-link"

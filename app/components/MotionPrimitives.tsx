@@ -356,3 +356,83 @@ export function EditorialDialog({
     </dialog>
   );
 }
+
+/** Shared-element gliding pill segmented control driven purely by GPU transform & width. */
+export function SlidingSegmentedRail<T extends string>({
+  ariaLabel,
+  options,
+  value,
+  onChange,
+  className = '',
+}: {
+  ariaLabel: string;
+  options: ReadonlyArray<{ id: T; label: string }>;
+  value: T;
+  onChange: (value: T) => void;
+  className?: string;
+}) {
+  const railRef = useRef<HTMLDivElement | null>(null);
+  const [thumb, setThumb] = useState<{ x: number; w: number; ready: boolean }>({
+    x: 0,
+    w: 0,
+    ready: false,
+  });
+
+  const measure = useCallback(() => {
+    const el = railRef.current;
+    if (!el) return;
+    const active = el.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (!active) return;
+    const x = active.offsetLeft;
+    const w = active.offsetWidth;
+    setThumb((prev) => (prev.ready && prev.x === x && prev.w === w ? prev : { x, w, ready: true }));
+  }, []);
+
+  useLayoutEffect(() => {
+    measure();
+  }, [value, measure]);
+
+  useEffect(() => {
+    const el = railRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(() => measure());
+    ro.observe(el);
+    Array.from(el.children).forEach((child) => {
+      if (child instanceof HTMLElement && !child.classList.contains('segmented-thumb')) {
+        ro.observe(child);
+      }
+    });
+    return () => ro.disconnect();
+  }, [measure, options]);
+
+  return (
+    <div
+      ref={railRef}
+      className={`segmented-rail ${className}`.trim()}
+      role="group"
+      aria-label={ariaLabel}
+      data-glide-ready={thumb.ready ? 'true' : 'false'}
+    >
+      <span
+        className="segmented-thumb"
+        aria-hidden="true"
+        style={{
+          opacity: thumb.ready ? 1 : 0,
+          width: `${thumb.w}px`,
+          transform: `translate3d(${thumb.x}px, 0, 0)`,
+        }}
+      />
+      {options.map((opt) => (
+        <button
+          key={opt.id}
+          type="button"
+          aria-pressed={value === opt.id}
+          className={`segmented-rail-btn btn-press ${value === opt.id ? 'is-active' : ''}`}
+          onClick={() => onChange(opt.id)}
+        >
+          {opt.label}
+        </button>
+      ))}
+    </div>
+  );
+}

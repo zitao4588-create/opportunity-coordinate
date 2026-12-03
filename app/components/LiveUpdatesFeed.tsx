@@ -3,17 +3,26 @@
 import { useMemo, useState } from 'react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { liveUpdateKindLabels, type LiveUpdateItem } from '../../lib/opportunity-schema';
+import { SlidingSegmentedRail } from './MotionPrimitives';
 
 type UpdateFilter = 'all' | 'alert' | 'pass';
+
+const UPDATE_FILTER_OPTIONS = [
+  { id: 'all', label: '全部动态' },
+  { id: 'alert', label: '避坑与停服' },
+  { id: 'pass', label: '可提现与观望' },
+] as const;
 
 export default function LiveUpdatesFeed({
   items,
   referenceDate,
   freshCount,
+  verifiedTotal,
 }: {
   items: LiveUpdateItem[];
   referenceDate: string;
   freshCount: number;
+  verifiedTotal: number;
 }) {
   const [filter, setFilter] = useState<UpdateFilter>('all');
 
@@ -32,25 +41,12 @@ export default function LiveUpdatesFeed({
       <div className="s1-header-row">
         <h2 id="updates-heading">最新实测动态</h2>
 
-        <div className="segmented-rail" role="group" aria-label="按动态类型筛选">
-          {(
-            [
-              { id: 'all', label: '全部动态' },
-              { id: 'alert', label: '避坑与停服' },
-              { id: 'pass', label: '可提现与观望' },
-            ] as const
-          ).map((opt) => (
-            <button
-              key={opt.id}
-              type="button"
-              aria-pressed={filter === opt.id}
-              className={`segmented-rail-btn btn-press ${filter === opt.id ? 'is-active' : ''}`}
-              onClick={() => setFilter(opt.id)}
-            >
-              {opt.label}
-            </button>
-          ))}
-        </div>
+        <SlidingSegmentedRail
+          ariaLabel="按动态类型筛选"
+          options={UPDATE_FILTER_OPTIONS}
+          value={filter}
+          onChange={setFilter}
+        />
       </div>
 
       <div className="live-updates-list">
@@ -59,7 +55,7 @@ export default function LiveUpdatesFeed({
             ? `/opportunities/${encodeURIComponent(item.target_id)}`
             : '/radar?view=agent&agentView=top&sort=latest';
           return (
-            <a key={item.id} href={href} className="live-update-row reveal-on-scroll">
+            <a key={item.id} href={href} className="live-update-row">
               <span className="live-update-date tabular">{item.date.slice(5)}</span>
               <span className={`live-update-kind kind-${item.kind}`}>
                 {liveUpdateKindLabels[item.kind]}
@@ -76,8 +72,17 @@ export default function LiveUpdatesFeed({
 
       <div className="s1-band-foot">
         <span>
-          最近巡检 <span className="tabular">{referenceDate}</span>（本轮实测{' '}
-          <span className="tabular">{freshCount}</span> 个平台）· 每次巡检自动同步
+          {freshCount > 0 ? (
+            <>
+              最近巡检 <span className="tabular">{referenceDate}</span> · 本轮更新{' '}
+              <span className="tabular">{freshCount}</span> 个平台 · 自动同步
+            </>
+          ) : (
+            <>
+              最近巡检 <span className="tabular">{referenceDate}</span> · 已核验{' '}
+              <span className="tabular">{verifiedTotal}</span> 个 AI 渠道 · 自动同步
+            </>
+          )}
         </span>
         <a href="/radar?view=agent&agentView=top&sort=latest" className="s1-workbench-link">
           按最新实测查看全部

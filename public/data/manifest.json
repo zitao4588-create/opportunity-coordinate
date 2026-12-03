@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-01T00:00:00+08:00",
-  "reference_date": "2026-12-01",
-  "data_version": "2026-12-01-e8781e6e",
-  "content_hash": "e8781e6e912bb675",
+  "generated_at": "2026-12-03T00:00:00+08:00",
+  "reference_date": "2026-12-03",
+  "data_version": "2026-12-03-80282618",
+  "content_hash": "802826180eaca103",
   "page_size": 30,
   "totals": {
     "agent_radar": 84,

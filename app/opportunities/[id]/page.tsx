@@ -8,6 +8,8 @@ import {
   opportunityPath,
   sourceUrls,
 } from '../../../lib/opportunity-data';
+import { getToolsForOpportunity, resolveOutboundTarget } from '../../../lib/outbound-tools.mjs';
+import { getQuickstartGuide } from '../../../lib/quickstart-guides.mjs';
 import {
   categoryDisplayLabels,
   confidenceLabels,
@@ -62,6 +64,8 @@ export default async function OpportunityPage({ params }: PageProps) {
     ? (lifecycleReasonLabels[item.lifecycle_reason] ?? item.lifecycle_reason)
     : null;
   const pitfall = isSpendOrPitfall(item);
+  const quickstart = getQuickstartGuide(item.id);
+  const contextTools = pitfall ? [] : getToolsForOpportunity(item);
 
   const structuredData = {
     '@context': 'https://schema.org',
@@ -215,14 +219,67 @@ export default async function OpportunityPage({ params }: PageProps) {
           </p>
         </section>
 
-        <section className="archive-section">
-          <h2>动手前顺手核对三件事</h2>
-          <ol className="archive-checklist">
-            <li>点上方「访问官网原页」，核对最新费用比例、收款方式与本站记录是否一致。</li>
-            <li>确认国内个人是否支持直接提现，还是需要公司营业执照或海外账号。</li>
-            <li>任何要求提前充值、缴保证金或上传私有密钥的操作，先小额或测试账号验证。</li>
-          </ol>
-        </section>
+        {quickstart ? (
+          <section className="archive-section">
+            <h2>新手 3 步上手指南</h2>
+            <p className="archive-summary-text" style={{ marginBottom: 12 }}>
+              <strong>前置条件：</strong>
+              {quickstart.prerequisite}
+            </p>
+            <ol className="archive-checklist tabular">
+              {quickstart.steps.map((step: string, index: number) => (
+                <li key={index}>{step}</li>
+              ))}
+            </ol>
+            <p className="dossier-fact-note" style={{ marginTop: 12 }}>
+              实测提示：动手前仍建议点上方「访问官网原页」复核最新费率与结算条款，切勿在未核实前充值或交出私钥。
+            </p>
+          </section>
+        ) : (
+          <section className="archive-section">
+            <h2>动手前顺手核对三件事</h2>
+            <ol className="archive-checklist">
+              <li>点上方「访问官网原页」，核对最新费用比例、收款方式与本站记录是否一致。</li>
+              <li>确认国内个人是否支持直接提现，还是需要公司营业执照或海外账号。</li>
+              <li>任何要求提前充值、缴保证金或上传私有密钥的操作，先小额或测试账号验证。</li>
+            </ol>
+          </section>
+        )}
+
+        {contextTools.length > 0 ? (
+          <section className="archive-section">
+            <h2>常用配套工具</h2>
+            <div className="archive-tools-list">
+              {contextTools.map((tool) => {
+                const resolved = resolveOutboundTarget(tool);
+                if (!resolved) return null;
+                return (
+                  <a
+                    key={tool.slug}
+                    href={`/go/${encodeURIComponent(tool.slug)}`}
+                    target="_blank"
+                    rel={resolved.rel}
+                    className="archive-tool-row"
+                  >
+                    <div className="archive-tool-info">
+                      <strong>{tool.name}</strong>
+                      <span>{tool.use_case}</span>
+                    </div>
+                    <span className={`tools-ledger-badge ${resolved.isAffiliate ? 'is-affiliate' : ''}`}>
+                      {resolved.isAffiliate ? '含推荐' : '官网直达'}
+                      <ArrowUpRight size={15} strokeWidth={1.5} aria-hidden="true" />
+                    </span>
+                  </a>
+                );
+              })}
+            </div>
+            <p className="dossier-fact-note" style={{ marginTop: 10 }}>
+              {contextTools.some((tool) => Boolean(resolveOutboundTarget(tool)?.isAffiliate))
+                ? '标有「含推荐」的链接含站长推广参数，不影响本站评分；其余直连官方网站。'
+                : '以上均为官方网站直达入口，无推广返佣关系；按需自助开通并遵守官方实名与合规规则。'}
+            </p>
+          </section>
+        ) : null}
 
         <section className="archive-section" style={{ borderBottom: 0 }}>
           <h2>官网参考链接</h2>

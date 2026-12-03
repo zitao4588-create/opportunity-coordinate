@@ -1,0 +1,80 @@
+[
+  {
+    "slug": "payoneer",
+    "name": "Payoneer 派安盈",
+    "category": "payout",
+    "category_label": "海外收款与结汇",
+    "use_case": "海外平台美元/欧元多币种收款并合规提现至国内银行卡，适合远程自由职业与外包市场。",
+    "requirement": "大陆身份证即可开通个人户，提现前需通过平台 KYC 实名审核",
+    "official_url": "https://www.payoneer.com/",
+    "affiliate_url": null,
+    "is_affiliate": false,
+    "disclosure": "含推荐链接，通过此链接注册符合官方里程碑条件可获新人奖励，不影响本站评测与评级。",
+    "match_scopes": ["overseas"]
+  },
+  {
+    "slug": "wise",
+    "name": "Wise",
+    "category": "payout",
+    "category_label": "海外收款与结汇",
+    "use_case": "接近实时中间价的多币种跨境收付款与换汇，费率结构透明。",
+    "requirement": "支持护照或合规身份证件开户，人民币直接结汇及卡片服务因地区政策有所差异",
+    "official_url": "https://wise.com/",
+    "affiliate_url": null,
+    "is_affiliate": false,
+    "disclosure": "含邀请链接，可获官方首笔跨币种转账手续费减免，不影响本站评测与评级。",
+    "match_scopes": ["overseas"]
+  },
+  {
+    "slug": "pingpong",
+    "name": "PingPong 跨境收款",
+    "category": "payout",
+    "category_label": "海外收款与结汇",
+    "use_case": "国内本土团队支持的跨境收款与结汇工具，中文客服完备，兼容多家欧美平台。",
+    "requirement": "支持大陆个人或企业主体实名开通，按实际入账渠道完成贸易背景核验",
+    "official_url": "https://www.pingpongx.com/zh",
+    "affiliate_url": null,
+    "is_affiliate": false,
+    "disclosure": "含推荐链接，不影响本站评测与评级。",
+    "match_scopes": ["overseas"]
+  },
+  {
+    "slug": "tencent-cloud",
+    "name": "腾讯云（轻量应用服务器）",
+    "category": "infra",
+    "category_label": "建站与云服务",
+    "use_case": "国内低门槛部署小程序后端、Agent 接口、数据库与备案域名的常用入口。",
+    "requirement": "国内大陆实名即可购买，境内节点部署网页或小程序须先办理 ICP 备案",
+    "official_url": "https://cloud.tencent.com/",
+    "affiliate_url": null,
+    "is_affiliate": false,
+    "disclosure": "含云产品推广链接，不影响本站评测与评级。",
+    "match_scopes": ["domestic"]
+  },
+  {
+    "slug": "aliyun",
+    "name": "阿里云（百炼与云服务器）",
+    "category": "infra",
+    "category_label": "建站与云服务",
+    "use_case": "搭配百炼大模型接口、云市场 API 与国内服务端运行环境，适配国内 AI 变现渠道。",
+    "requirement": "个人实名即可使用大模型与云产品；上线境内公开 Web/小程序服务须完成备案",
+    "official_url": "https://www.aliyun.com/",
+    "affiliate_url": null,
+    "is_affiliate": false,
+    "disclosure": "含云大使推广链接，不影响本站评测与评级。",
+    "match_scopes": ["domestic"]
+  },
+  {
+    "slug": "cloudflare",
+    "name": "Cloudflare（Workers 与域名）",
+    "category": "infra",
+    "category_label": "建站与云服务",
+    "use_case": "免费套餐可跑无服务器全栈站点、接口转发、全球 CDN 与低成本域名注册（本站即托管于此）。",
+    "requirement": "无需企业执照；若开启 Registrar 注册域名需绑定外币卡或 PayPal 支付年费",
+    "official_url": "https://www.cloudflare.com/",
+    "affiliate_url": null,
+    "is_affiliate": false,
+    "disclosure": "官方网站直达，无推广关系。",
+    "match_scopes": ["overseas", "domestic"]
+  }
+]

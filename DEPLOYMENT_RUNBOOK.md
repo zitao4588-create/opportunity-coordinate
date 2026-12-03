@@ -40,6 +40,13 @@
 
 ---
 
+## 合规工具跳转与返佣热切换（`/go/[slug]`）
+
+- 配置文件位于 `app/data/outbound-tools.json`（由 `lib/outbound-tools.mjs` 读取，`app/go/[slug]/route.ts` 以 `302` + `Cache-Control: no-store` + `X-Robots-Tag: noindex, nofollow` 响应，并在 `app/robots.ts` 中配置 `Disallow: /go/`）。
+- 默认全部工具均为 `is_affiliate: false`、`affiliate_url: null`（官网直达）；后续拿到正规推广链接后，仅需在对应条目填入 `https://` 推广地址并将 `is_affiliate` 设为 `true`，推送至 `main` 即可上线并自动切换为带披露标注的 `rel="noopener noreferrer nofollow sponsored"` 跳转。
+
+---
+
 ## 手动本地校验与部署命令
 
 ```bash

@@ -1,9 +1,13 @@
 import type { Metadata } from 'next';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import FooterUtilityBar from './components/FooterUtilityBar';
 import HeroGateExperience, { type ShowcaseChannelItem } from './components/HeroGateExperience';
+import HeroGlassNav from './components/HeroGlassNav';
 import LegacyHomeRedirect from './components/LegacyHomeRedirect';
 import LiveUpdatesFeed from './components/LiveUpdatesFeed';
+import OutboundToolkitBand from './components/OutboundToolkitBand';
 import { agentRadar, liveUpdates, manifest, opportunities } from '../lib/opportunity-data';
+import { getQuickstartGuide } from '../lib/quickstart-guides.mjs';
 import {
   lifecycleReasonLabels,
   payoutDisplayLabels,
@@ -38,6 +42,7 @@ export default function LandingPage() {
         rightLabel: payoutDisplayLabels[item.payout_rail_cn ?? '待核验'] ?? '收款方式待核实',
         current_supply: item.current_supply,
         decision_score: item.decision_score ?? 0,
+        quickstart: getQuickstartGuide(item.id),
       };
     });
 
@@ -98,6 +103,7 @@ export default function LandingPage() {
             height={768}
             fetchPriority="high"
             decoding="async"
+            data-glisse-backdrop=""
             className="hero-art"
           />
           <div className="hero-horizon-fade" />
@@ -109,13 +115,7 @@ export default function LandingPage() {
             <a href="/" className="landing-brand" aria-current="page">
               机会坐标
             </a>
-            <nav className="landing-nav-links" aria-label="主导航">
-              <a href="/radar?view=agent&agentView=top" className="landing-nav-desktop">AI 自动赚钱</a>
-              <a href="/radar?view=human" className="landing-nav-desktop">真人远程接单</a>
-              <span className="landing-nav-divider landing-nav-desktop" aria-hidden="true" />
-              <a href="/radar?view=watchlist" className="landing-nav-desktop landing-nav-muted">待核实</a>
-              <a href="/radar" className="landing-nav-primary-link landing-nav-mobile btn-press">进入机会库</a>
-            </nav>
+            <HeroGlassNav />
           </div>
         </header>
 
@@ -155,6 +155,7 @@ export default function LandingPage() {
             items={liveUpdates}
             referenceDate={manifest.reference_date}
             freshCount={freshCheckedCount}
+            verifiedTotal={agentRadar.length}
           />
         </div>
       </section>
@@ -215,6 +216,13 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {/* Band 5: Practical Payout & Hosting Toolkit */}
+      <section className="landing-tools-band" aria-labelledby="tools-heading">
+        <div className="landing-narrow-container">
+          <OutboundToolkitBand />
+        </div>
+      </section>
+
       {/* Streamlined Closing & Archive Footer */}
       <footer className="landing-footer">
         <div className="landing-narrow-container">
@@ -234,13 +242,17 @@ export default function LandingPage() {
             </a>
           </div>
 
-          <nav className="landing-footer-links" aria-label="页脚导航">
-            <a href="/radar">全部机会库</a>
-            <a href="/radar?view=agent&agentView=top">能直接提现</a>
-            <a href="/radar?view=agent&agentView=pitfall">避坑名单</a>
-            <a href="/radar?view=human">真人远程接单</a>
-            <a href="/radar?view=watchlist">待核实</a>
-          </nav>
+          <div className="landing-footer-bottom">
+            <nav className="landing-footer-links" aria-label="页脚导航">
+              <a href="/radar">全部机会库</a>
+              <a href="/radar?view=agent&agentView=top">能直接提现</a>
+              <a href="/radar?view=agent&agentView=pitfall">避坑名单</a>
+              <a href="/radar?view=human">真人远程接单</a>
+              <a href="/radar?view=watchlist">待核实</a>
+            </nav>
+
+            <FooterUtilityBar />
+          </div>
         </div>
       </footer>
     </div>
