@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { liveUpdateKindLabels, type LiveUpdateItem } from '../../lib/opportunity-schema';
 import { SlidingSegmentedRail } from './MotionPrimitives';
 
@@ -50,43 +50,47 @@ export default function LiveUpdatesFeed({
       </div>
 
       <div className="live-updates-list">
-        {visibleItems.map((item) => {
-          const href = item.target_id
-            ? `/opportunities/${encodeURIComponent(item.target_id)}`
-            : '/radar?view=agent&agentView=top&sort=latest';
-          return (
-            <a key={item.id} href={href} className="live-update-row">
-              <span className="live-update-date tabular">{item.date.slice(5)}</span>
-              <span className={`live-update-kind kind-${item.kind}`}>
-                {liveUpdateKindLabels[item.kind]}
-              </span>
-              <div className="live-update-main">
-                <span className="live-update-title">{item.title}</span>
-                <span className="live-update-summary">{item.summary}</span>
-              </div>
-              <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" />
-            </a>
-          );
-        })}
+        {visibleItems.length === 0 ? (
+          <p className="live-updates-empty">当前筛选暂无动态，可切换其它分类或进入全部机会库查看。</p>
+        ) : (
+          visibleItems.map((item) => {
+            const href = item.target_id
+              ? `/opportunities/${encodeURIComponent(item.target_id)}`
+              : '/radar?view=agent&agentView=top&sort=latest';
+            return (
+              <a key={item.id} href={href} className="live-update-row">
+                <span className="live-update-date tabular">{item.date.slice(5)}</span>
+                <span className={`live-update-kind kind-${item.kind}`}>
+                  {liveUpdateKindLabels[item.kind]}
+                </span>
+                <div className="live-update-main">
+                  <span className="live-update-title">{item.title}</span>
+                  <span className="live-update-summary">{item.summary}</span>
+                </div>
+                <ArrowRight size={16} strokeWidth={1.5} absoluteStrokeWidth aria-hidden="true" />
+              </a>
+            );
+          })
+        )}
       </div>
 
       <div className="s1-band-foot">
         <span>
           {freshCount > 0 ? (
             <>
-              最近巡检 <span className="tabular">{referenceDate}</span> · 本轮更新{' '}
+              最新实测 <span className="tabular">{referenceDate}</span> · 本轮更新{' '}
               <span className="tabular">{freshCount}</span> 个平台 · 自动同步
             </>
           ) : (
             <>
-              最近巡检 <span className="tabular">{referenceDate}</span> · 已核验{' '}
+              最新实测 <span className="tabular">{referenceDate}</span> · 已核验{' '}
               <span className="tabular">{verifiedTotal}</span> 个 AI 渠道 · 自动同步
             </>
           )}
         </span>
         <a href="/radar?view=agent&agentView=top&sort=latest" className="s1-workbench-link">
           按最新实测查看全部
-          <ArrowRight size={15} strokeWidth={1.5} aria-hidden="true" />
+          <ArrowRight size={16} strokeWidth={1.5} absoluteStrokeWidth aria-hidden="true" />
         </a>
       </div>
     </div>

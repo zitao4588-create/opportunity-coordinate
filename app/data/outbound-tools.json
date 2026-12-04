@@ -9,7 +9,7 @@
     "official_url": "https://www.payoneer.com/",
     "affiliate_url": null,
     "is_affiliate": false,
-    "disclosure": "含推荐链接，通过此链接注册符合官方里程碑条件可获新人奖励，不影响本站评测与评级。",
+    "disclosure": "官方网站直达，无推广关系。",
     "match_scopes": ["overseas"]
   },
   {
@@ -22,7 +22,7 @@
     "official_url": "https://wise.com/",
     "affiliate_url": null,
     "is_affiliate": false,
-    "disclosure": "含邀请链接，可获官方首笔跨币种转账手续费减免，不影响本站评测与评级。",
+    "disclosure": "官方网站直达，无推广关系。",
     "match_scopes": ["overseas"]
   },
   {
@@ -35,7 +35,7 @@
     "official_url": "https://www.pingpongx.com/zh",
     "affiliate_url": null,
     "is_affiliate": false,
-    "disclosure": "含推荐链接，不影响本站评测与评级。",
+    "disclosure": "官方网站直达，无推广关系。",
     "match_scopes": ["overseas"]
   },
   {

@@ -31,7 +31,6 @@ import {
 } from './MotionPrimitives';
 import {
   type Category,
-  type LifecycleStage,
   type Manifest,
   type Observation,
   type Opportunity,
@@ -41,11 +40,13 @@ import {
   categoryDisplayLabels,
   categorySlugs,
   confidenceLabels,
+  getStageDisplay,
+  isCampaignEnded,
   isCnIndividualPayoutSupported,
-  isSpendOrPitfall,
-  lifecycleLabels,
+  scoreFieldLabels,
+  isTruePitfall,
+  isUnreachableSite,
   lifecycleReasonLabels,
-  lifecycleShortLabels,
   liquidityDisplayLabels,
   paradigmDisplayLabels,
   payoutDisplayLabels,
@@ -55,7 +56,7 @@ import {
   statusLabels,
 } from '../../lib/opportunity-schema';
 
-type AgentSubView = 'top' | 'watch' | 'pitfall';
+type AgentSubView = 'top' | 'watch' | 'pitfall' | 'ended';
 type AgentRegionFilter = 'all' | 'Agent 国内' | 'Agent 国外';
 
 function shortRegionLabel(cat: Category): string {
@@ -90,17 +91,6 @@ type UrlSnapshot = {
 const FAVORITES_KEY = 'opportunity-coordinate:favorites:v1';
 const HUMAN_CATEGORIES: Category[] = ['真人国内', '真人国外'];
 const ALL_CATEGORIES: Category[] = ['Agent 国内', 'Agent 国外', '真人国内', '真人国外'];
-
-const scoreFieldLabels: Record<string, string> = {
-  evidence: '核实',
-  payout: '收款',
-  liquidity: '单量',
-  automation: '自动',
-  risk: '稳妥',
-  supply: '供给',
-  china: '国内适配',
-  cost: '门槛',
-};
 
 function parseCategory(raw: string | null): Category | null {
   if (!raw) return null;
@@ -144,7 +134,7 @@ function readStateFromSearch(search: string): UrlSnapshot {
   }
 
   const rawAgentView = params.get('agentView');
-  if (rawAgentView === 'top' || rawAgentView === 'watch' || rawAgentView === 'pitfall') {
+  if (rawAgentView === 'top' || rawAgentView === 'watch' || rawAgentView === 'pitfall' || rawAgentView === 'ended') {
     agentSubView = rawAgentView;
   } else if (rawAgentView === 'positive') {
     agentSubView = 'watch';
@@ -233,6 +223,15 @@ function displayText(value?: string): string {
   return value;
 }
 
+function joinDistinctAiFields(aiPolicy?: string, automationApi?: string): string {
+  const first = displayText(aiPolicy);
+  const second = displayText(automationApi);
+  if (first === second) return first;
+  if (first === '公开页面未找到明确说明。') return second;
+  if (second === '公开页面未找到明确说明。') return first;
+  return `${first}；${second}`;
+}
+
 function matchesSearch(haystackParts: Array<string | undefined | null>, query: string): boolean {
   const normalized = query.trim().toLowerCase();
   if (!normalized) return true;
@@ -264,6 +263,7 @@ function sortOpportunities(items: Opportunity[], mode: SortMode, preferTopRank: 
   const copy = [...items];
   const confidenceRank: Record<Opportunity['confidence'], number> = { A: 0, B: 1, C: 2 };
   const stageRank: Record<string, number> = { S1: 0, S2: 1, S3: 2, pending_review: 3, S5: 4 };
+  const chinaRank: Record<Opportunity['china_access'], number> = { '可参与': 0, '需核验': 1, '不可参与': 2 };
 
   copy.sort((a, b) => {
     if (mode === 'latest') {
@@ -285,6 +285,9 @@ function sortOpportunities(items: Opportunity[], mode: SortMode, preferTopRank: 
         (stageRank[a.lifecycle_stage ?? 'pending_review'] ?? 9) -
         (stageRank[b.lifecycle_stage ?? 'pending_review'] ?? 9);
       if (stageDiff !== 0) return stageDiff;
+    } else {
+      const accessDiff = (chinaRank[a.china_access] ?? 9) - (chinaRank[b.china_access] ?? 9);
+      if (accessDiff !== 0) return accessDiff;
     }
     return (
       confidenceRank[a.confidence] - confidenceRank[b.confidence] ||
@@ -306,7 +309,14 @@ function sortObservations(items: Observation[], mode: SortMode): Observation[] {
   return copy;
 }
 
-export default function Home() {
+type CrossTabJump = {
+  key: string;
+  label: string;
+  count: number;
+  apply: () => void;
+};
+
+export default function RadarWorkspace() {
   const [manifest, setManifest] = useState<Manifest | null>(null);
   const [manifestError, setManifestError] = useState('');
   const [view, setView] = useState<ViewMode>('agent');
@@ -344,17 +354,30 @@ export default function Home() {
   const [top10Items, setTop10Items] = useState<Opportunity[]>([]);
   const [humanItems, setHumanItems] = useState<Opportunity[]>([]);
   const [watchItems, setWatchItems] = useState<Observation[]>([]);
+  const [globalCatalog, setGlobalCatalog] = useState<{
+    agent: Opportunity[];
+    top10: Opportunity[];
+    humanCn: Opportunity[];
+    humanGlobal: Opportunity[];
+    watchCn: Observation[];
+    watchGlobal: Observation[];
+  } | null>(null);
 
   const [guideOpen, setGuideOpen] = useState(false);
-  const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
+  const [filterDialogOpen, setFilterDialogOpen] = useState(false);
   const [mobileDossierOpen, setMobileDossierOpen] = useState(false);
   const [urlHydrated, setUrlHydrated] = useState(false);
 
   const jsonCache = useRef<Map<string, unknown>>(new Map());
   const inFlightCache = useRef<Map<string, Promise<unknown>>>(new Map());
   const dossierColumnRef = useRef<HTMLElement | null>(null);
+  const listTopRef = useRef<HTMLElement | null>(null);
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
+  const sheetHistoryPushedRef = useRef(false);
+  const deepLinkTargetRef = useRef('');
 
   const applySnapshot = useCallback((snap: UrlSnapshot) => {
+    deepLinkTargetRef.current = snap.selectedId;
     setView(snap.view);
     setAgentSubView(snap.agentSubView);
     setAgentRegion(snap.agentRegion);
@@ -406,35 +429,83 @@ export default function Home() {
     }
   }, []);
 
-  // Hydrate favorites, URL params, and listen to browser back/forward
+  // Hydrate favorites (plus multi-tab storage sync), URL params, and listen to browser back/forward
   useEffect(() => {
     let active = true;
-    Promise.resolve().then(() => {
-      if (!active) return;
+    const loadFavorites = () => {
       try {
         const saved = window.localStorage.getItem(FAVORITES_KEY);
         if (saved) {
           const parsed = JSON.parse(saved);
           if (Array.isArray(parsed)) {
             setFavorites(new Set(parsed.filter((item) => typeof item === 'string')));
+            return;
           }
         }
+        setFavorites(new Set());
       } catch {
         // Ignore storage restrictions.
       }
+    };
+
+    Promise.resolve().then(() => {
+      if (!active) return;
+      loadFavorites();
       applySnapshot(readStateFromSearch(window.location.search));
       setUrlHydrated(true);
     });
 
-    const handlePopState = () => {
+    const handleStorage = (event: StorageEvent) => {
+      if (event.key === FAVORITES_KEY) loadFavorites();
+    };
+
+    const handlePopState = (event: PopStateEvent) => {
+      const sheetTag = (event.state as { sheet?: string } | null)?.sheet;
+      if (sheetHistoryPushedRef.current && !sheetTag) {
+        sheetHistoryPushedRef.current = false;
+        setMobileDossierOpen(false);
+        setFilterDialogOpen(false);
+        setGuideOpen(false);
+      }
       applySnapshot(readStateFromSearch(window.location.search));
     };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        searchInputRef.current?.focus();
+        searchInputRef.current?.select();
+      }
+    };
+
+    window.addEventListener('storage', handleStorage);
     window.addEventListener('popstate', handlePopState);
+    window.addEventListener('keydown', handleKeyDown);
     return () => {
       active = false;
+      window.removeEventListener('storage', handleStorage);
       window.removeEventListener('popstate', handlePopState);
+      window.removeEventListener('keydown', handleKeyDown);
     };
   }, [applySnapshot]);
+
+  // 150ms debounced live search sync
+  useEffect(() => {
+    const trimmed = searchInput;
+    if (trimmed === searchQuery) return;
+    const timer = window.setTimeout(() => {
+      setSearchQuery(trimmed);
+      setPage(1);
+      setSelectedId('');
+      if (trimmed.trim()) {
+        trackMonitoringEvent('search_used', {
+          view,
+          query_length_bucket: getQueryLengthBucket(trimmed),
+        });
+      }
+    }, 150);
+    return () => window.clearTimeout(timer);
+  }, [searchInput, searchQuery, view]);
 
   // Step A: Load manifest independently
   useEffect(() => {
@@ -503,6 +574,33 @@ export default function Home() {
     };
   }, [urlHydrated, manifest, view, humanCategory, watchCategory, retryNonce, fetchJson]);
 
+  // Lazy-preload full catalog when user types a search query so cross-tab match counts stay exact
+  useEffect(() => {
+    if (!manifest || !searchQuery.trim() || globalCatalog) return;
+    let cancelled = false;
+    const activeManifest = manifest;
+    const versionQuery = `v=${encodeURIComponent(activeManifest.data_version)}`;
+    Promise.all([
+      fetchJson<Opportunity[]>(`/data/agent-radar.json?${versionQuery}`, `agent-radar:${activeManifest.data_version}`),
+      fetchJson<Opportunity[]>(`/data/top10.json?${versionQuery}`, `top10:${activeManifest.data_version}`),
+      fetchJson<Opportunity[]>(`/data/library/human-cn.json?${versionQuery}`, `library:human-cn:${activeManifest.data_version}`),
+      fetchJson<Opportunity[]>(`/data/library/human-global.json?${versionQuery}`, `library:human-global:${activeManifest.data_version}`),
+      fetchJson<Observation[]>(`/data/watchlist/human-cn.json?${versionQuery}`, `watchlist:human-cn:${activeManifest.data_version}`),
+      fetchJson<Observation[]>(`/data/watchlist/human-global.json?${versionQuery}`, `watchlist:human-global:${activeManifest.data_version}`),
+    ])
+      .then(([agent, top10, humanCn, humanGlobal, watchCn, watchGlobal]) => {
+        if (!cancelled) {
+          setGlobalCatalog({ agent, top10, humanCn, humanGlobal, watchCn, watchGlobal });
+        }
+      })
+      .catch(() => {
+        // Silently degrade if background preload fails.
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [manifest, searchQuery, globalCatalog, fetchJson]);
+
   const pageSize = manifest?.page_size ?? 30;
 
   const filteredAgent = useMemo(() => {
@@ -512,11 +610,13 @@ export default function Home() {
         : agentSubView === 'watch'
           ? agentItems.filter(
               (item) =>
-                item.money_direction === 'income' &&
+                item.money_direction !== 'spend' &&
                 item.lifecycle_stage !== 'S1' &&
                 item.lifecycle_stage !== 'S5',
             )
-          : agentItems.filter((item) => isSpendOrPitfall(item));
+          : agentSubView === 'ended'
+            ? agentItems.filter((item) => isCampaignEnded(item))
+            : agentItems.filter((item) => isTruePitfall(item));
 
     const filtered = base.filter((item) => {
       if (agentRegion !== 'all' && item.category !== agentRegion) return false;
@@ -593,6 +693,28 @@ export default function Home() {
   const safePage = loading ? page : Math.min(page, pageCount);
   const pageStart = (safePage - 1) * pageSize;
 
+  // Auto-paginate & scroll when deep-linked (?selected=ID) lives on another page
+  useEffect(() => {
+    if (loading || !selectedId || deepLinkTargetRef.current !== selectedId) return;
+    const listIds =
+      view === 'watchlist'
+        ? filteredObservations.map((x) => x.id)
+        : activeOpportunities.map((x) => x.id);
+    const idx = listIds.indexOf(selectedId);
+    if (idx === -1) return;
+    const targetPage = Math.floor(idx / pageSize) + 1;
+    const rafId = window.requestAnimationFrame(() => {
+      if (targetPage !== safePage) {
+        setPage(targetPage);
+        return;
+      }
+      deepLinkTargetRef.current = '';
+      const el = document.querySelector<HTMLElement>(`[data-row-id="${CSS.escape(selectedId)}"]`);
+      el?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    });
+    return () => window.cancelAnimationFrame(rafId);
+  }, [loading, selectedId, view, filteredObservations, activeOpportunities, pageSize, safePage]);
+
   const pageOpportunities = useMemo(
     () => activeOpportunities.slice(pageStart, pageStart + pageSize),
     [activeOpportunities, pageStart, pageSize],
@@ -618,6 +740,131 @@ export default function Home() {
       dossierColumnRef.current.scrollTop = 0;
     }
   }, [activeSelectionId]);
+
+  // Cross-tab jump suggestions when search hits 0 in current tab/subview
+  const crossTabJumps = useMemo<CrossTabJump[]>(() => {
+    const q = searchQuery.trim();
+    if (!q || !globalCatalog || activeCount > 0) return [];
+    const jumps: CrossTabJump[] = [];
+
+    const agentTopHits = globalCatalog.top10.filter((item) => matchesSearch(opportunitySearchParts(item), q)).length;
+    if (!(view === 'agent' && agentSubView === 'top') && agentTopHits > 0) {
+      jumps.push({
+        key: 'agent-top',
+        label: 'AI 自动赚钱 · 能直接提现',
+        count: agentTopHits,
+        apply: () => {
+          setView('agent');
+          setAgentSubView('top');
+          setPage(1);
+          setSelectedId('');
+        },
+      });
+    }
+
+    const agentWatchHits = globalCatalog.agent.filter(
+      (item) =>
+        item.money_direction !== 'spend' &&
+        item.lifecycle_stage !== 'S1' &&
+        item.lifecycle_stage !== 'S5' &&
+        matchesSearch(opportunitySearchParts(item), q),
+    ).length;
+    if (!(view === 'agent' && agentSubView === 'watch') && agentWatchHits > 0) {
+      jumps.push({
+        key: 'agent-watch',
+        label: 'AI 自动赚钱 · 有门槛/观望',
+        count: agentWatchHits,
+        apply: () => {
+          setView('agent');
+          setAgentSubView('watch');
+          setPage(1);
+          setSelectedId('');
+        },
+      });
+    }
+
+    const agentPitfallHits = globalCatalog.agent.filter(
+      (item) => isTruePitfall(item) && matchesSearch(opportunitySearchParts(item), q),
+    ).length;
+    if (!(view === 'agent' && agentSubView === 'pitfall') && agentPitfallHits > 0) {
+      jumps.push({
+        key: 'agent-pitfall',
+        label: 'AI 自动赚钱 · 避坑/停服',
+        count: agentPitfallHits,
+        apply: () => {
+          setView('agent');
+          setAgentSubView('pitfall');
+          setPage(1);
+          setSelectedId('');
+        },
+      });
+    }
+
+    const agentEndedHits = globalCatalog.agent.filter(
+      (item) => isCampaignEnded(item) && matchesSearch(opportunitySearchParts(item), q),
+    ).length;
+    if (!(view === 'agent' && agentSubView === 'ended') && agentEndedHits > 0) {
+      jumps.push({
+        key: 'agent-ended',
+        label: 'AI 自动赚钱 · 已结束存档',
+        count: agentEndedHits,
+        apply: () => {
+          setView('agent');
+          setAgentSubView('ended');
+          setPage(1);
+          setSelectedId('');
+        },
+      });
+    }
+
+    const humanCnHits = globalCatalog.humanCn.filter((item) => matchesSearch(opportunitySearchParts(item), q)).length;
+    if (!(view === 'human' && humanCategory === '真人国内') && humanCnHits > 0) {
+      jumps.push({
+        key: 'human-cn',
+        label: '真人远程接单 · 国内',
+        count: humanCnHits,
+        apply: () => {
+          setView('human');
+          setHumanCategory('真人国内');
+          setPage(1);
+          setSelectedId('');
+        },
+      });
+    }
+
+    const humanGlobalHits = globalCatalog.humanGlobal.filter((item) => matchesSearch(opportunitySearchParts(item), q)).length;
+    if (!(view === 'human' && humanCategory === '真人国外') && humanGlobalHits > 0) {
+      jumps.push({
+        key: 'human-global',
+        label: '真人远程接单 · 海外',
+        count: humanGlobalHits,
+        apply: () => {
+          setView('human');
+          setHumanCategory('真人国外');
+          setPage(1);
+          setSelectedId('');
+        },
+      });
+    }
+
+    const watchHits =
+      globalCatalog.watchCn.filter((item) => matchesSearch(observationSearchParts(item), q)).length +
+      globalCatalog.watchGlobal.filter((item) => matchesSearch(observationSearchParts(item), q)).length;
+    if (view !== 'watchlist' && watchHits > 0) {
+      jumps.push({
+        key: 'watchlist',
+        label: '待核实线索',
+        count: watchHits,
+        apply: () => {
+          setView('watchlist');
+          setPage(1);
+          setSelectedId('');
+        },
+      });
+    }
+
+    return jumps;
+  }, [searchQuery, globalCatalog, activeCount, view, agentSubView, humanCategory]);
 
   // Sync clean URL parameters after data finishes loading
   useEffect(() => {
@@ -703,25 +950,28 @@ export default function Home() {
     resetPosition();
   }
 
-  function switchView(nextView: ViewMode) {
-    if (nextView === view) return;
-    const nextSort = nextView === 'watchlist' && sortMode === 'confidence' ? 'default' : sortMode;
-    const nextSnap: UrlSnapshot = {
-      view: nextView,
+  function pushViewHistory(nextSnap: UrlSnapshot) {
+    const nextSearch = buildSearchFromState(nextSnap);
+    window.history.pushState(null, '', `${window.location.pathname}?${nextSearch}`);
+  }
+
+  function currentSnapshot(overrides: Partial<UrlSnapshot> = {}): UrlSnapshot {
+    return {
+      view,
       agentSubView,
       agentRegion,
       humanCategory,
       watchCategory,
-      q: '',
-      sortMode: nextSort,
+      q: searchQuery,
+      sortMode,
       page: 1,
       selectedId: '',
-      onlyFavorites: false,
+      onlyFavorites,
       onlyCnPay,
-      onlyEvidenceA: false,
+      onlyEvidenceA,
       paradigmFilter,
       liquidityFilter,
-      freshnessFilter: '',
+      freshnessFilter,
       onlyChinaHuman,
       onlyOpenHuman,
       onlyNoFeeHuman,
@@ -729,13 +979,24 @@ export default function Home() {
       incomeFilter,
       automationFilter,
       obsStatusFilter,
+      ...overrides,
     };
-    const nextSearch = buildSearchFromState(nextSnap);
-    window.history.pushState(null, '', `${window.location.pathname}?${nextSearch}`);
+  }
+
+  function switchView(nextView: ViewMode) {
+    if (nextView === view) return;
+    const nextSort = nextView === 'watchlist' && sortMode === 'confidence' ? 'default' : sortMode;
+    pushViewHistory(
+      currentSnapshot({
+        view: nextView,
+        sortMode: nextSort,
+        onlyFavorites: false,
+        freshnessFilter: '',
+        onlyEvidenceA: false,
+      }),
+    );
     setSliceLoading(true);
     setView(nextView);
-    setSearchInput('');
-    setSearchQuery('');
     setFreshnessFilter('');
     setOnlyEvidenceA(false);
     setOnlyFavorites(false);
@@ -745,14 +1006,53 @@ export default function Home() {
     trackMonitoringEvent('tab_switch', { view: nextView });
   }
 
+  function switchAgentSubView(nextSub: AgentSubView) {
+    if (nextSub === agentSubView) return;
+    pushViewHistory(currentSnapshot({ agentSubView: nextSub }));
+    setAgentSubView(nextSub);
+    resetPosition();
+  }
+
+  function switchHumanCategory(cat: Category) {
+    if (cat === humanCategory) return;
+    pushViewHistory(currentSnapshot({ humanCategory: cat }));
+    setSliceLoading(true);
+    setHumanCategory(cat);
+    resetPosition();
+  }
+
+  function switchWatchCategory(cat: Category) {
+    if (cat === watchCategory) return;
+    pushViewHistory(currentSnapshot({ watchCategory: cat }));
+    setSliceLoading(true);
+    setWatchCategory(cat);
+    resetPosition();
+  }
+
   function handleSearchSubmit(event: FormEvent) {
     event.preventDefault();
     setSearchQuery(searchInput);
     resetPosition();
-    trackMonitoringEvent('search_used', {
-      view,
-      query_length_bucket: getQueryLengthBucket(searchInput),
-    });
+  }
+
+  function openSheetWithHistory(sheet: 'dossier' | 'filter' | 'guide') {
+    if (typeof window !== 'undefined' && !sheetHistoryPushedRef.current) {
+      window.history.pushState({ sheet }, '', window.location.href);
+      sheetHistoryPushedRef.current = true;
+    }
+    if (sheet === 'dossier') setMobileDossierOpen(true);
+    else if (sheet === 'filter') setFilterDialogOpen(true);
+    else setGuideOpen(true);
+  }
+
+  function requestSheetClose(sheet: 'dossier' | 'filter' | 'guide') {
+    if (typeof window !== 'undefined' && sheetHistoryPushedRef.current) {
+      window.history.back();
+      return;
+    }
+    if (sheet === 'dossier') setMobileDossierOpen(false);
+    else if (sheet === 'filter') setFilterDialogOpen(false);
+    else setGuideOpen(false);
   }
 
   function toggleFavorite(id: string) {
@@ -772,7 +1072,7 @@ export default function Home() {
   function selectRecord(id: string) {
     setSelectedId(id);
     if (typeof window !== 'undefined' && window.innerWidth < 1120) {
-      setMobileDossierOpen(true);
+      openSheetWithHistory('dossier');
     }
     trackMonitoringEvent('opportunity_open', {
       opportunity_id: id,
@@ -780,6 +1080,11 @@ export default function Home() {
       evidence_layer: view,
       entry: 'table_row',
     });
+  }
+
+  function goToPage(nextPage: number) {
+    setPage(nextPage);
+    listTopRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   const activeFilterCount =
@@ -800,7 +1105,8 @@ export default function Home() {
         : Number(Boolean(obsStatusFilter))) +
     Number(Boolean(freshnessFilter)) +
     Number(Boolean(searchQuery.trim())) +
-    Number(onlyFavorites);
+    Number(onlyFavorites) +
+    Number(sortMode !== 'default');
 
   const humanFacetOptions = useMemo(() => {
     const types = Array.from(new Set(humanItems.map((item) => item.facet_type).filter(Boolean))).sort();
@@ -810,31 +1116,214 @@ export default function Home() {
   }, [humanItems]);
 
   const watchAgentCount = manifest
-    ? manifest.totals.lifecycle.S2 +
-      manifest.totals.lifecycle.S3 +
-      manifest.totals.lifecycle.pending_review
+    ? (manifest.totals.lifecycle.watch_all ??
+      manifest.totals.lifecycle.S2 +
+        manifest.totals.lifecycle.S3 +
+        manifest.totals.lifecycle.pending_review)
     : '--';
   const pitfallAgentCount = manifest
-    ? manifest.totals.lifecycle.S5 + manifest.totals.lifecycle.spend
+    ? (manifest.totals.lifecycle.pitfall ??
+      manifest.totals.lifecycle.S5 + manifest.totals.lifecycle.spend)
     : '--';
+  const endedAgentCount = manifest ? (manifest.totals.lifecycle.ended ?? 0) : '--';
+  const latestCheckedDate = manifest?.latest_checked ?? manifest?.reference_date ?? '--';
 
   const currentHeading =
     view === 'agent'
       ? agentSubView === 'top'
-        ? '能直接提现'
+        ? 'AI 自动赚钱 · 能直接提现'
         : agentSubView === 'watch'
-          ? '有门槛 / 观望'
-          : '避坑 / 停服'
+          ? 'AI 自动赚钱 · 有门槛 / 观望'
+          : agentSubView === 'ended'
+            ? 'AI 自动赚钱 · 已结束存档'
+            : 'AI 自动赚钱 · 避坑 / 停服'
       : view === 'human'
-        ? humanCategory === '真人国内'
-          ? '国内平台'
-          : '海外平台'
-        : watchCategory === '真人国内'
-          ? '待核实 · 国内'
-          : '待核实 · 海外';
+        ? `真人远程接单 · ${shortRegionLabel(humanCategory)}`
+        : `待核实线索 · ${shortRegionLabel(watchCategory)}`;
+
+  const renderFilterFields = (inSheet: boolean) => (
+    <>
+      <div className="sheet-select-grid">
+        <SelectControl
+          label="排序方式"
+          value={sortMode}
+          onChange={(val) => {
+            setSortMode(val as SortMode);
+            resetPosition();
+          }}
+          options={[
+            { value: 'default', label: '默认顺序' },
+            { value: 'latest', label: '最近实测' },
+            ...(view !== 'watchlist' ? [{ value: 'confidence', label: '核实程度' }] : []),
+            { value: 'name', label: '名称排序' },
+          ]}
+        />
+      </div>
+
+      {view === 'agent' ? (
+        <>
+          <div>
+            <h3 className="sheet-section-title">快速筛选</h3>
+            <div className="sheet-chips-wrap">
+              <button
+                type="button"
+                className="filter-chip btn-press"
+                aria-pressed={onlyCnPay}
+                onClick={() => { setOnlyCnPay((v) => !v); resetPosition(); }}
+              >
+                国内个人可收款
+              </button>
+              <button
+                type="button"
+                className="filter-chip btn-press"
+                aria-pressed={onlyEvidenceA}
+                onClick={() => { setOnlyEvidenceA((v) => !v); resetPosition(); }}
+              >
+                只看官网核实
+              </button>
+            </div>
+          </div>
+          <div className="sheet-select-grid">
+            <SelectControl
+              label="地区"
+              value={agentRegion}
+              onChange={(v) => { setAgentRegion(v as AgentRegionFilter); resetPosition(); }}
+              options={[
+                { value: 'all', label: '全部地区' },
+                { value: 'Agent 国内', label: `国内 (${manifest?.counts.agent_radar.region['Agent 国内'] ?? '--'})` },
+                { value: 'Agent 国外', label: `国外 (${manifest?.counts.agent_radar.region['Agent 国外'] ?? '--'})` },
+              ]}
+            />
+            <SelectControl
+              label="赚钱方式"
+              value={paradigmFilter}
+              onChange={(v) => { setParadigmFilter(v); resetPosition(); }}
+              options={[
+                { value: '', label: '全部' },
+                ...(manifest?.facet_options.paradigm ?? []).map((opt) => ({
+                  value: opt,
+                  label: paradigmDisplayLabels[opt] ?? opt,
+                })),
+              ]}
+            />
+            <SelectControl
+              label="单量情况"
+              value={liquidityFilter}
+              onChange={(v) => { setLiquidityFilter(v); resetPosition(); }}
+              options={[
+                { value: '', label: '全部' },
+                ...(manifest?.facet_options.liquidity_signal ?? []).map((opt) => ({
+                  value: opt,
+                  label: liquidityDisplayLabels[opt] ?? opt,
+                })),
+              ]}
+            />
+          </div>
+        </>
+      ) : view === 'human' ? (
+        <>
+          <div>
+            <h3 className="sheet-section-title">快速筛选</h3>
+            <div className="sheet-chips-wrap">
+              <button
+                type="button"
+                className="filter-chip btn-press"
+                aria-pressed={onlyChinaHuman}
+                onClick={() => { setOnlyChinaHuman((v) => !v); resetPosition(); }}
+              >
+                国内可直接参与
+              </button>
+              <button
+                type="button"
+                className="filter-chip btn-press"
+                aria-pressed={onlyOpenHuman}
+                onClick={() => { setOnlyOpenHuman((v) => !v); resetPosition(); }}
+              >
+                当前开放
+              </button>
+              <button
+                type="button"
+                className="filter-chip btn-press"
+                aria-pressed={onlyNoFeeHuman}
+                onClick={() => { setOnlyNoFeeHuman((v) => !v); resetPosition(); }}
+              >
+                免前期收费
+              </button>
+              <button
+                type="button"
+                className="filter-chip btn-press"
+                aria-pressed={onlyEvidenceA}
+                onClick={() => { setOnlyEvidenceA((v) => !v); resetPosition(); }}
+              >
+                只看官网核实
+              </button>
+            </div>
+          </div>
+          <div className="sheet-select-grid">
+            <SelectControl
+              label="类型"
+              value={typeFilter}
+              onChange={(v) => { setTypeFilter(v); resetPosition(); }}
+              options={[{ value: '', label: '全部' }, ...humanFacetOptions.types.map((o) => ({ value: o, label: o }))]}
+            />
+            <SelectControl
+              label="收入"
+              value={incomeFilter}
+              onChange={(v) => { setIncomeFilter(v); resetPosition(); }}
+              options={[{ value: '', label: '全部' }, ...humanFacetOptions.incomes.map((o) => ({ value: o, label: o }))]}
+            />
+            <SelectControl
+              label="运作方式"
+              value={automationFilter}
+              onChange={(v) => { setAutomationFilter(v); resetPosition(); }}
+              options={[{ value: '', label: '全部' }, ...humanFacetOptions.autos.map((o) => ({ value: o, label: o }))]}
+            />
+          </div>
+        </>
+      ) : (
+        <div className="sheet-select-grid">
+          <SelectControl
+            label="暂缓原因"
+            value={obsStatusFilter}
+            onChange={(v) => { setObsStatusFilter(v); resetPosition(); }}
+            options={[
+              { value: '', label: '全部' },
+              ...(manifest?.facet_options.observation_status ?? []).map((o) => ({ value: o, label: o })),
+            ]}
+          />
+        </div>
+      )}
+
+      <div className="sheet-select-grid">
+        <SelectControl
+          label="更新时间"
+          value={freshnessFilter}
+          onChange={(v) => { setFreshnessFilter(v); resetPosition(); }}
+          options={[
+            { value: '', label: '全部' },
+            { value: 'fresh', label: '近期已复查 (<=30天)' },
+            { value: 'due', label: '建议复查 (31-90天)' },
+            { value: 'stale', label: '较早记录 (>90天)' },
+          ]}
+        />
+      </div>
+
+      {inSheet ? (
+        <div style={{ display: 'flex', gap: 12, paddingTop: 8 }}>
+          <button type="button" className="cta-secondary btn-press" style={{ flex: 1 }} onClick={clearFilters}>
+            重置全部
+          </button>
+          <button type="button" className="cta-primary btn-press" style={{ flex: 1 }} onClick={() => requestSheetClose('filter')}>
+            查看 {activeCount} 条结果
+          </button>
+        </div>
+      ) : null}
+    </>
+  );
 
   return (
     <main className="app-shell">
+      {/* Bar 1: Unified 56px Sticky Masthead */}
       <header className="masthead">
         <div className="masthead-inner">
           <div className="brand-lockup">
@@ -882,38 +1371,35 @@ export default function Home() {
 
           <form className="masthead-search" onSubmit={handleSearchSubmit} role="search">
             <span className="icon-box" aria-hidden="true">
-              <Search size={18} strokeWidth={1.5} />
+              <Search size={18} strokeWidth={1.5} absoluteStrokeWidth />
             </span>
             <input
+              ref={searchInputRef}
               type="search"
               value={searchInput}
               onChange={(event) => {
                 setSearchInput(event.target.value);
                 if (!event.target.value) setSearchQuery('');
               }}
-              placeholder={
-                view === 'agent'
-                  ? '搜平台名 / 关键词'
-                  : view === 'human'
-                    ? '搜远程或接单平台'
-                    : '搜待核实线索'
-              }
-              aria-label="搜索机会或线索"
+              placeholder="搜全库平台 / 关键词"
+              aria-label="搜全库平台或关键词"
             />
-            <button
-              type="button"
-              className={`search-clear-btn btn-press ${searchInput ? 'is-visible' : ''}`}
-              aria-label="清空搜索"
-              tabIndex={searchInput ? 0 : -1}
-              onClick={() => {
-                setSearchInput('');
-                setSearchQuery('');
-                resetPosition();
-              }}
-            >
-              <X size={14} strokeWidth={1.75} aria-hidden="true" />
-            </button>
-            <button type="submit" className="btn-press">搜索</button>
+            {searchInput ? (
+              <button
+                type="button"
+                className="search-clear-btn btn-press is-visible"
+                aria-label="清空搜索"
+                onClick={() => {
+                  setSearchInput('');
+                  setSearchQuery('');
+                  resetPosition();
+                }}
+              >
+                <X size={14} strokeWidth={1.5} absoluteStrokeWidth aria-hidden="true" />
+              </button>
+            ) : (
+              <kbd className="search-kbd-hint" aria-hidden="true">⌘K</kbd>
+            )}
           </form>
 
           <div className="masthead-actions">
@@ -930,7 +1416,7 @@ export default function Home() {
               }}
             >
               <span className="icon-box" aria-hidden="true">
-                <Bookmark size={18} strokeWidth={1.5} />
+                <Bookmark size={18} strokeWidth={1.5} absoluteStrokeWidth />
               </span>
               <span className="btn-label">收藏</span>
               <AnimatedNumber value={favorites.size} className="count-tag" />
@@ -942,7 +1428,7 @@ export default function Home() {
               onClick={() => setGuideOpen(true)}
             >
               <span className="icon-box" aria-hidden="true">
-                <HelpCircle size={18} strokeWidth={1.5} />
+                <HelpCircle size={18} strokeWidth={1.5} absoluteStrokeWidth />
               </span>
               <span className="btn-label">指南</span>
             </button>
@@ -950,36 +1436,10 @@ export default function Home() {
         </div>
       </header>
 
-      <section className="ledger-header" aria-labelledby="list-title">
-        <div className="ledger-title-row">
-          <div className="ledger-title-group">
-            <h1 id="list-title">{currentHeading}</h1>
-            <span className="ledger-count-label tabular">
-              {loading ? '读取中…' : (
-                <>
-                  <AnimatedNumber value={activeCount} /> 条结果
-                </>
-              )}
-            </span>
-          </div>
-          <div className="ledger-meta-right">
-            <span className="desktop-only-date tabular">
-              最近巡检 {manifest?.reference_date ?? '--'}
-            </span>
-            <button
-              type="button"
-              className={`mobile-filter-trigger btn-press ${activeFilterCount > 0 ? 'has-active' : ''}`}
-              onClick={() => setMobileFilterOpen(true)}
-            >
-              <span className="icon-box" aria-hidden="true">
-                <SlidersHorizontal size={18} strokeWidth={1.5} />
-              </span>
-              筛选{activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}
-            </button>
-          </div>
-        </div>
-
-        <div className="subview-bar">
+      {/* Bar 2: Compact 48px Subview & Unified Filter Bar */}
+      <section className="ledger-subbar" aria-label="视图与筛选">
+        <h1 className="sr-only">{currentHeading}</h1>
+        <div className="ledger-subbar-inner">
           {view === 'agent' ? (
             <SlidingTabList
               ariaLabel="AI 自动赚钱分类"
@@ -991,7 +1451,7 @@ export default function Home() {
                 role="tab"
                 className="tab-btn btn-press"
                 aria-selected={agentSubView === 'top'}
-                onClick={() => { setAgentSubView('top'); resetPosition(); }}
+                onClick={() => switchAgentSubView('top')}
               >
                 能直接提现
                 <span className="tab-count tabular">{manifest?.totals.top10 ?? '--'}</span>
@@ -1001,7 +1461,7 @@ export default function Home() {
                 role="tab"
                 className="tab-btn btn-press"
                 aria-selected={agentSubView === 'watch'}
-                onClick={() => { setAgentSubView('watch'); resetPosition(); }}
+                onClick={() => switchAgentSubView('watch')}
               >
                 有门槛 / 观望
                 <span className="tab-count tabular">{watchAgentCount}</span>
@@ -1011,10 +1471,20 @@ export default function Home() {
                 role="tab"
                 className="tab-btn btn-press"
                 aria-selected={agentSubView === 'pitfall'}
-                onClick={() => { setAgentSubView('pitfall'); resetPosition(); }}
+                onClick={() => switchAgentSubView('pitfall')}
               >
                 避坑 / 停服
                 <span className="tab-count tabular">{pitfallAgentCount}</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                className="tab-btn btn-press"
+                aria-selected={agentSubView === 'ended'}
+                onClick={() => switchAgentSubView('ended')}
+              >
+                已结束存档
+                <span className="tab-count tabular">{endedAgentCount}</span>
               </button>
             </SlidingTabList>
           ) : view === 'human' ? (
@@ -1030,7 +1500,7 @@ export default function Home() {
                   role="tab"
                   className="tab-btn btn-press"
                   aria-selected={humanCategory === cat}
-                  onClick={() => { if (humanCategory !== cat) { setSliceLoading(true); setHumanCategory(cat); resetPosition(); } }}
+                  onClick={() => switchHumanCategory(cat)}
                 >
                   {shortRegionLabel(cat)}
                   <span className="tab-count tabular">{manifest?.counts.library[cat] ?? '--'}</span>
@@ -1050,7 +1520,7 @@ export default function Home() {
                   role="tab"
                   className="tab-btn btn-press"
                   aria-selected={watchCategory === cat}
-                  onClick={() => { if (watchCategory !== cat) { setSliceLoading(true); setWatchCategory(cat); resetPosition(); } }}
+                  onClick={() => switchWatchCategory(cat)}
                 >
                   {shortRegionLabel(cat)}
                   <span className="tab-count tabular">{manifest?.counts.watchlist[cat] ?? '--'}</span>
@@ -1059,174 +1529,74 @@ export default function Home() {
             </SlidingTabList>
           )}
 
-          <div className="ledger-sort-inline">
-            <SelectControl
-              label="排序"
-              value={sortMode}
-              onChange={(val) => { setSortMode(val as SortMode); resetPosition(); }}
-              options={[
-                { value: 'default', label: '默认顺序' },
-                { value: 'latest', label: '最近实测' },
-                ...(view !== 'watchlist' ? [{ value: 'confidence', label: '核实程度' }] : []),
-                { value: 'name', label: '名称排序' },
-              ]}
-            />
+          <div className="subbar-controls">
+            {view === 'agent' ? (
+              <button
+                type="button"
+                className="filter-chip btn-press desktop-quick-chip"
+                aria-pressed={onlyCnPay}
+                onClick={() => { setOnlyCnPay((v) => !v); resetPosition(); }}
+              >
+                国内可收款
+              </button>
+            ) : view === 'human' ? (
+              <button
+                type="button"
+                className="filter-chip btn-press desktop-quick-chip"
+                aria-pressed={onlyChinaHuman}
+                onClick={() => { setOnlyChinaHuman((v) => !v); resetPosition(); }}
+              >
+                国内可参与
+              </button>
+            ) : null}
+
+            <button
+              type="button"
+              className={`filter-chip btn-press ${activeFilterCount > 0 ? 'has-active' : ''}`}
+              onClick={() => openSheetWithHistory('filter')}
+            >
+              <span className="icon-box" aria-hidden="true">
+                <SlidersHorizontal size={16} strokeWidth={1.5} absoluteStrokeWidth />
+              </span>
+              筛选{activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}
+            </button>
+
+            <div className="subbar-sort-desktop">
+              <SelectControl
+                label="排序"
+                value={sortMode}
+                onChange={(val) => { setSortMode(val as SortMode); resetPosition(); }}
+                options={[
+                  { value: 'default', label: '默认' },
+                  { value: 'latest', label: '实测时间' },
+                  ...(view !== 'watchlist' ? [{ value: 'confidence', label: '核实程度' }] : []),
+                  { value: 'name', label: '名称' },
+                ]}
+              />
+            </div>
+
+            {activeFilterCount > 0 ? (
+              <button type="button" className="reset-link btn-press" onClick={clearFilters}>
+                <RotateCcw size={14} strokeWidth={1.5} absoluteStrokeWidth aria-hidden="true" />
+                重置
+              </button>
+            ) : null}
+
+            <span className="subbar-meta-summary tabular">
+              {loading ? '读取中…' : `${activeCount} 条 · 实测 ${latestCheckedDate}`}
+            </span>
           </div>
         </div>
       </section>
 
-      {/* Desktop Filter Strip */}
-      <section className="filter-ribbon" aria-label="筛选条件">
-        <div className="filter-controls-group">
-          {view === 'agent' ? (
-            <>
-              <button
-                type="button"
-                className="filter-chip btn-press"
-                aria-pressed={onlyCnPay}
-                onClick={() => { setOnlyCnPay((v) => !v); resetPosition(); }}
-              >
-                国内个人可收款
-              </button>
-              <button
-                type="button"
-                className="filter-chip btn-press"
-                aria-pressed={onlyEvidenceA}
-                onClick={() => { setOnlyEvidenceA((v) => !v); resetPosition(); }}
-              >
-                只看官网核实
-              </button>
-              <span className="filter-divider" aria-hidden="true" />
-              <SelectControl
-                label="地区"
-                value={agentRegion}
-                onChange={(v) => { setAgentRegion(v as AgentRegionFilter); resetPosition(); }}
-                options={[
-                  { value: 'all', label: '全部地区' },
-                  { value: 'Agent 国内', label: `国内 (${manifest?.counts.agent_radar.region['Agent 国内'] ?? '--'})` },
-                  { value: 'Agent 国外', label: `国外 (${manifest?.counts.agent_radar.region['Agent 国外'] ?? '--'})` },
-                ]}
-              />
-              <SelectControl
-                label="赚钱方式"
-                value={paradigmFilter}
-                onChange={(v) => { setParadigmFilter(v); resetPosition(); }}
-                options={[
-                  { value: '', label: '全部' },
-                  ...(manifest?.facet_options.paradigm ?? []).map((opt) => ({
-                    value: opt,
-                    label: paradigmDisplayLabels[opt] ?? opt,
-                  })),
-                ]}
-              />
-              <SelectControl
-                label="单量情况"
-                value={liquidityFilter}
-                onChange={(v) => { setLiquidityFilter(v); resetPosition(); }}
-                options={[
-                  { value: '', label: '全部' },
-                  ...(manifest?.facet_options.liquidity_signal ?? []).map((opt) => ({
-                    value: opt,
-                    label: liquidityDisplayLabels[opt] ?? opt,
-                  })),
-                ]}
-              />
-            </>
-          ) : view === 'human' ? (
-            <>
-              <button
-                type="button"
-                className="filter-chip btn-press"
-                aria-pressed={onlyChinaHuman}
-                onClick={() => { setOnlyChinaHuman((v) => !v); resetPosition(); }}
-              >
-                国内可直接参与
-              </button>
-              <button
-                type="button"
-                className="filter-chip btn-press"
-                aria-pressed={onlyOpenHuman}
-                onClick={() => { setOnlyOpenHuman((v) => !v); resetPosition(); }}
-              >
-                当前开放
-              </button>
-              <button
-                type="button"
-                className="filter-chip btn-press"
-                aria-pressed={onlyNoFeeHuman}
-                onClick={() => { setOnlyNoFeeHuman((v) => !v); resetPosition(); }}
-              >
-                免前期收费
-              </button>
-              <button
-                type="button"
-                className="filter-chip btn-press"
-                aria-pressed={onlyEvidenceA}
-                onClick={() => { setOnlyEvidenceA((v) => !v); resetPosition(); }}
-              >
-                只看官网核实
-              </button>
-              <span className="filter-divider" aria-hidden="true" />
-              <SelectControl
-                label="类型"
-                value={typeFilter}
-                onChange={(v) => { setTypeFilter(v); resetPosition(); }}
-                options={[{ value: '', label: '全部' }, ...humanFacetOptions.types.map((o) => ({ value: o, label: o }))]}
-              />
-              <SelectControl
-                label="收入"
-                value={incomeFilter}
-                onChange={(v) => { setIncomeFilter(v); resetPosition(); }}
-                options={[{ value: '', label: '全部' }, ...humanFacetOptions.incomes.map((o) => ({ value: o, label: o }))]}
-              />
-              <SelectControl
-                label="运作方式"
-                value={automationFilter}
-                onChange={(v) => { setAutomationFilter(v); resetPosition(); }}
-                options={[{ value: '', label: '全部' }, ...humanFacetOptions.autos.map((o) => ({ value: o, label: o }))]}
-              />
-            </>
-          ) : (
-            <SelectControl
-              label="暂缓原因"
-              value={obsStatusFilter}
-              onChange={(v) => { setObsStatusFilter(v); resetPosition(); }}
-              options={[
-                { value: '', label: '全部' },
-                ...(manifest?.facet_options.observation_status ?? []).map((o) => ({ value: o, label: o })),
-              ]}
-            />
-          )}
-
-          <SelectControl
-            label="更新时间"
-            value={freshnessFilter}
-            onChange={(v) => { setFreshnessFilter(v); resetPosition(); }}
-            options={[
-              { value: '', label: '全部' },
-              { value: 'fresh', label: '近期已复查 (<=30天)' },
-              { value: 'due', label: '建议复查 (31-90天)' },
-              { value: 'stale', label: '较早记录 (>90天)' },
-            ]}
-          />
-        </div>
-
-        <button type="button" className="reset-link btn-press" disabled={activeFilterCount === 0} onClick={clearFilters}>
-          <span className="icon-box" aria-hidden="true">
-            <RotateCcw size={16} strokeWidth={1.5} />
-          </span>
-          重置 ({activeFilterCount})
-        </button>
-      </section>
-
       {/* Main Master-Detail Split */}
       <div id="workspace" className="workspace-split">
-        <section className="ledger-column" aria-label="渠道与机会列表">
+        <section ref={listTopRef} className="ledger-column" aria-label="渠道与机会列表">
           {loading ? (
             <LoadingSkeleton />
           ) : loadError ? (
             <div className="state-panel" role="alert">
-              <ShieldAlert size={28} strokeWidth={1.5} color="var(--red)" aria-hidden="true" />
+              <ShieldAlert size={28} strokeWidth={1.5} absoluteStrokeWidth color="var(--red)" aria-hidden="true" />
               <h2>数据读取失败</h2>
               <p>{loadError}</p>
               <button type="button" className="cta-primary btn-press" onClick={() => setRetryNonce((v) => v + 1)}>
@@ -1235,9 +1605,28 @@ export default function Home() {
             </div>
           ) : activeCount === 0 ? (
             <div className="state-panel">
-              <Search size={28} strokeWidth={1.5} color="var(--tx-muted)" aria-hidden="true" />
-              <h2>没有符合条件的条目</h2>
-              <p>当前筛选条件或搜索词没有命中记录，点下方按钮即可恢复全部列表。</p>
+              <Search size={28} strokeWidth={1.5} absoluteStrokeWidth color="var(--tx-muted)" aria-hidden="true" />
+              <h2>当前分类下没有匹配条目</h2>
+              <p>
+                {crossTabJumps.length > 0
+                  ? `当前视图中未找到「${searchQuery.trim()}」，但全库其他分类共有匹配结果：`
+                  : '当前筛选条件或搜索词没有命中记录，点下方按钮即可恢复列表。'}
+              </p>
+              {crossTabJumps.length > 0 ? (
+                <div className="cross-tab-jumps">
+                  {crossTabJumps.map((jump) => (
+                    <button
+                      key={jump.key}
+                      type="button"
+                      className="cta-secondary btn-press"
+                      onClick={jump.apply}
+                    >
+                      去「{jump.label}」查看 <strong className="tabular">{jump.count}</strong> 条
+                      <ArrowRight size={16} strokeWidth={1.5} absoluteStrokeWidth aria-hidden="true" />
+                    </button>
+                  ))}
+                </div>
+              ) : null}
               <button type="button" className="cta-primary btn-press" onClick={clearFilters}>
                 重置所有筛选
               </button>
@@ -1246,15 +1635,15 @@ export default function Home() {
             <ObservationList
               items={pageObservations}
               selectedId={selectedObservation?.id}
-              start={pageStart}
               onSelect={selectRecord}
             />
           ) : (
             <OpportunityList
               items={pageOpportunities}
               selectedId={selectedOpportunity?.id}
-              start={pageStart}
               isAgentView={view === 'agent'}
+              isTopSubView={view === 'agent' && agentSubView === 'top'}
+              latestChecked={latestCheckedDate}
               onSelect={selectRecord}
             />
           )}
@@ -1265,9 +1654,9 @@ export default function Home() {
                 type="button"
                 className="page-btn"
                 disabled={safePage === 1}
-                onClick={() => setPage(Math.max(1, safePage - 1))}
+                onClick={() => goToPage(Math.max(1, safePage - 1))}
               >
-                <ArrowLeft size={16} strokeWidth={1.5} aria-hidden="true" />
+                <ArrowLeft size={16} strokeWidth={1.5} absoluteStrokeWidth aria-hidden="true" />
                 上一页
               </button>
               <span className="pagination-info tabular">
@@ -1277,16 +1666,16 @@ export default function Home() {
                 type="button"
                 className="page-btn"
                 disabled={safePage === pageCount}
-                onClick={() => setPage(Math.min(pageCount, safePage + 1))}
+                onClick={() => goToPage(Math.min(pageCount, safePage + 1))}
               >
                 下一页
-                <ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" />
+                <ArrowRight size={16} strokeWidth={1.5} absoluteStrokeWidth aria-hidden="true" />
               </button>
             </nav>
           ) : null}
 
           <p className="ledger-footer-note">
-            说明：所有结论均基于公开官网与实测访问记录整理，评分仅代表国内收款便利度与资料完整度，不构成收益保证；动手前请点「查看官方原页」确认最新规则。
+            说明：所有结论均基于公开官网与实测访问记录整理，评分仅代表国内收款便利度与资料完整度，不构成收益保证；动手前请核对官网最新规则。
           </p>
         </section>
 
@@ -1335,193 +1724,39 @@ export default function Home() {
           <span className="guide-num tabular">1</span>
           <div>
             <h3>先区分 AI 自动赚钱、真人远程接单与待核实</h3>
-            <p>「AI 自动赚钱 84」（能直接提现 8 + 有门槛 / 观望 31 + 避坑 / 停服 45）面向自动化工具变现，「真人远程接单 301」面向人工远程与外包，「待核实 261」为暂存候选。</p>
+            <p className="tabular">
+              「AI 自动赚钱 {manifest?.totals.agent_radar ?? '--'}」（直接提现 {manifest?.totals.top10 ?? '--'} · 有门槛/观望 {watchAgentCount} · 避坑 {pitfallAgentCount} · 已结束赛事 {endedAgentCount}）面向自动化工具变现，「真人远程接单 {manifest?.totals.human ?? '--'}」面向人工远程与外包，「待核实 {manifest?.totals.watchlist ?? '--'}」为暂存候选。
+            </p>
           </div>
         </div>
         <div className="guide-step-row">
           <span className="guide-num tabular">2</span>
           <div>
-            <h3>绕开停服、提不出钱和花钱雇人的坑</h3>
-            <p>已把停服关站、只发内部积分不能变现、以及本质上是花钱请人干活的平台，统一收进「避坑 / 停服」。</p>
+            <h3>绕开停服、空壳、积分盘和花钱雇人的坑</h3>
+            <p>已把停服关站、零成交空壳、只发内部积分不能变现、以及本质上是花钱请人干活的平台收进「避坑 / 停服」，并把正规结束的活动独立划入「已结束存档」。</p>
           </div>
         </div>
         <div className="guide-step-row">
           <span className="guide-num tabular">3</span>
           <div>
-            <h3>点进官网核对最新规则</h3>
-            <p>右侧详情页保留了收款方式、费用门槛和官方原文链接，动手前先核对一遍最稳妥。</p>
+            <h3>全库搜索支持 ⌘K 与跨分类直达</h3>
+            <p>顶栏搜索一次检索所有主分类，右侧和独立详情页均提供收款规则与官网原文链接。</p>
           </div>
         </div>
       </EditorialDialog>
 
-      {/* Native <dialog> — Mobile Filter Sheet (< 1120px) */}
+      {/* Native <dialog> — Shared Unified Filter Sheet (Desktop + Mobile) */}
       <EditorialDialog
-        open={mobileFilterOpen}
+        open={filterDialogOpen}
         title="筛选与排序"
         sheet
-        onClose={() => setMobileFilterOpen(false)}
+        onRequestClose={() => requestSheetClose('filter')}
+        onClose={() => {
+          sheetHistoryPushedRef.current = false;
+          setFilterDialogOpen(false);
+        }}
       >
-        <div className="sheet-filters-grid">
-          <div>
-            <h3 className="sheet-section-title">排序方式</h3>
-            <div className="sheet-select-grid">
-              <SelectControl
-                label="排序"
-                value={sortMode}
-                onChange={(val) => { setSortMode(val as SortMode); resetPosition(); }}
-                options={[
-                  { value: 'default', label: '默认顺序' },
-                  { value: 'latest', label: '最近实测' },
-                  ...(view !== 'watchlist' ? [{ value: 'confidence', label: '核实程度' }] : []),
-                  { value: 'name', label: '名称排序' },
-                ]}
-              />
-            </div>
-          </div>
-
-          {view === 'agent' ? (
-            <>
-              <div>
-                <h3 className="sheet-section-title">快速筛选</h3>
-                <div className="sheet-chips-wrap">
-                  <button
-                    type="button"
-                    className="filter-chip btn-press"
-                    aria-pressed={onlyCnPay}
-                    onClick={() => { setOnlyCnPay((v) => !v); resetPosition(); }}
-                  >
-                    国内个人可收款
-                  </button>
-                  <button
-                    type="button"
-                    className="filter-chip btn-press"
-                    aria-pressed={onlyEvidenceA}
-                    onClick={() => { setOnlyEvidenceA((v) => !v); resetPosition(); }}
-                  >
-                    只看官网核实
-                  </button>
-                </div>
-              </div>
-              <div className="sheet-select-grid">
-                <SelectControl
-                  label="地区"
-                  value={agentRegion}
-                  onChange={(v) => { setAgentRegion(v as AgentRegionFilter); resetPosition(); }}
-                  options={[
-                    { value: 'all', label: '全部地区' },
-                    { value: 'Agent 国内', label: '国内' },
-                    { value: 'Agent 国外', label: '国外' },
-                  ]}
-                />
-                <SelectControl
-                  label="赚钱方式"
-                  value={paradigmFilter}
-                  onChange={(v) => { setParadigmFilter(v); resetPosition(); }}
-                  options={[
-                    { value: '', label: '全部' },
-                    ...(manifest?.facet_options.paradigm ?? []).map((opt) => ({
-                      value: opt,
-                      label: paradigmDisplayLabels[opt] ?? opt,
-                    })),
-                  ]}
-                />
-                <SelectControl
-                  label="单量情况"
-                  value={liquidityFilter}
-                  onChange={(v) => { setLiquidityFilter(v); resetPosition(); }}
-                  options={[
-                    { value: '', label: '全部' },
-                    ...(manifest?.facet_options.liquidity_signal ?? []).map((opt) => ({
-                      value: opt,
-                      label: liquidityDisplayLabels[opt] ?? opt,
-                    })),
-                  ]}
-                />
-              </div>
-            </>
-          ) : view === 'human' ? (
-            <>
-              <div>
-                <h3 className="sheet-section-title">快速筛选</h3>
-                <div className="sheet-chips-wrap">
-                  <button
-                    type="button"
-                    className="filter-chip btn-press"
-                    aria-pressed={onlyChinaHuman}
-                    onClick={() => { setOnlyChinaHuman((v) => !v); resetPosition(); }}
-                  >
-                    国内可直接参与
-                  </button>
-                  <button
-                    type="button"
-                    className="filter-chip btn-press"
-                    aria-pressed={onlyOpenHuman}
-                    onClick={() => { setOnlyOpenHuman((v) => !v); resetPosition(); }}
-                  >
-                    当前开放
-                  </button>
-                  <button
-                    type="button"
-                    className="filter-chip btn-press"
-                    aria-pressed={onlyNoFeeHuman}
-                    onClick={() => { setOnlyNoFeeHuman((v) => !v); resetPosition(); }}
-                  >
-                    免前期收费
-                  </button>
-                </div>
-              </div>
-              <div className="sheet-select-grid">
-                <SelectControl
-                  label="类型"
-                  value={typeFilter}
-                  onChange={(v) => { setTypeFilter(v); resetPosition(); }}
-                  options={[{ value: '', label: '全部' }, ...humanFacetOptions.types.map((o) => ({ value: o, label: o }))]}
-                />
-                <SelectControl
-                  label="收入"
-                  value={incomeFilter}
-                  onChange={(v) => { setIncomeFilter(v); resetPosition(); }}
-                  options={[{ value: '', label: '全部' }, ...humanFacetOptions.incomes.map((o) => ({ value: o, label: o }))]}
-                />
-              </div>
-            </>
-          ) : (
-            <div className="sheet-select-grid">
-              <SelectControl
-                label="暂缓原因"
-                value={obsStatusFilter}
-                onChange={(v) => { setObsStatusFilter(v); resetPosition(); }}
-                options={[
-                  { value: '', label: '全部' },
-                  ...(manifest?.facet_options.observation_status ?? []).map((o) => ({ value: o, label: o })),
-                ]}
-              />
-            </div>
-          )}
-
-          <div className="sheet-select-grid">
-            <SelectControl
-              label="更新时间"
-              value={freshnessFilter}
-              onChange={(v) => { setFreshnessFilter(v); resetPosition(); }}
-              options={[
-                { value: '', label: '全部' },
-                { value: 'fresh', label: '近期已复查 (<=30天)' },
-                { value: 'due', label: '建议复查 (31-90天)' },
-                { value: 'stale', label: '较早记录 (>90天)' },
-              ]}
-            />
-          </div>
-
-          <div style={{ display: 'flex', gap: 12, paddingTop: 8 }}>
-            <button type="button" className="cta-secondary btn-press" style={{ flex: 1 }} onClick={() => { clearFilters(); }}>
-              重置筛选
-            </button>
-            <button type="button" className="cta-primary btn-press" style={{ flex: 1 }} onClick={() => setMobileFilterOpen(false)}>
-              查看 {activeCount} 条结果
-            </button>
-          </div>
-        </div>
+        <div className="sheet-filters-grid">{renderFilterFields(true)}</div>
       </EditorialDialog>
 
       {/* Native <dialog> — Mobile Dossier Sheet (< 1120px) */}
@@ -1533,7 +1768,11 @@ export default function Home() {
             : (selectedOpportunity ? splitOpportunityName(selectedOpportunity.name).shortName : '渠道核验档案')
         }
         sheet
-        onClose={() => setMobileDossierOpen(false)}
+        onRequestClose={() => requestSheetClose('dossier')}
+        onClose={() => {
+          sheetHistoryPushedRef.current = false;
+          setMobileDossierOpen(false);
+        }}
       >
         {view === 'watchlist' && selectedObservation ? (
           <ObservationDossier
@@ -1589,7 +1828,7 @@ function SelectControl({
         ))}
       </select>
       <span className="select-chevron" aria-hidden="true">
-        <ChevronDown size={14} strokeWidth={1.5} />
+        <ChevronDown size={14} strokeWidth={1.5} absoluteStrokeWidth />
       </span>
     </label>
   );
@@ -1598,39 +1837,41 @@ function SelectControl({
 function OpportunityList({
   items,
   selectedId,
-  start,
   isAgentView,
+  isTopSubView,
+  latestChecked,
   onSelect,
 }: {
   items: Opportunity[];
   selectedId?: string;
-  start: number;
   isAgentView: boolean;
+  isTopSubView: boolean;
+  latestChecked: string;
   onSelect: (id: string) => void;
 }) {
   return (
     <div>
-      <div className="ledger-head" aria-hidden="true">
-        <span>#</span>
+      <div className={`ledger-head ${isTopSubView ? 'top-compact' : ''}`} aria-hidden="true">
         <span>平台与方向</span>
-        <span>{isAgentView ? '当前状态' : '开放状态'}</span>
+        {!isTopSubView ? <span>{isAgentView ? '当前状态' : '开放状态'}</span> : null}
         <span>{isAgentView ? '怎么收钱' : '国内可参与'}</span>
-        <span>核实程度</span>
-        <span>巡检日期</span>
+        {isTopSubView ? (
+          <span className="ledger-head-summary tabular">均已官网核实 · 实测 {latestChecked}</span>
+        ) : (
+          <>
+            <span>核实程度</span>
+            <span>巡检日期</span>
+          </>
+        )}
         <span />
       </div>
-      {items.map((item, index) => {
-        const stageKey = item.money_direction === 'spend' ? 'spend' : (item.lifecycle_stage ?? 'pending_review');
-        const stageShort =
-          item.money_direction === 'spend'
-            ? '花钱雇人'
-            : lifecycleShortLabels[(item.lifecycle_stage ?? 'pending_review') as LifecycleStage];
+      {items.map((item) => {
+        const { shortLabel: stageShort, cssStage: stageKey } = getStageDisplay(item);
         const cnPayOk = isAgentView ? isCnIndividualPayoutSupported(item.payout_rail_cn) : item.china_access === '可参与';
         const cnPayNo = isAgentView ? item.payout_rail_cn === '不可提现' : item.china_access === '不可参与';
         const payoutText = isAgentView
           ? (payoutDisplayLabels[item.payout_rail_cn ?? ''] ?? item.payout_rail_cn ?? item.china_access)
           : item.china_access;
-        const pitfall = isAgentView && isSpendOrPitfall(item);
         const { shortName, detailTag } = splitOpportunityName(item.name);
         const cleanTag = isAgentView ? plainDetailTag(item.id, detailTag) : detailTag;
         const paradigmText = item.monetization_paradigm
@@ -1644,11 +1885,11 @@ function OpportunityList({
           <button
             type="button"
             key={item.id}
-            className={`ledger-row ${selectedId === item.id ? 'selected' : ''}`}
+            data-row-id={item.id}
+            className={`ledger-row ${isTopSubView ? 'top-compact' : ''} ${selectedId === item.id ? 'selected' : ''}`}
             aria-current={selectedId === item.id ? 'true' : undefined}
             onClick={() => onSelect(item.id)}
           >
-            <span className="col-index tabular">{start + index + 1}</span>
             <span className="col-main">
               <span className="row-title-line">
                 {item.top10_rank ? <span className="row-rank-serif tabular">#{item.top10_rank}</span> : null}
@@ -1656,42 +1897,47 @@ function OpportunityList({
                 {cleanTag ? <span className="row-detail-pill">{cleanTag}</span> : null}
               </span>
               <span className="row-sub-line">
-                {pitfall ? (
-                  <span className="pitfall-flag">{item.money_direction === 'spend' ? '花钱雇人' : '避坑'}</span>
-                ) : null}
                 {isAgentView
                   ? `${paradigmText} · ${liquidityText}`
                   : `${item.facet_type} · ${item.income_model}`}
               </span>
             </span>
 
-            {isAgentView ? (
-              <span>
-                <span className={`stage-tag stage-${stageKey}`}>{stageShort}</span>
-              </span>
-            ) : (
-              <span className={`status-inline status-${item.status}`}>
-                <span className="status-dot" aria-hidden="true" />
-                {statusLabels[item.status]}
-              </span>
-            )}
+            {!isTopSubView ? (
+              isAgentView ? (
+                <span className="col-status-cell">
+                  <span className={`stage-tag stage-${stageKey}`}>{stageShort}</span>
+                </span>
+              ) : (
+                <span className={`status-inline status-${item.status} col-status-cell`}>
+                  <span className="status-dot" aria-hidden="true" />
+                  {statusLabels[item.status]}
+                </span>
+              )
+            ) : null}
 
             <span className={`col-payout ${cnPayOk ? 'payout-ok' : cnPayNo ? 'payout-no' : ''}`}>
-              {cnPayOk ? <Check size={14} strokeWidth={2} aria-hidden="true" /> : null}
+              {cnPayOk ? <Check size={14} strokeWidth={1.5} absoluteStrokeWidth aria-hidden="true" /> : null}
               <span>{payoutText}</span>
             </span>
 
-            <span className={`col-grade grade-text grade-${item.confidence} tabular`}>
-              {confidenceLabels[item.confidence]}
-            </span>
+            {!isTopSubView ? (
+              <>
+                <span className={`col-grade grade-text grade-${item.confidence} tabular`}>
+                  {confidenceLabels[item.confidence]}
+                </span>
 
-            <span className="col-date tabular">
-              <span className={`fresh-text fresh-${item.freshness}`}>{item.freshness_label}</span>
-              <span>{item.last_checked}</span>
-            </span>
+                <span className="col-date tabular">
+                  <span className={`fresh-text fresh-${item.freshness}`}>{item.freshness_label}</span>
+                  <span>{item.last_checked}</span>
+                </span>
+              </>
+            ) : (
+              <span className="col-grade grade-text grade-A tabular">推荐 #{item.top10_rank}</span>
+            )}
 
             <span className="col-caret" aria-hidden="true">
-              <ChevronRight size={18} strokeWidth={1.5} />
+              <ChevronRight size={18} strokeWidth={1.5} absoluteStrokeWidth />
             </span>
           </button>
         );
@@ -1703,43 +1949,44 @@ function OpportunityList({
 function ObservationList({
   items,
   selectedId,
-  start,
   onSelect,
 }: {
   items: Observation[];
   selectedId?: string;
-  start: number;
   onSelect: (id: string) => void;
 }) {
   return (
     <div>
       <div className="ledger-head watch-grid" aria-hidden="true">
-        <span>#</span>
         <span>平台或来源名称</span>
         <span>暂缓收录原因</span>
         <span>巡检日期</span>
         <span />
       </div>
-      {items.map((item, index) => (
+      {items.map((item) => (
         <button
           type="button"
           key={item.id}
+          data-row-id={item.id}
           className={`ledger-row watch-grid ${selectedId === item.id ? 'selected' : ''}`}
           aria-current={selectedId === item.id ? 'true' : undefined}
           onClick={() => onSelect(item.id)}
         >
-          <span className="col-index tabular">{start + index + 1}</span>
           <span className="col-main">
-            <span className="row-name-text">{item.name}</span>
+            <span className="row-title-line">
+              <span className="row-name-text">{item.name}</span>
+            </span>
             <span className="row-sub-line">{domainOf(item.url)}</span>
           </span>
-          <span className="stage-tag stage-S3">{item.status_label}</span>
+          <span className="col-status-cell">
+            <span className="stage-tag stage-S3">{item.status_label}</span>
+          </span>
           <span className="col-date tabular">
             <span className={`fresh-text fresh-${item.freshness}`}>{item.freshness_label}</span>
             <span>{item.last_checked}</span>
           </span>
           <span className="col-caret" aria-hidden="true">
-            <ChevronRight size={18} strokeWidth={1.5} />
+            <ChevronRight size={18} strokeWidth={1.5} absoluteStrokeWidth />
           </span>
         </button>
       ))}
@@ -1760,11 +2007,13 @@ function OpportunityDossier({
   onFavorite: () => void;
   onSourceClick: (sourceType: string) => void;
 }) {
-  const stageText = item.lifecycle_stage ? lifecycleLabels[item.lifecycle_stage] : null;
+  const { label: stageText, cssStage } = getStageDisplay(item);
   const reasonText = item.lifecycle_reason
     ? (lifecycleReasonLabels[item.lifecycle_reason] ?? item.lifecycle_reason)
     : null;
-  const pitfall = isSpendOrPitfall(item);
+  const pitfall = isTruePitfall(item);
+  const ended = isCampaignEnded(item);
+  const unreachable = isUnreachableSite(item);
 
   const [poppingFav, setPoppingFav] = useState(false);
   const popTimerRef = useRef<number | null>(null);
@@ -1794,15 +2043,10 @@ function OpportunityDossier({
     <article className="dossier-sheet" style={compact ? { padding: 0 } : undefined}>
       {pitfall && !compact ? <div className="dossier-pitfall-rule" aria-hidden="true" /> : null}
 
-      <div className="dossier-kicker-line tabular">
-        <span>{categoryDisplayLabels[item.category]} · {item.id}</span>
-        <span>巡检于 {item.last_checked}</span>
-      </div>
-
       {!compact ? (
         <>
-          <h2 className="dossier-heading">
-            {item.lifecycle_stage === 'S5' ? `避坑实测：${shortName}` : shortName}
+          <h2 className="dossier-heading" title={item.id}>
+            {pitfall && item.lifecycle_stage === 'S5' ? `避坑实测：${shortName}` : shortName}
           </h2>
           {cleanDetailTag ? <p className="dossier-detail-tag">{cleanDetailTag}</p> : null}
         </>
@@ -1812,48 +2056,89 @@ function OpportunityDossier({
 
       <div className="dossier-submeta">
         {stageText ? (
-          <span className={`stage-tag stage-${item.money_direction === 'spend' ? 'spend' : item.lifecycle_stage}`}>
-            {item.money_direction === 'spend' ? '花钱雇人' : stageText}
+          <span className={`stage-tag stage-${cssStage}`}>
+            {stageText}
           </span>
         ) : null}
         <span className={`status-inline status-${item.status}`}>
           <span className="status-dot" aria-hidden="true" />
           {statusLabels[item.status]}
         </span>
+        <span className="tabular">{categoryDisplayLabels[item.category]}</span>
         <span className={`grade-text grade-${item.confidence}`}>{confidenceLabels[item.confidence]}</span>
-        <span className={`fresh-text fresh-${item.freshness}`}>{item.freshness_label}</span>
+        <span className={`fresh-text fresh-${item.freshness} tabular`}>
+          {item.freshness_label} · {item.last_checked}
+        </span>
       </div>
 
       <div className="dossier-actions">
-        <a
-          className="cta-primary btn-press"
-          href={item.url}
-          target="_blank"
-          rel="noreferrer"
-          onClick={() => onSourceClick('primary')}
-        >
-          查看官方原页
-          <span className="icon-box" aria-hidden="true">
-            <ArrowUpRight size={18} strokeWidth={1.5} />
-          </span>
-        </a>
-        <a
-          className="cta-secondary btn-press"
-          href={`/opportunities/${encodeURIComponent(item.id)}`}
-          onClick={() =>
-            trackMonitoringEvent('opportunity_open', {
-              opportunity_id: item.id,
-              category: item.category,
-              evidence_layer: item.is_agent_radar ? 'agent' : 'human',
-              entry: 'public_detail_link',
-            })
-          }
-        >
-          <span className="icon-box" aria-hidden="true">
-            <FileCheck2 size={18} strokeWidth={1.5} />
-          </span>
-          独立详情页
-        </a>
+        {pitfall || ended ? (
+          <>
+            <a
+              className="cta-primary btn-press"
+              href={`/opportunities/${encodeURIComponent(item.id)}`}
+              onClick={() =>
+                trackMonitoringEvent('opportunity_open', {
+                  opportunity_id: item.id,
+                  category: item.category,
+                  evidence_layer: item.is_agent_radar ? 'agent' : 'human',
+                  entry: 'public_detail_link',
+                })
+              }
+            >
+              看详细实测档案
+              <span className="icon-box" aria-hidden="true">
+                <ArrowRight size={18} strokeWidth={1.5} absoluteStrokeWidth />
+              </span>
+            </a>
+            {!unreachable ? (
+              <a
+                className="cta-secondary btn-press"
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer nofollow"
+                onClick={() => onSourceClick('primary')}
+              >
+                官网核对
+                <span className="icon-box" aria-hidden="true">
+                  <ArrowUpRight size={16} strokeWidth={1.5} absoluteStrokeWidth />
+                </span>
+              </a>
+            ) : null}
+          </>
+        ) : (
+          <>
+            <a
+              className="cta-primary btn-press"
+              href={item.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => onSourceClick('primary')}
+            >
+              查看官方原页
+              <span className="icon-box" aria-hidden="true">
+                <ArrowUpRight size={18} strokeWidth={1.5} absoluteStrokeWidth />
+              </span>
+            </a>
+            <a
+              className="cta-secondary btn-press"
+              href={`/opportunities/${encodeURIComponent(item.id)}`}
+              onClick={() =>
+                trackMonitoringEvent('opportunity_open', {
+                  opportunity_id: item.id,
+                  category: item.category,
+                  evidence_layer: item.is_agent_radar ? 'agent' : 'human',
+                  entry: 'public_detail_link',
+                })
+              }
+            >
+              <span className="icon-box" aria-hidden="true">
+                <FileCheck2 size={18} strokeWidth={1.5} absoluteStrokeWidth />
+              </span>
+              独立详情页
+            </a>
+          </>
+        )}
         <button
           type="button"
           className={`icon-toggle-btn btn-press ${saved ? 'saved' : ''} ${poppingFav ? 'is-popping' : ''}`}
@@ -1861,7 +2146,7 @@ function OpportunityDossier({
           title={saved ? '取消收藏' : '加入收藏'}
           onClick={handleBookmarkClick}
         >
-          <Bookmark size={18} strokeWidth={1.5} fill={saved ? 'currentColor' : 'none'} aria-hidden="true" />
+          <Bookmark size={18} strokeWidth={1.5} absoluteStrokeWidth fill={saved ? 'currentColor' : 'none'} aria-hidden="true" />
         </button>
       </div>
 
@@ -1897,7 +2182,7 @@ function OpportunityDossier({
       <div key={item.id} className="dossier-facts dossier-enter">
         <div className="dossier-fact-item">
           <div className="dossier-fact-label">
-            <span className="icon-box" aria-hidden="true"><Flag size={18} strokeWidth={1.5} /></span>
+            <span className="icon-box" aria-hidden="true"><Flag size={18} strokeWidth={1.5} absoluteStrokeWidth /></span>
             <span>实测现状</span>
           </div>
           <p className="dossier-fact-body">{displayText(item.current_supply)}</p>
@@ -1906,7 +2191,7 @@ function OpportunityDossier({
 
         <div className="dossier-fact-item">
           <div className="dossier-fact-label">
-            <span className="icon-box" aria-hidden="true"><User size={18} strokeWidth={1.5} /></span>
+            <span className="icon-box" aria-hidden="true"><User size={18} strokeWidth={1.5} absoluteStrokeWidth /></span>
             <span>{item.is_agent_radar ? '国内能不能做、怎么收钱' : '国内参与条件'}</span>
           </div>
           <p className="dossier-fact-body">{displayText(item.china_eligibility)}</p>
@@ -1919,7 +2204,7 @@ function OpportunityDossier({
 
         <div className="dossier-fact-item">
           <div className="dossier-fact-label">
-            <span className="icon-box" aria-hidden="true"><Coins size={18} strokeWidth={1.5} /></span>
+            <span className="icon-box" aria-hidden="true"><Coins size={18} strokeWidth={1.5} absoluteStrokeWidth /></span>
             <span>收费与提现规则</span>
           </div>
           <p className="dossier-fact-body">{displayText(item.fees_payout)}</p>
@@ -1927,25 +2212,25 @@ function OpportunityDossier({
 
         <div className="dossier-fact-item">
           <div className="dossier-fact-label">
-            <span className="icon-box" aria-hidden="true"><ShieldAlert size={18} strokeWidth={1.5} /></span>
-            <span>踩坑提醒</span>
+            <span className="icon-box" aria-hidden="true"><ShieldAlert size={18} strokeWidth={1.5} absoluteStrokeWidth /></span>
+            <span>{pitfall ? '踩坑提醒' : '实测备注'}</span>
           </div>
-          <div className={pitfall ? 'dossier-risk-callout' : undefined}>
+          <div className={pitfall ? 'dossier-risk-callout' : 'dossier-tip-callout'}>
             <p className="dossier-fact-body">{displayText(item.notes)}</p>
           </div>
         </div>
 
         <div className="dossier-fact-item">
           <div className="dossier-fact-label">
-            <span className="icon-box" aria-hidden="true"><Crosshair size={18} strokeWidth={1.5} /></span>
+            <span className="icon-box" aria-hidden="true"><Crosshair size={18} strokeWidth={1.5} absoluteStrokeWidth /></span>
             <span>AI 支持与接口</span>
           </div>
-          <p className="dossier-fact-body">{displayText(item.ai_policy)} {displayText(item.automation_api)}</p>
+          <p className="dossier-fact-body">{joinDistinctAiFields(item.ai_policy, item.automation_api)}</p>
         </div>
 
         <div className="dossier-fact-item">
           <div className="dossier-fact-label">
-            <span className="icon-box" aria-hidden="true"><ShieldCheck size={18} strokeWidth={1.5} /></span>
+            <span className="icon-box" aria-hidden="true"><ShieldCheck size={18} strokeWidth={1.5} absoluteStrokeWidth /></span>
             <span>官网核实记录 ({confidenceLabels[item.confidence]})</span>
           </div>
           <div className="evidence-links-col">
@@ -1954,12 +2239,12 @@ function OpportunityDossier({
                 key={`${url}-${idx}`}
                 href={url}
                 target="_blank"
-                rel="noreferrer"
+                rel={pitfall ? 'noopener noreferrer nofollow' : 'noopener noreferrer'}
                 className="evidence-link-item btn-press"
                 onClick={() => onSourceClick('evidence')}
               >
                 <span>{idx === 0 ? `官网首页 · ${domainOf(url)}` : domainOf(url)}</span>
-                <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" />
+                <ArrowUpRight size={16} strokeWidth={1.5} absoluteStrokeWidth aria-hidden="true" />
               </a>
             ))}
           </div>
@@ -1982,13 +2267,9 @@ function ObservationDossier({
 
   return (
     <article className="dossier-sheet" style={compact ? { padding: 0 } : undefined}>
-      <div className="dossier-kicker-line tabular">
-        <span>待核实 · {item.id}</span>
-        <span>巡检于 {item.last_checked}</span>
-      </div>
       {!compact ? (
         <>
-          <h2 className="dossier-heading">{shortName}</h2>
+          <h2 className="dossier-heading" title={item.id}>{shortName}</h2>
           {detailTag ? <p className="dossier-detail-tag">{detailTag}</p> : null}
         </>
       ) : detailTag ? (
@@ -1996,40 +2277,43 @@ function ObservationDossier({
       ) : null}
       <div className="dossier-submeta">
         <span className="stage-tag stage-S3">{item.status_label}</span>
-        <span className={`fresh-text fresh-${item.freshness}`}>{item.freshness_label}</span>
+        <span className="tabular">待核实</span>
+        <span className={`fresh-text fresh-${item.freshness} tabular`}>
+          {item.freshness_label} · {item.last_checked}
+        </span>
       </div>
       <div className="dossier-actions">
         <a
           className="cta-primary btn-press"
           href={item.url}
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer nofollow"
           onClick={() => onSourceClick('primary')}
         >
           查看来源页面
           <span className="icon-box" aria-hidden="true">
-            <ArrowUpRight size={18} strokeWidth={1.5} />
+            <ArrowUpRight size={18} strokeWidth={1.5} absoluteStrokeWidth />
           </span>
         </a>
       </div>
       <div key={item.id} className="dossier-facts dossier-enter">
         <div className="dossier-fact-item">
           <div className="dossier-fact-label">
-            <span className="icon-box" aria-hidden="true"><ShieldAlert size={18} strokeWidth={1.5} /></span>
+            <span className="icon-box" aria-hidden="true"><ShieldAlert size={18} strokeWidth={1.5} absoluteStrokeWidth /></span>
             <span>未进入正式库原因</span>
           </div>
           <p className="dossier-fact-body">{item.status_label}。{item.notes}</p>
         </div>
         <div className="dossier-fact-item">
           <div className="dossier-fact-label">
-            <span className="icon-box" aria-hidden="true"><Compass size={18} strokeWidth={1.5} /></span>
+            <span className="icon-box" aria-hidden="true"><Compass size={18} strokeWidth={1.5} absoluteStrokeWidth /></span>
             <span>下一步核验</span>
           </div>
           <p className="dossier-fact-body">{item.next_step}</p>
         </div>
         <div className="dossier-fact-item">
           <div className="dossier-fact-label">
-            <span className="icon-box" aria-hidden="true"><ShieldCheck size={18} strokeWidth={1.5} /></span>
+            <span className="icon-box" aria-hidden="true"><ShieldCheck size={18} strokeWidth={1.5} absoluteStrokeWidth /></span>
             <span>现有证据</span>
           </div>
           <div className="evidence-links-col">
@@ -2038,12 +2322,12 @@ function ObservationDossier({
                 key={`${url}-${idx}`}
                 href={url}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer nofollow"
                 className="evidence-link-item btn-press"
                 onClick={() => onSourceClick('evidence')}
               >
                 <span>{domainOf(url)}</span>
-                <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" />
+                <ArrowUpRight size={16} strokeWidth={1.5} absoluteStrokeWidth aria-hidden="true" />
               </a>
             ))}
           </div>

@@ -71,6 +71,7 @@ const AUTO_UPDATE_SUMMARY_BY_REASON = {
   http_404: '官方入口页面已打不开（404）',
   platform_discontinued: '官方已宣布停止服务',
   non_withdrawable_credits: '实测仅提供内部积分，不能提现成现金',
+  zero_tx_shell: '实测接口或页面显示零真实成交，目前处于空壳状态',
   spend_side_platform: '实测属于花钱请人干活的平台，不是赚钱渠道',
   verified_s1: '已核实国内个人可直接收款提现',
   low_liquidity_or_paused: '实测真实单量较少，建议继续观望',
@@ -96,7 +97,12 @@ export function buildLiveUpdates({ agentRadar, referenceDateText, manualUpdates 
       !coveredTargets.has(item.id)
       && isValidIsoDate(item.last_checked)
       && item.last_checked <= referenceDateText
-      && (item.lifecycle_stage === 'S5' || item.money_direction === 'spend' || item.lifecycle_stage === 'S1' || item.lifecycle_stage === 'S3')
+      && (
+        (item.lifecycle_stage === 'S5' && item.lifecycle_reason !== 'campaign_ended')
+        || item.money_direction === 'spend'
+        || item.lifecycle_stage === 'S1'
+        || item.lifecycle_stage === 'S3'
+      )
     ))
     .sort((a, b) => {
       if (a.last_checked !== b.last_checked) return b.last_checked.localeCompare(a.last_checked, 'en');
@@ -502,9 +508,17 @@ export function buildSiteData() {
     S2: agentRadar.filter((item) => item.lifecycle_stage === 'S2' && item.money_direction === 'income').length,
     S3: agentRadar.filter((item) => item.lifecycle_stage === 'S3' && item.money_direction === 'income').length,
     S5: agentRadar.filter((item) => item.lifecycle_stage === 'S5').length,
+    ended: agentRadar.filter((item) => item.lifecycle_stage === 'S5' && item.lifecycle_reason === 'campaign_ended').length,
+    pitfall: agentRadar.filter((item) => item.money_direction === 'spend' || (item.lifecycle_stage === 'S5' && item.lifecycle_reason !== 'campaign_ended')).length,
+    watch_all: agentRadar.filter((item) => item.money_direction !== 'spend' && (item.lifecycle_stage === 'S2' || item.lifecycle_stage === 'S3' || item.lifecycle_stage === 'pending_review')).length,
     spend: agentRadar.filter((item) => item.money_direction === 'spend').length,
     pending_review: agentRadar.filter((item) => item.lifecycle_stage === 'pending_review' && item.money_direction === 'income').length,
   };
+
+  const latestChecked = agentRadar
+    .map((item) => item.last_checked)
+    .filter(isValidIsoDate)
+    .sort((a, b) => b.localeCompare(a, 'en'))[0] ?? referenceDateText;
 
   const counts = {
     agent_radar: {
@@ -532,6 +546,7 @@ export function buildSiteData() {
   const manifest = {
     generated_at: `${referenceDateText}T00:00:00+08:00`,
     reference_date: referenceDateText,
+    latest_checked: latestChecked,
     data_version: `${referenceDateText}-${contentHash.slice(0, 8)}`,
     content_hash: contentHash,
     page_size: 30,

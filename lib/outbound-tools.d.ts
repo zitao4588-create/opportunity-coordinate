@@ -16,6 +16,7 @@ export type OutboundTool = {
 
 export type ResolvedOutboundTarget = {
   url: string;
+  hostname: string;
   isAffiliate: boolean;
   rel: string;
   disclosure: string;
@@ -24,9 +25,17 @@ export type ResolvedOutboundTarget = {
 export declare const DEFAULT_AFFILIATE_DISCLOSURE: string;
 export declare const outboundTools: OutboundTool[];
 
+export declare function extractHostname(url: string | null | undefined): string;
 export declare function findOutboundTool(slug: string, tools?: OutboundTool[]): OutboundTool | null;
 export declare function resolveOutboundTarget(tool: OutboundTool | null | undefined): ResolvedOutboundTarget | null;
 export declare function getToolsForOpportunity(
-  item: { category?: string; payout_rail_cn?: string } | null | undefined,
+  item: {
+    id?: string;
+    category?: string;
+    payout_rail_cn?: string;
+    lifecycle_stage?: string;
+    money_direction?: string;
+    china_access?: string;
+  } | null | undefined,
   tools?: OutboundTool[],
 ): OutboundTool[];

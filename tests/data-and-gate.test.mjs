@@ -317,3 +317,21 @@ test('auto-update routes safe diffs to auto-deploy and S1 or large dead batches 
   assert.equal(massiveDead.abort, false);
   assert.equal(massiveDead.needs_pr_review, true);
 });
+
+test('zero-tx shells are reclassified to S5 and ended campaigns stay separate from true pitfalls', () => {
+  const manifest = JSON.parse(fs.readFileSync(path.resolve('public/data/manifest.json'), 'utf8'));
+  const radar = JSON.parse(fs.readFileSync(path.resolve('public/data/agent-radar.json'), 'utf8'));
+  const byId = new Map(radar.map((item) => [item.id, item]));
+
+  for (const id of ['AG-005', 'AG-013', 'AG-014', 'AG-037', 'AG-038']) {
+    const item = byId.get(id);
+    assert.ok(item, `Missing ${id}`);
+    assert.equal(item.lifecycle_stage, 'S5');
+    assert.equal(item.lifecycle_reason, 'zero_tx_shell');
+  }
+
+  assert.equal(manifest.totals.lifecycle.ended, 32);
+  assert.equal(manifest.totals.lifecycle.pitfall, 18);
+  assert.ok(manifest.totals.lifecycle.watch_all >= 20);
+  assert.ok(typeof manifest.latest_checked === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(manifest.latest_checked));
+});

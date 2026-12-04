@@ -131,6 +131,7 @@ export type Observation = {
 export type Manifest = {
   generated_at: string;
   reference_date: string;
+  latest_checked?: string;
   data_version: string;
   content_hash: string;
   page_size: number;
@@ -140,7 +141,7 @@ export type Manifest = {
     human: number;
     library: number;
     watchlist: number;
-    lifecycle: Record<LifecycleStage | 'spend', number>;
+    lifecycle: Record<LifecycleStage | 'spend' | 'ended' | 'pitfall' | 'watch_all', number>;
   };
   counts: {
     agent_radar: {
@@ -222,6 +223,7 @@ export const lifecycleReasonLabels: Record<string, string> = {
   low_liquidity_or_paused: '目前真实订单很少，或已暂停新用户分成',
   spend_side_platform: '花钱请人干活的平台，不是自己赚钱的渠道',
   non_withdrawable_credits: '只能拿平台内部积分，不能提现成现金',
+  zero_tx_shell: '实测接口或页面显示零真实成交 / 暂无可用需求，属于空壳状态',
   platform_discontinued: '官方已宣布停止服务',
   unverified_static_claims: '缺少主体信息或收益数据存疑，风险较高',
   archived: '官网已标注停止更新并归档',
@@ -273,6 +275,14 @@ export const liveUpdateKindLabels: Record<LiveUpdateKind, string> = {
   watch: '观望',
 };
 
+export const scoreFieldLabels: Record<keyof ScoreBreakdown, string> = {
+  evidence: '核实',
+  payout: '收款',
+  liquidity: '单量',
+  automation: '自动',
+  risk: '稳妥',
+};
+
 const plainDetailTagsById: Record<string, string> = {
   'AG-NEW-004': '卖自动化脚本，按次/包月收钱',
   'AG-NEW-005': '上架 AI 插件工具，按订阅分成',
@@ -298,8 +308,55 @@ export function isCnIndividualPayoutSupported(rail?: PayoutRailCn | string): boo
   return Boolean(rail && cnIndividualPayoutRails.has(rail as PayoutRailCn));
 }
 
-export function isSpendOrPitfall(item: Pick<Opportunity, 'lifecycle_stage' | 'money_direction'>): boolean {
-  return item.lifecycle_stage === 'S5' || item.money_direction === 'spend';
+export function isCampaignEnded(
+  item: Pick<Opportunity, 'lifecycle_stage' | 'lifecycle_reason'>,
+): boolean {
+  return item.lifecycle_stage === 'S5' && item.lifecycle_reason === 'campaign_ended';
+}
+
+export function isTruePitfall(
+  item: Pick<Opportunity, 'lifecycle_stage' | 'lifecycle_reason' | 'money_direction'>,
+): boolean {
+  return (
+    item.money_direction === 'spend'
+    || (item.lifecycle_stage === 'S5' && item.lifecycle_reason !== 'campaign_ended')
+  );
+}
+
+export function isUnreachableSite(
+  item: Pick<Opportunity, 'lifecycle_reason' | 'reachable'>,
+): boolean {
+  return (
+    item.lifecycle_reason === 'ssl_error'
+    || item.lifecycle_reason === 'http_404'
+    || item.reachable === 'no'
+  );
+}
+
+export function isSpendOrPitfall(
+  item: Pick<Opportunity, 'lifecycle_stage' | 'lifecycle_reason' | 'money_direction'>,
+): boolean {
+  return isTruePitfall(item);
+}
+
+export function getStageDisplay(
+  item: Pick<Opportunity, 'lifecycle_stage' | 'lifecycle_reason' | 'money_direction'>,
+): { label: string | null; shortLabel: string | null; cssStage: string } {
+  if (item.money_direction === 'spend') {
+    return { label: '花钱雇人', shortLabel: '花钱雇人', cssStage: 'spend' };
+  }
+  if (isCampaignEnded(item)) {
+    return { label: '已结束 · 存档', shortLabel: '已结束', cssStage: 'ended' };
+  }
+  const stage = item.lifecycle_stage;
+  if (!stage) {
+    return { label: null, shortLabel: null, cssStage: 'pending_review' };
+  }
+  return {
+    label: lifecycleLabels[stage] ?? null,
+    shortLabel: lifecycleShortLabels[stage] ?? null,
+    cssStage: stage,
+  };
 }
 
 export function opportunityPath(id: string): string {

@@ -28,7 +28,7 @@ export default function OutboundToolkitBand() {
   return (
     <div className="s1-ledger-section">
       <div className="s1-header-row">
-        <h2 id="tools-heading">收款与建站常用工具</h2>
+        <h2 id="tools-heading">建站与收款常用工具</h2>
 
         <SlidingSegmentedRail
           ariaLabel="按工具用途切换"
@@ -37,6 +37,12 @@ export default function OutboundToolkitBand() {
           onChange={setCategory}
         />
       </div>
+
+      <p className="tools-ledger-disclosure">
+        {hasAnyAffiliate
+          ? '说明：标有「推广链接」的条目含站长返佣参数，不影响本站实测结论与评分；其余均为官方网站直达。'
+          : '说明：当前全部为官方网站直达入口，无推广返佣关系；按需自助开通并核实个人适用条款。'}
+      </p>
 
       <div className="tools-ledger-list">
         {visibleTools.map((tool) => {
@@ -56,20 +62,12 @@ export default function OutboundToolkitBand() {
               </div>
               <p className="tools-ledger-use">{tool.use_case}</p>
               <span className={`tools-ledger-badge ${resolved.isAffiliate ? 'is-affiliate' : ''}`}>
-                {resolved.isAffiliate ? '含推荐' : '官网直达'}
-                <ArrowUpRight size={15} strokeWidth={1.5} aria-hidden="true" />
+                {resolved.isAffiliate ? `推广 · ${resolved.hostname}` : `官网 · ${resolved.hostname}`}
+                <ArrowUpRight size={16} strokeWidth={1.5} absoluteStrokeWidth aria-hidden="true" />
               </span>
             </a>
           );
         })}
-      </div>
-
-      <div className="s1-band-foot">
-        <span>
-          {hasAnyAffiliate
-            ? '标有「含推荐」的工具含站长推广链接（不影响实测评分），其余均为官方网站直达。'
-            : '当前所有工具均直接跳转至官方网站主页，无推广返佣关系；后续如接入合作链接将在此显式标注。'}
-        </span>
       </div>
     </div>
   );

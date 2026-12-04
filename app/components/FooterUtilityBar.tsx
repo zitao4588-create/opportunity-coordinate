@@ -60,9 +60,9 @@ export default function FooterUtilityBar() {
         className={`footer-utility-btn btn-press ${copied ? 'is-copied' : ''}`}
       >
         {copied ? (
-          <Check size={15} strokeWidth={1.75} aria-hidden="true" />
+          <Check size={16} strokeWidth={1.5} absoluteStrokeWidth aria-hidden="true" />
         ) : (
-          <Share2 size={15} strokeWidth={1.5} aria-hidden="true" />
+          <Share2 size={16} strokeWidth={1.5} absoluteStrokeWidth aria-hidden="true" />
         )}
         <span>{copied ? '已复制链接' : '分享本站'}</span>
       </button>
@@ -74,7 +74,7 @@ export default function FooterUtilityBar() {
         className="footer-utility-link"
       >
         <span>作者 X (@QZTTT3)</span>
-        <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" />
+        <ArrowUpRight size={16} strokeWidth={1.5} absoluteStrokeWidth aria-hidden="true" />
       </a>
 
       <a
@@ -84,7 +84,7 @@ export default function FooterUtilityBar() {
         className="footer-utility-link"
       >
         <span>推荐新渠道 / 纠错</span>
-        <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" />
+        <ArrowUpRight size={16} strokeWidth={1.5} absoluteStrokeWidth aria-hidden="true" />
       </a>
 
       <span className="sr-only" aria-live="polite">

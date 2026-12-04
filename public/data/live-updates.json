@@ -119,19 +119,19 @@
   {
     "id": "auto-2026-12-01-AG-013",
     "date": "2026-12-01",
-    "kind": "watch",
+    "kind": "warning",
     "target_id": "AG-013",
     "title": "SporeAgent",
-    "summary": "实测真实单量较少，建议继续观望",
+    "summary": "实测接口或页面显示零真实成交，目前处于空壳状态",
     "source": "auto"
   },
   {
     "id": "auto-2026-12-01-AG-014",
     "date": "2026-12-01",
-    "kind": "watch",
+    "kind": "warning",
     "target_id": "AG-014",
     "title": "AgentMarketplace Creator",
-    "summary": "实测真实单量较少，建议继续观望",
+    "summary": "实测接口或页面显示零真实成交，目前处于空壳状态",
     "source": "auto"
   },
   {

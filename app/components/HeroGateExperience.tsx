@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { ArrowRight, ArrowUpRight, ChevronDown } from 'lucide-react';
+import { ArrowRight, ChevronDown } from 'lucide-react';
 import { SlidingSegmentedRail } from './MotionPrimitives';
 
 export type ShowcaseChannelItem = {
@@ -91,13 +91,15 @@ export default function HeroGateExperience({
       <div className="s1-list">
         {visibleRows.map((item) => {
           const expanded = expandedId === item.id;
+          const panelId = `s1-panel-${item.id}`;
           const hasScore = typeof item.decision_score === 'number';
           return (
             <div key={item.id} className={`s1-row-item ${expanded ? 'is-expanded' : ''}`}>
               <button
                 type="button"
-                className={`s1-row-trigger btn-press ${hasScore ? '' : 'is-human-row'}`}
+                className={`s1-row-trigger ${hasScore ? '' : 'is-human-row'}`}
                 aria-expanded={expanded}
+                aria-controls={panelId}
                 onClick={() => setExpandedId((prev) => (prev === item.id ? '' : item.id))}
               >
                 <span className="s1-row-rank tabular">{item.rankLabel}</span>
@@ -116,11 +118,11 @@ export default function HeroGateExperience({
                 )}
 
                 <span className={`s1-chevron ${expanded ? 'rotated' : ''}`} aria-hidden="true">
-                  <ChevronDown size={16} strokeWidth={1.5} />
+                  <ChevronDown size={16} strokeWidth={1.5} absoluteStrokeWidth />
                 </span>
               </button>
 
-              <div className="accordion-collapse" data-open={expanded ? 'true' : 'false'}>
+              <div id={panelId} className="accordion-collapse" data-open={expanded ? 'true' : 'false'} inert={!expanded}>
                 <div className="accordion-inner">
                   <div className="s1-expanded-box">
                     <div className="s1-expanded-main">
@@ -144,7 +146,7 @@ export default function HeroGateExperience({
                       className="s1-detail-link"
                     >
                       查看详细实测与官网入口
-                      <ArrowUpRight size={15} strokeWidth={1.5} aria-hidden="true" />
+                      <ArrowRight size={16} strokeWidth={1.5} absoluteStrokeWidth aria-hidden="true" />
                     </a>
                   </div>
                 </div>
@@ -158,7 +160,7 @@ export default function HeroGateExperience({
         <span>{footerMeta.hint}</span>
         <a href={footerMeta.href} className="s1-workbench-link">
           {footerMeta.cta}
-          <ArrowRight size={15} strokeWidth={1.5} aria-hidden="true" />
+          <ArrowRight size={16} strokeWidth={1.5} absoluteStrokeWidth aria-hidden="true" />
         </a>
       </div>
     </div>

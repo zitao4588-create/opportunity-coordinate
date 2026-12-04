@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import FooterUtilityBar from './components/FooterUtilityBar';
 import HeroGateExperience, { type ShowcaseChannelItem } from './components/HeroGateExperience';
 import HeroGlassNav from './components/HeroGlassNav';
@@ -24,9 +24,12 @@ export const metadata: Metadata = {
 
 export default function LandingPage() {
   const { lifecycle } = manifest.totals;
-  const pitfallTotal = lifecycle.S5 + lifecycle.spend;
+  const latestChecked = manifest.latest_checked ?? manifest.reference_date;
+  const truePitfallTotal = lifecycle.pitfall ?? (lifecycle.S5 + lifecycle.spend);
+  const watchTotal = lifecycle.watch_all ?? (lifecycle.S2 + lifecycle.S3 + lifecycle.pending_review);
+  const endedTotal = lifecycle.ended ?? 0;
   const freshCheckedCount = agentRadar.filter(
-    (item) => item.last_checked === manifest.reference_date,
+    (item) => item.last_checked === latestChecked,
   ).length;
 
   const aiItems: ShowcaseChannelItem[] = agentRadar
@@ -121,9 +124,6 @@ export default function LandingPage() {
 
         <div className="landing-hero-content">
           <div className="hero-title-lockup">
-            <span className="hero-title-watermark" aria-hidden="true">
-              Navigating the AI Tide
-            </span>
             <h1 className="hero-title-display">
               <span className="hero-title-line">在 AI 时代的浪潮里，</span>
               <span className="hero-title-line">
@@ -132,18 +132,19 @@ export default function LandingPage() {
             </h1>
           </div>
           <p className="landing-hero-copy">
-            AI 自动赚钱、真人远程接单，先帮你测清怎么收钱、避开哪些坑。
+            <span className="hero-copy-phrase">AI 自动赚钱、真人远程接单，</span>
+            <span className="hero-copy-phrase">先帮你测清怎么收钱、避开哪些坑。</span>
           </p>
           <div className="landing-hero-cta-wrap">
             <a href="/radar" className="landing-primary-cta btn-press">
               浏览全部机会库
               <span className="icon-box" aria-hidden="true">
-                <ArrowRight size={18} strokeWidth={1.5} />
+                <ArrowRight size={18} strokeWidth={1.5} absoluteStrokeWidth />
               </span>
             </a>
           </div>
           <p className="landing-hero-status tabular">
-            最近巡检 {manifest.reference_date}
+            最新实测 {latestChecked}
           </p>
         </div>
       </section>
@@ -153,7 +154,7 @@ export default function LandingPage() {
         <div className="landing-narrow-container">
           <LiveUpdatesFeed
             items={liveUpdates}
-            referenceDate={manifest.reference_date}
+            referenceDate={latestChecked}
             freshCount={freshCheckedCount}
             verifiedTotal={agentRadar.length}
           />
@@ -177,46 +178,54 @@ export default function LandingPage() {
       {/* Band 4: Concise 3-Row Pitfall Contrast */}
       <section className="landing-pitfall-band" aria-labelledby="pitfall-heading">
         <div className="landing-narrow-container">
-          <div className="landing-band-header reveal-on-scroll">
-            <h2 id="pitfall-heading">
-              为什么排除了另外 <span className="tabular">{pitfallTotal}</span> 个平台？
-            </h2>
-            <a href="/radar?view=agent&agentView=pitfall" className="landing-inline-link">
-              查看全部避坑名单
-              <ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" />
-            </a>
-          </div>
+          <div className="s1-ledger-section">
+            <div className="s1-header-row reveal-on-scroll">
+              <h2 id="pitfall-heading">
+                为什么排除了 <span className="tabular">{truePitfallTotal}</span> 个避坑平台？
+              </h2>
+            </div>
 
-          <div className="landing-pitfall-list">
-            {pitfallSpotlight.map((item) => {
-              const { shortName } = splitOpportunityName(item.name);
-              const label =
-                item.money_direction === 'spend'
-                  ? '花钱雇人'
-                  : item.lifecycle_reason === 'platform_discontinued'
-                    ? '已停服'
-                    : '提不出钱';
-              const reason = item.lifecycle_reason
-                ? (lifecycleReasonLabels[item.lifecycle_reason] ?? item.lifecycle_reason)
-                : item.notes;
-              return (
-                <a
-                  key={item.id}
-                  href={`/opportunities/${encodeURIComponent(item.id)}`}
-                  className="landing-pitfall-row reveal-on-scroll"
-                >
-                  <span className="landing-pitfall-name">{shortName}</span>
-                  <span className="landing-pitfall-reason">{reason}</span>
-                  <span className="landing-pitfall-status">{label}</span>
-                  <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" />
-                </a>
-              );
-            })}
+            <div className="landing-pitfall-list">
+              {pitfallSpotlight.map((item) => {
+                const { shortName } = splitOpportunityName(item.name);
+                const label =
+                  item.money_direction === 'spend'
+                    ? '花钱雇人'
+                    : item.lifecycle_reason === 'platform_discontinued'
+                      ? '已停服'
+                      : '提不出钱';
+                const reason = item.lifecycle_reason
+                  ? (lifecycleReasonLabels[item.lifecycle_reason] ?? item.lifecycle_reason)
+                  : item.notes;
+                return (
+                  <a
+                    key={item.id}
+                    href={`/opportunities/${encodeURIComponent(item.id)}`}
+                    className="landing-pitfall-row reveal-on-scroll"
+                  >
+                    <span className="landing-pitfall-name">{shortName}</span>
+                    <span className="landing-pitfall-reason">{reason}</span>
+                    <span className="landing-pitfall-status">{label}</span>
+                    <ArrowRight size={16} strokeWidth={1.5} absoluteStrokeWidth aria-hidden="true" />
+                  </a>
+                );
+              })}
+            </div>
+
+            <div className="s1-band-foot">
+              <span className="tabular">
+                其余 {watchTotal} 个平台有门槛或观望中 · 另有 {endedTotal} 个已结束赛事按历史存档
+              </span>
+              <a href="/radar?view=agent&agentView=pitfall" className="s1-workbench-link">
+                查看全部 {truePitfallTotal} 个避坑名单
+                <ArrowRight size={16} strokeWidth={1.5} absoluteStrokeWidth aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Band 5: Practical Payout & Hosting Toolkit */}
+      {/* Band 5: Practical Hosting & Payout Toolkit */}
       <section className="landing-tools-band" aria-labelledby="tools-heading">
         <div className="landing-narrow-container">
           <OutboundToolkitBand />
@@ -231,14 +240,12 @@ export default function LandingPage() {
               <strong>机会坐标</strong>
               <p className="landing-footer-summary tabular">
                 AI 自动赚钱 {manifest.totals.agent_radar} · 真人远程接单 {manifest.totals.human} · 待核实{' '}
-                {manifest.totals.watchlist} · 更新于 {manifest.reference_date}
+                {manifest.totals.watchlist} · 实测于 {latestChecked}
               </p>
             </div>
-            <a href="/radar" className="landing-primary-cta btn-press">
-              浏览全部机会库
-              <span className="icon-box" aria-hidden="true">
-                <ArrowRight size={18} strokeWidth={1.5} />
-              </span>
+            <a href="/radar" className="landing-inline-link">
+              打开全部机会库
+              <ArrowRight size={16} strokeWidth={1.5} absoluteStrokeWidth aria-hidden="true" />
             </a>
           </div>
 

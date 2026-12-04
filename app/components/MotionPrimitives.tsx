@@ -14,11 +14,9 @@ import { X } from 'lucide-react';
 /** Interruptible smooth numeric roll respecting prefers-reduced-motion. */
 export function AnimatedNumber({
   value,
-  padZero = false,
   className = '',
 }: {
   value: number;
-  padZero?: boolean;
   className?: string;
 }) {
   const [display, setDisplay] = useState(value);
@@ -58,8 +56,7 @@ export function AnimatedNumber({
     };
   }, [value]);
 
-  const formatted = padZero ? String(display).padStart(2, '0') : String(display);
-  return <span className={`tabular ${className}`}>{formatted}</span>;
+  return <span className={`tabular ${className}`}>{String(display)}</span>;
 }
 
 /** Shared-element gliding underline tab container driven purely by GPU transform. */
@@ -77,10 +74,11 @@ export function SlidingTabList({
   children: ReactNode;
 }) {
   const containerRef = useRef<HTMLElement | null>(null);
-  const [indicator, setIndicator] = useState<{ x: number; w: number; ready: boolean }>({
+  const [indicator, setIndicator] = useState<{ x: number; w: number; ready: boolean; animate: boolean }>({
     x: 0,
     w: 0,
     ready: false,
+    animate: false,
   });
 
   const measure = useCallback(() => {
@@ -90,12 +88,24 @@ export function SlidingTabList({
     if (!active) return;
     const x = active.offsetLeft + 8;
     const w = Math.max(16, active.offsetWidth - 16);
-    setIndicator((prev) => (prev.ready && prev.x === x && prev.w === w ? prev : { x, w, ready: true }));
+    setIndicator((prev) =>
+      prev.ready && prev.x === x && prev.w === w
+        ? prev
+        : { x, w, ready: true, animate: prev.animate },
+    );
   }, []);
 
   useLayoutEffect(() => {
     measure();
   }, [activeKey, measure]);
+
+  useEffect(() => {
+    if (!indicator.ready || indicator.animate) return;
+    const raf = window.requestAnimationFrame(() => {
+      setIndicator((prev) => (prev.ready && !prev.animate ? { ...prev, animate: true } : prev));
+    });
+    return () => window.cancelAnimationFrame(raf);
+  }, [indicator.ready, indicator.animate]);
 
   useEffect(() => {
     const el = containerRef.current;
@@ -129,6 +139,7 @@ export function SlidingTabList({
         }}
         aria-label={ariaLabel}
         data-glide-ready={indicator.ready ? 'true' : 'false'}
+        data-glide-animate={indicator.animate ? 'true' : 'false'}
         className={`sliding-tablist ${className}`}
       >
         {children}
@@ -145,6 +156,7 @@ export function SlidingTabList({
       role="tablist"
       aria-label={ariaLabel}
       data-glide-ready={indicator.ready ? 'true' : 'false'}
+      data-glide-animate={indicator.animate ? 'true' : 'false'}
       className={`sliding-tablist ${className}`}
     >
       {children}
@@ -180,12 +192,14 @@ export function EditorialDialog({
   title,
   sheet = false,
   onClose,
+  onRequestClose,
   children,
 }: {
   open: boolean;
   title: string;
   sheet?: boolean;
   onClose: () => void;
+  onRequestClose?: () => void;
   children: ReactNode;
 }) {
   const dialogRef = useRef<HTMLDialogElement | null>(null);
@@ -222,6 +236,14 @@ export function EditorialDialog({
     if (dialog.open) dialog.close();
   }, []);
 
+  const requestDismiss = useCallback(() => {
+    if (onRequestClose) {
+      onRequestClose();
+      return;
+    }
+    finishClose();
+  }, [onRequestClose, finishClose]);
+
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
@@ -248,7 +270,7 @@ export function EditorialDialog({
 
     const handleCancel = (event: Event) => {
       event.preventDefault();
-      finishClose();
+      requestDismiss();
     };
     dialog.addEventListener('cancel', handleCancel);
 
@@ -262,7 +284,7 @@ export function EditorialDialog({
           event.clientY <= rect.top + rect.height &&
           rect.left <= event.clientX &&
           event.clientX <= rect.left + rect.width;
-        if (!inside) finishClose();
+        if (!inside) requestDismiss();
       };
       dialog.addEventListener('click', handleClickFallback);
     }
@@ -271,7 +293,7 @@ export function EditorialDialog({
       dialog.removeEventListener('cancel', handleCancel);
       if (handleClickFallback) dialog.removeEventListener('click', handleClickFallback);
     };
-  }, [finishClose]);
+  }, [requestDismiss]);
 
   function onHeaderPointerDown(event: ReactPointerEvent<HTMLDivElement>) {
     if (!sheet) return;
@@ -320,7 +342,7 @@ export function EditorialDialog({
     dialog.style.transition = '';
     dialog.style.transform = '';
     if (dy > 110 || velocity > 0.55) {
-      finishClose();
+      requestDismiss();
     }
   }
 
@@ -346,13 +368,13 @@ export function EditorialDialog({
             type="button"
             className="dialog-close-btn btn-press"
             aria-label="关闭窗口"
-            onClick={() => finishClose()}
+            onClick={() => requestDismiss()}
           >
-            <X size={18} strokeWidth={1.5} aria-hidden="true" />
+            <X size={18} strokeWidth={1.5} absoluteStrokeWidth aria-hidden="true" />
           </button>
         </div>
       </div>
-      <div className="dialog-body">{children}</div>
+      <div className="dialog-body">{open ? children : null}</div>
     </dialog>
   );
 }
@@ -372,10 +394,11 @@ export function SlidingSegmentedRail<T extends string>({
   className?: string;
 }) {
   const railRef = useRef<HTMLDivElement | null>(null);
-  const [thumb, setThumb] = useState<{ x: number; w: number; ready: boolean }>({
+  const [thumb, setThumb] = useState<{ x: number; w: number; ready: boolean; animate: boolean }>({
     x: 0,
     w: 0,
     ready: false,
+    animate: false,
   });
 
   const measure = useCallback(() => {
@@ -385,12 +408,24 @@ export function SlidingSegmentedRail<T extends string>({
     if (!active) return;
     const x = active.offsetLeft;
     const w = active.offsetWidth;
-    setThumb((prev) => (prev.ready && prev.x === x && prev.w === w ? prev : { x, w, ready: true }));
+    setThumb((prev) =>
+      prev.ready && prev.x === x && prev.w === w
+        ? prev
+        : { x, w, ready: true, animate: prev.animate },
+    );
   }, []);
 
   useLayoutEffect(() => {
     measure();
   }, [value, measure]);
+
+  useEffect(() => {
+    if (!thumb.ready || thumb.animate) return;
+    const raf = window.requestAnimationFrame(() => {
+      setThumb((prev) => (prev.ready && !prev.animate ? { ...prev, animate: true } : prev));
+    });
+    return () => window.cancelAnimationFrame(raf);
+  }, [thumb.ready, thumb.animate]);
 
   useEffect(() => {
     const el = railRef.current;
@@ -412,6 +447,7 @@ export function SlidingSegmentedRail<T extends string>({
       role="group"
       aria-label={ariaLabel}
       data-glide-ready={thumb.ready ? 'true' : 'false'}
+      data-glide-animate={thumb.animate ? 'true' : 'false'}
     >
       <span
         className="segmented-thumb"
@@ -427,6 +463,7 @@ export function SlidingSegmentedRail<T extends string>({
           key={opt.id}
           type="button"
           aria-pressed={value === opt.id}
+          data-label={opt.label}
           className={`segmented-rail-btn btn-press ${value === opt.id ? 'is-active' : ''}`}
           onClick={() => onChange(opt.id)}
         >

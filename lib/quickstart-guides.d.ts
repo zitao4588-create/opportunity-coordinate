@@ -1,5 +1,6 @@
 export type QuickstartGuide = {
   prerequisite: string;
+  tool_slugs?: string[];
   steps: string[];
 };
 

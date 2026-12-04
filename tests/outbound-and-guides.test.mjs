@@ -5,6 +5,7 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import {
   DEFAULT_AFFILIATE_DISCLOSURE,
+  extractHostname,
   findOutboundTool,
   getToolsForOpportunity,
   outboundTools,
@@ -60,7 +61,9 @@ test('outbound tools enforce strict HTTPS & truthful affiliate disclosures', () 
       assert.equal(resolved.url, new URL(tool.official_url).href);
       assert.equal(resolved.isAffiliate, false);
       assert.equal(resolved.rel, 'noopener noreferrer');
+      assert.equal(resolved.disclosure, '官方网站直达，无推广关系。');
     }
+    assert.ok(resolved.hostname.length > 3, `Missing hostname for ${tool.slug}`);
   }
 
   const aliyunResolved = resolveOutboundTarget(bySlug.get('aliyun'));
@@ -85,6 +88,9 @@ test('outbound tools enforce strict HTTPS & truthful affiliate disclosures', () 
 });
 
 test('resolveOutboundTarget activates affiliate URL & rel=sponsored only when valid HTTPS and enabled', () => {
+  assert.equal(extractHostname('https://www.aliyun.com/minisite/goods?userCode=bzxj79gd'), 'aliyun.com');
+  assert.equal(extractHostname('not-a-url'), '');
+
   const sample = {
     slug: 'sample',
     name: 'Sample',
@@ -96,6 +102,7 @@ test('resolveOutboundTarget activates affiliate URL & rel=sponsored only when va
   const active = resolveOutboundTarget(sample);
   assert.deepEqual(active, {
     url: 'https://official.example.com/?ref=jihui',
+    hostname: 'official.example.com',
     isAffiliate: true,
     rel: 'noopener noreferrer nofollow sponsored',
     disclosure: DEFAULT_AFFILIATE_DISCLOSURE,
@@ -106,16 +113,26 @@ test('resolveOutboundTarget activates affiliate URL & rel=sponsored only when va
     affiliate_url: 'http://insecure.example.com/?ref=jihui',
   });
   assert.equal(insecure?.url, 'https://official.example.com/');
+  assert.equal(insecure?.hostname, 'official.example.com');
   assert.equal(insecure?.isAffiliate, false);
   assert.equal(insecure?.rel, 'noopener noreferrer');
 });
 
-test('getToolsForOpportunity pairs overseas vs domestic channels cleanly', () => {
+test('getToolsForOpportunity pairs targeted S1, overseas, and empty-pitfall channels cleanly', () => {
+  const targetedSkillPay = getToolsForOpportunity({ id: 'AG-NEW-001', category: 'Agent 国内', payout_rail_cn: '支付宝实时直达' });
+  assert.deepEqual(targetedSkillPay.map((tool) => tool.slug), ['cloudflare']);
+
+  const domesticHuman = getToolsForOpportunity({ id: 'HC-001', category: '真人国内', china_access: '可参与' });
+  assert.deepEqual(domesticHuman, []);
+
+  const zeroTxPitfall = getToolsForOpportunity({ id: 'AG-005', category: 'Agent 国外', lifecycle_stage: 'S5', payout_rail_cn: '仅链上加密' });
+  assert.deepEqual(zeroTxPitfall, []);
+
   const overseasTools = getToolsForOpportunity({ category: 'Agent 国外', payout_rail_cn: 'PayPal/电汇可行' });
   assert.equal(overseasTools[0]?.category, 'payout');
   assert.ok(overseasTools.length <= 3);
 
   const domesticTools = getToolsForOpportunity({ category: 'Agent 国内', payout_rail_cn: '支付宝实时直达' });
   assert.ok(domesticTools.every((tool) => tool.category === 'infra'));
-  assert.ok(domesticTools.length >= 2);
+  assert.equal(domesticTools[0]?.slug, 'cloudflare');
 });
