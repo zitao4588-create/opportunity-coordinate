@@ -1,8 +1,59 @@
 {
   "schema_version": "1.0",
-  "reference_date": "2026-12-01",
-  "description": "Verified 2026-12-01 reachability and shutdown corrections from live audit (WAF 403/429 and timeouts omitted honestly).",
+  "reference_date": "2026-12-04",
+  "description": "Automated live-check reachability and shutdown overrides (WAF 403/429 and timeouts omitted honestly).",
   "overrides": {
+    "AG-001": {
+      "last_checked": "2026-12-04"
+    },
+    "AG-003": {
+      "last_checked": "2026-12-04"
+    },
+    "AG-004": {
+      "last_checked": "2026-12-04"
+    },
+    "AG-005": {
+      "last_checked": "2026-12-04"
+    },
+    "AG-008": {
+      "last_checked": "2026-12-04"
+    },
+    "AG-009": {
+      "last_checked": "2026-12-04"
+    },
+    "AG-010": {
+      "last_checked": "2026-12-04"
+    },
+    "AG-011": {
+      "last_checked": "2026-12-04"
+    },
+    "AG-012": {
+      "last_checked": "2026-12-04"
+    },
+    "AG-013": {
+      "last_checked": "2026-12-04"
+    },
+    "AG-014": {
+      "last_checked": "2026-12-04"
+    },
+    "AG-016": {
+      "last_checked": "2026-12-04"
+    },
+    "AG-017": {
+      "last_checked": "2026-12-04"
+    },
+    "AG-019": {
+      "last_checked": "2026-12-04"
+    },
+    "AG-022": {
+      "last_checked": "2026-12-04"
+    },
+    "AG-026": {
+      "last_checked": "2026-12-04"
+    },
+    "AG-027": {
+      "last_checked": "2026-12-04"
+    },
     "AG-030": {
       "last_checked": "2026-12-01"
     },
@@ -23,6 +74,12 @@
     },
     "AG-036": {
       "last_checked": "2026-12-01"
+    },
+    "AG-037": {
+      "last_checked": "2026-12-04"
+    },
+    "AG-038": {
+      "last_checked": "2026-12-04"
     },
     "AG-NEW-001": {
       "last_checked": "2026-12-01"
@@ -47,6 +104,97 @@
     },
     "AG-NEW-008": {
       "last_checked": "2026-12-01"
+    },
+    "AG-NEW-009": {
+      "last_checked": "2026-12-04"
+    },
+    "AG-NEW-010": {
+      "last_checked": "2026-12-04"
+    },
+    "AG-NEW-011": {
+      "last_checked": "2026-12-04"
+    },
+    "AG-NEW-012": {
+      "last_checked": "2026-12-04"
+    },
+    "AG-NEW-013": {
+      "last_checked": "2026-12-04"
+    },
+    "AG-NEW-014": {
+      "last_checked": "2026-12-04"
+    },
+    "agent-cn-001": {
+      "last_checked": "2026-12-01"
+    },
+    "agent-cn-002": {
+      "last_checked": "2026-12-04"
+    },
+    "agent-cn-004": {
+      "last_checked": "2026-12-01"
+    },
+    "agent-cn-006": {
+      "last_checked": "2026-12-04"
+    },
+    "agent-cn-007": {
+      "last_checked": "2026-12-01"
+    },
+    "agent-cn-008": {
+      "last_checked": "2026-12-01",
+      "notes": "2026-12-01 实测赛事原页面已返回 HTTP 404；作为已结束赛事留档。"
+    },
+    "agent-cn-009": {
+      "last_checked": "2026-12-01"
+    },
+    "agent-cn-011": {
+      "last_checked": "2026-12-01"
+    },
+    "agent-cn-013": {
+      "last_checked": "2026-12-01"
+    },
+    "agent-cn-014": {
+      "last_checked": "2026-12-01"
+    },
+    "agent-cn-015": {
+      "last_checked": "2026-12-01"
+    },
+    "agent-cn-016": {
+      "last_checked": "2026-12-01"
+    },
+    "agent-cn-017": {
+      "last_checked": "2026-12-01"
+    },
+    "agent-cn-018": {
+      "last_checked": "2026-12-01"
+    },
+    "agent-cn-019": {
+      "last_checked": "2026-12-04"
+    },
+    "agent-cn-020": {
+      "last_checked": "2026-12-04"
+    },
+    "agent-cn-021": {
+      "last_checked": "2026-12-04"
+    },
+    "agent-cn-022": {
+      "last_checked": "2026-12-01"
+    },
+    "agent-cn-023": {
+      "last_checked": "2026-12-01"
+    },
+    "agent-cn-024": {
+      "last_checked": "2026-12-01"
+    },
+    "agent-cn-025": {
+      "last_checked": "2026-12-01"
+    },
+    "agent-cn-026": {
+      "last_checked": "2026-12-01"
+    },
+    "agent-cn-029": {
+      "last_checked": "2026-12-01"
+    },
+    "agent-cn-030": {
+      "last_checked": "2026-12-04"
     },
     "AUD-HG-001": {
       "last_checked": "2026-12-01"
@@ -1574,61 +1722,6 @@
       "last_checked": "2026-12-01"
     },
     "OBS-261": {
-      "last_checked": "2026-12-01"
-    },
-    "agent-cn-001": {
-      "last_checked": "2026-12-01"
-    },
-    "agent-cn-004": {
-      "last_checked": "2026-12-01"
-    },
-    "agent-cn-007": {
-      "last_checked": "2026-12-01"
-    },
-    "agent-cn-008": {
-      "last_checked": "2026-12-01",
-      "notes": "2026-12-01 实测赛事原页面已返回 HTTP 404；作为已结束赛事留档。"
-    },
-    "agent-cn-009": {
-      "last_checked": "2026-12-01"
-    },
-    "agent-cn-011": {
-      "last_checked": "2026-12-01"
-    },
-    "agent-cn-013": {
-      "last_checked": "2026-12-01"
-    },
-    "agent-cn-014": {
-      "last_checked": "2026-12-01"
-    },
-    "agent-cn-015": {
-      "last_checked": "2026-12-01"
-    },
-    "agent-cn-016": {
-      "last_checked": "2026-12-01"
-    },
-    "agent-cn-017": {
-      "last_checked": "2026-12-01"
-    },
-    "agent-cn-018": {
-      "last_checked": "2026-12-01"
-    },
-    "agent-cn-022": {
-      "last_checked": "2026-12-01"
-    },
-    "agent-cn-023": {
-      "last_checked": "2026-12-01"
-    },
-    "agent-cn-024": {
-      "last_checked": "2026-12-01"
-    },
-    "agent-cn-025": {
-      "last_checked": "2026-12-01"
-    },
-    "agent-cn-026": {
-      "last_checked": "2026-12-01"
-    },
-    "agent-cn-029": {
       "last_checked": "2026-12-01"
     }
   }
