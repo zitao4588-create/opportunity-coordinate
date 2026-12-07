@@ -6,7 +6,7 @@ import HeroGlassNav from './components/HeroGlassNav';
 import LegacyHomeRedirect from './components/LegacyHomeRedirect';
 import LiveUpdatesFeed from './components/LiveUpdatesFeed';
 import OutboundToolkitBand from './components/OutboundToolkitBand';
-import { agentRadar, liveUpdates, manifest, opportunities } from '../lib/opportunity-data';
+import { agentRadar, liveUpdates, manifest, opportunities, opportunityPath, SITE_URL } from '../lib/opportunity-data';
 import { getQuickstartGuide } from '../lib/quickstart-guides.mjs';
 import {
   lifecycleReasonLabels,
@@ -16,7 +16,7 @@ import {
 } from '../lib/opportunity-schema';
 
 export const metadata: Metadata = {
-  title: '机会坐标｜在 AI 时代的浪潮里，普通人的赚钱坐标',
+  title: '机会坐标｜AI 赚钱渠道与国内外远程接单实测导航',
   description:
     '实测 84 个 AI 赚钱渠道，整理 301 个国内外远程与接单平台。直接告诉你哪些现在就能提现、哪些刚停服踩坑，随巡检持续更新。',
   alternates: { canonical: '/' },
@@ -91,8 +91,37 @@ export default function LandingPage() {
     .map((id) => opportunities.find((item) => item.id === id))
     .filter((item): item is NonNullable<typeof item> => Boolean(item));
 
+  const structuredData = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        name: '机会坐标',
+        url: SITE_URL,
+        inLanguage: 'zh-CN',
+        description:
+          '实测 84 个 AI 赚钱渠道，整理 301 个国内外远程与接单平台。直接告诉你哪些现在就能提现、哪些刚停服踩坑，随巡检持续更新。',
+      },
+      {
+        '@type': 'ItemList',
+        name: '精选可提现 AI 自动赚钱渠道',
+        numberOfItems: aiItems.length,
+        itemListElement: aiItems.map((item, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: item.shortName,
+          url: `${SITE_URL}${opportunityPath(item.id)}`,
+        })),
+      },
+    ],
+  };
+
   return (
     <div className="landing-root">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replaceAll('<', '\\u003c') }}
+      />
       <LegacyHomeRedirect />
 
       {/* Band 1: Full-Bleed Aerial Glacial River Photography Hero */}

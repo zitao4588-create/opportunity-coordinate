@@ -18,7 +18,7 @@
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 3,
+    "age_days": 7,
     "derived_facets_version": "2026-12-01-v2"
   },
   {
@@ -40,7 +40,7 @@
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "stale",
     "freshness_label": "已陈旧",
-    "age_days": 97,
+    "age_days": 101,
     "derived_facets_version": "2026-08-29-v2"
   },
   {
@@ -62,7 +62,7 @@
     "source_batch": "resource-audit-2026-08-29",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 3,
+    "age_days": 7,
     "derived_facets_version": "2026-12-01-v2"
   }
 ]

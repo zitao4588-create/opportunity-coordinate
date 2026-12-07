@@ -3141,3 +3141,88 @@ a {
     gap: 8px;
   }
 }
+
+/* Server-Rendered Archive Directory Index (/radar) */
+.radar-directory-index {
+  border-top: 1px solid var(--ui);
+  background: var(--paper);
+}
+
+.radar-directory-inner {
+  max-width: 1520px;
+  margin: 0 auto;
+  padding: 28px 24px 48px;
+}
+
+.radar-directory-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 20px;
+}
+
+.radar-directory-head h2 {
+  margin: 0;
+  font-family: var(--font-display-sc);
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--tx);
+}
+
+.radar-directory-head p {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--tx-muted);
+}
+
+.radar-directory-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px 28px;
+}
+
+.radar-directory-group h3 {
+  margin: 0 0 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--ui);
+  font-size: var(--fs-control);
+  font-weight: 600;
+  color: var(--tx);
+}
+
+.radar-directory-group h3 span {
+  font-weight: 400;
+  color: var(--tx-muted);
+}
+
+.radar-directory-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+
+.radar-directory-link {
+  font-size: var(--fs-sm);
+  line-height: 1.65;
+  color: var(--tx-2);
+  text-decoration: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .radar-directory-link:hover {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+@media (max-width: 1119px) {
+  .radar-directory-inner {
+    padding: 24px 16px 40px;
+  }
+}

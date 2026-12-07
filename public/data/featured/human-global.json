@@ -38,7 +38,7 @@
     "fee_model": "未说明",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 3,
+    "age_days": 7,
     "derived_facets_version": "fresh-2026-12-01"
   },
   {
@@ -63,7 +63,7 @@
       "https://www.liveandworkinmaine.com/opportunity-maine",
       "https://www.liveandworkinmaine.com/maine-residents"
     ],
-    "last_checked": "2026-12-01",
+    "last_checked": "2026-12-07",
     "confidence": "A",
     "recommendation": "priority",
     "notes": "仅适用于满足美国身份、居住、工作和税务条件的人群；不等同于远程职位。",
@@ -79,8 +79,8 @@
     "automation_level": "仅真人流程",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 3,
-    "derived_facets_version": "fresh-2026-12-01"
+    "age_days": 1,
+    "derived_facets_version": "fresh-2026-12-07"
   },
   {
     "id": "AUD-HG-003",
@@ -120,7 +120,7 @@
     "automation_level": "仅真人流程",
     "freshness": "stale",
     "freshness_label": "已陈旧",
-    "age_days": 97,
+    "age_days": 101,
     "derived_facets_version": "stale-2026-08-29"
   },
   {
@@ -146,7 +146,7 @@
       "https://apply.tulsaremote.com/applicant/application",
       "https://www.tulsaremote.com/program-terms-and-conditions"
     ],
-    "last_checked": "2026-12-01",
+    "last_checked": "2026-12-07",
     "confidence": "A",
     "recommendation": "priority",
     "notes": "仅适用于满足美国身份、居住、工作和税务条件的人群；不等同于远程职位。",
@@ -162,8 +162,8 @@
     "automation_level": "仅真人流程",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 3,
-    "derived_facets_version": "fresh-2026-12-01"
+    "age_days": 1,
+    "derived_facets_version": "fresh-2026-12-07"
   },
   {
     "id": "AUD-HG-005",
@@ -203,7 +203,7 @@
     "automation_level": "仅真人流程",
     "freshness": "stale",
     "freshness_label": "已陈旧",
-    "age_days": 96,
+    "age_days": 100,
     "derived_facets_version": "stale-2026-08-30"
   },
   {
@@ -227,7 +227,7 @@
     "evidence_urls": [
       "https://www.ffwd.org/accelerator"
     ],
-    "last_checked": "2026-12-01",
+    "last_checked": "2026-12-07",
     "confidence": "A",
     "recommendation": "priority",
     "notes": "官方页存在申请入口或申请说明；轮次、截止日期、国籍、阶段和资金条款仍需在提交前复核。",
@@ -243,8 +243,8 @@
     "automation_level": "仅真人流程",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 3,
-    "derived_facets_version": "fresh-2026-12-01"
+    "age_days": 1,
+    "derived_facets_version": "fresh-2026-12-07"
   },
   {
     "id": "AUD-HG-007",
@@ -267,7 +267,7 @@
     "evidence_urls": [
       "https://solve.mit.edu/challenges"
     ],
-    "last_checked": "2026-12-01",
+    "last_checked": "2026-12-07",
     "confidence": "A",
     "recommendation": "priority",
     "notes": "官方页存在申请入口或申请说明；轮次、截止日期、国籍、阶段和资金条款仍需在提交前复核。",
@@ -283,8 +283,8 @@
     "automation_level": "仅真人流程",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 3,
-    "derived_facets_version": "fresh-2026-12-01"
+    "age_days": 1,
+    "derived_facets_version": "fresh-2026-12-07"
   },
   {
     "id": "AUD-HG-008",
@@ -307,7 +307,7 @@
     "evidence_urls": [
       "https://audaciousproject.org/"
     ],
-    "last_checked": "2026-12-01",
+    "last_checked": "2026-12-07",
     "confidence": "A",
     "recommendation": "priority",
     "notes": "官方页存在申请入口或申请说明；轮次、截止日期、国籍、阶段和资金条款仍需在提交前复核。",
@@ -323,8 +323,8 @@
     "automation_level": "仅真人流程",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 3,
-    "derived_facets_version": "fresh-2026-12-01"
+    "age_days": 1,
+    "derived_facets_version": "fresh-2026-12-07"
   },
   {
     "id": "AUD-HG-009",
@@ -363,7 +363,7 @@
     "automation_level": "仅真人流程",
     "freshness": "stale",
     "freshness_label": "已陈旧",
-    "age_days": 96,
+    "age_days": 100,
     "derived_facets_version": "stale-2026-08-30"
   },
   {
@@ -403,7 +403,7 @@
     "automation_level": "仅真人流程",
     "freshness": "stale",
     "freshness_label": "已陈旧",
-    "age_days": 97,
+    "age_days": 101,
     "derived_facets_version": "stale-2026-08-29"
   },
   {
@@ -427,7 +427,7 @@
     "evidence_urls": [
       "https://findadatajob.com/"
     ],
-    "last_checked": "2026-12-01",
+    "last_checked": "2026-12-07",
     "confidence": "A",
     "recommendation": "priority",
     "notes": "职位板当前有职位信号；来源合集描述不替代具体 JD 核验。",
@@ -443,8 +443,8 @@
     "automation_level": "仅真人流程",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 3,
-    "derived_facets_version": "fresh-2026-12-01"
+    "age_days": 1,
+    "derived_facets_version": "fresh-2026-12-07"
   },
   {
     "id": "AUD-HG-012",
@@ -485,7 +485,7 @@
     "automation_level": "仅真人流程",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 3,
+    "age_days": 7,
     "derived_facets_version": "fresh-2026-12-01"
   },
   {
@@ -509,7 +509,7 @@
     "evidence_urls": [
       "https://jsjobbs.com/"
     ],
-    "last_checked": "2026-12-01",
+    "last_checked": "2026-12-07",
     "confidence": "A",
     "recommendation": "priority",
     "notes": "职位板当前有职位信号；来源合集描述不替代具体 JD 核验。",
@@ -525,8 +525,8 @@
     "automation_level": "仅真人流程",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 3,
-    "derived_facets_version": "fresh-2026-12-01"
+    "age_days": 1,
+    "derived_facets_version": "fresh-2026-12-07"
   },
   {
     "id": "AUD-HG-014",
@@ -549,7 +549,7 @@
     "evidence_urls": [
       "https://reactnative-jobs.com"
     ],
-    "last_checked": "2026-12-01",
+    "last_checked": "2026-12-07",
     "confidence": "A",
     "recommendation": "priority",
     "notes": "职位板当前有职位信号；来源合集描述不替代具体 JD 核验。",
@@ -565,8 +565,8 @@
     "automation_level": "仅真人流程",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 3,
-    "derived_facets_version": "fresh-2026-12-01"
+    "age_days": 1,
+    "derived_facets_version": "fresh-2026-12-07"
   },
   {
     "id": "AUD-HG-015",
@@ -605,7 +605,7 @@
     "automation_level": "仅真人流程",
     "freshness": "stale",
     "freshness_label": "已陈旧",
-    "age_days": 97,
+    "age_days": 101,
     "derived_facets_version": "stale-2026-08-29"
   },
   {
@@ -645,7 +645,7 @@
     "automation_level": "仅真人流程",
     "freshness": "stale",
     "freshness_label": "已陈旧",
-    "age_days": 97,
+    "age_days": 101,
     "derived_facets_version": "stale-2026-08-29"
   },
   {
@@ -669,7 +669,7 @@
     "evidence_urls": [
       "https://swissdevjobs.ch"
     ],
-    "last_checked": "2026-12-01",
+    "last_checked": "2026-12-07",
     "confidence": "A",
     "recommendation": "priority",
     "notes": "来源页当前存在职位/申请信号；每个 JD 的雇佣地、工作许可、薪资与真实性仍须单独核验。",
@@ -685,8 +685,8 @@
     "automation_level": "仅真人流程",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 3,
-    "derived_facets_version": "fresh-2026-12-01"
+    "age_days": 1,
+    "derived_facets_version": "fresh-2026-12-07"
   },
   {
     "id": "AUD-HG-018",
@@ -725,7 +725,7 @@
     "automation_level": "仅真人流程",
     "freshness": "stale",
     "freshness_label": "已陈旧",
-    "age_days": 97,
+    "age_days": 101,
     "derived_facets_version": "stale-2026-08-29"
   }
 ]

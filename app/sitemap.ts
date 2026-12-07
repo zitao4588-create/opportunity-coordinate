@@ -1,12 +1,16 @@
 import type { MetadataRoute } from 'next';
 import { SITE_URL, manifest, opportunities, opportunityPath } from '../lib/opportunity-data';
+import { isCampaignEnded } from '../lib/opportunity-schema';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const publishedAt = new Date(manifest.generated_at);
+  const latestDate = manifest.latest_checked ?? manifest.reference_date;
+  const publishedAt = latestDate
+    ? new Date(`${latestDate}T00:00:00+08:00`)
+    : new Date(manifest.generated_at);
   const included = opportunities.filter((item) => {
     if (item.is_agent_radar) {
       if (item.lifecycle_stage === 'S5') {
-        return (item.evidence_urls ?? []).some((url) => /^https?:\/\//i.test(url));
+        return !isCampaignEnded(item) && (item.evidence_urls ?? []).some((url) => /^https?:\/\//i.test(url));
       }
       return true;
     }

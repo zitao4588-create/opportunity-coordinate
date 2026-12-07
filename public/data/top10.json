@@ -38,7 +38,7 @@
     "facet_type": "Agent 市场与协议",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 3,
+    "age_days": 7,
     "derived_facets_version": "fresh-2026-12-01",
     "decision_score": 95,
     "score_breakdown": {
@@ -91,7 +91,7 @@
     "facet_type": "MCP Server 托管与订阅市场",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 3,
+    "age_days": 7,
     "derived_facets_version": "fresh-2026-12-01",
     "decision_score": 95,
     "score_breakdown": {
@@ -144,7 +144,7 @@
     "facet_type": "Skill / MCP 按次与订阅变现",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 3,
+    "age_days": 7,
     "derived_facets_version": "fresh-2026-12-01",
     "decision_score": 94,
     "score_breakdown": {
@@ -196,7 +196,7 @@
     "facet_type": "API / MCP Tool 按次机器微支付",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 3,
+    "age_days": 7,
     "derived_facets_version": "fresh-2026-12-01",
     "decision_score": 94,
     "score_breakdown": {
@@ -247,7 +247,7 @@
     "facet_type": "Agent 市场与协议",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 3,
+    "age_days": 7,
     "derived_facets_version": "fresh-2026-12-01",
     "decision_score": 94,
     "score_breakdown": {
@@ -300,7 +300,7 @@
     "facet_type": "AI 网页/移动应用与微工具收款",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 3,
+    "age_days": 7,
     "derived_facets_version": "fresh-2026-12-01",
     "decision_score": 91,
     "score_breakdown": {
@@ -351,7 +351,7 @@
     "facet_type": "开发者微 API 订阅与超额按量市场",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 3,
+    "age_days": 7,
     "derived_facets_version": "fresh-2026-12-01",
     "decision_score": 86,
     "score_breakdown": {
@@ -402,7 +402,7 @@
     "facet_type": "搜索意图分发型 Agent 变现",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 3,
+    "age_days": 7,
     "derived_facets_version": "fresh-2026-12-01",
     "decision_score": 85,
     "score_breakdown": {

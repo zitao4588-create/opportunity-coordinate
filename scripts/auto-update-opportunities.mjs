@@ -280,7 +280,9 @@ export function evaluateAutoUpdateDecision({
       }
     } else if (r.classification === 'verified_online') {
       const prev = existingOverrides[r.id];
-      if ((prev?.status === 'closed' || r.old_status === 'closed') && r.collection !== 'watchlist' && !manualOverrideIds.has(r.id)) {
+      const wasReachabilityClosed =
+        prev?.status === 'closed' || (r.old_status === 'closed' && r.old_reachable === 'no');
+      if (wasReachabilityClosed && r.collection !== 'watchlist' && !manualOverrideIds.has(r.id)) {
         recoveredItems.push(r);
       }
     }
@@ -370,6 +372,7 @@ async function auditItem(item) {
     collection: item._collection,
     is_s1: item._isS1,
     old_status: item.status ?? item.observation_status ?? null,
+    old_reachable: item.reachable ?? null,
     old_last_checked: item.last_checked ?? null,
     http_status: attempt.http_status,
     final_url: attempt.final_url,
@@ -421,8 +424,10 @@ function applyOverrides({ results, decision, dateText, existingPayload, manualOv
     const prev = existing[r.id] ? { ...existing[r.id] } : {};
 
     if (r.classification === 'verified_online') {
-      if (prev.status === 'closed' || r.old_status === 'closed') {
-        // Require manual review before reviving a closed entry.
+      const wasReachabilityClosed =
+        prev.status === 'closed' || (r.old_status === 'closed' && r.old_reachable === 'no');
+      if (wasReachabilityClosed) {
+        // Require manual review before reviving a reachability-closed entry.
         continue;
       }
       if (prev.last_checked !== dateText) updatedOnlineCount += 1;

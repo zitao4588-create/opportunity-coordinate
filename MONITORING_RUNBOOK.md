@@ -15,7 +15,7 @@
 ## 搜索引擎可发现性与 SEO 结构
 
 - `/robots.txt`：允许抓取全站与 `/data/*.json`。
-- `/sitemap.xml`：根据 `SITE_URL` 动态生成首页、`/radar`、全量 AI 雷达详情页（含有效证据链）及 A 级证据真人机会详情页；所有历史 `/opportunities/<id>` 路由均可直达。
+- `/sitemap.xml`：根据 `SITE_URL` 动态生成首页、`/radar`、在跑/观望及真实避坑 AI 雷达详情页（不含已结束历史赛事）与 A 级证据真人机会详情页；`/radar` 底部提供对应服务端索引以保证 2 跳内全量可抓取，所有历史 `/opportunities/<id>` 路由仍可直达。
 - Google Search Console HTML 标签验证由 `GOOGLE_SITE_VERIFICATION` 注入。
 
 ## 内部内容复核（不公开展示）

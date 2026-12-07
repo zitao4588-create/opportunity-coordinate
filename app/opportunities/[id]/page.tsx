@@ -52,7 +52,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     : item.lifecycle_stage === 'S5'
       ? '【避坑/停服实测】'
       : '';
-  const pageTitle = `${titlePrefix}${item.name}｜机会核验`;
+  const pageTitle = `${titlePrefix}${item.name}｜机会坐标实测`;
   return {
     title: pageTitle,
     description,
@@ -130,12 +130,30 @@ export default async function OpportunityPage({ params }: PageProps) {
 
   const structuredData = {
     '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: `${item.name}｜机会核验`,
-    description: descriptionFor(item),
-    url: `${SITE_URL}${opportunityPath(item.id)}`,
-    dateModified: item.last_checked,
-    about: { '@type': 'Thing', name: item.name },
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        name: `${item.name}｜机会坐标实测`,
+        description: descriptionFor(item),
+        url: `${SITE_URL}${opportunityPath(item.id)}`,
+        dateModified: item.last_checked,
+        inLanguage: 'zh-CN',
+        about: { '@type': 'Thing', name: item.name },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: '机会坐标', item: SITE_URL },
+          { '@type': 'ListItem', position: 2, name: '全部机会库', item: `${SITE_URL}/radar` },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: item.name,
+            item: `${SITE_URL}${opportunityPath(item.id)}`,
+          },
+        ],
+      },
+    ],
   };
 
   return (

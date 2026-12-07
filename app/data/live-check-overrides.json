@@ -1,8 +1,50 @@
 {
   "schema_version": "1.0",
-  "reference_date": "2026-12-01",
-  "description": "Verified 2026-12-01 reachability and shutdown corrections from live audit (WAF 403/429 and timeouts omitted honestly).",
+  "reference_date": "2026-12-07",
+  "description": "Automated live-check reachability and shutdown overrides (WAF 403/429 and timeouts omitted honestly).",
   "overrides": {
+    "AG-001": {
+      "last_checked": "2026-12-07"
+    },
+    "AG-003": {
+      "last_checked": "2026-12-07"
+    },
+    "AG-004": {
+      "last_checked": "2026-12-07"
+    },
+    "AG-008": {
+      "last_checked": "2026-12-07"
+    },
+    "AG-009": {
+      "last_checked": "2026-12-07"
+    },
+    "AG-010": {
+      "last_checked": "2026-12-07"
+    },
+    "AG-011": {
+      "last_checked": "2026-12-07"
+    },
+    "AG-012": {
+      "last_checked": "2026-12-07"
+    },
+    "AG-016": {
+      "last_checked": "2026-12-07"
+    },
+    "AG-017": {
+      "last_checked": "2026-12-07"
+    },
+    "AG-019": {
+      "last_checked": "2026-12-07"
+    },
+    "AG-022": {
+      "last_checked": "2026-12-07"
+    },
+    "AG-026": {
+      "last_checked": "2026-12-07"
+    },
+    "AG-027": {
+      "last_checked": "2026-12-07"
+    },
     "AG-030": {
       "last_checked": "2026-12-01"
     },
@@ -48,59 +90,150 @@
     "AG-NEW-008": {
       "last_checked": "2026-12-01"
     },
+    "AG-NEW-009": {
+      "last_checked": "2026-12-07"
+    },
+    "AG-NEW-010": {
+      "last_checked": "2026-12-07"
+    },
+    "AG-NEW-011": {
+      "last_checked": "2026-12-07"
+    },
+    "AG-NEW-012": {
+      "last_checked": "2026-12-07"
+    },
+    "AG-NEW-013": {
+      "last_checked": "2026-12-07"
+    },
+    "AG-NEW-014": {
+      "last_checked": "2026-12-07"
+    },
+    "agent-cn-001": {
+      "last_checked": "2026-12-01"
+    },
+    "agent-cn-002": {
+      "last_checked": "2026-12-07"
+    },
+    "agent-cn-004": {
+      "last_checked": "2026-12-01"
+    },
+    "agent-cn-006": {
+      "last_checked": "2026-12-07"
+    },
+    "agent-cn-007": {
+      "last_checked": "2026-12-01"
+    },
+    "agent-cn-008": {
+      "last_checked": "2026-12-01",
+      "notes": "2026-12-01 实测赛事原页面已返回 HTTP 404；作为已结束赛事留档。"
+    },
+    "agent-cn-009": {
+      "last_checked": "2026-12-01"
+    },
+    "agent-cn-011": {
+      "last_checked": "2026-12-01"
+    },
+    "agent-cn-013": {
+      "last_checked": "2026-12-01"
+    },
+    "agent-cn-014": {
+      "last_checked": "2026-12-01"
+    },
+    "agent-cn-015": {
+      "last_checked": "2026-12-01"
+    },
+    "agent-cn-016": {
+      "last_checked": "2026-12-01"
+    },
+    "agent-cn-017": {
+      "last_checked": "2026-12-01"
+    },
+    "agent-cn-018": {
+      "last_checked": "2026-12-01"
+    },
+    "agent-cn-019": {
+      "last_checked": "2026-12-07"
+    },
+    "agent-cn-020": {
+      "last_checked": "2026-12-07"
+    },
+    "agent-cn-021": {
+      "last_checked": "2026-12-07"
+    },
+    "agent-cn-022": {
+      "last_checked": "2026-12-01"
+    },
+    "agent-cn-023": {
+      "last_checked": "2026-12-01"
+    },
+    "agent-cn-024": {
+      "last_checked": "2026-12-01"
+    },
+    "agent-cn-025": {
+      "last_checked": "2026-12-01"
+    },
+    "agent-cn-026": {
+      "last_checked": "2026-12-01"
+    },
+    "agent-cn-029": {
+      "last_checked": "2026-12-01"
+    },
+    "agent-cn-030": {
+      "last_checked": "2026-12-07"
+    },
     "AUD-HG-001": {
       "last_checked": "2026-12-01"
     },
     "AUD-HG-002": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "AUD-HG-004": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "AUD-HG-006": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "AUD-HG-007": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "AUD-HG-008": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "AUD-HG-011": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "AUD-HG-013": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "AUD-HG-014": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "AUD-HG-017": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "AUD-HG-019": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "AUD-HG-020": {
       "last_checked": "2026-12-01"
     },
     "AUD-HG-021": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "AUD-HG-022": {
       "last_checked": "2026-12-01"
     },
     "AUD-HG-023": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "AUD-HG-024": {
       "last_checked": "2026-12-01"
     },
     "AUD-HG-025": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "AUD-HG-026": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "AUD-HG-027": {
       "last_checked": "2026-12-01"
@@ -118,7 +251,7 @@
       "last_checked": "2026-12-01"
     },
     "AUD-HG-032": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "AUD-HG-033": {
       "last_checked": "2026-12-01"
@@ -130,7 +263,7 @@
       "last_checked": "2026-12-01"
     },
     "AUD-HG-036": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "AUD-HG-037": {
       "last_checked": "2026-12-01"
@@ -142,10 +275,10 @@
       "last_checked": "2026-12-01"
     },
     "AUD-HG-040": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "AUD-HG-041": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "AUD-HG-042": {
       "last_checked": "2026-12-01"
@@ -157,7 +290,7 @@
       "last_checked": "2026-12-01"
     },
     "AUD-HG-045": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "AUD-HG-046": {
       "last_checked": "2026-12-01"
@@ -175,7 +308,7 @@
       "last_checked": "2026-12-01"
     },
     "AUD-HG-051": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "AUD-HG-052": {
       "last_checked": "2026-12-01"
@@ -187,7 +320,7 @@
       "last_checked": "2026-12-01"
     },
     "AUD-HG-055": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "AUD-HG-056": {
       "last_checked": "2026-12-01"
@@ -199,13 +332,13 @@
       "last_checked": "2026-12-01"
     },
     "AUD-HG-059": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "AUD-HG-060": {
       "last_checked": "2026-12-01"
     },
     "AUD-HG-061": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "AUD-HG-062": {
       "last_checked": "2026-12-01"
@@ -217,7 +350,7 @@
       "last_checked": "2026-12-01"
     },
     "AUD-HG-065": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "AUD-HG-066": {
       "last_checked": "2026-12-01"
@@ -238,7 +371,7 @@
       "last_checked": "2026-12-01"
     },
     "AUD-HG-072": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "AUD-HG-073": {
       "last_checked": "2026-12-01"
@@ -247,7 +380,7 @@
       "last_checked": "2026-12-01"
     },
     "AUD-HG-075": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "AUD-HG-076": {
       "last_checked": "2026-12-01"
@@ -262,13 +395,13 @@
       "last_checked": "2026-12-01"
     },
     "AUD-HG-080": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "AUD-HG-081": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "AUD-HG-082": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "AUD-HG-083": {
       "last_checked": "2026-12-01"
@@ -302,13 +435,13 @@
       "last_checked": "2026-12-01"
     },
     "AUD-HG-093": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "AUD-HG-094": {
       "last_checked": "2026-12-01"
     },
     "AUD-HG-095": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "AUD-HG-096": {
       "last_checked": "2026-12-01"
@@ -332,8 +465,8 @@
       "reachable": "no",
       "status": "closed",
       "recommendation": "avoid",
-      "last_checked": "2026-12-01",
-      "notes": "2026-12-01 实测：官网返回 HTTP 402 Deployment Paused（托管已暂停服务）。"
+      "last_checked": "2026-12-07",
+      "notes": "2026-12-07 自动巡检：官网返回 HTTP 402（Deployment Paused）。"
     },
     "AUD-HG-105": {
       "last_checked": "2026-12-01"
@@ -354,10 +487,10 @@
       "last_checked": "2026-12-01"
     },
     "AUD-HG-112": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "AUD-HG-113": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "AUD-HG-114": {
       "last_checked": "2026-12-01"
@@ -372,16 +505,16 @@
       "last_checked": "2026-12-01"
     },
     "AUD-HG-118": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "AUD-HG-119": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "AUD-HG-120": {
       "last_checked": "2026-12-01"
     },
     "AUD-HG-121": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "AUD-HG-122": {
       "last_checked": "2026-12-01"
@@ -408,7 +541,7 @@
       "last_checked": "2026-12-01"
     },
     "AUD-HG-131": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "AUD-HG-132": {
       "last_checked": "2026-12-01"
@@ -423,13 +556,13 @@
       "last_checked": "2026-12-01"
     },
     "AUD-HG-136": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "AUD-HG-137": {
       "last_checked": "2026-12-01"
     },
     "AUD-HG-138": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "AUD-HG-139": {
       "last_checked": "2026-12-01"
@@ -441,7 +574,7 @@
       "last_checked": "2026-12-01"
     },
     "AUD-HG-142": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "AUD-HG-143": {
       "last_checked": "2026-12-01"
@@ -453,7 +586,7 @@
       "last_checked": "2026-12-01"
     },
     "AUD-HG-146": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "AUD-HG-147": {
       "last_checked": "2026-12-01"
@@ -498,7 +631,7 @@
       "last_checked": "2026-12-01"
     },
     "AUD-HG-163": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "AUD-HG-164": {
       "last_checked": "2026-12-01"
@@ -516,7 +649,7 @@
       "last_checked": "2026-12-01"
     },
     "AUD-HG-169": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "AUD-HG-170": {
       "last_checked": "2026-12-01"
@@ -525,7 +658,7 @@
       "last_checked": "2026-12-01"
     },
     "AUD-HG-172": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "AUD-HG-173": {
       "last_checked": "2026-12-01"
@@ -534,7 +667,7 @@
       "last_checked": "2026-12-01"
     },
     "AUD-HG-176": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "AUD-HG-177": {
       "last_checked": "2026-12-01"
@@ -549,7 +682,7 @@
       "last_checked": "2026-12-01"
     },
     "AUD-HG-182": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "AUD-HG-183": {
       "last_checked": "2026-12-01"
@@ -567,7 +700,7 @@
       "last_checked": "2026-12-01"
     },
     "AUD-HG-190": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "AUD-HG-191": {
       "last_checked": "2026-12-01"
@@ -582,7 +715,7 @@
       "last_checked": "2026-12-01"
     },
     "AUD-HG-195": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "AUD-HG-196": {
       "last_checked": "2026-12-01"
@@ -609,7 +742,7 @@
       "last_checked": "2026-12-01"
     },
     "AUD-HG-205": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "AUD-HG-206": {
       "last_checked": "2026-12-01"
@@ -636,28 +769,28 @@
       "last_checked": "2026-12-01"
     },
     "AUD-HG-215": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "AUD-HG-216": {
       "last_checked": "2026-12-01"
     },
     "AUD-HG-217": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "AUD-HG-218": {
       "last_checked": "2026-12-01"
     },
     "AUD-HG-219": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "AUD-HG-220": {
       "last_checked": "2026-12-01"
     },
     "AUD-HG-221": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "AUD-HG-222": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "AUD-HG-223": {
       "last_checked": "2026-12-01"
@@ -684,79 +817,86 @@
       "last_checked": "2026-12-01"
     },
     "AUD-HG-231": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "AUD-HG-232": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "AUD-HG-233": {
       "last_checked": "2026-12-01"
     },
     "HC-001": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "HC-002": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "HC-003": {
       "url": "https://www.epwk.com/",
       "evidence_urls": [
         "https://www.epwk.com/"
       ],
-      "last_checked": "2026-12-01",
+      "last_checked": "2026-12-07",
       "notes": "2026-12-01 实测：原 epwk.cn 安全证书已过期，官方主站已切换为 https://www.epwk.com/ 并正常在线。"
     },
     "HC-004": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "HC-005": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "HC-006": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "HC-007": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "HC-008": {
       "reachable": "no",
       "status": "closed",
       "recommendation": "avoid",
-      "last_checked": "2026-12-01",
-      "notes": "2026-12-01 实测：官网 https://www.designup.cn/ 安全证书已过期且 HTTP/HTTPS 均访问超时，暂无法打开。"
+      "last_checked": "2026-12-07",
+      "notes": "2026-12-07 自动巡检：连接失败（TypeError: fetch failed (CERT_HAS_EXPIRED)），当前无法正常打开。"
     },
     "HC-009": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "HC-010": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "HC-011": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "HC-012": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "HC-013": {
       "last_checked": "2026-12-01"
     },
     "HC-014": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "HC-015": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "HC-016": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "HC-017": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "HC-018": {
       "last_checked": "2026-12-01"
     },
+    "HC-019": {
+      "reachable": "no",
+      "status": "closed",
+      "recommendation": "avoid",
+      "last_checked": "2026-12-07",
+      "notes": "2026-12-07 自动巡检：连接失败（TypeError: fetch failed (ENOTFOUND)），当前无法正常打开。"
+    },
     "HC-020": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "HC-021": {
       "url": "https://joinbrix.com/",
@@ -767,124 +907,124 @@
       "reachable": "partial",
       "status": "unclear",
       "recommendation": "watch",
-      "last_checked": "2026-12-01",
+      "last_checked": "2026-12-07",
       "notes": "2026-12-01 实测：原中文子站 zh.joinbrix.com.cn 返回 404，主站 joinbrix.com 仍可访问。"
     },
     "HC-023": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "HC-024": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "HC-025": {
-      "reachable": "partial",
-      "status": "unclear",
-      "recommendation": "watch",
-      "last_checked": "2026-12-01",
-      "notes": "2026-12-01 实测：HTTPS 安全证书已过期（浏览器会警示不安全），仅 HTTP 页面仍返回「链客 · 自由职业平台」。"
+      "reachable": "no",
+      "status": "closed",
+      "recommendation": "avoid",
+      "last_checked": "2026-12-07",
+      "notes": "2026-12-07 自动巡检：连接失败（TypeError: fetch failed (CERT_HAS_EXPIRED)），当前无法正常打开。"
     },
     "HC-026": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "HC-027": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "HC-028": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "HC-029": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "HC-031": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "HC-032": {
       "reachable": "no",
       "status": "closed",
       "recommendation": "avoid",
-      "last_checked": "2026-12-01",
-      "notes": "2026-12-01 实测：官网 https://suton.com/ 返回 HTTP 410 Gone，页面已永久下线。"
+      "last_checked": "2026-12-07",
+      "notes": "2026-12-07 自动巡检：官网返回 HTTP 410 Gone，页面已永久下线。"
     },
     "HG-002": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "HG-003": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "HG-005": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "HG-006": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "HG-007": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "HG-008": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "HG-009": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "HG-010": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "HG-012": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "HG-014": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "HG-015": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "HG-016": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "HG-017": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "HG-020": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "HG-021": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "HG-023": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "HG-024": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "HG-027": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "HG-028": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "HG-029": {
       "last_checked": "2026-12-01"
     },
     "HG-030": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "HG-031": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "HG-032": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "HG-033": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "HG-034": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "HG-035": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "HG-036": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-07"
     },
     "OBS-002": {
       "last_checked": "2026-12-01"
@@ -1574,61 +1714,6 @@
       "last_checked": "2026-12-01"
     },
     "OBS-261": {
-      "last_checked": "2026-12-01"
-    },
-    "agent-cn-001": {
-      "last_checked": "2026-12-01"
-    },
-    "agent-cn-004": {
-      "last_checked": "2026-12-01"
-    },
-    "agent-cn-007": {
-      "last_checked": "2026-12-01"
-    },
-    "agent-cn-008": {
-      "last_checked": "2026-12-01",
-      "notes": "2026-12-01 实测赛事原页面已返回 HTTP 404；作为已结束赛事留档。"
-    },
-    "agent-cn-009": {
-      "last_checked": "2026-12-01"
-    },
-    "agent-cn-011": {
-      "last_checked": "2026-12-01"
-    },
-    "agent-cn-013": {
-      "last_checked": "2026-12-01"
-    },
-    "agent-cn-014": {
-      "last_checked": "2026-12-01"
-    },
-    "agent-cn-015": {
-      "last_checked": "2026-12-01"
-    },
-    "agent-cn-016": {
-      "last_checked": "2026-12-01"
-    },
-    "agent-cn-017": {
-      "last_checked": "2026-12-01"
-    },
-    "agent-cn-018": {
-      "last_checked": "2026-12-01"
-    },
-    "agent-cn-022": {
-      "last_checked": "2026-12-01"
-    },
-    "agent-cn-023": {
-      "last_checked": "2026-12-01"
-    },
-    "agent-cn-024": {
-      "last_checked": "2026-12-01"
-    },
-    "agent-cn-025": {
-      "last_checked": "2026-12-01"
-    },
-    "agent-cn-026": {
-      "last_checked": "2026-12-01"
-    },
-    "agent-cn-029": {
       "last_checked": "2026-12-01"
     }
   }

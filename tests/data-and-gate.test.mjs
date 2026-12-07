@@ -242,6 +242,58 @@ test('auto-update routes safe diffs to auto-deploy and S1 or large dead batches 
   });
   assert.equal(massiveDead.abort, false);
   assert.equal(massiveDead.needs_pr_review, true);
+
+  const businessClosedOnline = evaluateAutoUpdateDecision({
+    results: [
+      { id: 'AG-NEW-001', name: 'SkillPay', collection: 'agent', is_s1: true, classification: 'verified_online' },
+      {
+        id: 'agent-cn-005',
+        name: '华为天工计划',
+        collection: 'agent',
+        is_s1: false,
+        old_status: 'closed',
+        old_reachable: 'yes',
+        classification: 'verified_online',
+      },
+    ],
+    existingOverrides: {},
+  });
+  assert.equal(businessClosedOnline.abort, false);
+  assert.equal(businessClosedOnline.needs_pr_review, false);
+  assert.equal(businessClosedOnline.recovered_items.length, 0);
+
+  const reachabilityClosedRevived = evaluateAutoUpdateDecision({
+    results: [
+      { id: 'AG-NEW-001', name: 'SkillPay', collection: 'agent', is_s1: true, classification: 'verified_online' },
+      {
+        id: 'HC-008',
+        name: 'Designup',
+        collection: 'human-cn',
+        is_s1: false,
+        old_status: 'closed',
+        old_reachable: 'no',
+        classification: 'verified_online',
+      },
+      {
+        id: 'AUD-HG-084',
+        name: 'Agentic Engineering Jobs',
+        collection: 'human-global',
+        is_s1: false,
+        old_status: 'closed',
+        old_reachable: 'yes',
+        classification: 'verified_online',
+      },
+    ],
+    existingOverrides: {
+      'AUD-HG-084': { status: 'closed' },
+    },
+  });
+  assert.equal(reachabilityClosedRevived.abort, false);
+  assert.equal(reachabilityClosedRevived.needs_pr_review, true);
+  assert.deepEqual(
+    reachabilityClosedRevived.recovered_items.map((x) => x.id),
+    ['HC-008', 'AUD-HG-084'],
+  );
 });
 
 test('validate-site-data rejects forged target_id in live-updates.json', () => {
@@ -258,64 +310,6 @@ test('validate-site-data rejects forged target_id in live-updates.json', () => {
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
-});
-
-test('auto-update classifies HTTP statuses accurately and aborts on network blindness', () => {
-  assert.equal(classifyResponse({ http_status: 200, title: 'Ok', snippet: 'Active site' }), 'verified_online');
-  assert.equal(classifyResponse({ http_status: 403, title: 'Just a moment...', snippet: '' }), 'access_restricted');
-  assert.equal(classifyResponse({ http_status: 429, title: 'Vercel Security Checkpoint', snippet: '' }), 'access_restricted');
-  assert.equal(classifyResponse({ http_status: 404, title: '', snippet: '' }), 'dead_or_closed');
-  assert.equal(classifyResponse({ http_status: 410, title: '', snippet: '' }), 'dead_or_closed');
-  assert.equal(classifyResponse({ http_status: 402, title: 'Deployment Paused', snippet: '' }), 'dead_or_closed');
-  assert.equal(classifyResponse({ http_status: null, errText: 'TypeError: fetch failed (CERT_HAS_EXPIRED)' }), 'dead_or_closed');
-  assert.equal(classifyResponse({ http_status: null, errText: 'AbortError: timeout' }), 'read_error');
-
-  const blindRun = evaluateAutoUpdateDecision({
-    results: [
-      { id: 'A1', name: 'A1', collection: 'agent', is_s1: true, classification: 'read_error' },
-      { id: 'A2', name: 'A2', collection: 'agent', is_s1: false, classification: 'read_error' },
-      { id: 'A3', name: 'A3', collection: 'agent', is_s1: false, classification: 'verified_online' },
-    ],
-  });
-  assert.equal(blindRun.abort, true);
-});
-
-test('auto-update routes safe diffs to auto-deploy and S1 or large dead batches to PR review', () => {
-  const safeRun = evaluateAutoUpdateDecision({
-    results: [
-      { id: 'AG-NEW-001', name: 'SkillPay', collection: 'agent', is_s1: true, classification: 'verified_online' },
-      { id: 'HC-001', name: 'A', collection: 'human-cn', is_s1: false, classification: 'verified_online' },
-      { id: 'HG-001', name: 'WWR', collection: 'human-global', is_s1: false, classification: 'access_restricted' },
-    ],
-  });
-  assert.equal(safeRun.abort, false);
-  assert.equal(safeRun.needs_pr_review, false);
-
-  const s1Down = evaluateAutoUpdateDecision({
-    results: [
-      { id: 'AG-NEW-001', name: 'SkillPay', collection: 'agent', is_s1: true, classification: 'dead_or_closed', http_status: 404 },
-      { id: 'HC-001', name: 'A', collection: 'human-cn', is_s1: false, classification: 'verified_online' },
-    ],
-  });
-  assert.equal(s1Down.abort, false);
-  assert.equal(s1Down.needs_pr_review, true);
-  assert.equal(s1Down.s1_issues.length, 1);
-
-  const massiveDead = evaluateAutoUpdateDecision({
-    results: [
-      { id: 'AG-NEW-001', name: 'SkillPay', collection: 'agent', is_s1: true, classification: 'verified_online' },
-      ...Array.from({ length: 11 }, (_, idx) => ({
-        id: `HG-DEAD-${idx}`,
-        name: `Dead ${idx}`,
-        collection: 'human-global',
-        is_s1: false,
-        classification: 'dead_or_closed',
-        http_status: 404,
-      })),
-    ],
-  });
-  assert.equal(massiveDead.abort, false);
-  assert.equal(massiveDead.needs_pr_review, true);
 });
 
 test('zero-tx shells are reclassified to S5 and ended campaigns stay separate from true pitfalls', () => {

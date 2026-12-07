@@ -37,7 +37,7 @@ const notoSerifSc = Noto_Serif_SC({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: '机会坐标｜在 AI 时代的浪潮里，普通人的赚钱坐标',
+  title: '机会坐标｜AI 赚钱渠道与国内外远程接单实测导航',
   description: '实测 84 个 AI 赚钱渠道，整理 301 个国内外远程与接单平台。直接告诉你哪些现在就能提现、哪些已停服或提不出钱。',
   alternates: { canonical: '/' },
   icons: [{ url: '/favicon.png', type: 'image/png' }],
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     locale: 'zh_CN',
     url: '/',
     siteName: '机会坐标',
-    title: '机会坐标｜在 AI 时代的浪潮里，普通人的赚钱坐标',
+    title: '机会坐标｜AI 赚钱渠道与国内外远程接单实测导航',
     description: '实测 84 个 AI 赚钱渠道，整理 301 个国内外远程与接单平台。直接告诉你哪些现在就能提现、哪些已停服或提不出钱。',
     images: [{
       url: '/og.png?v=20261204',
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: '机会坐标｜在 AI 时代的浪潮里，普通人的赚钱坐标',
+    title: '机会坐标｜AI 赚钱渠道与国内外远程接单实测导航',
     description: '实测 84 个 AI 赚钱渠道，整理 301 个国内外远程与接单平台。直接告诉你哪些现在就能提现、哪些已停服或提不出钱。',
     images: ['/og.png?v=20261204'],
   },
