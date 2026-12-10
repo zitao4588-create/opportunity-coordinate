@@ -1,7 +1,61 @@
 [
   {
-    "id": "auto-2026-12-07-AG-NEW-013",
-    "date": "2026-12-07",
+    "id": "auto-2026-12-10-AG-NEW-002",
+    "date": "2026-12-10",
+    "kind": "pass",
+    "target_id": "AG-NEW-002",
+    "title": "支付宝 Vibe Pay",
+    "summary": "已核实国内个人可直接收款提现",
+    "source": "auto"
+  },
+  {
+    "id": "auto-2026-12-10-AG-NEW-003",
+    "date": "2026-12-10",
+    "kind": "pass",
+    "target_id": "AG-NEW-003",
+    "title": "支付宝 Machine Pay",
+    "summary": "已核实国内个人可直接收款提现",
+    "source": "auto"
+  },
+  {
+    "id": "auto-2026-12-10-AG-NEW-005",
+    "date": "2026-12-10",
+    "kind": "pass",
+    "target_id": "AG-NEW-005",
+    "title": "MCPize",
+    "summary": "已核实国内个人可直接收款提现",
+    "source": "auto"
+  },
+  {
+    "id": "auto-2026-12-10-AG-NEW-006",
+    "date": "2026-12-10",
+    "kind": "pass",
+    "target_id": "AG-NEW-006",
+    "title": "RapidAPI Hub",
+    "summary": "已核实国内个人可直接收款提现",
+    "source": "auto"
+  },
+  {
+    "id": "auto-2026-12-10-AG-NEW-007",
+    "date": "2026-12-10",
+    "kind": "pass",
+    "target_id": "AG-NEW-007",
+    "title": "微信小程序 / 小游戏流量主",
+    "summary": "已核实国内个人可直接收款提现",
+    "source": "auto"
+  },
+  {
+    "id": "auto-2026-12-10-AG-NEW-008",
+    "date": "2026-12-10",
+    "kind": "pass",
+    "target_id": "AG-NEW-008",
+    "title": "百度文心智能体平台",
+    "summary": "已核实国内个人可直接收款提现",
+    "source": "auto"
+  },
+  {
+    "id": "auto-2026-12-10-AG-NEW-013",
+    "date": "2026-12-10",
     "kind": "watch",
     "target_id": "AG-NEW-013",
     "title": "魔搭 ModelScope MCP 广场",
@@ -9,8 +63,8 @@
     "source": "auto"
   },
   {
-    "id": "auto-2026-12-07-AG-NEW-014",
-    "date": "2026-12-07",
+    "id": "auto-2026-12-10-AG-NEW-014",
+    "date": "2026-12-10",
     "kind": "watch",
     "target_id": "AG-NEW-014",
     "title": "字节扣子 Coze",
@@ -158,60 +212,6 @@
     "kind": "closed",
     "target_id": "AG-015",
     "title": "AgentXchange Publish",
-    "summary": "网站安全证书失效，当前无法正常打开",
-    "source": "auto"
-  },
-  {
-    "id": "auto-2026-12-01-AG-018",
-    "date": "2026-12-01",
-    "kind": "closed",
-    "target_id": "AG-018",
-    "title": "AgentGO",
-    "summary": "网站安全证书失效，当前无法正常打开",
-    "source": "auto"
-  },
-  {
-    "id": "auto-2026-12-01-AG-020",
-    "date": "2026-12-01",
-    "kind": "closed",
-    "target_id": "AG-020",
-    "title": "Corbits Marketplace",
-    "summary": "官方入口页面已打不开（404）",
-    "source": "auto"
-  },
-  {
-    "id": "auto-2026-12-01-AG-021",
-    "date": "2026-12-01",
-    "kind": "closed",
-    "target_id": "AG-021",
-    "title": "Zeus Agent Marketplace",
-    "summary": "网站安全证书失效，当前无法正常打开",
-    "source": "auto"
-  },
-  {
-    "id": "auto-2026-12-01-AG-022",
-    "date": "2026-12-01",
-    "kind": "watch",
-    "target_id": "AG-022",
-    "title": "TutuoAI Seller",
-    "summary": "实测真实单量较少，建议继续观望",
-    "source": "auto"
-  },
-  {
-    "id": "auto-2026-12-01-AG-023",
-    "date": "2026-12-01",
-    "kind": "closed",
-    "target_id": "AG-023",
-    "title": "AgentMkt",
-    "summary": "官方入口页面已打不开（404）",
-    "source": "auto"
-  },
-  {
-    "id": "auto-2026-12-01-AG-024",
-    "date": "2026-12-01",
-    "kind": "closed",
-    "target_id": "AG-024",
-    "title": "a2a cloud",
     "summary": "网站安全证书失效，当前无法正常打开",
     "source": "auto"
   }

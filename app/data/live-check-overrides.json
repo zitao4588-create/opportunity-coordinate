@@ -1,49 +1,49 @@
 {
   "schema_version": "1.0",
-  "reference_date": "2026-12-07",
+  "reference_date": "2026-12-10",
   "description": "Automated live-check reachability and shutdown overrides (WAF 403/429 and timeouts omitted honestly).",
   "overrides": {
     "AG-001": {
-      "last_checked": "2026-12-07"
+      "last_checked": "2026-12-10"
     },
     "AG-003": {
-      "last_checked": "2026-12-07"
+      "last_checked": "2026-12-10"
     },
     "AG-004": {
-      "last_checked": "2026-12-07"
+      "last_checked": "2026-12-10"
     },
     "AG-008": {
-      "last_checked": "2026-12-07"
+      "last_checked": "2026-12-10"
     },
     "AG-009": {
-      "last_checked": "2026-12-07"
+      "last_checked": "2026-12-10"
     },
     "AG-010": {
-      "last_checked": "2026-12-07"
+      "last_checked": "2026-12-10"
     },
     "AG-011": {
-      "last_checked": "2026-12-07"
+      "last_checked": "2026-12-10"
     },
     "AG-012": {
-      "last_checked": "2026-12-07"
+      "last_checked": "2026-12-10"
     },
     "AG-016": {
-      "last_checked": "2026-12-07"
+      "last_checked": "2026-12-10"
     },
     "AG-017": {
-      "last_checked": "2026-12-07"
+      "last_checked": "2026-12-10"
     },
     "AG-019": {
-      "last_checked": "2026-12-07"
+      "last_checked": "2026-12-10"
     },
     "AG-022": {
-      "last_checked": "2026-12-07"
+      "last_checked": "2026-12-10"
     },
     "AG-026": {
-      "last_checked": "2026-12-07"
+      "last_checked": "2026-12-10"
     },
     "AG-027": {
-      "last_checked": "2026-12-07"
+      "last_checked": "2026-12-10"
     },
     "AG-030": {
       "last_checked": "2026-12-01"
@@ -67,58 +67,61 @@
       "last_checked": "2026-12-01"
     },
     "AG-NEW-001": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-10"
     },
     "AG-NEW-002": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-10"
     },
     "AG-NEW-003": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-10"
     },
     "AG-NEW-004": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-10"
     },
     "AG-NEW-005": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-10"
     },
     "AG-NEW-006": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-10"
     },
     "AG-NEW-007": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-10"
     },
     "AG-NEW-008": {
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-10"
     },
     "AG-NEW-009": {
-      "last_checked": "2026-12-07"
+      "last_checked": "2026-12-10"
     },
     "AG-NEW-010": {
       "last_checked": "2026-12-07"
     },
     "AG-NEW-011": {
-      "last_checked": "2026-12-07"
+      "last_checked": "2026-12-10"
     },
     "AG-NEW-012": {
-      "last_checked": "2026-12-07"
+      "last_checked": "2026-12-10"
     },
     "AG-NEW-013": {
-      "last_checked": "2026-12-07"
+      "last_checked": "2026-12-10"
     },
     "AG-NEW-014": {
-      "last_checked": "2026-12-07"
+      "last_checked": "2026-12-10"
     },
     "agent-cn-001": {
       "last_checked": "2026-12-01"
     },
     "agent-cn-002": {
-      "last_checked": "2026-12-07"
+      "last_checked": "2026-12-10"
     },
     "agent-cn-004": {
       "last_checked": "2026-12-01"
     },
+    "agent-cn-005": {
+      "last_checked": "2026-12-10"
+    },
     "agent-cn-006": {
-      "last_checked": "2026-12-07"
+      "last_checked": "2026-12-10"
     },
     "agent-cn-007": {
       "last_checked": "2026-12-01"
@@ -152,13 +155,13 @@
       "last_checked": "2026-12-01"
     },
     "agent-cn-019": {
-      "last_checked": "2026-12-07"
+      "last_checked": "2026-12-10"
     },
     "agent-cn-020": {
-      "last_checked": "2026-12-07"
+      "last_checked": "2026-12-10"
     },
     "agent-cn-021": {
-      "last_checked": "2026-12-07"
+      "last_checked": "2026-12-10"
     },
     "agent-cn-022": {
       "last_checked": "2026-12-01"
@@ -179,7 +182,7 @@
       "last_checked": "2026-12-01"
     },
     "agent-cn-030": {
-      "last_checked": "2026-12-07"
+      "last_checked": "2026-12-10"
     },
     "AUD-HG-001": {
       "last_checked": "2026-12-01"

@@ -19,7 +19,7 @@
       "https://apify.com/store",
       "https://docs.apify.com/platform/actors/publishing/monetize"
     ],
-    "last_checked": "2026-12-01",
+    "last_checked": "2026-12-10",
     "confidence": "A",
     "recommendation": "priority",
     "notes": "优先做零代理成本的确定性公开网页/协议审计 Actor；避免抓强反爬或含个人隐私的境内平台。",
@@ -38,8 +38,8 @@
     "facet_type": "Agent 市场与协议",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
-    "derived_facets_version": "fresh-2026-12-01",
+    "age_days": 0,
+    "derived_facets_version": "fresh-2026-12-10",
     "decision_score": 95,
     "score_breakdown": {
       "evidence": 25,
@@ -72,7 +72,7 @@
       "https://mcpize.com/developers",
       "https://mcpize.com/faq"
     ],
-    "last_checked": "2026-12-01",
+    "last_checked": "2026-12-10",
     "confidence": "A",
     "recommendation": "priority",
     "notes": "PayPal 通道规避了 Stripe 大陆限制；冷启动可搭配官方 MCP Registry 与 Awesome-MCP 列表导流。",
@@ -91,8 +91,8 @@
     "facet_type": "MCP Server 托管与订阅市场",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
-    "derived_facets_version": "fresh-2026-12-01",
+    "age_days": 0,
+    "derived_facets_version": "fresh-2026-12-10",
     "decision_score": 95,
     "score_breakdown": {
       "evidence": 25,
@@ -125,7 +125,7 @@
       "https://skillpay.alipay.com/faq",
       "https://aipay.alipay.com/docs/overview.html"
     ],
-    "last_checked": "2026-12-01",
+    "last_checked": "2026-12-10",
     "confidence": "A",
     "recommendation": "priority",
     "notes": "大陆个人合规实时收人民币最直接的 Skill 商业化基础设施；需注意站外获客及买家本地运行环境兼容售后。",
@@ -144,8 +144,8 @@
     "facet_type": "Skill / MCP 按次与订阅变现",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
-    "derived_facets_version": "fresh-2026-12-01",
+    "age_days": 0,
+    "derived_facets_version": "fresh-2026-12-10",
     "decision_score": 94,
     "score_breakdown": {
       "evidence": 25,
@@ -177,7 +177,7 @@
       "https://aipay.alipay.com/products/machine-pay",
       "https://aipay.alipay.com/docs/overview.html"
     ],
-    "last_checked": "2026-12-01",
+    "last_checked": "2026-12-10",
     "confidence": "A",
     "recommendation": "priority",
     "notes": "适合作为后续高阶 MCP/API 按量付费基建，实际个人签约限额与费率须在控制台创建应用时复核。",
@@ -196,8 +196,8 @@
     "facet_type": "API / MCP Tool 按次机器微支付",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
-    "derived_facets_version": "fresh-2026-12-01",
+    "age_days": 0,
+    "derived_facets_version": "fresh-2026-12-10",
     "decision_score": 94,
     "score_breakdown": {
       "evidence": 25,
@@ -228,7 +228,7 @@
     "evidence_urls": [
       "https://mp.weixin.qq.com/"
     ],
-    "last_checked": "2026-12-01",
+    "last_checked": "2026-12-10",
     "confidence": "A",
     "recommendation": "watch",
     "notes": "适合留存时间较长的轻游戏或高日活工具；低频刚需工具直接靠广告难回本。",
@@ -247,8 +247,8 @@
     "facet_type": "Agent 市场与协议",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
-    "derived_facets_version": "fresh-2026-12-01",
+    "age_days": 0,
+    "derived_facets_version": "fresh-2026-12-10",
     "decision_score": 94,
     "score_breakdown": {
       "evidence": 25,
@@ -281,7 +281,7 @@
       "https://aipay.alipay.com/docs/overview.html",
       "https://aipay.alipay.com/docs/llms.txt"
     ],
-    "last_checked": "2026-12-01",
+    "last_checked": "2026-12-10",
     "confidence": "A",
     "recommendation": "priority",
     "notes": "无须企业营业执照即可承接 AI Web 微工具商业化；若涉及网页/服务端核销需自行配齐已备案域名与验签服务端。",
@@ -300,8 +300,8 @@
     "facet_type": "AI 网页/移动应用与微工具收款",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
-    "derived_facets_version": "fresh-2026-12-01",
+    "age_days": 0,
+    "derived_facets_version": "fresh-2026-12-10",
     "decision_score": 91,
     "score_breakdown": {
       "evidence": 25,
@@ -332,7 +332,7 @@
     "evidence_urls": [
       "https://rapidapi.com/hub"
     ],
-    "last_checked": "2026-12-01",
+    "last_checked": "2026-12-10",
     "confidence": "B",
     "recommendation": "watch",
     "notes": "2026-12-01 实测 `/docs/payouts` 旧文档路径 404，具体当前费率与最低提现额须登录后在 Provider Studio 二次核对。",
@@ -351,8 +351,8 @@
     "facet_type": "开发者微 API 订阅与超额按量市场",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
-    "derived_facets_version": "fresh-2026-12-01",
+    "age_days": 0,
+    "derived_facets_version": "fresh-2026-12-10",
     "decision_score": 86,
     "score_breakdown": {
       "evidence": 16,
@@ -383,7 +383,7 @@
     "evidence_urls": [
       "https://agents.baidu.com/"
     ],
-    "last_checked": "2026-12-01",
+    "last_checked": "2026-12-10",
     "confidence": "B",
     "recommendation": "watch",
     "notes": "可作为高搜索意图长尾问答/表单线索入口顺带铺设，不建议作为主力高收益期待。",
@@ -402,8 +402,8 @@
     "facet_type": "搜索意图分发型 Agent 变现",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
-    "derived_facets_version": "fresh-2026-12-01",
+    "age_days": 0,
+    "derived_facets_version": "fresh-2026-12-10",
     "decision_score": 85,
     "score_breakdown": {
       "evidence": 16,
@@ -453,7 +453,7 @@
     "automation_level": "API / MCP 可用",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -495,7 +495,7 @@
     "automation_level": "API / MCP 可用",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -537,7 +537,7 @@
     "automation_level": "Agent 可执行",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -560,7 +560,7 @@
     "evidence_urls": [
       "https://market.aliyun.com/"
     ],
-    "last_checked": "2026-12-07",
+    "last_checked": "2026-12-10",
     "confidence": "A",
     "recommendation": "watch",
     "notes": "若后续注册个体工商户或公司主体，可作为国内最高可信度 B2B Agent 插件变现通道。",
@@ -579,8 +579,8 @@
     "facet_type": "Agent 市场与协议",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "fresh-2026-12-07",
+    "age_days": 0,
+    "derived_facets_version": "fresh-2026-12-10",
     "top10_rank": null
   },
   {
@@ -621,7 +621,7 @@
     "facet_type": "Bot 按消息与订阅分成",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
+    "age_days": 3,
     "derived_facets_version": "fresh-2026-12-07",
     "top10_rank": null
   },
@@ -644,7 +644,7 @@
     "evidence_urls": [
       "https://x402.org/"
     ],
-    "last_checked": "2026-12-07",
+    "last_checked": "2026-12-10",
     "confidence": "A",
     "recommendation": "watch",
     "notes": "标准级基础设施，需要自配产品流量与合规 USDC 收付方案。",
@@ -663,8 +663,8 @@
     "facet_type": "开放式 HTTP 402 机器按次支付协议",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "fresh-2026-12-07",
+    "age_days": 0,
+    "derived_facets_version": "fresh-2026-12-10",
     "top10_rank": null
   },
   {
@@ -686,7 +686,7 @@
     "evidence_urls": [
       "https://algora.io/"
     ],
-    "last_checked": "2026-12-07",
+    "last_checked": "2026-12-10",
     "confidence": "A",
     "recommendation": "watch",
     "notes": "需解决 Stripe Connect 收款主体并人工严格把关 PR 质量后才适合投入。",
@@ -705,8 +705,8 @@
     "facet_type": "Agent 市场与协议",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "fresh-2026-12-07",
+    "age_days": 0,
+    "derived_facets_version": "fresh-2026-12-10",
     "top10_rank": null
   },
   {
@@ -747,7 +747,7 @@
     "automation_level": "Agent 可辅助",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -789,7 +789,7 @@
     "automation_level": "API / MCP 可用",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -831,7 +831,7 @@
     "automation_level": "API / MCP 可用",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -873,7 +873,7 @@
     "automation_level": "API / MCP 可用",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -915,7 +915,7 @@
     "automation_level": "API / MCP 可用",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -957,7 +957,7 @@
     "automation_level": "API / MCP 可用",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -999,7 +999,7 @@
     "automation_level": "API / MCP 可用",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -1041,7 +1041,7 @@
     "automation_level": "API / MCP 可用",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -1064,7 +1064,7 @@
     "evidence_urls": [
       "https://www.modelscope.cn/mcp"
     ],
-    "last_checked": "2026-12-07",
+    "last_checked": "2026-12-10",
     "confidence": "A",
     "recommendation": "watch",
     "notes": "本身不直接发钱，但极适合充当国内 SkillPay/A402 的免费获客前置站。",
@@ -1083,8 +1083,8 @@
     "facet_type": "中文 MCP 托管与分发广场",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "fresh-2026-12-07",
+    "age_days": 0,
+    "derived_facets_version": "fresh-2026-12-10",
     "top10_rank": null
   },
   {
@@ -1106,7 +1106,7 @@
     "evidence_urls": [
       "https://www.coze.cn/"
     ],
-    "last_checked": "2026-12-07",
+    "last_checked": "2026-12-10",
     "confidence": "A",
     "recommendation": "watch",
     "notes": "不要轻信“扣子一键做 Bot 自动躺赚分成”教程，先观察官方常规分润落地。",
@@ -1125,8 +1125,8 @@
     "facet_type": "低代码智能体与插件分发平台",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 1,
-    "derived_facets_version": "fresh-2026-12-07",
+    "age_days": 0,
+    "derived_facets_version": "fresh-2026-12-10",
     "top10_rank": null
   },
   {
@@ -1168,7 +1168,7 @@
     "automation_level": "Agent 可执行",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -1210,7 +1210,7 @@
     "automation_level": "API / MCP 可用",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -1252,7 +1252,7 @@
     "automation_level": "Agent 可执行",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -1294,7 +1294,7 @@
     "automation_level": "API / MCP 可用",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -1337,7 +1337,7 @@
     "automation_level": "API / MCP 可用",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -1379,7 +1379,7 @@
     "automation_level": "API / MCP 可用",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -1422,7 +1422,7 @@
     "automation_level": "API / MCP 可用",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -1464,7 +1464,7 @@
     "automation_level": "API / MCP 可用",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -1506,7 +1506,7 @@
     "automation_level": "API / MCP 可用",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -1548,7 +1548,7 @@
     "automation_level": "Agent 可执行",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -1590,7 +1590,7 @@
     "automation_level": "API / MCP 可用",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -1632,7 +1632,7 @@
     "automation_level": "Agent 可执行",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -1674,7 +1674,7 @@
     "automation_level": "API / MCP 可用",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -1716,7 +1716,7 @@
     "automation_level": "API / MCP 可用",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -1758,7 +1758,7 @@
     "automation_level": "API / MCP 可用",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -1800,7 +1800,7 @@
     "automation_level": "Agent 可执行",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -1842,7 +1842,7 @@
     "automation_level": "Agent 可执行",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -1884,7 +1884,7 @@
     "automation_level": "Agent 可执行",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -1926,7 +1926,7 @@
     "automation_level": "API / MCP 可用",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -1968,7 +1968,7 @@
     "automation_level": "Agent 可执行",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -2010,7 +2010,7 @@
     "automation_level": "Agent 可辅助",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -2052,7 +2052,7 @@
     "automation_level": "Agent 可执行",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -2094,7 +2094,7 @@
     "automation_level": "Agent 可辅助",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -2136,7 +2136,7 @@
     "automation_level": "Agent 可辅助",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -2178,7 +2178,7 @@
     "automation_level": "Agent 可辅助",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -2220,7 +2220,7 @@
     "automation_level": "Agent 可辅助",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -2263,7 +2263,7 @@
     "automation_level": "API / MCP 可用",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -2305,7 +2305,7 @@
     "automation_level": "Agent 可辅助",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -2347,7 +2347,7 @@
     "automation_level": "Agent 可辅助",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -2389,7 +2389,7 @@
     "automation_level": "Agent 可辅助",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -2431,7 +2431,7 @@
     "automation_level": "Agent 可辅助",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -2473,7 +2473,7 @@
     "automation_level": "Agent 可辅助",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -2515,7 +2515,7 @@
     "automation_level": "Agent 可执行",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -2557,7 +2557,7 @@
     "automation_level": "API / MCP 可用",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -2599,7 +2599,7 @@
     "facet_type": "智能体创作与公众号分发平台（已停服）",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -2641,7 +2641,7 @@
     "facet_type": "Agent 市场与协议",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -2684,7 +2684,7 @@
     "automation_level": "Agent 可辅助",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -2726,7 +2726,7 @@
     "automation_level": "API / MCP 可用",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -2769,7 +2769,7 @@
     "automation_level": "Agent 可辅助",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -2811,7 +2811,7 @@
     "automation_level": "Agent 可辅助",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -2853,7 +2853,7 @@
     "automation_level": "Agent 可辅助",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -2895,7 +2895,7 @@
     "automation_level": "Agent 可辅助",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -2937,7 +2937,7 @@
     "automation_level": "Agent 可辅助",
     "freshness": "stale",
     "freshness_label": "已陈旧",
-    "age_days": 106,
+    "age_days": 108,
     "derived_facets_version": "stale-2026-08-24",
     "top10_rank": null
   },
@@ -2980,7 +2980,7 @@
     "automation_level": "Agent 可辅助",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -3022,7 +3022,7 @@
     "automation_level": "Agent 可辅助",
     "freshness": "stale",
     "freshness_label": "已陈旧",
-    "age_days": 106,
+    "age_days": 108,
     "derived_facets_version": "stale-2026-08-24",
     "top10_rank": null
   },
@@ -3064,7 +3064,7 @@
     "automation_level": "Agent 可辅助",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -3106,7 +3106,7 @@
     "automation_level": "API / MCP 可用",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -3149,7 +3149,7 @@
     "automation_level": "API / MCP 可用",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -3191,7 +3191,7 @@
     "automation_level": "API / MCP 可用",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -3233,7 +3233,7 @@
     "automation_level": "API / MCP 可用",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -3275,7 +3275,7 @@
     "automation_level": "API / MCP 可用",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -3317,7 +3317,7 @@
     "automation_level": "Agent 可辅助",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -3359,7 +3359,7 @@
     "automation_level": "Agent 可辅助",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -3401,7 +3401,7 @@
     "automation_level": "Agent 可辅助",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -3445,7 +3445,7 @@
     "automation_level": "Agent 可辅助",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -3488,7 +3488,7 @@
     "automation_level": "API / MCP 可用",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -3530,7 +3530,7 @@
     "automation_level": "Agent 可辅助",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -3572,7 +3572,7 @@
     "automation_level": "Agent 可辅助",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   },
@@ -3615,7 +3615,7 @@
     "automation_level": "未说明",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 7,
+    "age_days": 9,
     "derived_facets_version": "fresh-2026-12-01",
     "top10_rank": null
   }
