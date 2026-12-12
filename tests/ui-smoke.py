@@ -100,6 +100,39 @@ try:
             assert not errors, errors
             print('PASS',width,'home, tools, correction, detail, sources, radar, Upwork, favorite, local analytics, cases',flush=True)
             page.close()
+        edge = browser.new_page(viewport={'width':1280, 'height':840}, reduced_motion='reduce')
+        edge.set_default_timeout(7000)
+        edge.route('**/*',lambda route:route.continue_() if route.request.url.startswith(base+'/') else route.abort())
+        edge.add_init_script("""document.addEventListener('click',event=>{
+          if(event.target.closest('a[data-event]')) event.preventDefault()
+        },true)""")
+        counts = []
+        def capture(res):
+            if res.url.startswith(base+'/metrics/'):
+                counts.append((res.url.split('/')[-1], res.status, res.request.post_data,
+                               res.request.headers.get('referer'),res.request.headers.get('cookie')))
+        edge.on('response',capture)
+        edge.goto(base+'/#verify-events', wait_until='networkidle')
+        for kind in ['tool_click','correction_click']:
+            edge.locator('a[data-event="'+kind+'"]').first.click()
+        edge.wait_for_load_state('networkidle')
+        edge.goto(base+'/opportunities/AG-NEW-001#verify-events', wait_until='networkidle')
+        edge.locator('a[data-source="evidence"]').first.click()
+        edge.goto(base+'/radar#verify-events', wait_until='networkidle')
+        edge.get_by_text('国内可收款',exact=True).first.click()
+        edge.locator('button',has_text='真人远程接单').first.click()
+        edge.get_by_placeholder('搜全库平台 / 关键词').fill('Upwork')
+        edge.locator('.ledger-row',has_text='Upwork').first.click()
+        edge.locator('[aria-label="加入收藏"]:visible').first.click()
+        edge.wait_for_load_state('networkidle')
+        edge.wait_for_timeout(500)
+        print('Edge checks',counts,flush=True)
+        expected = {'qa-'+k for k in ['filter_apply','tab_switch','search_used','opportunity_open','save_toggle','tool_click','source_click','correction_click']}
+        assert {record[0] for record in counts} == expected
+        assert all(status==204 and not body and not cookie and ref in (None,base+'/')
+                   for _,status,body,ref,cookie in counts)
+        print('PASS 8 isolated same-origin event counts', flush=True)
+        edge.close()
         browser.close()
 finally:
     if server.poll() is None:

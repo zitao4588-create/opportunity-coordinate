@@ -39,7 +39,9 @@ npm run build
 
 ## 统计与复查
 
-默认 Cloudflare Web Analytics 仅用于流量统计。要收集自定义事件，在构建时仅配置 NEXT_PUBLIC_UMAMI_SCRIPT_URL 与 NEXT_PUBLIC_UMAMI_WEBSITE_ID，留空 NEXT_PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN。两套均有效时优先 Cloudflare，此时不会发送 Umami 事件。线上验收需另看后台，纠错点击不等于提交成功，外链点击不等于成交。
+正式域名 jihui.fyi 默认使用 Cloudflare 区域流量统计汇总 8 类操作。浏览器只向本站 /metrics/ 下的固定路径发送空 POST，省略凭据，来源只保留站点。尊重 DNT 和 GPC。不存用户级轨迹。若启用 Umami，停用这些请求。Cloudflare Web Analytics 与此处的区域请求数是两个不同指标。
+
+在 Cloudflare 的 httpRequestsAdaptiveGroups 按主机、POST、路径和 204 状态统计，只计入 lib/monitoring.mjs 列出的 8 个正式路径。测试时从带 #verify-events 片段的新页面开始，单独统计 /metrics/qa- 前缀。动态采样、拦截和重复请求会影响数量，不能当作独立访客或成交。纠错点击不等于提交成功，外链点击不等于成交。
 
 使用 Node 22.13 至 22.17 时，执行测试前设置 NODE_OPTIONS=--experimental-strip-types。建议直接用 Node 24。日常构建使用仓库内 app/data 的版本，外部原始资料仅在重跑 sync:audit 时需要。
 

@@ -264,6 +264,9 @@ export default function LandingPage() {
 
             <FooterUtilityBar />
           </div>
+          <p className="landing-footer-summary">
+            本站汇总搜索、筛选、收藏和点击次数。操作计数不发送搜索内容和账号，可通过浏览器的“请勿跟踪”设置关闭。
+          </p>
         </div>
       </footer>
     </div>
