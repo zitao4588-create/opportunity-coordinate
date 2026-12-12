@@ -4,9 +4,16 @@ import { fileURLToPath } from 'node:url';
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const siteRoot = path.resolve(scriptDir, '..');
-const auditRoot = path.resolve(siteRoot, '../research/resource-audit-2026-08-29');
+const auditRoot = process.env.AUDIT_ROOT
+  ? path.resolve(process.env.AUDIT_ROOT)
+  : path.resolve(siteRoot, '../research/resource-audit-2026-08-29');
 const auditOutput = path.join(auditRoot, 'output');
 const dataRoot = path.join(siteRoot, 'app/data');
+for (const name of ['verified-opportunities.jsonl','watchlist.jsonl','final-summary.json']) {
+  if (!fs.existsSync(path.join(auditOutput, name))) {
+    throw new Error('缺少 2026-08-29 原始资料 ' + name + '。请设置 AUDIT_ROOT 指向含 output 的目录，或用 npm run data:build 从仓库数据重建。');
+  }
+}
 
 function readJson(fileName) {
   return JSON.parse(fs.readFileSync(path.join(dataRoot, fileName), 'utf8'));

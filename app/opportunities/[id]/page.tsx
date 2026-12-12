@@ -1,3 +1,4 @@
+import { casesPath } from '../../../lib/opportunity-schema';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Compass } from 'lucide-react';
@@ -24,6 +25,7 @@ import {
   paradigmDisplayLabels,
   payoutDisplayLabels,
   recommendationLabels,
+  evidenceLabels,
   scoreFieldLabels,
   statusLabels,
   type ScoreBreakdown,
@@ -50,9 +52,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const titlePrefix = ended
     ? '【已结束存档】'
     : item.lifecycle_stage === 'S5'
-      ? '【避坑/停服实测】'
+      ? '【避坑/停服提醒】'
       : '';
-  const pageTitle = `${titlePrefix}${item.name}｜机会坐标实测`;
+  const pageTitle = `${titlePrefix}${item.name}｜机会坐标`;
   return {
     title: pageTitle,
     description,
@@ -68,7 +70,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
           url: '/og.png?v=20261204',
           width: 1200,
           height: 630,
-          alt: `${item.name}｜机会坐标实测档案`,
+          alt: `${item.name}｜机会坐标档案`,
         },
       ],
     },
@@ -109,7 +111,7 @@ export default async function OpportunityPage({ params }: PageProps) {
     ? '/radar?view=agent&agentView=top'
     : `/radar?view=human&category=${categorySlug(item.category)}`;
 
-  const quickstart = getQuickstartGuide(item.id);
+  const quickstart = item.top10_rank ? getQuickstartGuide(item.id) : null;
   const contextTools = pitfall || ended ? [] : getToolsForOpportunity(item);
   const hasAffiliateTool = contextTools.some((tool) => Boolean(resolveOutboundTarget(tool)?.isAffiliate));
   const externalAllowed = !unreachable && /^https?:\/\//i.test(item.url);
@@ -133,7 +135,7 @@ export default async function OpportunityPage({ params }: PageProps) {
     '@graph': [
       {
         '@type': 'WebPage',
-        name: `${item.name}｜机会坐标实测`,
+        name: `${item.name}｜机会坐标`,
         description: descriptionFor(item),
         url: `${SITE_URL}${opportunityPath(item.id)}`,
         dateModified: item.last_checked,
@@ -178,7 +180,7 @@ export default async function OpportunityPage({ params }: PageProps) {
             </a>
           </div>
           <span className="tabular archive-checked-meta">
-            最近巡检 {item.last_checked} · {item.freshness_label}
+            资料日期 {item.last_checked} · {item.freshness_label}
           </span>
         </nav>
 
@@ -186,7 +188,7 @@ export default async function OpportunityPage({ params }: PageProps) {
           <div className="archive-pitfall-banner" role="note">
             {item.money_direction === 'spend'
               ? '非赚钱平台提示：这里是花钱请人干活的地方，不是自己赚钱的渠道。'
-              : `避坑实测提醒：${stageReason ?? '该平台已停服、提不出钱或存在较高风险，请不要轻易投入时间或资金。'}`}
+              : `避坑提醒：${stageReason ?? '风险尚未排除，投入前请核实。'}`}
           </div>
         ) : ended ? (
           <div className="archive-ended-banner" role="note">
@@ -212,22 +214,22 @@ export default async function OpportunityPage({ params }: PageProps) {
               {ended
                 ? `已结束存档：${item.name}`
                 : item.lifecycle_stage === 'S5'
-                  ? `避坑实测：${item.name}`
+                  ? `避坑：${item.name}`
                   : item.name}
             </h1>
             <p className="archive-lead">{item.opportunity_type}</p>
           </div>
 
           {item.top10_rank && typeof item.decision_score === 'number' ? (
-            <div className="archive-score-stamp" aria-label="综合推荐评分">
+            <div className="archive-score-stamp" aria-label="证据完整度">
               <div className="archive-score-top">
-                <span className="tabular">推荐 #{item.top10_rank}</span>
+                <span className="tabular">证据完整度</span>
                 <strong className="tabular">{item.decision_score}</strong>
                 <small className="tabular">/ 100</small>
               </div>
               {item.score_breakdown ? (
                 <details className="archive-score-breakdown">
-                  <summary>查看五维评分细则</summary>
+                  <summary>查看证据完整度</summary>
                   <div className="score-bars-grid compact tabular">
                     {Object.entries(item.score_breakdown).map(([key, value]) => {
                       const max = key === 'evidence' || key === 'payout' ? 25 : key === 'risk' ? 10 : 20;
@@ -254,7 +256,7 @@ export default async function OpportunityPage({ params }: PageProps) {
             {pitfall || ended ? (
               <>
                 <a className="cta-primary btn-press" href={fallbackPeersUrl}>
-                  改看同类可提现渠道
+                  查看其他渠道
                   <span className="icon-box" aria-hidden="true">
                     <ArrowRight size={17} strokeWidth={1.5} absoluteStrokeWidth />
                   </span>
@@ -268,7 +270,7 @@ export default async function OpportunityPage({ params }: PageProps) {
                 {externalAllowed ? (
                   <a
                     className="archive-muted-external"
-                    href={item.url}
+                    data-event="source_click" data-entry="detail" data-record={item.id} data-source="official" href={item.url}
                     target="_blank"
                     rel="nofollow noreferrer"
                   >
@@ -279,7 +281,7 @@ export default async function OpportunityPage({ params }: PageProps) {
               </>
             ) : (
               <>
-                <a className="cta-primary btn-press" href={item.url} target="_blank" rel="noreferrer">
+                <a className="cta-primary btn-press" data-event="source_click" data-entry="detail" data-record={item.id} data-source="official" href={item.url} target="_blank" rel="noreferrer">
                   访问官网原页
                   <span className="icon-box" aria-hidden="true">
                     <ArrowUpRight size={17} strokeWidth={1.5} absoluteStrokeWidth />
@@ -297,7 +299,11 @@ export default async function OpportunityPage({ params }: PageProps) {
         </header>
 
         <section className="archive-section">
-          <h2>实测现状与参与条件</h2>
+          <h2>资料与参与条件</h2>
+          <p><strong>L{item.evidence_level} · {evidenceLabels[item.evidence_level]}</strong></p>
+          <a href={casesPath}>查看证据等级和案例记录</a>
+          <p>网址检查 {item.access_checked_at ?? '无记录'} · 规则核对 {item.policy_checked_at ?? '未确认'}</p>
+          {item.access_result && item.access_result !== 'verified_online' && <p role="note">网址或停服信息有变化，需人工复核。</p>}
           <p className="archive-summary-text">{displayText(item.current_supply)}</p>
           <dl className="archive-spec-grid">
             <div className="archive-spec-cell">
@@ -347,11 +353,11 @@ export default async function OpportunityPage({ params }: PageProps) {
 
         <section className="archive-section">
           <h2>{stage.label ? `${stage.label} · ${recommendationLabels[item.recommendation]}` : recommendationLabels[item.recommendation]}</h2>
-          {stageReason ? <p className="archive-summary-text">实测依据：{stageReason}</p> : null}
+          {stageReason ? <p className="archive-summary-text">记录依据：{stageReason}</p> : null}
           {item.top10_reason ? <p className="archive-summary-text">推荐理由：{item.top10_reason}</p> : null}
           <div className={pitfall ? 'dossier-risk-callout' : ended ? 'archive-ended-callout' : 'dossier-tip-callout'}>
             <strong className="callout-title">
-              {pitfall ? '踩坑与限制提醒' : ended ? '停期与存档说明' : '实测备注'}
+              {pitfall ? '踩坑与限制提醒' : ended ? '停期与存档说明' : '资料备注'}
             </strong>
             <p className="dossier-fact-body">{displayText(item.notes)}</p>
           </div>
@@ -370,16 +376,16 @@ export default async function OpportunityPage({ params }: PageProps) {
               ))}
             </ol>
             <p className="dossier-fact-note" style={{ marginTop: 12 }}>
-              实测提示：动手前仍建议点上方「访问官网原页」复核最新费率与结算条款，切勿在未核实前充值或交出私钥。
+              核对提示：动手前仍建议点上方「访问官网原页」复核最新费率与结算条款，切勿在未核实前充值或交出私钥。
             </p>
           </section>
         ) : pitfall ? (
           <section className="archive-section">
             <h2>为什么暂不建议投入</h2>
             <ol className="archive-checklist">
-              <li>{stageReason ? `已核实结论：${stageReason}。` : '当前公开实测未跑通可验证的个人提现闭环。'}</li>
+              <li>{stageReason ? `已核实结论：${stageReason}。` : '缺少可验证的到账依据。'}</li>
               <li>{displayText(item.fees_payout)}</li>
-              <li>若需寻找替代方案，可点上方「改看同类可提现渠道」浏览已跑通闭环的平台。</li>
+              <li>若需寻找替代方案，可点上方「查看其他渠道」浏览其他有公开规则的平台。</li>
             </ol>
           </section>
         ) : ended ? (
@@ -388,7 +394,7 @@ export default async function OpportunityPage({ params }: PageProps) {
             <ol className="archive-checklist">
               <li>官方活动或平台周期已结束，不再开放新参与或持续结算。</li>
               <li>保留本档案仅用于历史条款比对与同赛道规则参考。</li>
-              <li>可点上方「改看同类可提现渠道」查看当前仍在开放的赛道。</li>
+              <li>可点上方「查看其他渠道」查看当前仍在开放的赛道。</li>
             </ol>
           </section>
         ) : (
@@ -407,7 +413,7 @@ export default async function OpportunityPage({ params }: PageProps) {
             <h2>常用配套工具</h2>
             <p className="tools-ledger-disclosure">
               {hasAffiliateTool
-                ? '利益披露：标有「推广」的链接含站长推荐参数，通过其注册可能会为我们带来佣金收入；平台实测评分与收录标准完全独立。'
+                ? '利益披露：标有「推广」的链接含站长推荐参数，通过其注册可能会为我们带来佣金收入；平台资料评分与收录标准完全独立。'
                 : '利益披露：以下均为官方网站直达入口，无推广返佣关系；按需自助开通并遵守官方实名与合规规则。'}
             </p>
             <div className="archive-tools-list">
@@ -417,7 +423,7 @@ export default async function OpportunityPage({ params }: PageProps) {
                 return (
                   <a
                     key={tool.slug}
-                    href={`/go/${encodeURIComponent(tool.slug)}`}
+                    data-event="tool_click" data-entry="detail" data-tool={tool.slug} href={`/go/${encodeURIComponent(tool.slug)}`}
                     target="_blank"
                     rel={resolved.rel}
                     className="archive-tool-row"
@@ -473,7 +479,7 @@ export default async function OpportunityPage({ params }: PageProps) {
           <ol className="archive-sources">
             {sources.map((url) => (
               <li key={url}>
-                <a href={url} target="_blank" rel="noreferrer">{url}</a>
+                <a data-event="source_click" data-entry="detail" data-record={item.id} data-source="evidence" href={url} target="_blank" rel="noreferrer">{url}</a>
               </li>
             ))}
           </ol>
@@ -486,7 +492,7 @@ export default async function OpportunityPage({ params }: PageProps) {
           {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
           <a href="/">机会坐标</a>
           <a href="/radar">全部机会库</a>
-          <span className="tabular">实测更新 {manifest.latest_checked ?? manifest.generated_at}</span>
+          <span className="tabular">资料更新 {manifest.latest_checked ?? manifest.generated_at}</span>
         </footer>
       </div>
     </main>

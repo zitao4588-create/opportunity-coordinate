@@ -2,6 +2,11 @@ export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, '') ||
   'https://jihui.fyi';
 
+// Full document navigation also works without the vinext client router.
+export const casesPath = '/cases';
+
+export const evidenceLabels = ['证据不足','仅核过网址','已核对公开规则','有入驻凭证','有成交凭证','有到账凭证'] as const;
+
 export type Category = '真人国内' | '真人国外' | 'Agent 国内' | 'Agent 国外';
 export type Status = 'open' | 'rolling' | 'closed' | 'waitlist' | 'login_required' | 'unclear';
 export type Recommendation = 'priority' | 'watch' | 'avoid';
@@ -82,6 +87,11 @@ export type Opportunity = {
   current_supply: string;
   evidence_urls: string[];
   last_checked: string;
+  access_checked_at?: string | null;
+  access_result?: string | null;
+  policy_checked_at?: string | null;
+  policy_url?: string;
+  evidence_level: number;
   confidence: Confidence;
   recommendation: Recommendation;
   notes: string;
@@ -111,6 +121,7 @@ export type Opportunity = {
 };
 
 export type Observation = {
+  related_library_id?: string;
   id: string;
   category: Category;
   name: string;
@@ -122,6 +133,11 @@ export type Observation = {
   notes: string;
   next_step: string;
   last_checked: string;
+  access_checked_at?: string | null;
+  access_result?: string | null;
+  policy_checked_at?: string | null;
+  policy_url?: string;
+  evidence_level: number;
   source_batch: string;
   freshness: Freshness;
   freshness_label: string;
@@ -195,13 +211,13 @@ export const recommendationLabels: Record<Recommendation, string> = {
 };
 
 export const confidenceLabels: Record<Confidence, string> = {
-  A: '官网已核实',
+  A: '官网来源 A 级',
   B: '入口已核实',
   C: '待进一步核实',
 };
 
 export const lifecycleLabels: Record<LifecycleStage, string> = {
-  S1: '现在能提现',
+  S1: '有公开收款规则',
   S2: '需公司/海外号',
   S3: '单少观望',
   S5: '已停服/避坑',
@@ -209,7 +225,7 @@ export const lifecycleLabels: Record<LifecycleStage, string> = {
 };
 
 export const lifecycleShortLabels: Record<LifecycleStage, string> = {
-  S1: '能提现',
+  S1: '有规则',
   S2: '有门槛',
   S3: '观望中',
   S5: '避坑',
@@ -217,7 +233,8 @@ export const lifecycleShortLabels: Record<LifecycleStage, string> = {
 };
 
 export const lifecycleReasonLabels: Record<string, string> = {
-  verified_s1: '国内个人可直接收款提现，且平台正常运转',
+  verified_s1: '公开规则支持收款，个人资格以签约结果为准',
+  sunset_announced: '已公告将停服，建议存量用户及时迁移',
   requires_enterprise_or_stripe: '需要公司执照或海外 Stripe 账号，国内个人暂不能直接提现',
   crypto_rail_friction: '只支持加密货币结算，国内个人提现不方便',
   low_liquidity_or_paused: '目前真实订单很少，或已暂停新用户分成',
@@ -269,18 +286,18 @@ export const payoutDisplayLabels: Record<string, string> = {
 };
 
 export const liveUpdateKindLabels: Record<LiveUpdateKind, string> = {
-  pass: '可提现',
+  pass: '规则核对',
   warning: '避坑',
   closed: '已停服',
   watch: '观望',
 };
 
 export const scoreFieldLabels: Record<keyof ScoreBreakdown, string> = {
-  evidence: '核实',
-  payout: '收款',
-  liquidity: '单量',
-  automation: '自动',
-  risk: '稳妥',
+  evidence: '规则',
+  payout: '到账',
+  liquidity: '成交',
+  automation: '入驻',
+  risk: '费用',
 };
 
 const plainDetailTagsById: Record<string, string> = {
@@ -291,7 +308,7 @@ const plainDetailTagsById: Record<string, string> = {
   'AG-NEW-007': '小程序 / 小游戏接广告赚分成',
   'AG-NEW-002': '个人小网页、App 与微工具收款',
   'AG-NEW-006': '打包小接口按月收订阅费',
-  'AG-NEW-008': '百度搜索分发 AI 工具，按流量分成',
+  'AG-NEW-008': '已公告将停服，请及时备份和迁移',
 };
 
 export function plainDetailTag(id: string, fallbackTag: string | null): string | null {
@@ -342,6 +359,7 @@ export function isSpendOrPitfall(
 export function getStageDisplay(
   item: Pick<Opportunity, 'lifecycle_stage' | 'lifecycle_reason' | 'money_direction'>,
 ): { label: string | null; shortLabel: string | null; cssStage: string } {
+  if (item.lifecycle_reason === 'sunset_announced') return { label: '已公告将停服', shortLabel: '将停服', cssStage: 'S5' };
   if (item.money_direction === 'spend') {
     return { label: '花钱雇人', shortLabel: '花钱雇人', cssStage: 'spend' };
   }
@@ -384,4 +402,11 @@ export function splitOpportunityName(name: string): { shortName: string; detailT
     return { shortName: match[1].trim(), detailTag: match[2].trim() };
   }
   return { shortName: trimmed, detailTag: null };
+}
+
+export function directoryGroup(item: Opportunity) {
+  if (!item.is_agent_radar) return item.confidence === 'A' ? item.category : null;
+  if (isCampaignEnded(item)) return null;
+  if (!isTruePitfall(item)) return 'active';
+  return item.evidence_urls?.some((url) => /^https?:\/\//i.test(url)) ? 'pitfall' : null;
 }

@@ -3226,3 +3226,42 @@ a {
     padding: 24px 16px 40px;
   }
 }
+
+.intent-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .25rem 1rem;
+  margin: 1rem auto 0;
+  position: relative;
+}
+.intent-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: 14px;
+}
+@media (max-width: 540px) {
+  .intent-links { gap: 0 .75rem; }
+  .intent-links a { font-size: 13px; }
+  .archive-main a, .archive-main p, .archive-main dd { overflow-wrap: anywhere; }
+}
+
+.casebook {
+  max-width: 48rem;
+  padding: clamp(1rem, 5vw, 3rem);
+  margin-inline: auto;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+.casebook h1 { font-size: clamp(1.55rem, 4vw, 2.1rem); font-weight: 650; margin-block: 2rem .75rem; }
+.casebook h2 { font-size: 1.2rem; font-weight: 600; }
+.casebook a { text-decoration: underline; text-underline-offset: 4px; }
+.casebook section, .casebook article, .casebook [role=status] {
+  padding-block: 1.25rem;
+  margin-top: 1.25rem;
+  border-top: 1px solid currentColor;
+}
+.casebook ul, .casebook ol { margin-block: 1rem; }

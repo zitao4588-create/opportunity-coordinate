@@ -10,19 +10,13 @@ type UpdateFilter = 'all' | 'alert' | 'pass';
 const UPDATE_FILTER_OPTIONS = [
   { id: 'all', label: '全部动态' },
   { id: 'alert', label: '避坑与停服' },
-  { id: 'pass', label: '可提现与观望' },
+  { id: 'pass', label: '规则与观望' },
 ] as const;
 
 export default function LiveUpdatesFeed({
   items,
-  referenceDate,
-  freshCount,
-  verifiedTotal,
 }: {
   items: LiveUpdateItem[];
-  referenceDate: string;
-  freshCount: number;
-  verifiedTotal: number;
 }) {
   const [filter, setFilter] = useState<UpdateFilter>('all');
 
@@ -76,20 +70,10 @@ export default function LiveUpdatesFeed({
 
       <div className="s1-band-foot">
         <span>
-          {freshCount > 0 ? (
-            <>
-              最新实测 <span className="tabular">{referenceDate}</span> · 本轮更新{' '}
-              <span className="tabular">{freshCount}</span> 个平台 · 自动同步
-            </>
-          ) : (
-            <>
-              最新实测 <span className="tabular">{referenceDate}</span> · 已核验{' '}
-              <span className="tabular">{verifiedTotal}</span> 个 AI 渠道 · 自动同步
-            </>
-          )}
+          最近编辑 {items[0]?.date ?? '暂无记录'} · 仅展示人工核对的变化
         </span>
         <a href="/radar?view=agent&agentView=top&sort=latest" className="s1-workbench-link">
-          按最新实测查看全部
+          查看规则精选
           <ArrowRight size={16} strokeWidth={1.5} absoluteStrokeWidth aria-hidden="true" />
         </a>
       </div>

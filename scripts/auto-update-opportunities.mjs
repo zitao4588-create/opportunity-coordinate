@@ -14,7 +14,7 @@ const MAX_BODY_BYTES = 262144;
 const PRIMARY_TIMEOUT_MS = 12000;
 const RETRY_TIMEOUT_MS = 15000;
 const MAX_READ_ERROR_RATIO = 0.35;
-const MAX_NEWLY_DEAD_FOR_AUTO = 10;
+const MAX_NEWLY_DEAD_FOR_AUTO = 0;
 
 const USER_AGENT =
   'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
@@ -159,6 +159,9 @@ export function classifyResponse({ http_status: status, title = '', snippet = ''
   if (WAF_PATTERNS.some((re) => re.test(title) || re.test(snippet))) {
     return 'access_restricted';
   }
+  if (/停服公告|将于.{0,60}停止(?:运营|服务)|will (?:shut down|discontinue)/is.test(combined)) {
+    return 'sunset_notice';
+  }
   if (PARKED_PATTERNS.some((re) => re.test(combined)) || SHUTDOWN_PATTERNS.some((re) => re.test(combined))) {
     return 'dead_or_closed';
   }
@@ -298,6 +301,8 @@ export function evaluateAutoUpdateDecision({
 
   const abort = abortReasons.length > 0;
   const prReasons = [];
+  const notices = results.filter(r => r.classification === 'sunset_notice');
+  if (notices.length) prReasons.push('需核对停服公告 ' + notices.map(r => r.id).join(', '));
   if (s1Issues.length > 0) {
     prReasons.push(`${s1Issues.length} 个 Top S1 渠道未能确认在线（${s1Issues.map((x) => x.id).join(', ')}）`);
   }
@@ -396,67 +401,18 @@ async function mapConcurrent(items, concurrency, mapper) {
   return results;
 }
 
-function buildDeadNote(dateText, result) {
-  if (result.error) {
-    return `${dateText} 自动巡检：连接失败（${result.error.slice(0, 120)}），当前无法正常打开。`;
-  }
-  if (result.http_status === 410) {
-    return `${dateText} 自动巡检：官网返回 HTTP 410 Gone，页面已永久下线。`;
-  }
-  if (result.http_status === 404) {
-    return `${dateText} 自动巡检：官网入口返回 HTTP 404，页面不存在或已下线。`;
-  }
-  if (result.http_status === 402) {
-    return `${dateText} 自动巡检：官网返回 HTTP 402（${result.title || '托管已暂停服务'}）。`;
-  }
-  return `${dateText} 自动巡检：页面出现停服/过期特征（${result.title || result.http_status || 'unknown'}）。`;
-}
-
-function applyOverrides({ results, decision, dateText, existingPayload, manualOverrideIds, agentOverrideIds }) {
-  const existing = { ...(existingPayload?.overrides ?? {}) };
-  const updated = { ...existing };
+export function applyOverrides({ results, decision, dateText, existingPayload }) {
+  const updated = { ...existingPayload?.overrides };
   let updatedOnlineCount = 0;
   let updatedDeadCount = 0;
-
   for (const r of results) {
-    if (manualOverrideIds.has(r.id)) continue;
-    if (r.is_s1 && decision.needs_pr_review) continue;
-    const prev = existing[r.id] ? { ...existing[r.id] } : {};
-
-    if (r.classification === 'verified_online') {
-      const wasReachabilityClosed =
-        prev.status === 'closed' || (r.old_status === 'closed' && r.old_reachable === 'no');
-      if (wasReachabilityClosed) {
-        // Require manual review before reviving a reachability-closed entry.
-        continue;
-      }
-      if (prev.last_checked !== dateText) updatedOnlineCount += 1;
-      updated[r.id] = {
-        ...prev,
-        last_checked: dateText,
-      };
-      continue;
-    }
-
-    if (r.classification === 'dead_or_closed' && !r.is_s1 && !agentOverrideIds.has(r.id)) {
-      if (r.collection === 'watchlist') {
-        updated[r.id] = {
-          ...prev,
-          last_checked: dateText,
-          notes: buildDeadNote(dateText, r),
-        };
-      } else {
-        updated[r.id] = {
-          ...prev,
-          reachable: 'no',
-          status: 'closed',
-          recommendation: 'avoid',
-          last_checked: dateText,
-          notes: buildDeadNote(dateText, r),
-        };
-      }
-      updatedDeadCount += 1;
-    }
+    if (decision.abort || !['verified_online','dead_or_closed','sunset_notice'].includes(r.classification)) continue;
+    const prev = updated[r.id] ?? {};
+    if (prev.access_checked_at > dateText) continue;
+    const access = { ...prev, access_checked_at: dateText, access_result: r.classification };
+    updated[r.id] = access;
+    if (r.classification === 'verified_online') updatedOnlineCount++;
+    else updatedDeadCount++;
   }
 
   return {
@@ -482,7 +438,7 @@ function renderMarkdownSummary({ tier, dateText, applyMode, decision, appliedSta
   ];
 
   if (applyMode && !decision.abort) {
-    lines.push(`- **覆盖层变更**：刷新在线日期 \`${appliedStats.updatedOnlineCount}\` 条，新增/更新失效标注 \`${appliedStats.updatedDeadCount}\` 条`);
+    lines.push(`- **覆盖层变更**：刷新在线日期 \`${appliedStats.updatedOnlineCount}\` 条，异常信号 \`${appliedStats.updatedDeadCount}\` 条`);
   }
   if (decision.s1_issues.length > 0) {
     lines.push('', '### ⚠️ Top S1 渠道异常（需人工复核）');
@@ -534,10 +490,10 @@ async function main() {
     overrides: {},
   });
   const manualOverridesPayload = readOptionalJson(path.join(appDataRoot, 'manual-overrides.json'), { overrides: {} });
-  const agentOverridesPayload = readOptionalJson(path.join(appDataRoot, 'agent-lifecycle-overrides.json'), { overrides: {} });
+
 
   const manualOverrideIds = new Set(Object.keys(manualOverridesPayload.overrides ?? {}));
-  const agentOverrideIds = new Set(Object.keys(agentOverridesPayload.overrides ?? {}));
+
 
   const targets = selectTierItems({
     tier,
@@ -565,7 +521,7 @@ async function main() {
       dateText,
       existingPayload: existingLivePayload,
       manualOverrideIds,
-      agentOverrideIds,
+
     });
     appliedStats = {
       updatedOnlineCount: applied.updatedOnlineCount,

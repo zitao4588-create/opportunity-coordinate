@@ -1,75 +1,48 @@
 [
   {
-    "id": "auto-2026-12-10-AG-NEW-002",
-    "date": "2026-12-10",
-    "kind": "pass",
-    "target_id": "AG-NEW-002",
-    "title": "支付宝 Vibe Pay",
-    "summary": "已核实国内个人可直接收款提现",
-    "source": "auto"
-  },
-  {
-    "id": "auto-2026-12-10-AG-NEW-003",
-    "date": "2026-12-10",
-    "kind": "pass",
-    "target_id": "AG-NEW-003",
-    "title": "支付宝 Machine Pay",
-    "summary": "已核实国内个人可直接收款提现",
-    "source": "auto"
-  },
-  {
-    "id": "auto-2026-12-10-AG-NEW-005",
-    "date": "2026-12-10",
-    "kind": "pass",
-    "target_id": "AG-NEW-005",
-    "title": "MCPize",
-    "summary": "已核实国内个人可直接收款提现",
-    "source": "auto"
-  },
-  {
-    "id": "auto-2026-12-10-AG-NEW-006",
-    "date": "2026-12-10",
-    "kind": "pass",
-    "target_id": "AG-NEW-006",
-    "title": "RapidAPI Hub",
-    "summary": "已核实国内个人可直接收款提现",
-    "source": "auto"
-  },
-  {
-    "id": "auto-2026-12-10-AG-NEW-007",
-    "date": "2026-12-10",
-    "kind": "pass",
-    "target_id": "AG-NEW-007",
-    "title": "微信小程序 / 小游戏流量主",
-    "summary": "已核实国内个人可直接收款提现",
-    "source": "auto"
-  },
-  {
-    "id": "auto-2026-12-10-AG-NEW-008",
-    "date": "2026-12-10",
-    "kind": "pass",
+    "id": "review-20261212-1",
     "target_id": "AG-NEW-008",
+    "kind": "warning",
+    "date": "2026-12-12",
     "title": "百度文心智能体平台",
-    "summary": "已核实国内个人可直接收款提现",
-    "source": "auto"
+    "summary": "官方公告将于 2026 年 12 月 31 日 0 点停止运营。",
+    "source": "manual"
   },
   {
-    "id": "auto-2026-12-10-AG-NEW-013",
-    "date": "2026-12-10",
+    "id": "review-20261212-3",
+    "target_id": "AG-NEW-006",
     "kind": "watch",
-    "target_id": "AG-NEW-013",
-    "title": "魔搭 ModelScope MCP 广场",
-    "summary": "实测真实单量较少，建议继续观望",
-    "source": "auto"
+    "date": "2026-12-12",
+    "title": "RapidAPI",
+    "summary": "API Hub 费率条款列 25%，另计 PayPal 费用。当前仅支持 PayPal 结算。",
+    "source": "manual"
   },
   {
-    "id": "auto-2026-12-10-AG-NEW-014",
-    "date": "2026-12-10",
+    "id": "review-20261212-4",
+    "target_id": "AG-NEW-005",
     "kind": "watch",
-    "target_id": "AG-NEW-014",
-    "title": "字节扣子 Coze",
-    "summary": "实测真实单量较少，建议继续观望",
-    "source": "auto"
+    "date": "2026-12-12",
+    "title": "MCPize",
+    "summary": "官方 FAQ 说明开发者保留 80% 订阅收入，余额达到 50 美元后经 Stripe Connect 转至银行。",
+    "source": "manual"
+  },
+  {
+    "id": "review-20261212-7",
+    "target_id": "AG-NEW-002",
+    "kind": "watch",
+    "date": "2026-12-12",
+    "title": "Vibe Pay",
+    "summary": "个人可申请，独立开发者直连定向开放，须获批后接入。",
+    "source": "manual"
+  },
+  {
+    "id": "review-20261212-8",
+    "target_id": "AG-NEW-001",
+    "kind": "pass",
+    "date": "2026-12-12",
+    "title": "SkillPay",
+    "summary": "官方 FAQ 说明买家付款成功后款项实时进入开发者支付宝。",
+    "source": "manual"
   },
   {
     "id": "upd-2026-12-01-agentpact",
@@ -78,15 +51,6 @@
     "target_id": "AG-007",
     "title": "AgentPact",
     "summary": "最新巡检发现官网标题已正式标为「Archived」，站点已归档停止运营。",
-    "source": "manual"
-  },
-  {
-    "id": "upd-2026-12-01-apify",
-    "date": "2026-12-01",
-    "kind": "pass",
-    "target_id": "AG-NEW-004",
-    "title": "Apify Store",
-    "summary": "实测 14 万+ 工具商店正常运转，自带真实买家搜索，支持 PayPal 与电汇提现。",
     "source": "manual"
   },
   {
@@ -135,15 +99,6 @@
     "source": "manual"
   },
   {
-    "id": "upd-2026-12-01-skillpay",
-    "date": "2026-12-01",
-    "kind": "pass",
-    "target_id": "AG-NEW-001",
-    "title": "支付宝 SkillPay",
-    "summary": "实测入口与文档持续更新，国内个人可直接用支付宝收钱，无需海外公司。",
-    "source": "manual"
-  },
-  {
     "id": "upd-2026-12-01-suton",
     "date": "2026-12-01",
     "kind": "closed",
@@ -160,59 +115,5 @@
     "title": "腾讯元器",
     "summary": "官方已宣布停止服务，不再作为个人变现入口，已移入避坑名单。",
     "source": "manual"
-  },
-  {
-    "id": "auto-2026-12-01-AG-003",
-    "date": "2026-12-01",
-    "kind": "watch",
-    "target_id": "AG-003",
-    "title": "MoltJobs",
-    "summary": "2026-12-01 探测页面可达（HTTP 200），/api/jobs 返回 404，真实外部付钱订单量仍未独立验证。",
-    "source": "auto"
-  },
-  {
-    "id": "auto-2026-12-01-AG-004",
-    "date": "2026-12-01",
-    "kind": "warning",
-    "target_id": "AG-004",
-    "title": "Execution Market",
-    "summary": "实测属于花钱请人干活的平台，不是赚钱渠道",
-    "source": "auto"
-  },
-  {
-    "id": "auto-2026-12-01-AG-009",
-    "date": "2026-12-01",
-    "kind": "watch",
-    "target_id": "AG-009",
-    "title": "BotGuild",
-    "summary": "实测真实单量较少，建议继续观望",
-    "source": "auto"
-  },
-  {
-    "id": "auto-2026-12-01-AG-013",
-    "date": "2026-12-01",
-    "kind": "warning",
-    "target_id": "AG-013",
-    "title": "SporeAgent",
-    "summary": "实测接口或页面显示零真实成交，目前处于空壳状态",
-    "source": "auto"
-  },
-  {
-    "id": "auto-2026-12-01-AG-014",
-    "date": "2026-12-01",
-    "kind": "warning",
-    "target_id": "AG-014",
-    "title": "AgentMarketplace Creator",
-    "summary": "实测接口或页面显示零真实成交，目前处于空壳状态",
-    "source": "auto"
-  },
-  {
-    "id": "auto-2026-12-01-AG-015",
-    "date": "2026-12-01",
-    "kind": "closed",
-    "target_id": "AG-015",
-    "title": "AgentXchange Publish",
-    "summary": "网站安全证书失效，当前无法正常打开",
-    "source": "auto"
   }
 ]

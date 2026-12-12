@@ -43,6 +43,7 @@ import {
   getStageDisplay,
   isCampaignEnded,
   isCnIndividualPayoutSupported,
+  evidenceLabels,
   scoreFieldLabels,
   isTruePitfall,
   isUnreachableSite,
@@ -51,263 +52,29 @@ import {
   paradigmDisplayLabels,
   payoutDisplayLabels,
   plainDetailTag,
-  slugCategories,
   splitOpportunityName,
   statusLabels,
 } from '../../lib/opportunity-schema';
 
-type AgentSubView = 'top' | 'watch' | 'pitfall' | 'ended';
-type AgentRegionFilter = 'all' | 'Agent 国内' | 'Agent 国外';
-
-function shortRegionLabel(cat: Category): string {
-  return cat.endsWith('国内') ? '国内' : '海外';
-}
-
-type UrlSnapshot = {
-  view: ViewMode;
-  agentSubView: AgentSubView;
-  agentRegion: AgentRegionFilter;
-  humanCategory: Category;
-  watchCategory: Category;
-  q: string;
-  sortMode: SortMode;
-  page: number;
-  selectedId: string;
-  onlyFavorites: boolean;
-  onlyCnPay: boolean;
-  onlyEvidenceA: boolean;
-  paradigmFilter: string;
-  liquidityFilter: string;
-  freshnessFilter: string;
-  onlyChinaHuman: boolean;
-  onlyOpenHuman: boolean;
-  onlyNoFeeHuman: boolean;
-  typeFilter: string;
-  incomeFilter: string;
-  automationFilter: string;
-  obsStatusFilter: string;
-};
-
-const FAVORITES_KEY = 'opportunity-coordinate:favorites:v1';
-const HUMAN_CATEGORIES: Category[] = ['真人国内', '真人国外'];
-const ALL_CATEGORIES: Category[] = ['Agent 国内', 'Agent 国外', '真人国内', '真人国外'];
-
-function parseCategory(raw: string | null): Category | null {
-  if (!raw) return null;
-  if (raw in slugCategories) return slugCategories[raw];
-  if (ALL_CATEGORIES.includes(raw as Category)) return raw as Category;
-  return null;
-}
-
-function readStateFromSearch(search: string): UrlSnapshot {
-  const params = new URLSearchParams(search);
-  const rawView = params.get('view');
-  const rawCat = parseCategory(params.get('category'));
-  const rawRegion = params.get('region');
-
-  let view: ViewMode = 'agent';
-  let agentSubView: AgentSubView = 'top';
-  let agentRegion: AgentRegionFilter = 'all';
-  let humanCategory: Category = '真人国外';
-  let watchCategory: Category = '真人国外';
-
-  if (rawView === 'human') {
-    view = 'human';
-    if (rawCat && HUMAN_CATEGORIES.includes(rawCat)) humanCategory = rawCat;
-  } else if (rawView === 'watchlist') {
-    view = 'watchlist';
-    if (rawCat) watchCategory = rawCat;
-  } else if (rawView === 'library' || rawView === 'featured' || rawView === 'index') {
-    if (rawCat && (rawCat === 'Agent 国内' || rawCat === 'Agent 国外')) {
-      view = 'agent';
-      agentRegion = rawCat;
-      agentSubView = 'top';
-    } else {
-      view = 'human';
-      humanCategory = rawCat && HUMAN_CATEGORIES.includes(rawCat) ? rawCat : '真人国外';
-    }
-  } else {
-    view = 'agent';
-    if (rawRegion === 'agent-cn' || rawRegion === 'Agent 国内') agentRegion = 'Agent 国内';
-    else if (rawRegion === 'agent-global' || rawRegion === 'Agent 国外') agentRegion = 'Agent 国外';
-    else if (rawCat === 'Agent 国内' || rawCat === 'Agent 国外') agentRegion = rawCat;
-  }
-
-  const rawAgentView = params.get('agentView');
-  if (rawAgentView === 'top' || rawAgentView === 'watch' || rawAgentView === 'pitfall' || rawAgentView === 'ended') {
-    agentSubView = rawAgentView;
-  } else if (rawAgentView === 'positive') {
-    agentSubView = 'watch';
-  } else if (rawAgentView === 'all') {
-    agentSubView = 'top';
-  }
-
-  const rawSort = params.get('sort');
-  let sortMode: SortMode =
-    rawSort === 'default' || rawSort === 'latest' || rawSort === 'confidence' || rawSort === 'name'
-      ? rawSort
-      : 'default';
-  if (view === 'watchlist' && sortMode === 'confidence') sortMode = 'default';
-
-  const parsedPage = Number.parseInt(params.get('page') ?? '1', 10);
-  const page = Number.isFinite(parsedPage) && parsedPage > 0 ? parsedPage : 1;
-
-  return {
-    view,
-    agentSubView,
-    agentRegion,
-    humanCategory,
-    watchCategory,
-    q: params.get('q') ?? '',
-    sortMode,
-    page,
-    selectedId: params.get('selected') ?? '',
-    onlyFavorites: params.get('fav') === '1',
-    onlyCnPay: params.get('cnPay') === '1',
-    onlyEvidenceA: params.get('evidenceA') === '1',
-    paradigmFilter: params.get('paradigm') ?? '',
-    liquidityFilter: params.get('liquidity') ?? '',
-    freshnessFilter: params.get('freshness') ?? '',
-    onlyChinaHuman: params.get('onlyChina') === '1',
-    onlyOpenHuman: params.get('onlyOpen') === '1',
-    onlyNoFeeHuman: params.get('onlyNoFee') === '1',
-    typeFilter: params.get('type') ?? '',
-    incomeFilter: params.get('income') ?? '',
-    automationFilter: params.get('automation') ?? '',
-    obsStatusFilter: params.get('obsStatus') ?? '',
-  };
-}
-
-function buildSearchFromState(state: UrlSnapshot): string {
-  const params = new URLSearchParams();
-  params.set('view', state.view);
-  if (state.view === 'agent') {
-    params.set('agentView', state.agentSubView);
-    if (state.agentRegion !== 'all') params.set('region', categorySlugs[state.agentRegion]);
-    if (state.onlyCnPay) params.set('cnPay', '1');
-    if (state.onlyEvidenceA) params.set('evidenceA', '1');
-    if (state.paradigmFilter) params.set('paradigm', state.paradigmFilter);
-    if (state.liquidityFilter) params.set('liquidity', state.liquidityFilter);
-  } else if (state.view === 'human') {
-    params.set('category', categorySlugs[state.humanCategory]);
-    if (state.onlyChinaHuman) params.set('onlyChina', '1');
-    if (state.onlyOpenHuman) params.set('onlyOpen', '1');
-    if (state.onlyNoFeeHuman) params.set('onlyNoFee', '1');
-    if (state.onlyEvidenceA) params.set('evidenceA', '1');
-    if (state.typeFilter) params.set('type', state.typeFilter);
-    if (state.incomeFilter) params.set('income', state.incomeFilter);
-    if (state.automationFilter) params.set('automation', state.automationFilter);
-  } else {
-    params.set('category', categorySlugs[state.watchCategory]);
-    if (state.obsStatusFilter) params.set('obsStatus', state.obsStatusFilter);
-  }
-  if (state.freshnessFilter) params.set('freshness', state.freshnessFilter);
-  if (state.q.trim()) params.set('q', state.q.trim());
-  if (state.sortMode !== 'default') params.set('sort', state.sortMode);
-  if (state.page > 1) params.set('page', String(state.page));
-  if (state.selectedId) params.set('selected', state.selectedId);
-  if (state.onlyFavorites) params.set('fav', '1');
-  return params.toString();
-}
-
-function domainOf(url: string): string {
-  try {
-    return new URL(url).hostname.replace(/^www\./, '');
-  } catch {
-    return url;
-  }
-}
-
-function displayText(value?: string): string {
-  if (!value || value === 'not_found') return '公开页面未找到明确说明。';
-  return value;
-}
-
-function joinDistinctAiFields(aiPolicy?: string, automationApi?: string): string {
-  const first = displayText(aiPolicy);
-  const second = displayText(automationApi);
-  if (first === second) return first;
-  if (first === '公开页面未找到明确说明。') return second;
-  if (second === '公开页面未找到明确说明。') return first;
-  return `${first}；${second}`;
-}
-
-function matchesSearch(haystackParts: Array<string | undefined | null>, query: string): boolean {
-  const normalized = query.trim().toLowerCase();
-  if (!normalized) return true;
-  const text = haystackParts.filter(Boolean).join(' ').toLowerCase();
-  return normalized.split(/\s+/).every((token) => text.includes(token));
-}
-
-function opportunitySearchParts(item: Opportunity): Array<string | undefined> {
-  return [
-    item.id,
-    item.route_id,
-    item.name,
-    item.opportunity_type,
-    item.monetization_paradigm,
-    item.payout_rail_cn,
-    item.liquidity_signal,
-    item.agent_automation_role,
-    item.current_supply,
-    item.fees_payout,
-    item.notes,
-  ];
-}
-
-function observationSearchParts(item: Observation): Array<string | undefined> {
-  return [item.id, item.name, item.status_label, item.notes, item.next_step, item.url];
-}
-
-function sortOpportunities(items: Opportunity[], mode: SortMode, preferTopRank: boolean): Opportunity[] {
-  const copy = [...items];
-  const confidenceRank: Record<Opportunity['confidence'], number> = { A: 0, B: 1, C: 2 };
-  const stageRank: Record<string, number> = { S1: 0, S2: 1, S3: 2, pending_review: 3, S5: 4 };
-  const chinaRank: Record<Opportunity['china_access'], number> = { '可参与': 0, '需核验': 1, '不可参与': 2 };
-
-  copy.sort((a, b) => {
-    if (mode === 'latest') {
-      return b.last_checked.localeCompare(a.last_checked) || (a.age_days ?? 0) - (b.age_days ?? 0);
-    }
-    if (mode === 'confidence') {
-      return confidenceRank[a.confidence] - confidenceRank[b.confidence] || b.last_checked.localeCompare(a.last_checked);
-    }
-    if (mode === 'name') {
-      return a.name.localeCompare(b.name, 'zh-CN');
-    }
-    if (preferTopRank) {
-      const rankA = a.top10_rank ?? 999;
-      const rankB = b.top10_rank ?? 999;
-      if (rankA !== rankB) return rankA - rankB;
-    }
-    if (a.is_agent_radar && b.is_agent_radar) {
-      const stageDiff =
-        (stageRank[a.lifecycle_stage ?? 'pending_review'] ?? 9) -
-        (stageRank[b.lifecycle_stage ?? 'pending_review'] ?? 9);
-      if (stageDiff !== 0) return stageDiff;
-    } else {
-      const accessDiff = (chinaRank[a.china_access] ?? 9) - (chinaRank[b.china_access] ?? 9);
-      if (accessDiff !== 0) return accessDiff;
-    }
-    return (
-      confidenceRank[a.confidence] - confidenceRank[b.confidence] ||
-      b.last_checked.localeCompare(a.last_checked) ||
-      a.id.localeCompare(b.id, 'en')
-    );
-  });
-
-  return copy;
-}
-
-function sortObservations(items: Observation[], mode: SortMode): Observation[] {
-  const copy = [...items];
-  copy.sort((a, b) => {
-    if (mode === 'name') return a.name.localeCompare(b.name, 'zh-CN');
-    if (mode === 'latest') return b.last_checked.localeCompare(a.last_checked);
-    return b.last_checked.localeCompare(a.last_checked) || a.name.localeCompare(b.name, 'zh-CN');
-  });
-  return copy;
-}
+import {
+  type AgentSubView,
+  type AgentRegionFilter,
+  shortRegionLabel,
+  type UrlSnapshot,
+  FAVORITES_KEY,
+  HUMAN_CATEGORIES,
+  ALL_CATEGORIES,
+  readStateFromSearch,
+  buildSearchFromState,
+  domainOf,
+  displayText,
+  joinDistinctAiFields,
+  matchesSearch,
+  opportunitySearchParts,
+  observationSearchParts,
+  sortOpportunities,
+  sortObservations,
+} from '../../lib/radar-state';
 
 type CrossTabJump = {
   key: string;
@@ -648,7 +415,7 @@ export default function RadarWorkspace() {
 
   const filteredHuman = useMemo(() => {
     const filtered = humanItems.filter((item) => {
-      if (onlyChinaHuman && item.china_access !== '可参与') return false;
+      if (onlyChinaHuman && (item.china_access !== '可参与' || !['open','rolling'].includes(item.status))) return false;
       if (onlyOpenHuman && item.status !== 'open' && item.status !== 'rolling') return false;
       if (onlyNoFeeHuman && item.fee_model !== '无前置费用') return false;
       if (onlyEvidenceA && item.confidence !== 'A') return false;
@@ -751,7 +518,7 @@ export default function RadarWorkspace() {
     if (!(view === 'agent' && agentSubView === 'top') && agentTopHits > 0) {
       jumps.push({
         key: 'agent-top',
-        label: 'AI 自动赚钱 · 能直接提现',
+        label: 'AI 自动赚钱 · 规则精选',
         count: agentTopHits,
         apply: () => {
           setView('agent');
@@ -1056,6 +823,7 @@ export default function RadarWorkspace() {
   }
 
   function toggleFavorite(id: string) {
+    trackMonitoringEvent('save_toggle', { opportunity_id: id, state: favorites.has(id) ? 'removed' : 'added', entry: 'radar' });
     setFavorites((prev) => {
       const next = new Set(prev);
       if (next.has(id)) next.delete(id);
@@ -1131,7 +899,7 @@ export default function RadarWorkspace() {
   const currentHeading =
     view === 'agent'
       ? agentSubView === 'top'
-        ? 'AI 自动赚钱 · 能直接提现'
+        ? 'AI 自动赚钱 · 规则精选'
         : agentSubView === 'watch'
           ? 'AI 自动赚钱 · 有门槛 / 观望'
           : agentSubView === 'ended'
@@ -1153,7 +921,7 @@ export default function RadarWorkspace() {
           }}
           options={[
             { value: 'default', label: '默认顺序' },
-            { value: 'latest', label: '最近实测' },
+            { value: 'latest', label: '资料日期' },
             ...(view !== 'watchlist' ? [{ value: 'confidence', label: '核实程度' }] : []),
             { value: 'name', label: '名称排序' },
           ]}
@@ -1169,7 +937,7 @@ export default function RadarWorkspace() {
                 type="button"
                 className="filter-chip btn-press"
                 aria-pressed={onlyCnPay}
-                onClick={() => { setOnlyCnPay((v) => !v); resetPosition(); }}
+                onClick={() => { trackMonitoringEvent('filter_apply', { filter: 'OnlyCnPay', value: !onlyCnPay }); setOnlyCnPay((v) => !v); resetPosition(); }}
               >
                 国内个人可收款
               </button>
@@ -1177,7 +945,7 @@ export default function RadarWorkspace() {
                 type="button"
                 className="filter-chip btn-press"
                 aria-pressed={onlyEvidenceA}
-                onClick={() => { setOnlyEvidenceA((v) => !v); resetPosition(); }}
+                onClick={() => { trackMonitoringEvent('filter_apply', { filter: 'OnlyEvidenceA', value: !onlyEvidenceA }); setOnlyEvidenceA((v) => !v); resetPosition(); }}
               >
                 只看官网核实
               </button>
@@ -1187,7 +955,7 @@ export default function RadarWorkspace() {
             <SelectControl
               label="地区"
               value={agentRegion}
-              onChange={(v) => { setAgentRegion(v as AgentRegionFilter); resetPosition(); }}
+              onChange={(v) => { trackMonitoringEvent('filter_apply', { filter: 'AgentRegion', value: v }); setAgentRegion(v as AgentRegionFilter); resetPosition(); }}
               options={[
                 { value: 'all', label: '全部地区' },
                 { value: 'Agent 国内', label: `国内 (${manifest?.counts.agent_radar.region['Agent 国内'] ?? '--'})` },
@@ -1197,7 +965,7 @@ export default function RadarWorkspace() {
             <SelectControl
               label="赚钱方式"
               value={paradigmFilter}
-              onChange={(v) => { setParadigmFilter(v); resetPosition(); }}
+              onChange={(v) => { trackMonitoringEvent('filter_apply', { filter: 'ParadigmFilter', value: v }); setParadigmFilter(v); resetPosition(); }}
               options={[
                 { value: '', label: '全部' },
                 ...(manifest?.facet_options.paradigm ?? []).map((opt) => ({
@@ -1209,7 +977,7 @@ export default function RadarWorkspace() {
             <SelectControl
               label="单量情况"
               value={liquidityFilter}
-              onChange={(v) => { setLiquidityFilter(v); resetPosition(); }}
+              onChange={(v) => { trackMonitoringEvent('filter_apply', { filter: 'LiquidityFilter', value: v }); setLiquidityFilter(v); resetPosition(); }}
               options={[
                 { value: '', label: '全部' },
                 ...(manifest?.facet_options.liquidity_signal ?? []).map((opt) => ({
@@ -1229,7 +997,7 @@ export default function RadarWorkspace() {
                 type="button"
                 className="filter-chip btn-press"
                 aria-pressed={onlyChinaHuman}
-                onClick={() => { setOnlyChinaHuman((v) => !v); resetPosition(); }}
+                onClick={() => { trackMonitoringEvent('filter_apply', { filter: 'OnlyChinaHuman', value: !onlyChinaHuman }); setOnlyChinaHuman((v) => !v); resetPosition(); }}
               >
                 国内可直接参与
               </button>
@@ -1237,7 +1005,7 @@ export default function RadarWorkspace() {
                 type="button"
                 className="filter-chip btn-press"
                 aria-pressed={onlyOpenHuman}
-                onClick={() => { setOnlyOpenHuman((v) => !v); resetPosition(); }}
+                onClick={() => { trackMonitoringEvent('filter_apply', { filter: 'OnlyOpenHuman', value: !onlyOpenHuman }); setOnlyOpenHuman((v) => !v); resetPosition(); }}
               >
                 当前开放
               </button>
@@ -1245,7 +1013,7 @@ export default function RadarWorkspace() {
                 type="button"
                 className="filter-chip btn-press"
                 aria-pressed={onlyNoFeeHuman}
-                onClick={() => { setOnlyNoFeeHuman((v) => !v); resetPosition(); }}
+                onClick={() => { trackMonitoringEvent('filter_apply', { filter: 'OnlyNoFeeHuman', value: !onlyNoFeeHuman }); setOnlyNoFeeHuman((v) => !v); resetPosition(); }}
               >
                 免前期收费
               </button>
@@ -1253,7 +1021,7 @@ export default function RadarWorkspace() {
                 type="button"
                 className="filter-chip btn-press"
                 aria-pressed={onlyEvidenceA}
-                onClick={() => { setOnlyEvidenceA((v) => !v); resetPosition(); }}
+                onClick={() => { trackMonitoringEvent('filter_apply', { filter: 'OnlyEvidenceA', value: !onlyEvidenceA }); setOnlyEvidenceA((v) => !v); resetPosition(); }}
               >
                 只看官网核实
               </button>
@@ -1263,19 +1031,19 @@ export default function RadarWorkspace() {
             <SelectControl
               label="类型"
               value={typeFilter}
-              onChange={(v) => { setTypeFilter(v); resetPosition(); }}
+              onChange={(v) => { trackMonitoringEvent('filter_apply', { filter: 'TypeFilter', value: v }); setTypeFilter(v); resetPosition(); }}
               options={[{ value: '', label: '全部' }, ...humanFacetOptions.types.map((o) => ({ value: o, label: o }))]}
             />
             <SelectControl
               label="收入"
               value={incomeFilter}
-              onChange={(v) => { setIncomeFilter(v); resetPosition(); }}
+              onChange={(v) => { trackMonitoringEvent('filter_apply', { filter: 'IncomeFilter', value: v }); setIncomeFilter(v); resetPosition(); }}
               options={[{ value: '', label: '全部' }, ...humanFacetOptions.incomes.map((o) => ({ value: o, label: o }))]}
             />
             <SelectControl
               label="运作方式"
               value={automationFilter}
-              onChange={(v) => { setAutomationFilter(v); resetPosition(); }}
+              onChange={(v) => { trackMonitoringEvent('filter_apply', { filter: 'AutomationFilter', value: v }); setAutomationFilter(v); resetPosition(); }}
               options={[{ value: '', label: '全部' }, ...humanFacetOptions.autos.map((o) => ({ value: o, label: o }))]}
             />
           </div>
@@ -1285,7 +1053,7 @@ export default function RadarWorkspace() {
           <SelectControl
             label="暂缓原因"
             value={obsStatusFilter}
-            onChange={(v) => { setObsStatusFilter(v); resetPosition(); }}
+            onChange={(v) => { trackMonitoringEvent('filter_apply', { filter: 'ObsStatusFilter', value: v }); setObsStatusFilter(v); resetPosition(); }}
             options={[
               { value: '', label: '全部' },
               ...(manifest?.facet_options.observation_status ?? []).map((o) => ({ value: o, label: o })),
@@ -1298,7 +1066,7 @@ export default function RadarWorkspace() {
         <SelectControl
           label="更新时间"
           value={freshnessFilter}
-          onChange={(v) => { setFreshnessFilter(v); resetPosition(); }}
+          onChange={(v) => { trackMonitoringEvent('filter_apply', { filter: 'FreshnessFilter', value: v }); setFreshnessFilter(v); resetPosition(); }}
           options={[
             { value: '', label: '全部' },
             { value: 'fresh', label: '近期已复查 (<=30天)' },
@@ -1453,7 +1221,7 @@ export default function RadarWorkspace() {
                 aria-selected={agentSubView === 'top'}
                 onClick={() => switchAgentSubView('top')}
               >
-                能直接提现
+                规则精选
                 <span className="tab-count tabular">{manifest?.totals.top10 ?? '--'}</span>
               </button>
               <button
@@ -1535,7 +1303,7 @@ export default function RadarWorkspace() {
                 type="button"
                 className="filter-chip btn-press desktop-quick-chip"
                 aria-pressed={onlyCnPay}
-                onClick={() => { setOnlyCnPay((v) => !v); resetPosition(); }}
+                onClick={() => { trackMonitoringEvent('filter_apply', { filter: 'OnlyCnPay', value: !onlyCnPay }); setOnlyCnPay((v) => !v); resetPosition(); }}
               >
                 国内可收款
               </button>
@@ -1544,7 +1312,7 @@ export default function RadarWorkspace() {
                 type="button"
                 className="filter-chip btn-press desktop-quick-chip"
                 aria-pressed={onlyChinaHuman}
-                onClick={() => { setOnlyChinaHuman((v) => !v); resetPosition(); }}
+                onClick={() => { trackMonitoringEvent('filter_apply', { filter: 'OnlyChinaHuman', value: !onlyChinaHuman }); setOnlyChinaHuman((v) => !v); resetPosition(); }}
               >
                 国内可参与
               </button>
@@ -1568,7 +1336,7 @@ export default function RadarWorkspace() {
                 onChange={(val) => { setSortMode(val as SortMode); resetPosition(); }}
                 options={[
                   { value: 'default', label: '默认' },
-                  { value: 'latest', label: '实测时间' },
+                  { value: 'latest', label: '资料日期' },
                   ...(view !== 'watchlist' ? [{ value: 'confidence', label: '核实程度' }] : []),
                   { value: 'name', label: '名称' },
                 ]}
@@ -1583,7 +1351,7 @@ export default function RadarWorkspace() {
             ) : null}
 
             <span className="subbar-meta-summary tabular">
-              {loading ? '读取中…' : `${activeCount} 条 · 实测 ${latestCheckedDate}`}
+              {loading ? '读取中…' : `${activeCount} 条 · 资料更新 ${latestCheckedDate}`}
             </span>
           </div>
         </div>
@@ -1675,7 +1443,7 @@ export default function RadarWorkspace() {
           ) : null}
 
           <p className="ledger-footer-note">
-            说明：所有结论均基于公开官网与实测访问记录整理，评分仅代表国内收款便利度与资料完整度，不构成收益保证；动手前请核对官网最新规则。
+            说明：所有结论均基于公开官网与实测访问记录整理，评分仅代表资料完整度，不构成收益保证；动手前请核对官网最新规则。
           </p>
         </section>
 
@@ -1725,7 +1493,7 @@ export default function RadarWorkspace() {
           <div>
             <h3>先区分 AI 自动赚钱、真人远程接单与待核实</h3>
             <p className="tabular">
-              「AI 自动赚钱 {manifest?.totals.agent_radar ?? '--'}」（直接提现 {manifest?.totals.top10 ?? '--'} · 有门槛/观望 {watchAgentCount} · 避坑 {pitfallAgentCount} · 已结束赛事 {endedAgentCount}）面向自动化工具变现，「真人远程接单 {manifest?.totals.human ?? '--'}」面向人工远程与外包，「待核实 {manifest?.totals.watchlist ?? '--'}」为暂存候选。
+              「AI 自动赚钱 {manifest?.totals.agent_radar ?? '--'}」（规则精选 {manifest?.totals.top10 ?? '--'} · 有门槛/观望 {watchAgentCount} · 避坑 {pitfallAgentCount} · 已结束赛事 {endedAgentCount}）面向自动化工具变现，「真人远程接单 {manifest?.totals.human ?? '--'}」面向人工远程与外包，「待核实 {manifest?.totals.watchlist ?? '--'}」为暂存候选。
             </p>
           </div>
         </div>
@@ -1856,7 +1624,7 @@ function OpportunityList({
         {!isTopSubView ? <span>{isAgentView ? '当前状态' : '开放状态'}</span> : null}
         <span>{isAgentView ? '怎么收钱' : '国内可参与'}</span>
         {isTopSubView ? (
-          <span className="ledger-head-summary tabular">均已官网核实 · 实测 {latestChecked}</span>
+          <span className="ledger-head-summary tabular">最近记录 {latestChecked}</span>
         ) : (
           <>
             <span>核实程度</span>
@@ -1933,7 +1701,7 @@ function OpportunityList({
                 </span>
               </>
             ) : (
-              <span className="col-grade grade-text grade-A tabular">推荐 #{item.top10_rank}</span>
+              <span className="col-grade grade-text grade-A tabular">精选 #{item.top10_rank}</span>
             )}
 
             <span className="col-caret" aria-hidden="true">
@@ -2046,7 +1814,7 @@ function OpportunityDossier({
       {!compact ? (
         <>
           <h2 className="dossier-heading" title={item.id}>
-            {pitfall && item.lifecycle_stage === 'S5' ? `避坑实测：${shortName}` : shortName}
+            {pitfall && item.lifecycle_stage === 'S5' ? `避坑：${shortName}` : shortName}
           </h2>
           {cleanDetailTag ? <p className="dossier-detail-tag">{cleanDetailTag}</p> : null}
         </>
@@ -2086,7 +1854,7 @@ function OpportunityDossier({
                 })
               }
             >
-              看详细实测档案
+              看详细档案
               <span className="icon-box" aria-hidden="true">
                 <ArrowRight size={18} strokeWidth={1.5} absoluteStrokeWidth />
               </span>
@@ -2151,7 +1919,7 @@ function OpportunityDossier({
       </div>
 
       {item.top10_rank && typeof item.decision_score === 'number' && item.score_breakdown ? (
-        <section className="score-seal-block" aria-label="综合推荐评分">
+        <section className="score-seal-block" aria-label="证据完整度">
           <div className="score-seal-num">
             <AnimatedNumber value={item.decision_score} className="score-seal-serif" />
             <span className="tabular">/ 100</span>
@@ -2183,10 +1951,13 @@ function OpportunityDossier({
         <div className="dossier-fact-item">
           <div className="dossier-fact-label">
             <span className="icon-box" aria-hidden="true"><Flag size={18} strokeWidth={1.5} absoluteStrokeWidth /></span>
-            <span>实测现状</span>
+            <span>资料摘要</span>
           </div>
           <p className="dossier-fact-body">{displayText(item.current_supply)}</p>
-          {reasonText ? <p className="dossier-fact-note">实测依据：{reasonText}</p> : null}
+          <p><strong>L{item.evidence_level} · {evidenceLabels[item.evidence_level]}</strong></p>
+          <p>网址检查 {item.access_checked_at ?? '无记录'} · 规则核对 {item.policy_checked_at ?? '未确认'}</p>
+          {item.access_result && item.access_result !== 'verified_online' && <p>网址或停服信息待核实</p>}
+          {reasonText ? <p className="dossier-fact-note">记录依据：{reasonText}</p> : null}
         </div>
 
         <div className="dossier-fact-item">
@@ -2213,7 +1984,7 @@ function OpportunityDossier({
         <div className="dossier-fact-item">
           <div className="dossier-fact-label">
             <span className="icon-box" aria-hidden="true"><ShieldAlert size={18} strokeWidth={1.5} absoluteStrokeWidth /></span>
-            <span>{pitfall ? '踩坑提醒' : '实测备注'}</span>
+            <span>{pitfall ? '踩坑提醒' : '资料备注'}</span>
           </div>
           <div className={pitfall ? 'dossier-risk-callout' : 'dossier-tip-callout'}>
             <p className="dossier-fact-body">{displayText(item.notes)}</p>
@@ -2310,6 +2081,7 @@ function ObservationDossier({
             <span>下一步核验</span>
           </div>
           <p className="dossier-fact-body">{item.next_step}</p>
+          {item.related_library_id && <a href={'/opportunities/'+encodeURIComponent(item.related_library_id)}>查看同一网址的正式记录</a>}
         </div>
         <div className="dossier-fact-item">
           <div className="dossier-fact-label">
