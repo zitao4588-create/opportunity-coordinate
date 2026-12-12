@@ -6,6 +6,16 @@ on:
       - main
   workflow_dispatch:
   workflow_call:
+    inputs:
+      release_sha:
+        required: true
+        type: string
+      release_date:
+        required: true
+        type: string
+      data_version:
+        required: true
+        type: string
 
 concurrency:
   group: deploy-cloudflare
@@ -15,9 +25,15 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      RELEASE_SHA: ${{ inputs.release_sha || github.sha }}
+      OPPORTUNITY_REFERENCE_DATE: ${{ inputs.release_date }}
+      EXPECTED_VERSION: ${{ inputs.data_version }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: ${{ env.RELEASE_SHA }}
 
       - name: Setup Node.js 22
         uses: actions/setup-node@v4
@@ -30,6 +46,7 @@ jobs:
 
       - name: Validate data, run tests, and lint
         run: |
+          npm run data:build
           npm run data:validate
           npm run test:monitoring
           npm run lint
@@ -38,6 +55,8 @@ jobs:
         env:
           NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
           NEXT_PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN: ${{ vars.NEXT_PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN }}
+          NEXT_PUBLIC_UMAMI_SCRIPT_URL: ${{ vars.NEXT_PUBLIC_UMAMI_SCRIPT_URL }}
+          NEXT_PUBLIC_UMAMI_WEBSITE_ID: ${{ vars.NEXT_PUBLIC_UMAMI_WEBSITE_ID }}
           GOOGLE_SITE_VERIFICATION: ${{ secrets.GOOGLE_SITE_VERIFICATION }}
         run: npm run build
 
@@ -54,6 +73,11 @@ jobs:
         run: |
           if [ -z "${CLOUDFLARE_API_TOKEN:-}" ] || [ -z "${CLOUDFLARE_ACCOUNT_ID:-}" ]; then
             echo "::notice::Build succeeded, but CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID secrets are not set yet. Configure them in repository Settings -> Secrets to enable live deploy."
-            exit 0
+            echo "Deployment skipped due to missing credentials" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
           fi
+          export MAIN_SHA="$(git ls-remote --exit-code origin refs/heads/main | cut -f1)"
+          export CHECKOUT_SHA="$(git rev-parse HEAD)"
+          node scripts/verify-release.mjs
           npx wrangler deploy --config dist/server/wrangler.json
+          node scripts/verify-release.mjs --online
