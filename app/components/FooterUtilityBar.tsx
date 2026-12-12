@@ -78,6 +78,7 @@ export default function FooterUtilityBar() {
       </a>
 
       <a
+        data-event="correction_click" data-entry="footer"
         href="https://github.com/zitao4588-create/opportunity-coordinate/issues/new"
         target="_blank"
         rel="noopener noreferrer"

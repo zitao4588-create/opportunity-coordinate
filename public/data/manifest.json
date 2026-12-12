@@ -1,29 +1,30 @@
 {
-  "generated_at": "2026-12-10T00:00:00+08:00",
-  "reference_date": "2026-12-10",
-  "latest_checked": "2026-12-10",
-  "data_version": "2026-12-10-e9530be0",
-  "content_hash": "e9530be037596be8",
+  "generated_at": "2026-12-12T00:00:00+08:00",
+  "reference_date": "2026-12-12",
+  "latest_checked": "2026-12-12",
+  "data_version": "2026-12-12-929dc3f2",
+  "content_hash": "929dc3f2f1aa52d9",
   "page_size": 30,
   "totals": {
     "agent_radar": 84,
-    "top10": 8,
+    "top10": 1,
     "human": 301,
     "library": 385,
     "watchlist": 261,
     "lifecycle": {
-      "S1": 8,
+      "S1": 1,
       "S2": 9,
       "S3": 11,
-      "S5": 48,
+      "S5": 49,
       "ended": 32,
-      "pitfall": 18,
-      "watch_all": 26,
+      "pitfall": 19,
+      "watch_all": 32,
       "spend": 2,
-      "pending_review": 6
+      "pending_review": 12
     }
   },
   "counts": {
+    "verified_cases": 0,
     "agent_radar": {
       "region": {
         "Agent 国内": 39,
@@ -31,19 +32,19 @@
       },
       "paradigm": {
         "Skill / MCP / API 按次与订阅": 30,
-        "自动化内容与微应用": 9,
-        "Agent 任务与悬赏": 45
+        "Agent 任务与悬赏": 45,
+        "自动化内容与微应用": 9
       },
       "lifecycle": {
-        "S1": 8,
+        "S1": 1,
         "S2": 9,
         "S3": 11,
-        "S5": 48,
+        "S5": 49,
         "ended": 32,
-        "pitfall": 18,
-        "watch_all": 26,
+        "pitfall": 19,
+        "watch_all": 32,
         "spend": 2,
-        "pending_review": 6
+        "pending_review": 12
       }
     },
     "library": {

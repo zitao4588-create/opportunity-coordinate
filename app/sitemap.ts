@@ -1,25 +1,18 @@
 import type { MetadataRoute } from 'next';
 import { SITE_URL, manifest, opportunities, opportunityPath } from '../lib/opportunity-data';
-import { isCampaignEnded } from '../lib/opportunity-schema';
+import { directoryGroup } from '../lib/opportunity-schema';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const latestDate = manifest.latest_checked ?? manifest.reference_date;
   const publishedAt = latestDate
     ? new Date(`${latestDate}T00:00:00+08:00`)
     : new Date(manifest.generated_at);
-  const included = opportunities.filter((item) => {
-    if (item.is_agent_radar) {
-      if (item.lifecycle_stage === 'S5') {
-        return !isCampaignEnded(item) && (item.evidence_urls ?? []).some((url) => /^https?:\/\//i.test(url));
-      }
-      return true;
-    }
-    return item.confidence === 'A';
-  });
+  const included = opportunities.filter((item) => directoryGroup(item) !== null);
 
   return [
     { url: SITE_URL, lastModified: publishedAt, changeFrequency: 'weekly', priority: 1 },
     { url: `${SITE_URL}/radar`, lastModified: publishedAt, changeFrequency: 'weekly', priority: 0.95 },
+    { url: SITE_URL + '/cases', changeFrequency: 'weekly', priority: 0.65 },
     ...included.map((item) => {
       let priority = 0.6;
       if (item.is_agent_radar) {

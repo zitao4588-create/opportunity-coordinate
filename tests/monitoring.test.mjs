@@ -118,6 +118,9 @@ test('all approved events emit only allow-listed properties', () => {
     search_used: { query_length_bucket: '4-10', result_count: 8, query: 'private' },
     filter_apply: { filter: 'freshness', value: 'fresh', result_count: 3, user_id: 'private' },
     source_click: { opportunity_id: 'A-1', source_type: 'official', entry: 'detail', url: 'https://private.example' },
+    tab_switch: { view: 'human', query: 'private' },
+    tool_click: { tool: 'sample', entry: 'home', url: 'private' },
+    correction_click: { entry: 'footer', email: 'private' },
     save_toggle: { opportunity_id: 'A-1', state: 'added', entry: 'detail', account: 'private' },
   };
   for (const eventName of MONITORING_EVENTS) {

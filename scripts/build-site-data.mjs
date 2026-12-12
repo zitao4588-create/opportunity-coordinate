@@ -1,3 +1,5 @@
+import { reviewCases } from './verified-cases.mjs';
+import { cleanRecord } from './public-record.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -65,77 +67,11 @@ function readOptionalArray(fileName) {
   return Array.isArray(data) ? data : [];
 }
 
-const AUTO_UPDATE_SUMMARY_BY_REASON = {
-  archived: '官网已标注停止更新并归档',
-  ssl_error: '网站安全证书失效，当前无法正常打开',
-  http_404: '官方入口页面已打不开（404）',
-  platform_discontinued: '官方已宣布停止服务',
-  non_withdrawable_credits: '实测仅提供内部积分，不能提现成现金',
-  zero_tx_shell: '实测接口或页面显示零真实成交，目前处于空壳状态',
-  spend_side_platform: '实测属于花钱请人干活的平台，不是赚钱渠道',
-  verified_s1: '已核实国内个人可直接收款提现',
-  low_liquidity_or_paused: '实测真实单量较少，建议继续观望',
-};
-
-function shortTitle(rawName) {
-  const trimmed = String(rawName ?? '').trim();
-  const m = trimmed.match(/^(.+?)[（(]([^（）()]+)[）)]\s*$/);
-  return m && m[1].trim().length >= 2 ? m[1].trim() : trimmed;
-}
-
-export function buildLiveUpdates({ agentRadar, referenceDateText, manualUpdates = [] }) {
-  const manualList = manualUpdates
-    .filter((entry) => entry && entry.id && entry.title && entry.summary && isValidIsoDate(entry.date) && entry.date <= referenceDateText)
-    .map((entry) => ({
-      ...entry,
-      source: 'manual',
-    }));
-
-  const coveredTargets = new Set(manualList.map((entry) => entry.target_id).filter(Boolean));
-  const candidates = agentRadar
-    .filter((item) => (
-      !coveredTargets.has(item.id)
-      && isValidIsoDate(item.last_checked)
-      && item.last_checked <= referenceDateText
-      && (
-        (item.lifecycle_stage === 'S5' && item.lifecycle_reason !== 'campaign_ended')
-        || item.money_direction === 'spend'
-        || item.lifecycle_stage === 'S1'
-        || item.lifecycle_stage === 'S3'
-      )
-    ))
-    .sort((a, b) => {
-      if (a.last_checked !== b.last_checked) return b.last_checked.localeCompare(a.last_checked, 'en');
-      return (b.decision_score ?? 0) - (a.decision_score ?? 0);
-    });
-
-  const autoList = candidates.map((item) => {
-    const reason = item.lifecycle_reason ?? '';
-    const kind = item.lifecycle_stage === 'S1'
-      ? 'pass'
-      : (reason === 'archived' || reason === 'http_404' || reason === 'ssl_error' || reason === 'platform_discontinued')
-        ? 'closed'
-        : (item.lifecycle_stage === 'S5' || item.money_direction === 'spend')
-          ? 'warning'
-          : 'watch';
-    const summary = AUTO_UPDATE_SUMMARY_BY_REASON[reason] || String(item.current_supply ?? '').slice(0, 84);
-    return {
-      id: `auto-${item.last_checked}-${item.id}`,
-      date: item.last_checked,
-      kind,
-      target_id: item.id,
-      title: shortTitle(item.name),
-      summary,
-      source: 'auto',
-    };
-  });
-
-  return [...manualList, ...autoList]
-    .sort((a, b) => {
-      if (a.date !== b.date) return b.date.localeCompare(a.date, 'en');
-      if (a.source !== b.source) return a.source === 'manual' ? -1 : 1;
-      return String(a.id).localeCompare(String(b.id), 'en');
-    })
+// Only reviewed events may change the public feed.
+export function buildLiveUpdates({ referenceDateText, manualUpdates = [] }) {
+  return manualUpdates.filter((e) => e && isValidIsoDate(e.date) && e.date <= referenceDateText)
+    .map((e) => ({ ...e, source: 'manual' }))
+    .sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id))
     .slice(0, 24);
 }
 
@@ -186,6 +122,8 @@ export function classifyIncomeModel(item) {
 }
 
 export function classifyChinaAccess(item) {
+  if (/^(payment_blocked|not_recruited|not_eligible\w*)(；|$)/i.test(item.china_eligibility ?? '')) return '不可参与';
+  if (/^(listing_dependent|listing_or_program_dependent|eligible_in_principle_but_unconfirmed|not_found)(；|$)/i.test(item.china_eligibility ?? '')) return '需核验';
   if (item.china_access && ['可参与', '不可参与', '需核验'].includes(item.china_access)) {
     return item.china_access;
   }
@@ -257,10 +195,11 @@ export function enrichOpportunity(item, referenceDate, { isAgent = false } = {})
   const automationLevel = classifyAutomation(base);
   const facetType = classifyOpportunityType(base);
   const freshnessInfo = freshnessFor(base.last_checked, referenceDate);
+  const cleaned = cleanRecord(base);
 
   if (!isAgent) {
     return {
-      ...base,
+      ...cleaned,
       is_agent_radar: false,
       money_direction: base.money_direction ?? 'income',
       monetization_paradigm: base.monetization_paradigm ?? '真人参考',
@@ -292,7 +231,7 @@ export function enrichOpportunity(item, referenceDate, { isAgent = false } = {})
   }
 
   return {
-    ...base,
+    ...cleaned,
     route_id: base.route_id ?? String(base.id).toLowerCase(),
     is_agent_radar: true,
     lifecycle_stage: lifecycleStage,
@@ -314,7 +253,7 @@ export function enrichOpportunity(item, referenceDate, { isAgent = false } = {})
 
 export function enrichObservation(item, referenceDate) {
   return {
-    ...item,
+    ...cleanRecord(item),
     ...freshnessFor(item.last_checked, referenceDate),
     derived_facets_version: `${item.last_checked}-v2`,
   };
@@ -326,9 +265,13 @@ export function isTop10Eligible(item) {
     && item.is_agent_radar === true
     && item.money_direction === 'income'
     && item.lifecycle_stage === 'S1'
-    && item.freshness !== 'stale'
-    && item.status !== 'closed'
-    && item.recommendation !== 'avoid'
+    && !['dead_or_closed','sunset_notice'].includes(item.access_result)
+    && item.freshness === 'fresh' && item.last_checked === item.policy_checked_at
+    && isValidIsoDate(item.policy_checked_at) && item.evidence_level >= 2
+    && item.confidence === 'A' && item.china_access === '可参与'
+    && ['rolling','open'].includes(item.status) && !item.sunset_at
+    && item.recommendation === 'priority'
+    && /^https:\/\//.test(item.policy_url) && item.evidence_urls?.includes(item.policy_url)
     && CN_INDIVIDUAL_RAILS.has(item.payout_rail_cn)
     && Array.isArray(item.evidence_urls)
     && item.evidence_urls.length > 0,
@@ -336,56 +279,16 @@ export function isTop10Eligible(item) {
 }
 
 export function scoreAgentCandidate(item) {
-  const payoutPoints = item.payout_rail_cn === '支付宝实时直达'
-    ? 25
-    : item.payout_rail_cn === '国内银行/微信合规'
-      ? 22
-      : item.payout_rail_cn === 'PayPal/电汇可行'
-        ? 20
-        : 0;
-
-  const liquidityPoints = item.liquidity_signal === '成熟自带流量'
-    ? 20
-    : item.liquidity_signal === '收款基建需自引流'
-      ? 14
-      : item.liquidity_signal === '低流动性/少量单'
-        ? 6
-        : 0;
-
-  const automationPoints = item.agent_automation_role === '全自动按次或订阅收款'
-    ? 20
-    : item.agent_automation_role === 'Agent开发维护+平台结算'
-      ? 17
-      : item.agent_automation_role === '半自动接单需人审'
-        ? 10
-        : 0;
-
-  const riskPoints = item.fee_model === '无前置费用'
-    ? 10
-    : item.fee_model === '未说明'
-      ? 6
-      : 2;
-
+  // Coverage of documented facts. No weight for estimated traffic or ease of earning.
   const breakdown = {
-    evidence: item.confidence === 'A' ? 25 : item.confidence === 'B' ? 16 : 8,
-    payout: payoutPoints,
-    liquidity: liquidityPoints,
-    automation: automationPoints,
-    risk: riskPoints,
+    evidence: item.policy_url && item.evidence_urls?.includes(item.policy_url) ? 25 : 0,
+    payout: item.evidence_level >= 5 ? 25 : 0,
+    liquidity: item.evidence_level >= 4 ? 20 : 0,
+    automation: item.evidence_level >= 3 ? 20 : 0,
+    risk: item.fee_model !== '未说明' && item.fee_model ? 10 : 0,
   };
   const score = Object.values(breakdown).reduce((sum, v) => sum + v, 0);
-  const strengths = [];
-  if (breakdown.payout >= 20) strengths.push(item.payout_rail_cn);
-  if (breakdown.liquidity === 20) strengths.push('自带真实买方流量');
-  else if (breakdown.liquidity === 14) strengths.push('收款基建成熟（需自引流）');
-  if (breakdown.automation >= 17) strengths.push('支持自动化按次/订阅变现');
-  if (breakdown.risk === 10) strengths.push('零前置门槛费');
-
-  return {
-    score,
-    breakdown,
-    reason: strengths.join('、') || 'S1 实测可跑渠道',
-  };
+  return {score, breakdown, reason: '证据完整度 · 仅按有记录的项目计分，不预测收益'};
 }
 
 export function buildTop10(agentRadar) {
@@ -456,17 +359,21 @@ export function buildSiteData() {
   const manualOverrides = readOptionalOverrides('manual-overrides.json');
   const agentOverrides = readOptionalOverrides('agent-lifecycle-overrides.json');
 
-  const applyManual = (item) => ({
-    ...item,
-    ...(liveCheckOverrides[item.id] ?? {}),
-    ...(manualOverrides[item.id] ?? {}),
-  });
-  const applyAgentAll = (item) => ({
-    ...item,
-    ...(liveCheckOverrides[item.id] ?? {}),
-    ...(manualOverrides[item.id] ?? {}),
-    ...(agentOverrides[item.id] ?? {}),
-  });
+  // Legacy live overrides contain access dates, never evidence of a transaction.
+  const mergeRecord = (item, extra = {}) => {
+    const {last_checked: legacyAccess, access_checked_at, access_result, ...legacy} = liveCheckOverrides[item.id] ?? {};
+    const merged = {...item, ...legacy, ...manualOverrides[item.id], ...extra};
+    return {
+      ...merged,
+      evidence_level: merged.policy_checked_at && merged.policy_url && merged.evidence_urls?.includes(merged.policy_url)
+        ? 2 : (access_result === 'verified_online' || (!access_result && legacyAccess && merged.reachable === 'yes') ? 1 : 0),
+      last_checked: merged.policy_checked_at ?? merged.last_checked,
+      access_checked_at: access_checked_at ?? legacyAccess ?? null,
+      access_result: access_result ?? null,
+    };
+  };
+  const applyManual = (item) => mergeRecord(item);
+  const applyAgentAll = (item) => mergeRecord(item, agentOverrides[item.id]);
 
   const humanLegacy = sourceFiles.humanLegacy.flatMap(readJson).map(applyManual).map((item) => enrichOpportunity(item, referenceDate));
   const featured = sourceFiles.featured.flatMap(readJson).map(applyManual).map((item) => enrichOpportunity(item, referenceDate));
@@ -478,11 +385,20 @@ export function buildSiteData() {
     ...sourceFiles.agentNew.flatMap(readJson),
   ].map(applyAgentAll).map((item) => enrichOpportunity(item, referenceDate, { isAgent: true }));
 
+  const verifiedCases = readJson('verified-cases.json');
+  const catalog = [...humanLegacy, ...featured, ...index, ...agentBase];
+  const levels = reviewCases(verifiedCases, catalog, referenceDateText);
+  for (const item of catalog) {
+    if (levels.has(item.id)) item.evidence_level = levels.get(item.id);
+  }
   const top10 = buildTop10(agentBase);
   const top10ById = new Map(top10.map((item) => [item.id, item]));
 
   const agentRadar = agentBase
-    .map((item) => top10ById.get(item.id) ?? { ...item, top10_rank: null })
+    .map((item) => top10ById.get(item.id) ?? {
+      ...item, top10_rank: null,
+      ...(item.lifecycle_stage === 'S1' ? {lifecycle_stage:'pending_review', lifecycle_reason:'pending_live_verification'} : {}),
+    })
     .sort((a, b) => {
       const rankA = a.top10_rank ?? 999;
       const rankB = b.top10_rank ?? 999;
@@ -495,6 +411,12 @@ export function buildSiteData() {
 
   const humanRecords = [...humanLegacy, ...featured, ...index];
   const library = [...humanRecords, ...agentRadar];
+
+  const primary = new Map(library.map(item => [new URL(item.url).href, item.id]));
+  for (const item of watchlist) {
+    const linked = primary.get(new URL(item.url).href);
+    if (linked) item.related_library_id = linked;
+  }
 
   const views = {
     library: splitByCategory(library),
@@ -521,6 +443,7 @@ export function buildSiteData() {
     .sort((a, b) => b.localeCompare(a, 'en'))[0] ?? referenceDateText;
 
   const counts = {
+    verified_cases: verifiedCases.length,
     agent_radar: {
       region: {
         'Agent 国内': agentRadar.filter((item) => item.category === 'Agent 国内').length,
@@ -537,9 +460,10 @@ export function buildSiteData() {
     ),
   };
 
+  const liveUpdates = buildLiveUpdates({referenceDateText, manualUpdates: readOptionalArray('live-updates-manual.json')});
   const contentHash = crypto
     .createHash('sha256')
-    .update(JSON.stringify({ agentRadar, library, watchlist, top10 }))
+    .update(JSON.stringify({ agentRadar, library, watchlist, top10, liveUpdates, verifiedCases }))
     .digest('hex')
     .slice(0, 16);
 
@@ -582,14 +506,10 @@ export function buildSiteData() {
         writeJsonFile(path.join(stageDir, view, `${slug}.json`), groups[category]);
       }
     }
-    const liveUpdates = buildLiveUpdates({
-      agentRadar,
-      referenceDateText,
-      manualUpdates: readOptionalArray('live-updates-manual.json'),
-    });
     writeJsonFile(path.join(stageDir, 'agent-radar.json'), agentRadar);
     writeJsonFile(path.join(stageDir, 'top10.json'), top10);
     writeJsonFile(path.join(stageDir, 'live-updates.json'), liveUpdates);
+    writeJsonFile(path.join(stageDir, 'verified-cases.json'), verifiedCases);
     writeJsonFile(path.join(stageDir, 'manifest.json'), manifest);
     syncDirectoryAtomic(stageDir, publicRoot);
     return { manifest, top10, agentRadar, liveUpdates };

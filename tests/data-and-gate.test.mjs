@@ -149,6 +149,9 @@ test('S1 Top 10 gate excludes stale, spend, non-withdrawable, and non-S1 items a
       evidence_urls: ['https://example.com/5'],
     },
   ];
+  for (const item of candidates) Object.assign(item, {evidence_level:2, last_checked:'2026-12-12',
+    policy_checked_at:'2026-12-12', policy_url:item.evidence_urls[0], china_access:'可参与'});
+  candidates[1].evidence_level=3;
   assert.equal(isTop10Eligible(candidates[0]), true);
   assert.equal(isTop10Eligible(candidates[3]), false);
   assert.equal(isTop10Eligible(candidates[4]), false);
@@ -167,6 +170,7 @@ test('validate-site-data passes real output and rejects forged Top 10 / manifest
     fs.cpSync(path.resolve('public/data'), tmpDir, { recursive: true });
     const top10Path = path.join(tmpDir, 'top10.json');
     const top10 = JSON.parse(fs.readFileSync(top10Path, 'utf8'));
+    top10[0] ??= { score_breakdown: { evidence: 1 } };
     top10[0].id = 'FORGED-OUTSIDE-ID';
     top10[0].decision_score = -1;
     fs.writeFileSync(top10Path, JSON.stringify(top10, null, 2));
@@ -325,7 +329,7 @@ test('zero-tx shells are reclassified to S5 and ended campaigns stay separate fr
   }
 
   assert.equal(manifest.totals.lifecycle.ended, 32);
-  assert.equal(manifest.totals.lifecycle.pitfall, 18);
+  assert.equal(manifest.totals.lifecycle.pitfall, radar.filter(x => x.money_direction === 'spend' || (x.lifecycle_stage === 'S5' && x.lifecycle_reason !== 'campaign_ended')).length);
   assert.ok(manifest.totals.lifecycle.watch_all >= 20);
   assert.ok(typeof manifest.latest_checked === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(manifest.latest_checked));
 });

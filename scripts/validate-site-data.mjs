@@ -1,7 +1,10 @@
+import { reviewCases } from './verified-cases.mjs';
+import { isDeepStrictEqual } from 'node:util';
+import { publicFields } from './public-record.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { isTop10Eligible, isValidIsoDate } from './build-site-data.mjs';
+import { buildTop10, isTop10Eligible, isValidIsoDate } from './build-site-data.mjs';
 
 const siteRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const defaultPublicRoot = path.join(siteRoot, 'public/data');
@@ -101,6 +104,36 @@ export function validateSiteData({
     }
   }
 
+  for (const item of [...viewRecords.library, ...viewRecords.watchlist]) {
+    for (const key of publicFields) {
+      if (/^\s*(?:\{|\[|[a-z]+_\w+(?:；|$))/.test(item[key] ?? '')) errors.push(item.id + ': raw ' + key);
+    }
+    for (const url of [item.url,...(item.evidence_urls ?? [])]) {
+      if (!URL.canParse(url) || !['http:', 'https:'].includes(new URL(url).protocol)) errors.push(item.id + ': invalid URL');
+    }
+    for (const key of ['access_checked_at','last_checked','policy_checked_at']) {
+      if (item[key] != null && (!isValidIsoDate(item[key]) || item[key] > referenceDate)) errors.push(item.id + ': invalid date ' + key);
+    }
+    if (item.related_library_id && !seenLibraryIds.has(item.related_library_id.toLowerCase())) errors.push(item.id + ': broken relation');
+  }
+
+  try {
+    const cases = readJson(path.join(publicRoot, 'verified-cases.json'));
+    const source = readJson(path.join(siteRoot, 'app/data/verified-cases.json'));
+    if (!isDeepStrictEqual(cases, source) || cases.length !== manifest.counts.verified_cases) errors.push('Case data mismatch');
+    const levels = reviewCases(cases, viewRecords.library, referenceDate);
+    for (const item of [...Object.values(viewRecords).flat(), ...agentRadar, ...top10]) {
+      const level = levels.get(item.id);
+      if (!Number.isInteger(item.evidence_level) || item.evidence_level < 0 ||
+          (level ? item.evidence_level !== level : item.evidence_level > 2)) errors.push(item.id + ': case evidence mismatch');
+      if (item.evidence_level >= 2 && !(item.policy_checked_at && item.policy_url && item.evidence_urls?.includes(item.policy_url))) {
+        errors.push(item.id + ': missing policy source');
+      }
+    }
+  } catch (err) {
+    errors.push('Case verification failed ' + err.message);
+  }
+
   // Validate agent-radar contract
   const agentRadarById = new Map();
   for (const item of agentRadar) {
@@ -164,6 +197,11 @@ export function validateSiteData({
     }
   }
 
+  if (JSON.stringify(buildTop10(agentRadar)) !== JSON.stringify(top10)) errors.push('ranking or score does not match source records');
+  for (const item of agentRadar) {
+    const row = viewRecords.library.find(x=>x.id===item.id);
+    if (JSON.stringify(row) !== JSON.stringify(item)) errors.push('agent and library disagree on ' + item.id);
+  }
   // Validate manifest counts match actual JSON slices
   const actualHumanCount = viewRecords.library.filter((x) => x.category.startsWith('真人')).length;
   if (manifest.totals?.agent_radar !== agentRadar.length) {

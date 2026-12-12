@@ -40,7 +40,7 @@ export default function OutboundToolkitBand() {
 
       <p className="tools-ledger-disclosure">
         {hasAnyAffiliate
-          ? '说明：标有「推广链接」的条目含站长返佣参数，不影响本站实测结论与评分；其余均为官方网站直达。'
+          ? '说明：标有「推广链接」的条目含站长返佣参数，不影响本站资料结论与评分；其余均为官方网站直达。'
           : '说明：当前全部为官方网站直达入口，无推广返佣关系；按需自助开通并核实个人适用条款。'}
       </p>
 
@@ -51,7 +51,7 @@ export default function OutboundToolkitBand() {
           return (
             <a
               key={tool.slug}
-              href={`/go/${encodeURIComponent(tool.slug)}`}
+              data-event="tool_click" data-entry="home" data-tool={tool.slug} href={`/go/${encodeURIComponent(tool.slug)}`}
               target="_blank"
               rel={resolved.rel}
               className="tools-ledger-row reveal-on-scroll"

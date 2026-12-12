@@ -17,7 +17,7 @@ const siteRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'
 const top10 = JSON.parse(fs.readFileSync(path.join(siteRoot, 'public/data/top10.json'), 'utf8'));
 
 test('every S1 cashable channel has a verified 3-step quickstart guide', () => {
-  assert.ok(Array.isArray(top10) && top10.length >= 8);
+  assert.ok(Array.isArray(top10) && top10.length <= 10);
   for (const item of top10) {
     const guide = getQuickstartGuide(item.id);
     assert.ok(guide, `Missing quickstart guide for ${item.id}`);
@@ -27,7 +27,7 @@ test('every S1 cashable channel has a verified 3-step quickstart guide', () => {
       assert.ok(typeof step === 'string' && step.trim().length > 12);
     }
   }
-  assert.equal(Object.keys(quickstartGuides).length, top10.length);
+  assert.ok(top10.every(({ id }) => Object.hasOwn(quickstartGuides, id)));
   assert.equal(getQuickstartGuide('DOES-NOT-EXIST'), null);
 });
 

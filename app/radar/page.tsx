@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import RadarWorkspace from '../components/RadarWorkspace';
 import { SITE_URL, manifest, opportunities, opportunityPath } from '../../lib/opportunity-data';
-import { isCampaignEnded, splitOpportunityName } from '../../lib/opportunity-schema';
+import { directoryGroup, splitOpportunityName } from '../../lib/opportunity-schema';
 
 const RADAR_TITLE = '全部机会库｜机会坐标';
 const RADAR_DESCRIPTION =
@@ -38,26 +38,14 @@ export const metadata: Metadata = {
 export default function RadarPage() {
   const latestChecked = manifest.latest_checked ?? manifest.reference_date;
 
-  const agentActiveItems = opportunities.filter(
-    (item) => item.is_agent_radar && item.lifecycle_stage !== 'S5',
-  );
-  const agentPitfallItems = opportunities.filter(
-    (item) =>
-      item.is_agent_radar &&
-      item.lifecycle_stage === 'S5' &&
-      !isCampaignEnded(item) &&
-      (item.evidence_urls ?? []).some((url) => /^https?:\/\//i.test(url)),
-  );
-  const humanCnItems = opportunities.filter(
-    (item) => !item.is_agent_radar && item.category === '真人国内' && item.confidence === 'A',
-  );
-  const humanGlobalItems = opportunities.filter(
-    (item) => !item.is_agent_radar && item.category === '真人国外' && item.confidence === 'A',
-  );
+  const agentActiveItems = opportunities.filter((item) => directoryGroup(item) === 'active');
+  const agentPitfallItems = opportunities.filter((item) => directoryGroup(item) === 'pitfall');
+  const humanCnItems = opportunities.filter((item) => directoryGroup(item) === '真人国内');
+  const humanGlobalItems = opportunities.filter((item) => directoryGroup(item) === '真人国外');
 
   const directoryGroups = [
-    { title: 'AI 自动赚钱 · 直接提现与观望', items: agentActiveItems },
-    { title: 'AI 避坑与停服实测', items: agentPitfallItems },
+    { title: 'AI 自动赚钱 · 规则精选与观望', items: agentActiveItems },
+    { title: 'AI 避坑与停服提醒', items: agentPitfallItems },
     { title: '真人国内远程与接单（A 级核验）', items: humanCnItems },
     { title: '真人国外远程与接单（A 级核验）', items: humanGlobalItems },
   ];
@@ -95,9 +83,9 @@ export default function RadarPage() {
       <section className="radar-directory-index" aria-labelledby="radar-directory-heading">
         <div className="radar-directory-inner">
           <div className="radar-directory-head">
-            <h2 id="radar-directory-heading">全部实测档案索引</h2>
+            <h2 id="radar-directory-heading">部分档案索引</h2>
             <p className="tabular">
-              共收录 {totalIndexed} 个独立实测档案，最新核验 {latestChecked}
+              本页索引 {totalIndexed} 个档案，最新资料日期 {latestChecked}
             </p>
           </div>
           <div className="radar-directory-grid">

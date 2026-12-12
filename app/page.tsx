@@ -1,3 +1,4 @@
+import { casesPath } from '../lib/opportunity-schema';
 import type { Metadata } from 'next';
 import { ArrowRight } from 'lucide-react';
 import FooterUtilityBar from './components/FooterUtilityBar';
@@ -6,7 +7,7 @@ import HeroGlassNav from './components/HeroGlassNav';
 import LegacyHomeRedirect from './components/LegacyHomeRedirect';
 import LiveUpdatesFeed from './components/LiveUpdatesFeed';
 import OutboundToolkitBand from './components/OutboundToolkitBand';
-import { agentRadar, liveUpdates, manifest, opportunities, opportunityPath, SITE_URL } from '../lib/opportunity-data';
+import { top10, liveUpdates, manifest, opportunities, opportunityPath, SITE_URL } from '../lib/opportunity-data';
 import { getQuickstartGuide } from '../lib/quickstart-guides.mjs';
 import {
   lifecycleReasonLabels,
@@ -16,9 +17,9 @@ import {
 } from '../lib/opportunity-schema';
 
 export const metadata: Metadata = {
-  title: '机会坐标｜AI 赚钱渠道与国内外远程接单实测导航',
+  title: '机会坐标｜AI 赚钱渠道与国内外远程接单规则导航',
   description:
-    '实测 84 个 AI 赚钱渠道，整理 301 个国内外远程与接单平台。直接告诉你哪些现在就能提现、哪些刚停服踩坑，随巡检持续更新。',
+    '按准入条件、收款规则和证据查询 AI 变现与远程机会。',
   alternates: { canonical: '/' },
 };
 
@@ -28,13 +29,9 @@ export default function LandingPage() {
   const truePitfallTotal = lifecycle.pitfall ?? (lifecycle.S5 + lifecycle.spend);
   const watchTotal = lifecycle.watch_all ?? (lifecycle.S2 + lifecycle.S3 + lifecycle.pending_review);
   const endedTotal = lifecycle.ended ?? 0;
-  const freshCheckedCount = agentRadar.filter(
-    (item) => item.last_checked === latestChecked,
-  ).length;
 
-  const aiItems: ShowcaseChannelItem[] = agentRadar
-    .filter((item) => item.lifecycle_stage === 'S1' && item.money_direction === 'income')
-    .sort((a, b) => (a.top10_rank ?? 99) - (b.top10_rank ?? 99))
+
+  const aiItems: ShowcaseChannelItem[] = top10
     .map((item) => {
       const { shortName, detailTag } = splitOpportunityName(item.name);
       return {
@@ -44,50 +41,25 @@ export default function LandingPage() {
         rankLabel: `#${item.top10_rank ?? 0}`,
         rightLabel: payoutDisplayLabels[item.payout_rail_cn ?? '待核验'] ?? '收款方式待核实',
         current_supply: item.current_supply,
+        level: item.evidence_level,
         decision_score: item.decision_score ?? 0,
         quickstart: getQuickstartGuide(item.id),
       };
     });
 
-  const cnHumanItems: ShowcaseChannelItem[] = opportunities
-    .filter((item) => item.category === '真人国内' && item.recommendation === 'priority')
-    .sort((a, b) => Number(b.china_access === '可参与') - Number(a.china_access === '可参与'))
-    .slice(0, 6)
-    .map((item, idx) => {
-      const { shortName } = splitOpportunityName(item.name);
-      return {
-        id: item.id,
-        shortName,
-        detailTag: item.facet_type,
-        rankLabel: String(idx + 1).padStart(2, '0'),
-        rightLabel: item.income_model,
-        current_supply: item.current_supply,
-        decision_score: null,
-      };
-    });
+  function humanSelection(category: '真人国内' | '真人国外'): ShowcaseChannelItem[] {
+    return opportunities.filter(item => item.category === category && item.recommendation === 'priority'
+      && item.freshness === 'fresh' && item.china_access === '可参与' && item.evidence_level >= 2
+      && ['rolling','open'].includes(item.status)).slice(0,6).map((item, i) => ({
+        id: item.id, shortName: splitOpportunityName(item.name).shortName,
+        detailTag:item.facet_type, rankLabel:String(i+1).padStart(2,'0'), rightLabel:item.income_model,
+        current_supply:item.current_supply, decision_score:null,
+      }));
+  }
+  const cnHumanItems = humanSelection('真人国内');
+  const globalHumanItems = humanSelection('真人国外');
 
-  const globalHumanItems: ShowcaseChannelItem[] = opportunities
-    .filter(
-      (item) =>
-        item.category === '真人国外' &&
-        item.recommendation === 'priority' &&
-        item.china_access === '可参与',
-    )
-    .slice(0, 6)
-    .map((item, idx) => {
-      const { shortName } = splitOpportunityName(item.name);
-      return {
-        id: item.id,
-        shortName,
-        detailTag: item.facet_type,
-        rankLabel: String(idx + 1).padStart(2, '0'),
-        rightLabel: item.income_model,
-        current_supply: item.current_supply,
-        decision_score: null,
-      };
-    });
-
-  const pitfallSpotlight = ['AG-002', 'AG-NEW-015', 'AG-026']
+  const pitfallSpotlight = ['AG-NEW-008', 'AG-002', 'AG-026']
     .map((id) => opportunities.find((item) => item.id === id))
     .filter((item): item is NonNullable<typeof item> => Boolean(item));
 
@@ -100,11 +72,11 @@ export default function LandingPage() {
         url: SITE_URL,
         inLanguage: 'zh-CN',
         description:
-          '实测 84 个 AI 赚钱渠道，整理 301 个国内外远程与接单平台。直接告诉你哪些现在就能提现、哪些刚停服踩坑，随巡检持续更新。',
+          '按准入条件、收款规则和证据查询 AI 变现与远程机会。',
       },
       {
         '@type': 'ItemList',
-        name: '精选可提现 AI 自动赚钱渠道',
+        name: '精选 AI 自动赚钱渠道',
         numberOfItems: aiItems.length,
         itemListElement: aiItems.map((item, idx) => ({
           '@type': 'ListItem',
@@ -162,7 +134,7 @@ export default function LandingPage() {
           </div>
           <p className="landing-hero-copy">
             <span className="hero-copy-phrase">AI 自动赚钱、真人远程接单，</span>
-            <span className="hero-copy-phrase">先帮你测清怎么收钱、避开哪些坑。</span>
+            <span className="hero-copy-phrase">查准入、看收款规则、避开已知风险。</span>
           </p>
           <div className="landing-hero-cta-wrap">
             <a href="/radar" className="landing-primary-cta btn-press">
@@ -172,8 +144,13 @@ export default function LandingPage() {
               </span>
             </a>
           </div>
+          <nav className="intent-links" aria-label="按需求查找">
+            <a href="/radar?view=agent&agentView=top">有产品，想收款</a>
+            <a href="/radar?view=human&category=human-cn">有技能，想找买家</a>
+            <a href={opportunityPath("AG-NEW-007")}>已有流量，想变现</a>
+          </nav>
           <p className="landing-hero-status tabular">
-            最新实测 {latestChecked}
+            资料更新 {latestChecked}
           </p>
         </div>
       </section>
@@ -183,9 +160,6 @@ export default function LandingPage() {
         <div className="landing-narrow-container">
           <LiveUpdatesFeed
             items={liveUpdates}
-            referenceDate={latestChecked}
-            freshCount={freshCheckedCount}
-            verifiedTotal={agentRadar.length}
           />
         </div>
       </section>
@@ -218,11 +192,11 @@ export default function LandingPage() {
               {pitfallSpotlight.map((item) => {
                 const { shortName } = splitOpportunityName(item.name);
                 const label =
-                  item.money_direction === 'spend'
+                  item.lifecycle_reason === 'sunset_announced' ? '将停服' : item.money_direction === 'spend'
                     ? '花钱雇人'
                     : item.lifecycle_reason === 'platform_discontinued'
                       ? '已停服'
-                      : '提不出钱';
+                      : '需核对风险';
                 const reason = item.lifecycle_reason
                   ? (lifecycleReasonLabels[item.lifecycle_reason] ?? item.lifecycle_reason)
                   : item.notes;
@@ -269,7 +243,7 @@ export default function LandingPage() {
               <strong>机会坐标</strong>
               <p className="landing-footer-summary tabular">
                 AI 自动赚钱 {manifest.totals.agent_radar} · 真人远程接单 {manifest.totals.human} · 待核实{' '}
-                {manifest.totals.watchlist} · 实测于 {latestChecked}
+                {manifest.totals.watchlist} · 资料更新于 {latestChecked}
               </p>
             </div>
             <a href="/radar" className="landing-inline-link">
@@ -280,8 +254,9 @@ export default function LandingPage() {
 
           <div className="landing-footer-bottom">
             <nav className="landing-footer-links" aria-label="页脚导航">
+              <a href={casesPath}>入驻、成交与到账记录</a>
               <a href="/radar">全部机会库</a>
-              <a href="/radar?view=agent&agentView=top">能直接提现</a>
+              <a href="/radar?view=agent&agentView=top">规则精选</a>
               <a href="/radar?view=agent&agentView=pitfall">避坑名单</a>
               <a href="/radar?view=human">真人远程接单</a>
               <a href="/radar?view=watchlist">待核实</a>
