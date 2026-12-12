@@ -129,3 +129,56 @@ test('all approved events emit only allow-listed properties', () => {
   assert.deepEqual(calls.map((call) => call.name), MONITORING_EVENTS);
   assert.ok(calls.every((call) => !Object.keys(call.data).some((key) => ['query', 'url', 'email', 'user_id', 'account'].includes(key))));
 });
+
+import { POST } from '../app/metrics/[event]/route.ts';
+
+function counterTarget(calls, hash = '') {
+  return {
+    location: { origin: 'https://jihui.fyi', hash },
+    document: { documentElement: { dataset: { eventCounter: 'edge' } } },
+    fetch: async (path, options) => { calls.push({ path, options }); },
+  };
+}
+
+test('edge analytics sends only fixed event paths and isolates checks', () => {
+  const calls = [];
+  for (const name of MONITORING_EVENTS) {
+    const target = counterTarget(calls);
+    assert.ok(trackMonitoringEvent(name, {query:'secret', value:'secret'}, target));
+    const {path,options} = calls.at(-1);
+    assert.equal(path, '/metrics/' + name);
+    assert.equal(options.body, undefined);
+    assert.equal(options.credentials, 'omit');
+    assert.equal(options.referrerPolicy, 'origin');
+    assert.ok(trackMonitoringEvent(name, {}, counterTarget(calls, '#verify-events')));
+    assert.equal(calls.at(-1).path, '/metrics/qa-' + name);
+  }
+  assert.ok(!JSON.stringify(calls).includes('secret'));
+});
+
+test('opt out, invalid names and nonproduction origins emit no events', () => {
+  const calls = [];
+  for (const navigator of [{doNotTrack:'1'},{globalPrivacyControl:true}]) {
+    assert.equal(trackMonitoringEvent('source_click', {}, {...counterTarget(calls),navigator}), false);
+  }
+  assert.equal(trackMonitoringEvent('source_click', {}, {...counterTarget(calls),location:{origin:'https://example.org'}}), false);
+  assert.equal(trackMonitoringEvent('unknown', {}, counterTarget(calls)), false);
+  assert.equal(calls.length, 0);
+});
+
+test('event route accepts only same-origin allowlisted empty counts', async () => {
+  const origin = 'https://jihui.fyi';
+  async function status(event, headers = {}, query = '') {
+    const request = new Request(origin+'/metrics/'+event+query, { method:'POST', headers:{origin,'x-jihui-event':'1', ...headers} });
+    return (await POST(request, {params:Promise.resolve({event})})).status;
+  }
+  for (const event of MONITORING_EVENTS) {
+    assert.equal(await status(event),204);
+    assert.equal(await status('qa-'+event),204);
+  }
+  assert.equal(await status('bad'),400);
+  assert.equal(await status('tool_click',{origin:'https://example.org'}),400);
+  assert.equal(await status('tool_click',{'content-length':'4'}),400);
+  assert.equal(await status('tool_click',{},'?q=secret'),400);
+  assert.equal(await status('tool_click',{'sec-gpc':'1'}),400);
+});

@@ -70,7 +70,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="zh-CN" data-theme="light" className={`${geistSans.variable} ${instrumentSerif.variable} ${notoSerifSc.variable}`}>
+    <html lang="zh-CN" data-event-counter={monitoringConfig.umami ? undefined : 'edge'} data-theme="light" className={`${geistSans.variable} ${instrumentSerif.variable} ${notoSerifSc.variable}`}>
       <head>
         <meta name="color-scheme" content="light" />
         <SearchConsoleVerification token={monitoringConfig.googleVerification} />
