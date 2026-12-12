@@ -7,6 +7,7 @@ import { resolveMonitoringDefines } from './build/monitoring-env.mjs';
 const workerConfig = {
   name: 'jihui',
   main: 'vinext/server/app-router-entry',
+  compatibility_date: '2026-12-01',
   compatibility_flags: ['nodejs_compat'],
 };
 
@@ -18,6 +19,10 @@ export default defineConfig(async ({ mode }) => {
   const siteUrlDefine = process.env.NEXT_PUBLIC_SITE_URL
     ? { 'process.env.NEXT_PUBLIC_SITE_URL': JSON.stringify(process.env.NEXT_PUBLIC_SITE_URL) }
     : {};
+  const releaseSha = process.env.RELEASE_SHA || process.env.GITHUB_SHA || 'local-dev';
+  const releaseShaDefine = {
+    'process.env.JIHUI_RELEASE_SHA': JSON.stringify(releaseSha),
+  };
 
   // Keep Wrangler and Miniflare state project-local. These are non-secret tool
   // settings; application environment belongs in `.env*` files.
@@ -30,7 +35,7 @@ export default defineConfig(async ({ mode }) => {
 
   return {
     css: { postcss: { plugins: [tailwindcss()] } },
-    define: { ...monitoringDefines, ...siteUrlDefine },
+    define: { ...monitoringDefines, ...siteUrlDefine, ...releaseShaDefine },
     plugins: [
       vinext(),
       cloudflare({

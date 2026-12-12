@@ -16,6 +16,13 @@ on:
       data_version:
         required: true
         type: string
+    secrets:
+      CLOUDFLARE_API_TOKEN:
+        required: false
+      CLOUDFLARE_ACCOUNT_ID:
+        required: false
+      GOOGLE_SITE_VERIFICATION:
+        required: false
 
 concurrency:
   group: deploy-cloudflare
@@ -27,13 +34,41 @@ jobs:
     timeout-minutes: 15
     env:
       RELEASE_SHA: ${{ inputs.release_sha || github.sha }}
-      OPPORTUNITY_REFERENCE_DATE: ${{ inputs.release_date }}
-      EXPECTED_VERSION: ${{ inputs.data_version }}
     steps:
+      - name: Enforce main branch deployment boundary
+        if: github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main'
+        run: |
+          echo "::error::Manual production deploy is restricted to refs/heads/main (got ${GITHUB_REF})."
+          exit 1
+
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
           ref: ${{ env.RELEASE_SHA }}
+
+      - name: Lock committed release date, version, and check main freshness
+        env:
+          INPUT_RELEASE_DATE: ${{ inputs.release_date }}
+          INPUT_DATA_VERSION: ${{ inputs.data_version }}
+        run: |
+          CHECKOUT_SHA="$(git rev-parse HEAD)"
+          MAIN_SHA="$(git ls-remote --exit-code origin refs/heads/main | cut -f1)"
+          if [ "${CHECKOUT_SHA}" != "${RELEASE_SHA}" ]; then
+            echo "::error::Checked out ${CHECKOUT_SHA} does not match RELEASE_SHA ${RELEASE_SHA}."
+            exit 1
+          fi
+          if [ "${MAIN_SHA}" != "${RELEASE_SHA}" ]; then
+            echo "::error::Commit ${RELEASE_SHA} has been superseded by origin/main (${MAIN_SHA}); aborting stale deploy."
+            exit 1
+          fi
+          COMMITTED_DATE="$(node -p "require('./public/data/manifest.json').reference_date")"
+          COMMITTED_VERSION="$(node -p "require('./public/data/manifest.json').data_version")"
+          LOCKED_DATE="${INPUT_RELEASE_DATE:-${COMMITTED_DATE}}"
+          LOCKED_VERSION="${INPUT_DATA_VERSION:-${COMMITTED_VERSION}}"
+          echo "CHECKOUT_SHA=${CHECKOUT_SHA}" >> "$GITHUB_ENV"
+          echo "OPPORTUNITY_REFERENCE_DATE=${LOCKED_DATE}" >> "$GITHUB_ENV"
+          echo "EXPECTED_VERSION=${LOCKED_VERSION}" >> "$GITHUB_ENV"
+          echo "Locked release baseline: sha=${RELEASE_SHA} date=${LOCKED_DATE} version=${LOCKED_VERSION}"
 
       - name: Setup Node.js 22
         uses: actions/setup-node@v4
@@ -46,7 +81,6 @@ jobs:
 
       - name: Validate data, run tests, and lint
         run: |
-          npm run data:build
           npm run data:validate
           npm run test:monitoring
           npm run lint
@@ -60,24 +94,86 @@ jobs:
           GOOGLE_SITE_VERIFICATION: ${{ secrets.GOOGLE_SITE_VERIFICATION }}
         run: npm run build
 
-      - name: Verify Worker bundle output
+      - name: Verify committed data did not drift during build
         run: |
+          git diff --exit-code public/data/
           test -f dist/server/wrangler.json
           test -f dist/server/index.js
           test -d dist/client
 
-      - name: Deploy to Cloudflare Workers
+      - name: Deploy to Cloudflare Workers and verify online release
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
         run: |
           if [ -z "${CLOUDFLARE_API_TOKEN:-}" ] || [ -z "${CLOUDFLARE_ACCOUNT_ID:-}" ]; then
             echo "::notice::Build succeeded, but CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID secrets are not set yet. Configure them in repository Settings -> Secrets to enable live deploy."
             echo "Deployment skipped due to missing credentials" >> "$GITHUB_STEP_SUMMARY"
             exit 1
           fi
+          SITE_BASE="${NEXT_PUBLIC_SITE_URL:-https://jihui.fyi}"
+          SITE_BASE="${SITE_BASE%/}"
+
+          extract_active_version_id() {
+            local raw
+            raw="$(npx wrangler deployments list --config dist/server/wrangler.json --json)"
+            node -e "
+              const list = JSON.parse(process.argv[1]);
+              if (!Array.isArray(list)) throw new Error('Unexpected deployments list payload');
+              const active = list.length > 0 ? list[list.length - 1] : null;
+              process.stdout.write(active?.versions?.[0]?.version_id ?? '');
+            " "${raw}"
+          }
+
+          PREV_VERSION_ID="$(extract_active_version_id)"
+          PREV_RELEASE_SHA="$(curl -fsS --max-time 10 "${SITE_BASE}/version" 2>/dev/null | node -e "
+            const raw = require('node:fs').readFileSync(0, 'utf8').trim();
+            if (!raw) process.exit(0);
+            try { process.stdout.write(JSON.parse(raw).release_sha ?? ''); } catch {}
+          " || true)"
+          echo "Pre-deploy live baseline: version_id=${PREV_VERSION_ID:-none} release_sha=${PREV_RELEASE_SHA:-none}"
+
           export MAIN_SHA="$(git ls-remote --exit-code origin refs/heads/main | cut -f1)"
-          export CHECKOUT_SHA="$(git rev-parse HEAD)"
           node scripts/verify-release.mjs
+
+          set +e
           npx wrangler deploy --config dist/server/wrangler.json
-          node scripts/verify-release.mjs --online
+          DEPLOY_RC=$?
+          VERIFY_RC=1
+          if [ "${DEPLOY_RC}" -eq 0 ]; then
+            node scripts/verify-release.mjs --online
+            VERIFY_RC=$?
+          fi
+          set -e
+
+          if [ "${DEPLOY_RC}" -ne 0 ] || [ "${VERIFY_RC}" -ne 0 ]; then
+            CURRENT_VERSION_ID="$(extract_active_version_id)"
+            echo "::error::Release failed (deploy_rc=${DEPLOY_RC}, verify_rc=${VERIFY_RC}); active version_id=${CURRENT_VERSION_ID:-unknown}."
+            if [ -n "${PREV_VERSION_ID}" ] && [ "${CURRENT_VERSION_ID}" != "${PREV_VERSION_ID}" ]; then
+              echo "Rolling back Worker explicitly to previous version ${PREV_VERSION_ID}..."
+              npx wrangler rollback "${PREV_VERSION_ID}" --yes --config dist/server/wrangler.json --message "Auto rollback to ${PREV_VERSION_ID} after failed release ${RELEASE_SHA}"
+              AFTER_ROLLBACK_VERSION_ID="$(extract_active_version_id)"
+              if [ "${AFTER_ROLLBACK_VERSION_ID}" != "${PREV_VERSION_ID}" ]; then
+                echo "::error::Rollback verification failed: expected ${PREV_VERSION_ID}, got ${AFTER_ROLLBACK_VERSION_ID:-none}."
+                exit 1
+              fi
+              if [ -n "${PREV_RELEASE_SHA}" ]; then
+                LIVE_AFTER_SHA="$(curl -fsS --max-time 10 "${SITE_BASE}/version?rollback=1" 2>/dev/null | node -e "
+                  const raw = require('node:fs').readFileSync(0, 'utf8').trim();
+                  try { process.stdout.write(JSON.parse(raw).release_sha ?? ''); } catch {}
+                " || true)"
+                echo "Post-rollback /version release_sha=${LIVE_AFTER_SHA:-unknown} (expected ${PREV_RELEASE_SHA})"
+              fi
+              echo "Rollback verified: Worker restored to ${PREV_VERSION_ID}." >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "Active Worker version unchanged (${CURRENT_VERSION_ID:-none}); rollback not needed." >> "$GITHUB_STEP_SUMMARY"
+            fi
+            exit 1
+          fi
+
+          POST_MAIN_SHA="$(git ls-remote --exit-code origin refs/heads/main | cut -f1)"
+          if [ "${POST_MAIN_SHA}" != "${RELEASE_SHA}" ]; then
+            echo "::notice::Release ${RELEASE_SHA} succeeded and verified online, while origin/main advanced to ${POST_MAIN_SHA}; queued deploy will handle the newer commit."
+          fi
+          echo "Verified live deployment: sha=${RELEASE_SHA} version=${EXPECTED_VERSION}" >> "$GITHUB_STEP_SUMMARY"

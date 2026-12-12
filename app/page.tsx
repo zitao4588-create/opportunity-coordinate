@@ -50,6 +50,7 @@ export default function LandingPage() {
   function humanSelection(category: '真人国内' | '真人国外'): ShowcaseChannelItem[] {
     return opportunities.filter(item => item.category === category && item.recommendation === 'priority'
       && item.freshness === 'fresh' && item.china_access === '可参与' && item.evidence_level >= 2
+      && !['dead_or_closed', 'sunset_notice', 'redirected'].includes(item.access_result ?? '')
       && ['rolling','open'].includes(item.status)).slice(0,6).map((item, i) => ({
         id: item.id, shortName: splitOpportunityName(item.name).shortName,
         detailTag:item.facet_type, rankLabel:String(i+1).padStart(2,'0'), rightLabel:item.income_model,

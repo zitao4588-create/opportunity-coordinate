@@ -341,12 +341,13 @@ export function isTruePitfall(
 }
 
 export function isUnreachableSite(
-  item: Pick<Opportunity, 'lifecycle_reason' | 'reachable'>,
+  item: Pick<Opportunity, 'lifecycle_reason' | 'reachable' | 'access_result'>,
 ): boolean {
   return (
     item.lifecycle_reason === 'ssl_error'
     || item.lifecycle_reason === 'http_404'
     || item.reachable === 'no'
+    || item.access_result === 'dead_or_closed'
   );
 }
 

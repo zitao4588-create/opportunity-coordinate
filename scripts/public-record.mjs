@@ -20,6 +20,22 @@ const labels = {
 };
 export const publicFields = ['current_supply','identity_requirements','fees_payout','china_eligibility',
   'ai_policy','automation_api','notes','next_step','status_label'];
+
+export const ALLOWED_PUBLIC_RECORD_KEYS = Object.freeze(new Set([
+  'id', 'route_id', 'category', 'name', 'url', 'official', 'reachable', 'status',
+  'opportunity_type', 'china_eligibility', 'identity_requirements', 'fees_payout',
+  'ai_policy', 'automation_api', 'current_supply', 'evidence_urls', 'last_checked',
+  'access_checked_at', 'access_result', 'policy_checked_at', 'policy_url',
+  'evidence_level', 'confidence', 'recommendation', 'notes', 'source_record_ids',
+  'source_batch', 'collection_tier', 'is_agent_radar', 'lifecycle_stage',
+  'lifecycle_reason', 'money_direction', 'monetization_paradigm', 'payout_rail_cn',
+  'liquidity_signal', 'agent_automation_role', 'facet_type', 'income_model',
+  'china_access', 'fee_model', 'automation_level', 'freshness', 'freshness_label',
+  'age_days', 'derived_facets_version', 'decision_score', 'score_breakdown',
+  'top10_reason', 'top10_rank', 'sunset_at',
+  'observation_status', 'status_label', 'next_step', 'related_library_id',
+]));
+
 export function publicText(value) {
   if (typeof value !== 'string') return value;
   const text = value.trim();
@@ -35,9 +51,32 @@ export function publicText(value) {
   }
   return text.replace(/^([a-z_]+)(?=；|$)/, key => Object.hasOwn(prefixes,key) ? prefixes[key] : key);
 }
+export const ALLOWED_LIVE_UPDATE_KEYS = Object.freeze(new Set([
+  'id', 'date', 'kind', 'target_id', 'title', 'summary', 'source',
+]));
+
+export function cleanLiveUpdate(entry) {
+  const out = {};
+  for (const [key, value] of Object.entries(entry ?? {})) {
+    if (!ALLOWED_LIVE_UPDATE_KEYS.has(key)) continue;
+    if (typeof value !== 'string') continue;
+    out[key] = value;
+  }
+  return out;
+}
+
 export function cleanRecord(item) {
-  const out = {...item};
+  const out = {};
+  for (const [key, value] of Object.entries(item ?? {})) {
+    if (!ALLOWED_PUBLIC_RECORD_KEYS.has(key)) continue;
+    out[key] = value;
+  }
   for (const field of publicFields) if (field in out) out[field] = publicText(out[field]);
+  if (Array.isArray(out.source_record_ids)) {
+    out.source_record_ids = out.source_record_ids
+      .filter((entry) => typeof entry === 'string' && entry.trim())
+      .map((entry) => entry.trim());
+  }
   out.evidence_urls = [...new Set((item.evidence_urls ?? []).map(url => url.trim()))];
   return out;
 }

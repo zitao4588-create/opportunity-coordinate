@@ -1840,7 +1840,7 @@ function OpportunityDossier({
       </div>
 
       <div className="dossier-actions">
-        {pitfall || ended ? (
+        {pitfall || ended || unreachable || item.access_result === 'sunset_notice' ? (
           <>
             <a
               className="cta-primary btn-press"

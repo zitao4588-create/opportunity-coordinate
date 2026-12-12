@@ -112,7 +112,8 @@ export default async function OpportunityPage({ params }: PageProps) {
     : `/radar?view=human&category=${categorySlug(item.category)}`;
 
   const quickstart = item.top10_rank ? getQuickstartGuide(item.id) : null;
-  const contextTools = pitfall || ended ? [] : getToolsForOpportunity(item);
+  const accessAlert = unreachable || item.access_result === 'sunset_notice';
+  const contextTools = pitfall || ended || accessAlert ? [] : getToolsForOpportunity(item);
   const hasAffiliateTool = contextTools.some((tool) => Boolean(resolveOutboundTarget(tool)?.isAffiliate));
   const externalAllowed = !unreachable && /^https?:\/\//i.test(item.url);
 
@@ -194,6 +195,12 @@ export default async function OpportunityPage({ params }: PageProps) {
           <div className="archive-ended-banner" role="note">
             已结束存档：{stageReason ?? '该官方活动或平台周期已停止'}，仅供历史条款参考，不再建议投入时间或资金。
           </div>
+        ) : accessAlert ? (
+          <div className="archive-pitfall-banner" role="note">
+            {item.access_result === 'sunset_notice'
+              ? '停服公告预警：自动巡检检测到疑似停服公告，已暂停推荐与配套工具，等待人工复核。'
+              : '访问异常提醒：自动巡检检测到该官网不可达或已下线，暂不建议直接投入，等待人工复核。'}
+          </div>
         ) : null}
 
         <header className="archive-masthead">
@@ -253,7 +260,7 @@ export default async function OpportunityPage({ params }: PageProps) {
           ) : null}
 
           <div className="archive-cta-row">
-            {pitfall || ended ? (
+            {pitfall || ended || accessAlert ? (
               <>
                 <a className="cta-primary btn-press" href={fallbackPeersUrl}>
                   查看其他渠道

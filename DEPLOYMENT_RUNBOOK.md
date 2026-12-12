@@ -1,10 +1,10 @@
 # 机会坐标部署运维手册（Cloudflare Workers + GitHub Actions）
 
-更新日期：`2026-12-02`
+更新日期：`2026-12-12`
 
 ## 架构概览
 
-本项目基于 `Next.js App Router`（经 `vinext` + `@cloudflare/vite-plugin` 编译），执行 `npm run build` 后直接产出原生 **Cloudflare Workers + Static Assets** 部署包（`dist/server/wrangler.json`，Worker 名称 `jihui`），完整支持 `/`、`/radar`、`/opportunities/[id]`、`/robots.txt` 与动态 `/sitemap.xml`。
+本项目基于 `Next.js App Router`（经 `vinext` + `@cloudflare/vite-plugin` 编译），执行 `npm run build` 后直接产出原生 **Cloudflare Workers + Static Assets** 部署包（`dist/server/wrangler.json`，Worker 名称 `jihui`），完整支持 `/`、`/radar`、`/cases`、`/opportunities/[id]`、`/go/[slug]`、`/metrics/[event]`、`/version`、`/robots.txt` 与动态 `/sitemap.xml`。
 
 已移除旧版第三方站点托管插件与临时配置文件，全站源码、分层自动巡检与线上发布统一由 **GitHub Actions + Cloudflare Workers** 驱动。
 
@@ -18,11 +18,13 @@
 - **中频主库层（`npm run audit:weekly`）**：每周一 `09:00 (Asia/Shanghai)` 覆蓋 `fast` 队列 + 国内真人全量 + 核心精选 + `1/4` 海外真人四週哈希轮换。
 - **低频全量层（`npm run audit:monthly`）**：每月 1 日 `10:00 (Asia/Shanghai)` 对正式库 `385` 条与观察库 `261` 条做完整只读核验。
 
-### 安全护栏与 PR 分流
+### 安全护栏、PR/Issue 分流与版本锁
 
-1. 读取异常占比 `> 35%` 或 `verified_online === 0` 时直接阻断，不改写任何覆盖层、不发布。
-2. `403 / 429` 人机拦截与超时条目绝不覆盖原有 `last_checked` 日期。
-3. 任意 `S1` 核心渠道非在线、单批新失效超过 `10` 条、或原 `closed` 条目重新响应时，Actions 自动开启待审批 PR，等待人工合并后再部署；仅常规安全日期刷新与少量明确死链自动提交至 `main` 并触发部署。
+1. 纯读取异常占比 `> 35%`、反爬与读取异常合计占比 `> 85%`（`total >= 5`）、全部核心规则页均不可读（`policy_total >= 2`）、超出 12 分钟网络硬预算、或 `verified_online === 0` 时直接阻断，不改写任何覆盖层、不发布；反爬与异常合计或规则页不可读占比 `> 60%` 时转人工审批。
+2. `403 / 429 / 451` 反爬拦截与超时条目绝不覆盖原有 `access_checked_at` 或 `policy_checked_at` 日期；未获人工确认的跨主域跳转记录为 `access_result: "redirected"`，绝不误赋 `verified_online`。
+3. 以下首次异动均在路由阶段转人工审批（按 `tier` 复用单一待审分支 `auto-audit/<tier>` 避免 PR 堆积；若无数据改动但有告警信号则自动创建或追加评论至固定告警 Issue）：任意 `S1` 渠道非在线/规则页不可读、新发现失效/首次停服公告、原关闭/巡检失效渠道重新响应（合入恢复 PR 时自动清理历史遗留关闭字段）、未确认跨主域跳转、核心 `policy_url` 规则页异常或正文哈希变化、在榜 `S1` 满 23–30 天到期预警，以及重建后 `Top 10` 或 `S1` 数量减少/由有变零。
+4. `deploy-cloudflare.yml` 在日常 `push` 与手动触发时强制锁定仓库已提交 `public/data/manifest.json` 的 `reference_date` 与 `data_version`，断言构建零漂移；部署前记录当前线上 Worker Version ID，部署后同时回读线上 `/data/manifest.json` 与 Worker 动态接口 `/version` 核对 `release_sha`、`data_version`、`content_hash` 三一致；部署或在线校验失败且活跃版本已变更时，自动精准回滚至部署前 Version ID 并二次核验。
+5. 仓库权限前提：建议开启 `main` 分支保护（阻止未经审批直接强推空榜），并在 `Settings -> Actions -> General -> Workflow permissions` 开启 `Allow GitHub Actions to create and approve pull requests`。
 
 ---
 
@@ -43,17 +45,20 @@
 ## 合规工具跳转与返佣热切换（`/go/[slug]`）
 
 - 配置文件位于 `app/data/outbound-tools.json`（由 `lib/outbound-tools.mjs` 读取，`app/go/[slug]/route.ts` 以 `302` + `Cache-Control: no-store` + `X-Robots-Tag: noindex, nofollow` 响应，并在 `app/robots.ts` 中配置 `Disallow: /go/`）。
-- 默认全部工具均为 `is_affiliate: false`、`affiliate_url: null`（官网直达）；后续拿到正规推广链接后，仅需在对应条目填入 `https://` 推广地址并将 `is_affiliate` 设为 `true`，推送至 `main` 即可上线并自动切换为带披露标注的 `rel="noopener noreferrer nofollow sponsored"` 跳转。
+- 当前已启用阿里云、腾讯云推广链接（`is_affiliate: true`），其余工具保持官网直达（`is_affiliate: false`、`affiliate_url: null`）；在渠道出现 `dead_or_closed` 或 `sunset_notice` 异常时自动停止挂载配套推广工具。
 
 ---
 
 ## 手动本地校验与部署命令
 
 ```bash
-npm run data:build
+REF_DATE="$(node -p "require('./public/data/manifest.json').reference_date")"
+CUR_SHA="$(git rev-parse HEAD)"
+OPPORTUNITY_REFERENCE_DATE="$REF_DATE" npm run data:build
 npm run data:validate
 npm run test:monitoring
 npm run lint
-NEXT_PUBLIC_SITE_URL=https://jihui.fyi npm run build
+OPPORTUNITY_REFERENCE_DATE="$REF_DATE" RELEASE_SHA="$CUR_SHA" NEXT_PUBLIC_SITE_URL=https://jihui.fyi npm run build
 npx wrangler deploy --config dist/server/wrangler.json
+RELEASE_SHA="$CUR_SHA" CHECKOUT_SHA="$CUR_SHA" MAIN_SHA="$CUR_SHA" node scripts/verify-release.mjs --online
 ```

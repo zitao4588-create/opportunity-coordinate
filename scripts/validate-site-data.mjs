@@ -1,10 +1,10 @@
 import { reviewCases } from './verified-cases.mjs';
 import { isDeepStrictEqual } from 'node:util';
-import { publicFields } from './public-record.mjs';
+import { ALLOWED_LIVE_UPDATE_KEYS, ALLOWED_PUBLIC_RECORD_KEYS, publicFields } from './public-record.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildTop10, isTop10Eligible, isValidIsoDate } from './build-site-data.mjs';
+import { buildTop10, computeContentHash, isTop10Eligible, isValidIsoDate } from './build-site-data.mjs';
 
 const siteRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const defaultPublicRoot = path.join(siteRoot, 'public/data');
@@ -87,6 +87,9 @@ export function validateSiteData({
     if (!item.facet_type || !item.income_model || !item.china_access || !item.fee_model || !item.automation_level) {
       errors.push(`${item.id}: missing decision facet`);
     }
+    if (item.china_access === '不可参与' && item.recommendation === 'priority') {
+      errors.push(`${item.id}: china_access=不可参与 cannot keep recommendation=priority`);
+    }
   }
 
   const seenWatchIds = new Set();
@@ -105,6 +108,14 @@ export function validateSiteData({
   }
 
   for (const item of [...viewRecords.library, ...viewRecords.watchlist]) {
+    for (const key of Object.keys(item)) {
+      if (!ALLOWED_PUBLIC_RECORD_KEYS.has(key)) errors.push(item.id + ': unapproved public field ' + key);
+    }
+    if (item.source_record_ids !== undefined) {
+      if (!Array.isArray(item.source_record_ids) || item.source_record_ids.some((entry) => typeof entry !== 'string')) {
+        errors.push(item.id + ': invalid source_record_ids');
+      }
+    }
     for (const key of publicFields) {
       if (/^\s*(?:\{|\[|[a-z]+_\w+(?:；|$))/.test(item[key] ?? '')) errors.push(item.id + ': raw ' + key);
     }
@@ -198,9 +209,39 @@ export function validateSiteData({
   }
 
   if (JSON.stringify(buildTop10(agentRadar)) !== JSON.stringify(top10)) errors.push('ranking or score does not match source records');
+  const libraryById = new Map(viewRecords.library.map((x) => [x.id, x]));
   for (const item of agentRadar) {
-    const row = viewRecords.library.find(x=>x.id===item.id);
-    if (JSON.stringify(row) !== JSON.stringify(item)) errors.push('agent and library disagree on ' + item.id);
+    const row = libraryById.get(item.id);
+    if (!isDeepStrictEqual(row, item)) errors.push('agent and library disagree on ' + item.id);
+  }
+  for (const viewName of ['featured', 'index']) {
+    for (const item of viewRecords[viewName]) {
+      const row = libraryById.get(item.id);
+      if (!row || !isDeepStrictEqual(row, item)) {
+        errors.push(`${viewName} disagrees with library on ${item.id}`);
+      }
+    }
+  }
+
+  // Recompute manifest lifecycle totals from agentRadar
+  const expectedLifecycle = {
+    S1: agentRadar.filter((item) => item.lifecycle_stage === 'S1' && item.money_direction === 'income').length,
+    S2: agentRadar.filter((item) => item.lifecycle_stage === 'S2' && item.money_direction === 'income').length,
+    S3: agentRadar.filter((item) => item.lifecycle_stage === 'S3' && item.money_direction === 'income').length,
+    S5: agentRadar.filter((item) => item.lifecycle_stage === 'S5').length,
+    ended: agentRadar.filter((item) => item.lifecycle_stage === 'S5' && item.lifecycle_reason === 'campaign_ended').length,
+    pitfall: agentRadar.filter((item) => item.money_direction === 'spend' || (item.lifecycle_stage === 'S5' && item.lifecycle_reason !== 'campaign_ended')).length,
+    watch_all: agentRadar.filter((item) => item.money_direction !== 'spend' && (item.lifecycle_stage === 'S2' || item.lifecycle_stage === 'S3' || item.lifecycle_stage === 'pending_review')).length,
+    spend: agentRadar.filter((item) => item.money_direction === 'spend').length,
+    pending_review: agentRadar.filter((item) => item.lifecycle_stage === 'pending_review' && item.money_direction === 'income').length,
+  };
+  for (const [key, expectedCount] of Object.entries(expectedLifecycle)) {
+    if (manifest.totals?.lifecycle?.[key] !== expectedCount) {
+      errors.push(`manifest totals.lifecycle.${key}: expected ${expectedCount}, got ${manifest.totals?.lifecycle?.[key]}`);
+    }
+    if (manifest.counts?.agent_radar?.lifecycle?.[key] !== expectedCount) {
+      errors.push(`manifest counts.agent_radar.lifecycle.${key}: expected ${expectedCount}, got ${manifest.counts?.agent_radar?.lifecycle?.[key]}`);
+    }
   }
   // Validate manifest counts match actual JSON slices
   const actualHumanCount = viewRecords.library.filter((x) => x.category.startsWith('真人')).length;
@@ -233,14 +274,22 @@ export function validateSiteData({
   // Validate live-updates.json
   const VALID_UPDATE_KINDS = new Set(['pass', 'warning', 'closed', 'watch']);
   const liveUpdatesPath = path.join(publicRoot, 'live-updates.json');
+  let liveUpdates = [];
   if (!fs.existsSync(liveUpdatesPath)) {
     errors.push('live-updates.json: missing file');
   } else {
-    const liveUpdates = readJson(liveUpdatesPath);
+    liveUpdates = readJson(liveUpdatesPath);
     if (!Array.isArray(liveUpdates) || liveUpdates.length === 0) {
       errors.push('live-updates.json: must be a non-empty array');
     } else {
       for (const entry of liveUpdates) {
+        for (const [key, value] of Object.entries(entry ?? {})) {
+          if (!ALLOWED_LIVE_UPDATE_KEYS.has(key)) {
+            errors.push(`live-updates: unapproved field ${key} on ${entry?.id ?? 'unknown'}`);
+          } else if (typeof value !== 'string') {
+            errors.push(`live-updates: non-string field ${key} on ${entry?.id ?? 'unknown'}`);
+          }
+        }
         if (!entry?.id || !entry?.title || !entry?.summary) {
           errors.push(`live-updates: missing required fields on ${entry?.id ?? 'unknown'}`);
         }
@@ -255,6 +304,27 @@ export function validateSiteData({
         }
       }
     }
+  }
+
+  // Recompute manifest content_hash across all canonical public slices
+  try {
+    const verifiedCases = readJson(path.join(publicRoot, 'verified-cases.json'));
+    const expectedHash = computeContentHash({
+      agentRadar,
+      library: viewRecords.library,
+      watchlist: viewRecords.watchlist,
+      top10,
+      liveUpdates,
+      verifiedCases,
+    });
+    if (manifest.content_hash !== expectedHash) {
+      errors.push(`manifest content_hash mismatch: expected ${expectedHash}, got ${manifest.content_hash}`);
+    }
+    if (manifest.data_version !== `${referenceDate}-${expectedHash.slice(0, 8)}`) {
+      errors.push(`manifest data_version mismatch: expected ${referenceDate}-${expectedHash.slice(0, 8)}, got ${manifest.data_version}`);
+    }
+  } catch (err) {
+    errors.push('manifest hash recomputation failed: ' + err.message);
   }
 
   // Validate review decisions file

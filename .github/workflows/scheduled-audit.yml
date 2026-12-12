@@ -27,6 +27,7 @@ concurrency:
 permissions:
   contents: write
   pull-requests: write
+  issues: write
 
 jobs:
   audit:
@@ -38,8 +39,16 @@ jobs:
       data_version: ${{ steps.route.outputs.data_version }}
       should_deploy: ${{ steps.route.outputs.should_deploy }}
     steps:
+      - name: Enforce main branch audit boundary
+        if: github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main'
+        run: |
+          echo "::error::Scheduled audit workflow must run from refs/heads/main (got ${GITHUB_REF})."
+          exit 1
+
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Setup Node.js 22
         uses: actions/setup-node@v4
@@ -50,7 +59,7 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Resolve audit tier
+      - name: Resolve audit tier and snapshot previous baseline
         id: tier
         shell: bash
         run: |
@@ -64,73 +73,117 @@ jobs:
             TIER="fast"
           fi
           DATE_SH="$(TZ=Asia/Shanghai date +%F)"
+          cp public/data/manifest.json /tmp/prev-manifest.json
+          cp public/data/top10.json /tmp/prev-top10.json
           echo "tier=${TIER}" >> "$GITHUB_OUTPUT"
           echo "date=${DATE_SH}" >> "$GITHUB_OUTPUT"
+          echo "base_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
-      - name: Run tiered live URL verification
+      - name: Run tiered live URL and policy verification
         run: node scripts/auto-update-opportunities.mjs --date="${{ steps.tier.outputs.date }}" --tier="${{ steps.tier.outputs.tier }}" --apply
 
       - name: Rebuild static JSON, validate, test, and lint
         env:
           OPPORTUNITY_REFERENCE_DATE: ${{ steps.tier.outputs.date }}
-          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
-          NEXT_PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN: ${{ vars.NEXT_PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN }}
-          NEXT_PUBLIC_UMAMI_SCRIPT_URL: ${{ vars.NEXT_PUBLIC_UMAMI_SCRIPT_URL }}
-          NEXT_PUBLIC_UMAMI_WEBSITE_ID: ${{ vars.NEXT_PUBLIC_UMAMI_WEBSITE_ID }}
-          GOOGLE_SITE_VERIFICATION: ${{ secrets.GOOGLE_SITE_VERIFICATION }}
         run: |
           npm run data:build
           npm run data:validate
           npm run test:monitoring
           npm run lint
-          npm run build
 
-      - name: Publish job summary
-        shell: bash
-        run: cat reports/weekly-review/latest-auto-summary.md >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Route auto-commit or PR review
+      - name: Route auto-commit, PR review, or no-diff alert issue
         id: route
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
-          if [ -z "$(git status --porcelain app/data/ public/data/)" ]; then
-            echo "No data changes after audit."
+          NEEDS_PR="$(node --input-type=module -e "
+            import fs from 'node:fs';
+            import { evaluateReleaseDiffDecision } from './scripts/auto-update-opportunities.mjs';
+            const summary = JSON.parse(fs.readFileSync('./reports/weekly-review/latest-auto-summary.json', 'utf8'));
+            const beforeManifest = JSON.parse(fs.readFileSync('/tmp/prev-manifest.json', 'utf8'));
+            const afterManifest = JSON.parse(fs.readFileSync('./public/data/manifest.json', 'utf8'));
+            const beforeTop10 = JSON.parse(fs.readFileSync('/tmp/prev-top10.json', 'utf8'));
+            const afterTop10 = JSON.parse(fs.readFileSync('./public/data/top10.json', 'utf8'));
+            const diffDecision = evaluateReleaseDiffDecision({ beforeManifest, afterManifest, beforeTop10, afterTop10 });
+            if (diffDecision.forcePr) {
+              const extra = '\n### 🛑 发布差异护栏触发人工审批\n' + diffDecision.reasons.map((r) => '- ' + r).join('\n') + '\n';
+              fs.appendFileSync('./reports/weekly-review/latest-auto-summary.md', extra);
+            }
+            console.log(Boolean(summary.needs_pr_review || diffDecision.forcePr));
+          ")"
+          HAS_DATA_CHANGES="$(git status --porcelain app/data/ public/data/)"
+          TIER="${{ steps.tier.outputs.tier }}"
+          DATE_SH="${{ steps.tier.outputs.date }}"
+          BASE_SHA="${{ steps.tier.outputs.base_sha }}"
+
+          if [ -z "${HAS_DATA_CHANGES}" ]; then
+            if [ "${NEEDS_PR}" = "true" ]; then
+              ALERT_TITLE="待核查：自动巡检告警 (${TIER})"
+              EXISTING_ISSUE="$(gh issue list --state open --search "in:title \"${ALERT_TITLE}\"" --json number,title --jq ".[] | select(.title == \"${ALERT_TITLE}\") | .number" | head -n 1 || true)"
+              if [ -n "${EXISTING_ISSUE}" ]; then
+                gh issue comment "${EXISTING_ISSUE}" --body-file reports/weekly-review/latest-auto-summary.md
+                echo "- **路由结果**：无数据文件改动但存在审批告警，已追加评论至既有告警 Issue #${EXISTING_ISSUE}" >> reports/weekly-review/latest-auto-summary.md
+              else
+                gh issue create --title "${ALERT_TITLE}" --body-file reports/weekly-review/latest-auto-summary.md
+                echo "- **路由结果**：无数据文件改动但存在审批告警，已创建告警 Issue（${ALERT_TITLE}）" >> reports/weekly-review/latest-auto-summary.md
+              fi
+            else
+              echo "No data changes and no alerts after audit."
+              echo "- **路由结果**：无数据变更且无异常告警，跳过发布" >> reports/weekly-review/latest-auto-summary.md
+            fi
             echo "should_deploy=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-
-          NEEDS_PR="$(node -e "const d=require('./reports/weekly-review/latest-auto-summary.json'); console.log(Boolean(d.needs_pr_review));")"
-          TIER="${{ steps.tier.outputs.tier }}"
-          DATE_SH="${{ steps.tier.outputs.date }}"
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           if [ "${NEEDS_PR}" = "false" ]; then
+            CURRENT_MAIN_SHA="$(git ls-remote --exit-code origin refs/heads/main | cut -f1)"
+            if [ "${CURRENT_MAIN_SHA}" != "${BASE_SHA}" ]; then
+              echo "::error::origin/main advanced during audit (${BASE_SHA} -> ${CURRENT_MAIN_SHA}); aborting auto-push to avoid drift."
+              echo "should_deploy=false" >> "$GITHUB_OUTPUT"
+              exit 1
+            fi
             git add app/data/live-check-overrides.json public/data/
             git commit -m "chore(data): auto-audit ${TIER} (${DATE_SH})"
             git push origin HEAD:main
             echo "release_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
             echo "data_version=$(node -p "require('./public/data/manifest.json').data_version")" >> "$GITHUB_OUTPUT"
             echo "should_deploy=true" >> "$GITHUB_OUTPUT"
+            echo "- **路由结果**：校验通过，已自动提交至 main 并触发部署" >> reports/weekly-review/latest-auto-summary.md
           else
-            BRANCH="auto-audit/${DATE_SH}-${TIER}"
+            BRANCH="auto-audit/${TIER}"
             git checkout -B "${BRANCH}"
             git add app/data/live-check-overrides.json public/data/
             git commit -m "chore(data): audit review required (${TIER} ${DATE_SH})"
             git push --force origin "${BRANCH}"
-            if gh pr view "${BRANCH}" >/dev/null 2>&1; then
-              gh pr edit "${BRANCH}" --body-file reports/weekly-review/latest-auto-summary.md
+            EXISTING_PR="$(gh pr list --head "${BRANCH}" --state open --json number --jq '.[0].number' || true)"
+            if [ -n "${EXISTING_PR}" ]; then
+              gh pr edit "${EXISTING_PR}" \
+                --title "待审批：自动巡检发现关键异动 (${TIER} · ${DATE_SH})" \
+                --body-file reports/weekly-review/latest-auto-summary.md
+              echo "- **路由结果**：已更新既有审批 PR #${EXISTING_PR}（分支 \`${BRANCH}\`）" >> reports/weekly-review/latest-auto-summary.md
             else
               gh pr create \
                 --base main \
                 --head "${BRANCH}" \
                 --title "待审批：自动巡检发现关键异动 (${TIER} · ${DATE_SH})" \
                 --body-file reports/weekly-review/latest-auto-summary.md
+              echo "- **路由结果**：已创建审批 PR（分支 \`${BRANCH}\`）" >> reports/weekly-review/latest-auto-summary.md
             fi
             echo "should_deploy=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish job summary
+        if: always()
+        shell: bash
+        run: |
+          if [ -f reports/weekly-review/latest-auto-summary.md ]; then
+            cat reports/weekly-review/latest-auto-summary.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No auto-audit summary file generated before failure." >> "$GITHUB_STEP_SUMMARY"
           fi
 
   deploy:
@@ -141,4 +194,7 @@ jobs:
       release_sha: ${{ needs.audit.outputs.release_sha }}
       release_date: ${{ needs.audit.outputs.release_date }}
       data_version: ${{ needs.audit.outputs.data_version }}
-    secrets: inherit
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      GOOGLE_SITE_VERIFICATION: ${{ secrets.GOOGLE_SITE_VERIFICATION }}

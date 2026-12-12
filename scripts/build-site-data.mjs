@@ -1,5 +1,5 @@
 import { reviewCases } from './verified-cases.mjs';
-import { cleanRecord } from './public-record.mjs';
+import { cleanLiveUpdate, cleanRecord } from './public-record.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -70,7 +70,7 @@ function readOptionalArray(fileName) {
 // Only reviewed events may change the public feed.
 export function buildLiveUpdates({ referenceDateText, manualUpdates = [] }) {
   return manualUpdates.filter((e) => e && isValidIsoDate(e.date) && e.date <= referenceDateText)
-    .map((e) => ({ ...e, source: 'manual' }))
+    .map((e) => cleanLiveUpdate({ ...e, source: 'manual' }))
     .sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id))
     .slice(0, 24);
 }
@@ -131,7 +131,7 @@ export function classifyChinaAccess(item) {
   const excluded = /不接受中国|中国不可|排除中国|不支持中国|不适用于.{0,12}中国|us legal resident|u\.s\. legal resident|maine residency|美国工作授权|美国身份|须满足美国|仅限(?:美国|加拿大|欧洲|英国|澳洲)/;
   if (excluded.test(text)) return '不可参与';
 
-  const requiresCheck = /须逐条核对|listing_or_program_dependent|未验证|未找到|受.{0,12}影响|unknown|not_found|按单项|仅企业|仅限企业|不接受普通个人|法人主体/;
+  const requiresCheck = /须逐条核对|listing_or_program_dependent|未验证|未找到|未公开确认|未确认|是否可直接|以签约结果为准|受.{0,12}影响|unknown|not_found|按单项|仅企业|仅限企业|不接受普通个人|法人主体/;
   if (requiresCheck.test(text)) return '需核验';
 
   if (item.category?.endsWith('国内')) return '可参与';
@@ -153,9 +153,12 @@ export function classifyAutomation(item) {
   if (item.automation_level) return item.automation_level;
   const automation = String(item.automation_api ?? '').toLocaleLowerCase('zh-CN');
   const text = joinedText(item);
-  const negativeApi = /no autonomous|without.{0,20}api|未找到.{0,16}api|无公开.{0,16}api|not_found|未找到|未说明/;
+  const negativeApi = /no autonomous|without.{0,20}api|未找到.{0,16}api|无公开.{0,16}api|未核实|不得自动|not_found|未找到|未说明/;
   if (!negativeApi.test(automation) && /\b(api|mcp|webhook|sdk)\b|automation|自动化/.test(automation)) {
     return 'API / MCP 可用';
+  }
+  if (/不得自动|禁止自动|严禁自动/.test(automation)) {
+    return 'Agent 可辅助';
   }
   if (item.category?.startsWith('Agent') && item.status !== 'closed') return 'Agent 可执行';
   if (/\bai\b|agent|automation|workflow|n8n|自动化|智能体/.test(text)) return 'Agent 可辅助';
@@ -196,10 +199,18 @@ export function enrichOpportunity(item, referenceDate, { isAgent = false } = {})
   const facetType = classifyOpportunityType(base);
   const freshnessInfo = freshnessFor(base.last_checked, referenceDate);
   const cleaned = cleanRecord(base);
+  const accessImpaired = ['dead_or_closed', 'sunset_notice', 'redirected'].includes(cleaned.access_result ?? '');
+  const recommendation =
+    (chinaAccess === '不可参与' || accessImpaired) && cleaned.recommendation === 'priority'
+      ? 'watch'
+      : cleaned.recommendation;
+  const reachable = cleaned.access_result === 'dead_or_closed' ? 'no' : cleaned.reachable;
 
   if (!isAgent) {
     return {
       ...cleaned,
+      reachable,
+      recommendation,
       is_agent_radar: false,
       money_direction: base.money_direction ?? 'income',
       monetization_paradigm: base.monetization_paradigm ?? '真人参考',
@@ -232,6 +243,8 @@ export function enrichOpportunity(item, referenceDate, { isAgent = false } = {})
 
   return {
     ...cleaned,
+    reachable,
+    recommendation,
     route_id: base.route_id ?? String(base.id).toLowerCase(),
     is_agent_radar: true,
     lifecycle_stage: lifecycleStage,
@@ -265,7 +278,7 @@ export function isTop10Eligible(item) {
     && item.is_agent_radar === true
     && item.money_direction === 'income'
     && item.lifecycle_stage === 'S1'
-    && !['dead_or_closed','sunset_notice'].includes(item.access_result)
+    && !['dead_or_closed','sunset_notice','redirected'].includes(item.access_result)
     && item.freshness === 'fresh' && item.last_checked === item.policy_checked_at
     && isValidIsoDate(item.policy_checked_at) && item.evidence_level >= 2
     && item.confidence === 'A' && item.china_access === '可参与'
@@ -353,6 +366,22 @@ function syncDirectoryAtomic(stageDir, destDir) {
   fs.rmSync(stageDir, { recursive: true, force: true });
 }
 
+export function computeContentHash({ agentRadar, library, watchlist, top10, liveUpdates, verifiedCases }) {
+  const byId = (items) => [...items].sort((a, b) => String(a?.id ?? '').localeCompare(String(b?.id ?? ''), 'en'));
+  return crypto
+    .createHash('sha256')
+    .update(JSON.stringify({
+      agentRadar,
+      library: byId(library),
+      watchlist: byId(watchlist),
+      top10,
+      liveUpdates,
+      verifiedCases,
+    }))
+    .digest('hex')
+    .slice(0, 16);
+}
+
 export function buildSiteData() {
   const { referenceDateText, referenceDate } = resolveReferenceDate();
   const liveCheckOverrides = readOptionalOverrides('live-check-overrides.json');
@@ -361,7 +390,12 @@ export function buildSiteData() {
 
   // Legacy live overrides contain access dates, never evidence of a transaction.
   const mergeRecord = (item, extra = {}) => {
-    const {last_checked: legacyAccess, access_checked_at, access_result, ...legacy} = liveCheckOverrides[item.id] ?? {};
+    const { last_checked: legacyAccess, access_checked_at, access_result, ...legacy } = liveCheckOverrides[item.id] ?? {};
+    delete legacy.policy_access_checked_at;
+    delete legacy.policy_access_result;
+    delete legacy.policy_content_hash;
+    delete legacy.redirected_domain;
+    delete legacy.expiry_warned_for;
     const merged = {...item, ...legacy, ...manualOverrides[item.id], ...extra};
     return {
       ...merged,
@@ -395,9 +429,16 @@ export function buildSiteData() {
   const top10ById = new Map(top10.map((item) => [item.id, item]));
 
   const agentRadar = agentBase
-    .map((item) => top10ById.get(item.id) ?? {
-      ...item, top10_rank: null,
-      ...(item.lifecycle_stage === 'S1' ? {lifecycle_stage:'pending_review', lifecycle_reason:'pending_live_verification'} : {}),
+    .map((item) => {
+      const ranked = top10ById.get(item.id);
+      if (ranked) return ranked;
+      // Only disqualify S1 entries that actually fail eligibility; never overwrite valid S1 entries beyond Top 10 capacity.
+      const downgradeInvalidS1 = item.lifecycle_stage === 'S1' && !isTop10Eligible(item);
+      return {
+        ...item,
+        top10_rank: null,
+        ...(downgradeInvalidS1 ? { lifecycle_stage: 'pending_review', lifecycle_reason: 'pending_live_verification' } : {}),
+      };
     })
     .sort((a, b) => {
       const rankA = a.top10_rank ?? 999;
@@ -461,11 +502,7 @@ export function buildSiteData() {
   };
 
   const liveUpdates = buildLiveUpdates({referenceDateText, manualUpdates: readOptionalArray('live-updates-manual.json')});
-  const contentHash = crypto
-    .createHash('sha256')
-    .update(JSON.stringify({ agentRadar, library, watchlist, top10, liveUpdates, verifiedCases }))
-    .digest('hex')
-    .slice(0, 16);
+  const contentHash = computeContentHash({ agentRadar, library, watchlist, top10, liveUpdates, verifiedCases });
 
   const manifest = {
     generated_at: `${referenceDateText}T00:00:00+08:00`,
