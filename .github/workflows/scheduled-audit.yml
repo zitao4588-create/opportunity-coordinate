@@ -33,6 +33,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     outputs:
+      release_sha: ${{ steps.route.outputs.release_sha }}
+      release_date: ${{ steps.tier.outputs.date }}
+      data_version: ${{ steps.route.outputs.data_version }}
       should_deploy: ${{ steps.route.outputs.should_deploy }}
     steps:
       - name: Checkout repository
@@ -65,13 +68,15 @@ jobs:
           echo "date=${DATE_SH}" >> "$GITHUB_OUTPUT"
 
       - name: Run tiered live URL verification
-        run: node scripts/auto-update-opportunities.mjs --tier="${{ steps.tier.outputs.tier }}" --apply
+        run: node scripts/auto-update-opportunities.mjs --date="${{ steps.tier.outputs.date }}" --tier="${{ steps.tier.outputs.tier }}" --apply
 
       - name: Rebuild static JSON, validate, test, and lint
         env:
           OPPORTUNITY_REFERENCE_DATE: ${{ steps.tier.outputs.date }}
           NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
           NEXT_PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN: ${{ vars.NEXT_PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN }}
+          NEXT_PUBLIC_UMAMI_SCRIPT_URL: ${{ vars.NEXT_PUBLIC_UMAMI_SCRIPT_URL }}
+          NEXT_PUBLIC_UMAMI_WEBSITE_ID: ${{ vars.NEXT_PUBLIC_UMAMI_WEBSITE_ID }}
           GOOGLE_SITE_VERIFICATION: ${{ secrets.GOOGLE_SITE_VERIFICATION }}
         run: |
           npm run data:build
@@ -107,6 +112,8 @@ jobs:
             git add app/data/live-check-overrides.json public/data/
             git commit -m "chore(data): auto-audit ${TIER} (${DATE_SH})"
             git push origin HEAD:main
+            echo "release_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+            echo "data_version=$(node -p "require('./public/data/manifest.json').data_version")" >> "$GITHUB_OUTPUT"
             echo "should_deploy=true" >> "$GITHUB_OUTPUT"
           else
             BRANCH="auto-audit/${DATE_SH}-${TIER}"
@@ -130,4 +137,8 @@ jobs:
     needs: audit
     if: needs.audit.outputs.should_deploy == 'true'
     uses: ./.github/workflows/deploy-cloudflare.yml
+    with:
+      release_sha: ${{ needs.audit.outputs.release_sha }}
+      release_date: ${{ needs.audit.outputs.release_date }}
+      data_version: ${{ needs.audit.outputs.data_version }}
     secrets: inherit
