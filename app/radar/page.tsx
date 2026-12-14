@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import RadarWorkspace from '../components/RadarWorkspace';
-import { SITE_URL, manifest, opportunities, opportunityPath } from '../../lib/opportunity-data';
+import { SITE_URL, agentRadar, manifest, opportunities, opportunityPath, top10 } from '../../lib/opportunity-data';
 import { directoryGroup, splitOpportunityName } from '../../lib/opportunity-schema';
 
 const RADAR_TITLE = '全部机会库｜机会坐标';
@@ -37,6 +37,7 @@ export const metadata: Metadata = {
 
 export default function RadarPage() {
   const latestChecked = manifest.latest_checked ?? manifest.reference_date;
+  const freshCount = opportunities.filter((item) => item.freshness === 'fresh').length;
 
   const agentActiveItems = opportunities.filter((item) => directoryGroup(item) === 'active');
   const agentPitfallItems = opportunities.filter((item) => directoryGroup(item) === 'pitfall');
@@ -46,8 +47,8 @@ export default function RadarPage() {
   const directoryGroups = [
     { title: 'AI 自动赚钱 · 规则精选与观望', items: agentActiveItems },
     { title: 'AI 避坑与停服提醒', items: agentPitfallItems },
-    { title: '真人国内远程与接单（A 级核验）', items: humanCnItems },
-    { title: '真人国外远程与接单（A 级核验）', items: humanGlobalItems },
+    { title: '真人国内远程与接单（已核规则 / 重点档案）', items: humanCnItems },
+    { title: '真人国外远程与接单（已核规则 / 重点档案）', items: humanGlobalItems },
   ];
 
   const totalIndexed = directoryGroups.reduce((sum, group) => sum + group.items.length, 0);
@@ -79,13 +80,17 @@ export default function RadarPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replaceAll('<', '\\u003c') }}
       />
-      <RadarWorkspace />
+      <RadarWorkspace
+        initialManifest={manifest}
+        initialTop10={top10}
+        initialAgentItems={agentRadar}
+      />
       <section className="radar-directory-index" aria-labelledby="radar-directory-heading">
         <div className="radar-directory-inner">
           <div className="radar-directory-head">
             <h2 id="radar-directory-heading">部分档案索引</h2>
             <p className="tabular">
-              本页索引 {totalIndexed} 个档案，最新资料日期 {latestChecked}
+              本页索引 {totalIndexed} 个档案 · 全库近 30 天已复核 {freshCount}/{manifest.totals.library} 条 · 最近核对 {latestChecked}
             </p>
           </div>
           <div className="radar-directory-grid">

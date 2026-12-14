@@ -26,6 +26,7 @@ export const metadata: Metadata = {
 export default function LandingPage() {
   const { lifecycle } = manifest.totals;
   const latestChecked = manifest.latest_checked ?? manifest.reference_date;
+  const freshCount = opportunities.filter((item) => item.freshness === 'fresh').length;
   const truePitfallTotal = lifecycle.pitfall ?? (lifecycle.S5 + lifecycle.spend);
   const watchTotal = lifecycle.watch_all ?? (lifecycle.S2 + lifecycle.S3 + lifecycle.pending_review);
   const endedTotal = lifecycle.ended ?? 0;
@@ -48,13 +49,27 @@ export default function LandingPage() {
     });
 
   function humanSelection(category: '真人国内' | '真人国外'): ShowcaseChannelItem[] {
-    return opportunities.filter(item => item.category === category && item.recommendation === 'priority'
-      && item.freshness === 'fresh' && item.china_access === '可参与' && item.evidence_level >= 2
-      && !['dead_or_closed', 'sunset_notice', 'redirected'].includes(item.access_result ?? '')
-      && ['rolling','open'].includes(item.status)).slice(0,6).map((item, i) => ({
-        id: item.id, shortName: splitOpportunityName(item.name).shortName,
-        detailTag:item.facet_type, rankLabel:String(i+1).padStart(2,'0'), rightLabel:item.income_model,
-        current_supply:item.current_supply, decision_score:null,
+    return opportunities
+      .filter((item) =>
+        item.category === category
+        && item.recommendation === 'priority'
+        && item.freshness === 'fresh'
+        && (category === '真人国内' ? item.china_access === '可参与' : item.china_access !== '不可参与')
+        && item.evidence_level >= 2
+        && !['dead_or_closed', 'sunset_notice', 'redirected'].includes(item.access_result ?? '')
+        && ['rolling', 'open'].includes(item.status),
+      )
+      .slice(0, 6)
+      .map((item, i) => ({
+        id: item.id,
+        shortName: splitOpportunityName(item.name).shortName,
+        detailTag: item.facet_type,
+        rankLabel: String(i + 1).padStart(2, '0'),
+        rightLabel: item.income_model,
+        current_supply: item.current_supply,
+        level: item.evidence_level,
+        accessLabel: item.china_access === '可参与' ? '国内可参与' : '逐岗核地区',
+        decision_score: null,
       }));
   }
   const cnHumanItems = humanSelection('真人国内');
@@ -108,7 +123,6 @@ export default function LandingPage() {
             height={768}
             fetchPriority="high"
             decoding="async"
-            data-glisse-backdrop=""
             className="hero-art"
           />
           <div className="hero-horizon-fade" />
@@ -148,10 +162,10 @@ export default function LandingPage() {
           <nav className="intent-links" aria-label="按需求查找">
             <a href="/radar?view=agent&agentView=top">有产品，想收款</a>
             <a href="/radar?view=human&category=human-cn">有技能，想找买家</a>
-            <a href={opportunityPath("AG-NEW-007")}>已有流量，想变现</a>
+            <a href={opportunityPath('AUD-HG-001')}>已有流量，想变现</a>
           </nav>
           <p className="landing-hero-status tabular">
-            资料更新 {latestChecked}
+            近 30 天已复核 {freshCount}/{manifest.totals.library} 条 · 最近核对 {latestChecked}
           </p>
         </div>
       </section>
@@ -205,6 +219,9 @@ export default function LandingPage() {
                   <a
                     key={item.id}
                     href={`/opportunities/${encodeURIComponent(item.id)}`}
+                    data-event="opportunity_open"
+                    data-entry="home"
+                    data-record={item.id}
                     className="landing-pitfall-row reveal-on-scroll"
                   >
                     <span className="landing-pitfall-name">{shortName}</span>
@@ -244,7 +261,7 @@ export default function LandingPage() {
               <strong>机会坐标</strong>
               <p className="landing-footer-summary tabular">
                 AI 自动赚钱 {manifest.totals.agent_radar} · 真人远程接单 {manifest.totals.human} · 待核实{' '}
-                {manifest.totals.watchlist} · 资料更新于 {latestChecked}
+                {manifest.totals.watchlist} · 近 30 天已复核 {freshCount}/{manifest.totals.library} 条 · 最近核对 {latestChecked}
               </p>
             </div>
             <a href="/radar" className="landing-inline-link">

@@ -182,3 +182,57 @@ test('event route accepts only same-origin allowlisted empty counts', async () =
   assert.equal(await status('tool_click',{},'?q=secret'),400);
   assert.equal(await status('tool_click',{'sec-gpc':'1'}),400);
 });
+
+import { buildAnalyticsQueries, resolveWindow, summarizeAnalyticsReport } from '../scripts/query-analytics.mjs';
+
+test('Cloudflare GraphQL analytics builder separates QA vs production events and ranks outbound & channel hits', () => {
+  const win = resolveWindow(7, new Date('2026-12-13T12:00:00Z'));
+  assert.equal(win.until, '2026-12-13T12:00:00.000Z');
+  assert.equal(win.since, '2026-12-06T12:00:00.000Z');
+  assert.throws(() => resolveWindow(45), /1 and 31/);
+
+  const built = buildAnalyticsQueries({ zoneId: 'zone-123', since: win.since, until: win.until });
+  assert.equal(built.variables.zoneTag, 'zone-123');
+  assert.equal(built.variables.metricsFilter.edgeResponseStatus, 204);
+  assert.equal(built.variables.outboundFilter.edgeResponseStatus, 302);
+  assert.equal(built.variables.opportunitiesFilter.edgeResponseStatus, 200);
+
+  const summary = summarizeAnalyticsReport({
+    data: {
+      viewer: {
+        zones: [
+          {
+            metrics: [
+              { count: 14, dimensions: { clientRequestPath: '/metrics/opportunity_open' } },
+              { count: 3, dimensions: { clientRequestPath: '/metrics/qa-opportunity_open' } },
+              { count: 5, dimensions: { clientRequestPath: '/metrics/tool_click' } },
+            ],
+            outbound: [
+              { count: 9, dimensions: { clientRequestPath: '/go/aliyun' } },
+              { count: 4, dimensions: { clientRequestPath: '/go/cloudflare' } },
+            ],
+            opportunities: [
+              { count: 31, dimensions: { clientRequestPath: '/opportunities/AG-NEW-001' } },
+              { count: 19, dimensions: { clientRequestPath: '/opportunities/AUD-HG-001' } },
+            ],
+          },
+        ],
+      },
+    },
+  });
+
+  assert.equal(summary.production_events.opportunity_open, 14);
+  assert.equal(summary.production_events.tool_click, 5);
+  assert.equal(summary.qa_events.opportunity_open, 3);
+  assert.equal(summary.production_total, 19);
+  assert.equal(summary.qa_total, 3);
+  assert.deepEqual(summary.outbound_tools.map((t) => [t.slug, t.clicks]), [
+    ['aliyun', 9],
+    ['cloudflare', 4],
+  ]);
+  assert.equal(summary.outbound_total, 13);
+  assert.deepEqual(summary.top_opportunities.map((o) => [o.id, o.views]), [
+    ['AG-NEW-001', 31],
+    ['AUD-HG-001', 19],
+  ]);
+});

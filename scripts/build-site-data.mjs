@@ -478,7 +478,7 @@ export function buildSiteData() {
     pending_review: agentRadar.filter((item) => item.lifecycle_stage === 'pending_review' && item.money_direction === 'income').length,
   };
 
-  const latestChecked = agentRadar
+  const latestChecked = library
     .map((item) => item.last_checked)
     .filter(isValidIsoDate)
     .sort((a, b) => b.localeCompare(a, 'en'))[0] ?? referenceDateText;

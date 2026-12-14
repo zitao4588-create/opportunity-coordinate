@@ -160,6 +160,7 @@ export type Manifest = {
     lifecycle: Record<LifecycleStage | 'spend' | 'ended' | 'pitfall' | 'watch_all', number>;
   };
   counts: {
+    verified_cases?: number;
     agent_radar: {
       region: Record<'Agent 国内' | 'Agent 国外', number>;
       paradigm: Record<string, number>;

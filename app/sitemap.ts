@@ -12,7 +12,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: SITE_URL, lastModified: publishedAt, changeFrequency: 'weekly', priority: 1 },
     { url: `${SITE_URL}/radar`, lastModified: publishedAt, changeFrequency: 'weekly', priority: 0.95 },
-    { url: SITE_URL + '/cases', changeFrequency: 'weekly', priority: 0.65 },
+    ...((manifest.counts.verified_cases ?? 0) > 0
+      ? [{ url: `${SITE_URL}/cases`, lastModified: publishedAt, changeFrequency: 'weekly' as const, priority: 0.65 }]
+      : []),
     ...included.map((item) => {
       let priority = 0.6;
       if (item.is_agent_radar) {

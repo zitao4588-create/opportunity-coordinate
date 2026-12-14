@@ -14,7 +14,9 @@
     "ai_policy": "not_found；AI 使用由具体雇主和岗位合同决定",
     "automation_api": "not_found",
     "current_supply": "官网本次显示 411 个职位，最近职位约 10 小时前更新",
-    "evidence_urls": ["https://weworkremotely.com/"],
+    "evidence_urls": [
+      "https://weworkremotely.com/"
+    ],
     "last_checked": "2026-08-24",
     "confidence": "A",
     "recommendation": "priority",
@@ -35,11 +37,16 @@
     "ai_policy": "not_found；按雇主政策",
     "automation_api": "有官方 API/JSON feed；仍须遵守其接口和使用条款",
     "current_supply": "官网有持续更新职位，并提供 Worldwide、Asia、China 等地域筛选",
-    "evidence_urls": ["https://remoteok.com/", "https://remoteok.com/api"],
-    "last_checked": "2026-08-24",
+    "evidence_urls": [
+      "https://remoteok.com/",
+      "https://remoteok.com/api"
+    ],
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "priority",
-    "notes": "筛选标签可能来自发布者；必须回查雇主 ATS、发布日期和付款地区。"
+    "notes": "筛选标签可能来自发布者；必须回查雇主 ATS、发布日期和付款地区。",
+    "policy_url": "https://remoteok.com/",
+    "policy_checked_at": "2026-12-14"
   },
   {
     "id": "HG-003",
@@ -56,11 +63,17 @@
     "ai_policy": "not_found；按雇主政策",
     "automation_api": "提供官方 Jobs Public API",
     "current_supply": "官网本次显示 120,000+ 数据库规模、1,388 个当日新增的页面声明，公开页仅展示少量职位",
-    "evidence_urls": ["https://remotive.com/", "https://support.remotive.com/en/article/is-there-a-way-to-add-geo-restrictions-to-my-job-1egjs20/", "https://remotive.com/remote-jobs/api"],
-    "last_checked": "2026-08-24",
+    "evidence_urls": [
+      "https://remotive.com/",
+      "https://support.remotive.com/en/article/is-there-a-way-to-add-geo-restrictions-to-my-job-1egjs20/",
+      "https://remotive.com/remote-jobs/api"
+    ],
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "priority",
-    "notes": "地域标签、薪资和雇主原始页需三重核对；不要把数据库总量当作中国可投职位数。"
+    "notes": "地域标签、薪资和雇主原始页需三重核对；不要把数据库总量当作中国可投职位数。",
+    "policy_url": "https://support.remotive.com/en/article/is-there-a-way-to-add-geo-restrictions-to-my-job-1egjs20/",
+    "policy_checked_at": "2026-12-14"
   },
   {
     "id": "HG-004",
@@ -77,7 +90,9 @@
     "ai_policy": "not_found",
     "automation_api": "not_found",
     "current_supply": "未能从公开抓取验证当前职位量",
-    "evidence_urls": ["https://remote.co/"],
+    "evidence_urls": [
+      "https://remote.co/"
+    ],
     "last_checked": "2026-08-24",
     "confidence": "C",
     "recommendation": "watch",
@@ -98,8 +113,10 @@
     "ai_policy": "not_found；按雇主政策",
     "automation_api": "not_found",
     "current_supply": "官网本次显示 293 个 Anywhere in the World 职位，含近 2–4 天更新",
-    "evidence_urls": ["https://www.realworkfromanywhere.com/"],
-    "last_checked": "2026-08-24",
+    "evidence_urls": [
+      "https://www.realworkfromanywhere.com/"
+    ],
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "priority",
     "notes": "比普通 remote 板更聚焦地点无关，但仍需核雇主是否能与中国居民签约和付款。"
@@ -119,8 +136,10 @@
     "ai_policy": "not_found；按雇主政策",
     "automation_api": "not_found",
     "current_supply": "官网宣称 500+ 职位、每日更新；抓取到的样本日期集中在 2026-04-09，存在页面数据新鲜度疑点",
-    "evidence_urls": ["https://wearedistributed.org/jobs"],
-    "last_checked": "2026-08-24",
+    "evidence_urls": [
+      "https://wearedistributed.org/jobs"
+    ],
+    "last_checked": "2026-12-14",
     "confidence": "B",
     "recommendation": "watch",
     "notes": "付费前应手工查看最新岗位日期和中国候选人可投比例。"
@@ -140,8 +159,10 @@
     "ai_policy": "部分职位为 AI-first，但候选人使用 AI 的统一政策 not_found",
     "automation_api": "not_found",
     "current_supply": "官网本次显示 60 个职位（页面当前地域过滤为 United States），另有 Remote 和 Multiple locations 职位",
-    "evidence_urls": ["https://www.crossover.com/jobs"],
-    "last_checked": "2026-08-24",
+    "evidence_urls": [
+      "https://www.crossover.com/jobs"
+    ],
+    "last_checked": "2026-12-14",
     "confidence": "B",
     "recommendation": "watch",
     "notes": "高薪不代表中国可投；评估、工作监控和全职时段要求应在申请前读清。"
@@ -161,8 +182,10 @@
     "ai_policy": "not_found",
     "automation_api": "not_found",
     "current_supply": "官网显示近 8 月 20–23 日更新职位，并宣称可发现 2,000+ 隐藏职位",
-    "evidence_urls": ["https://justremote.co/"],
-    "last_checked": "2026-08-24",
+    "evidence_urls": [
+      "https://justremote.co/"
+    ],
+    "last_checked": "2026-12-14",
     "confidence": "B",
     "recommendation": "watch",
     "notes": "付费隐藏职位的独有性和中国可投比例未验证。"
@@ -182,8 +205,10 @@
     "ai_policy": "not_found；页面推广第三方自动申请工具不等于雇主允许",
     "automation_api": "未发现 NoDesk 官方 API；页面含第三方 JobCopilot 推广",
     "current_supply": "官网本次显示 156 个远程职位，含 Worldwide、Asia 和地区限定岗位",
-    "evidence_urls": ["https://nodesk.co/remote-jobs/"],
-    "last_checked": "2026-08-24",
+    "evidence_urls": [
+      "https://nodesk.co/remote-jobs/"
+    ],
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "watch",
     "notes": "部分 Worldwide 条目标题/雇主显得泛化，必须回查雇主官网，避免自动申请和数据录入类骗局。"
@@ -203,11 +228,15 @@
     "ai_policy": "not_found",
     "automation_api": "not_found",
     "current_supply": "官网宣称 30K+ 远程职位并每日更新",
-    "evidence_urls": ["https://www.workingnomads.com/jobs"],
-    "last_checked": "2026-08-24",
+    "evidence_urls": [
+      "https://www.workingnomads.com/jobs"
+    ],
+    "last_checked": "2026-12-14",
     "confidence": "B",
     "recommendation": "watch",
-    "notes": "总量为平台声明；未核其中中国大陆可投数量。"
+    "notes": "总量为平台声明；未核其中中国大陆可投数量。",
+    "policy_url": "https://www.workingnomads.com/jobs",
+    "policy_checked_at": "2026-12-14"
   },
   {
     "id": "HG-011",
@@ -224,7 +253,9 @@
     "ai_policy": "not_found；按雇主政策",
     "automation_api": "求职端自动化/API not_found",
     "current_supply": "官网本次显示约 111,584 个职位，持续出现分钟级新职位",
-    "evidence_urls": ["https://himalayas.app/jobs"],
+    "evidence_urls": [
+      "https://himalayas.app/jobs"
+    ],
     "last_checked": "2026-08-24",
     "confidence": "A",
     "recommendation": "priority",
@@ -245,11 +276,15 @@
     "ai_policy": "not_found；按雇主政策",
     "automation_api": "not_found",
     "current_supply": "官网宣称 130k+ 远程和本地创业岗位，本次可见当天/近两天更新及 Everywhere 岗位",
-    "evidence_urls": ["https://wellfound.com/jobs"],
-    "last_checked": "2026-08-24",
+    "evidence_urls": [
+      "https://wellfound.com/jobs"
+    ],
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "priority",
-    "notes": "重点核现金/股权结构、工作许可、公司真实性和原始 ATS。"
+    "notes": "重点核现金/股权结构、工作许可、公司真实性和原始 ATS。",
+    "policy_url": "https://wellfound.com/jobs",
+    "policy_checked_at": "2026-12-14"
   },
   {
     "id": "HG-013",
@@ -266,8 +301,10 @@
     "ai_policy": "not_found",
     "automation_api": "not_found；页面宣传自动申请功能，但未核其适用范围",
     "current_supply": "官网本次宣称约 229,746 个职位、14,470 家公司",
-    "evidence_urls": ["https://www.flexjobs.com/"],
-    "last_checked": "2026-08-24",
+    "evidence_urls": [
+      "https://www.flexjobs.com/"
+    ],
+    "last_checked": "2026-12-14",
     "confidence": "B",
     "recommendation": "watch",
     "notes": "付费前先检查 World 类职位样本和中国可投比例，避免为美国限定库付费。"
@@ -287,8 +324,11 @@
     "ai_policy": "not_found",
     "automation_api": "not_found",
     "current_supply": "官网有近期职位，抓取到 Worldwide 中文导师及 8 月 3–9 日更新岗位",
-    "evidence_urls": ["https://jobspresso.co/", "https://jobspresso.co/remote-work/"],
-    "last_checked": "2026-08-24",
+    "evidence_urls": [
+      "https://jobspresso.co/",
+      "https://jobspresso.co/remote-work/"
+    ],
+    "last_checked": "2026-12-14",
     "confidence": "B",
     "recommendation": "watch",
     "notes": "职位量较小；金融交易、纯佣金销售等职位要单独做高风险筛查。"
@@ -297,7 +337,7 @@
     "id": "HG-015",
     "category": "真人国外",
     "name": "Hubstaff Talent",
-    "url": "https://talent.hubstaff.com/",
+    "url": "https://hubstafftalent.net/",
     "official": true,
     "reachable": "yes",
     "status": "rolling",
@@ -308,11 +348,14 @@
     "ai_policy": "not_found",
     "automation_api": "not_found",
     "current_supply": "官网显示活跃人才、机构和多个 featured jobs，包括标注 Remote Global 的岗位",
-    "evidence_urls": ["https://talent.hubstaff.com/"],
-    "last_checked": "2026-08-24",
+    "evidence_urls": [
+      "https://talent.hubstaff.com/",
+      "https://hubstafftalent.net/"
+    ],
+    "last_checked": "2026-12-14",
     "confidence": "B",
     "recommendation": "watch",
-    "notes": "缺少统一托管时应自行签合同、分期和验收，不向陌生方预付或交证件。"
+    "notes": "2026-12-14 实测原 talent.hubstaff.com 已跳转至独立域名 hubstafftalent.net 在线运营；免费挂单板，不托管交易资金。"
   },
   {
     "id": "HG-016",
@@ -329,8 +372,10 @@
     "ai_policy": "not_found",
     "automation_api": "not_found",
     "current_supply": "官网本次显示 46,274 个远程职位并称每日更新",
-    "evidence_urls": ["https://www.virtualvocations.com/"],
-    "last_checked": "2026-08-24",
+    "evidence_urls": [
+      "https://www.virtualvocations.com/"
+    ],
+    "last_checked": "2026-12-14",
     "confidence": "B",
     "recommendation": "watch",
     "notes": "付费前必须抽样核实非美国职位和原始雇主链接。"
@@ -350,8 +395,10 @@
     "ai_policy": "not_found",
     "automation_api": "not_found",
     "current_supply": "官网宣称 28,000+ 职位、2,800+ 公司，并每日更新",
-    "evidence_urls": ["https://www.skipthedrive.com/"],
-    "last_checked": "2026-08-24",
+    "evidence_urls": [
+      "https://www.skipthedrive.com/"
+    ],
+    "last_checked": "2026-12-14",
     "confidence": "B",
     "recommendation": "watch",
     "notes": "作为发现入口使用，申请前回公司官网核验。"
@@ -371,7 +418,13 @@
     "ai_policy": "允许平台 Uma 辅助；官方建议事先告知客户并确认客户未禁止生成式 AI",
     "automation_api": "未经批准的 bot/抓取/自动投标可封号；仅在批准的 API key 和用例范围内自动化",
     "current_supply": "官网为持续运营的多类目市场；公开首页未提供可核的当前项目总数",
-    "evidence_urls": ["https://www.upwork.com/", "https://support.upwork.com/hc/en-us/articles/211067778-Eligibility-to-Join-and-Use-Upwork", "https://support.upwork.com/hc/en-us/articles/39620058162963-Variable-Freelancer-Service-Fee", "https://support.upwork.com/hc/en-us/articles/43342677368467-Use-bots-and-other-automation-properly", "https://support.upwork.com/hc/en-us/articles/22983791592595-Use-Uma-Upwork-s-Mindful-AI"],
+    "evidence_urls": [
+      "https://www.upwork.com/",
+      "https://support.upwork.com/hc/en-us/articles/211067778-Eligibility-to-Join-and-Use-Upwork",
+      "https://support.upwork.com/hc/en-us/articles/39620058162963-Variable-Freelancer-Service-Fee",
+      "https://support.upwork.com/hc/en-us/articles/43342677368467-Use-bots-and-other-automation-properly",
+      "https://support.upwork.com/hc/en-us/articles/22983791592595-Use-Uma-Upwork-s-Mindful-AI"
+    ],
     "last_checked": "2026-08-24",
     "confidence": "A",
     "recommendation": "priority",
@@ -392,7 +445,10 @@
     "ai_policy": "not_found；按客户合同和保密要求",
     "automation_api": "not_found；不适合无人值守自动接单",
     "current_supply": "官方人才申请页当前开放；具体可匹配项目量需进入筛选后确认",
-    "evidence_urls": ["https://www.toptal.com/", "https://www.toptal.com/talent/apply"],
+    "evidence_urls": [
+      "https://www.toptal.com/",
+      "https://www.toptal.com/talent/apply"
+    ],
     "last_checked": "2026-08-24",
     "confidence": "B",
     "recommendation": "watch",
@@ -413,8 +469,12 @@
     "ai_policy": "not_found；按雇主政策",
     "automation_api": "not_found；匹配由平台 AI 完成，但候选人仍需真人筛选和面试",
     "current_supply": "官网称 450,000 人才、190 国，提供自由职业与全职远程机会；当前项目总量 not_found",
-    "evidence_urls": ["https://arc.dev/", "https://arc.dev/talent-blog/software-developer-job-boards/", "https://arc.dev/talent-blog/best-job-boards-for-remote-work/"],
-    "last_checked": "2026-08-24",
+    "evidence_urls": [
+      "https://arc.dev/",
+      "https://arc.dev/talent-blog/software-developer-job-boards/",
+      "https://arc.dev/talent-blog/best-job-boards-for-remote-work/"
+    ],
+    "last_checked": "2026-12-14",
     "confidence": "B",
     "recommendation": "priority",
     "notes": "比批量投递更适合资深技术/设计/营销人才；申请前确认中国合同主体和付款轨道。"
@@ -434,11 +494,18 @@
     "ai_policy": "官方提供 AI application writer；交付 AI 使用与披露规则 not_found",
     "automation_api": "提供内置 Ari/AI 申请辅助；未找到对外 worker API",
     "current_supply": "官网称覆盖 150 类专长并持续提供 client leads；公开页具体实时数量 not_found",
-    "evidence_urls": ["https://www.twine.net/freelancers", "https://help.twine.net/en/article/freelancer-faqs-o0svp6/", "https://help.twine.net/en/article/payout-methods-transaction-fees-1m26643/", "https://www.twine.net/freelance/ari"],
-    "last_checked": "2026-08-24",
+    "evidence_urls": [
+      "https://www.twine.net/freelancers",
+      "https://help.twine.net/en/article/freelancer-faqs-o0svp6/",
+      "https://help.twine.net/en/article/payout-methods-transaction-fees-1m26643/",
+      "https://www.twine.net/freelance/ari"
+    ],
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "watch",
-    "notes": "国际电汇费用较高；站外付款无 Vault 保护，先小额分期。"
+    "notes": "国际电汇费用较高；站外付款无 Vault 保护，先小额分期。",
+    "policy_url": "https://help.twine.net/en/article/payout-methods-transaction-fees-1m26643/",
+    "policy_checked_at": "2026-12-14"
   },
   {
     "id": "HG-022",
@@ -455,7 +522,12 @@
     "ai_policy": "not_found；按客户合同",
     "automation_api": "not_found",
     "current_supply": "官网展示活跃项目市场及历史 100 万张已付发票、2.5 亿美元 freelancer 支付数据；实时项目数 not_found",
-    "evidence_urls": ["https://www.guru.com/", "https://www.guru.com/help/freelancer/non-u-s-bank-account/", "https://www.guru.com/help/freelancer/id-verification-freelancer", "https://www.guru.com/help/freelancer/about-withdrawals-and-payments/"],
+    "evidence_urls": [
+      "https://www.guru.com/",
+      "https://www.guru.com/help/freelancer/non-u-s-bank-account/",
+      "https://www.guru.com/help/freelancer/id-verification-freelancer",
+      "https://www.guru.com/help/freelancer/about-withdrawals-and-payments/"
+    ],
     "last_checked": "2026-08-24",
     "confidence": "A",
     "recommendation": "priority",
@@ -476,8 +548,13 @@
     "ai_policy": "not_found；严禁未经允许转包，服务须本人完成",
     "automation_api": "not_found",
     "current_supply": "官网称 850,000+ freelancer、20,000+ AI 项目历史；客户主动联系，非公开项目板",
-    "evidence_urls": ["https://www.malt.com/", "https://help.malt.com/hc/en-150/articles/29511599491090-I-am-a-freelancer-registered-abroad-For-which-countries-does-Malt-authorize-registration-in-this-situation", "https://help.malt.com/hc/en-150/articles/29569316129938-Managing-payments-for-international-freelancers", "https://help.malt.com/hc/en-150/articles/29539691425938-Fees-at-Malt"],
-    "last_checked": "2026-08-24",
+    "evidence_urls": [
+      "https://www.malt.com/",
+      "https://help.malt.com/hc/en-150/articles/29511599491090-I-am-a-freelancer-registered-abroad-For-which-countries-does-Malt-authorize-registration-in-this-situation",
+      "https://help.malt.com/hc/en-150/articles/29569316129938-Managing-payments-for-international-freelancers",
+      "https://help.malt.com/hc/en-150/articles/29539691425938-Fees-at-Malt"
+    ],
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "avoid",
     "notes": "注册可开不等于能收款；中国大陆主体当前不应投入建档，除非官方书面确认可用支付路径。"
@@ -497,8 +574,10 @@
     "ai_policy": "not_found",
     "automation_api": "not_found",
     "current_supply": "官网本次显示 14,600+ open projects，并称每周 2,000+ 新项目",
-    "evidence_urls": ["https://www.freelancermap.com/"],
-    "last_checked": "2026-08-24",
+    "evidence_urls": [
+      "https://www.freelancermap.com/"
+    ],
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "watch",
     "notes": "无平台抽佣也意味着要自己核客户、合同、税务和付款保障。"
@@ -518,7 +597,12 @@
     "ai_policy": "有官方 AI-generated Content 标准；必须拥有权利、遵守禁限内容和客户保密，具体服务应透明约定",
     "automation_api": "未找到允许 seller 自动接单/自动交付的公开 API；不得假设网页自动化获准",
     "current_supply": "官网显示 700 个服务类别并持续运营，含 AI Development 等类目；实时 buyer request 数 not_found",
-    "evidence_urls": ["https://www.fiverr.com/", "https://help.fiverr.com/hc/en-us/articles/13127850435345-Verify-your-identity", "https://help.fiverr.com/hc/en-us/articles/360010530058-Withdrawing-your-earnings-managing-payout-methods", "https://www.fiverr.com/community/standards/ai-generated-content"],
+    "evidence_urls": [
+      "https://www.fiverr.com/",
+      "https://help.fiverr.com/hc/en-us/articles/13127850435345-Verify-your-identity",
+      "https://help.fiverr.com/hc/en-us/articles/360010530058-Withdrawing-your-earnings-managing-payout-methods",
+      "https://www.fiverr.com/community/standards/ai-generated-content"
+    ],
     "last_checked": "2026-08-24",
     "confidence": "A",
     "recommendation": "watch",
@@ -538,12 +622,20 @@
     "fees_payout": "注册免费；按同一 buyer 累计计费：低于 250 英镑 20%、250–5,000 英镑 7.5%、超过 5,000 英镑 3.5%（未税）；PayPal/Payoneer/银行提现另有费用",
     "ai_policy": "平台以 AI 匹配为主；freelancer 交付使用 AI 的统一规则 not_found",
     "automation_api": "not_found；每月 proposal credits 有限，不能假设允许自动投标",
-    "current_supply": "官网显示活跃 offers 和专家目录，声称 300 万 freelancer；实时项目数 not_found",
-    "evidence_urls": ["https://www.peopleperhour.com/", "https://support.peopleperhour.com/hc/en-us/articles/205218337-Freelancer-commission-fees", "https://support.peopleperhour.com/hc/en-us/articles/360001764608-Verify-your-Account", "https://support.peopleperhour.com/hc/en-us/articles/17825856093201-How-do-I-add-a-withdrawal-method"],
-    "last_checked": "2026-08-24",
+    "current_supply": "2026-12-14 实测官网与条款页（/static/terms）在线：买家预付托管、交付后需支持至少 2 轮修改，按单客累计阶梯收费；中国提现路径仍待账号实测。",
+    "evidence_urls": [
+      "https://www.peopleperhour.com/",
+      "https://support.peopleperhour.com/hc/en-us/articles/205218337-Freelancer-commission-fees",
+      "https://support.peopleperhour.com/hc/en-us/articles/360001764608-Verify-your-Account",
+      "https://support.peopleperhour.com/hc/en-us/articles/17825856093201-How-do-I-add-a-withdrawal-method",
+      "https://www.peopleperhour.com/static/terms"
+    ],
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "watch",
-    "notes": "新客首段抽成高、清算可约 14 个工作日；中国提现路径未公开确认。"
+    "notes": "新客首段抽成高、清算可约 14 个工作日；中国提现路径未公开确认。",
+    "policy_url": "https://www.peopleperhour.com/static/terms",
+    "policy_checked_at": "2026-12-14"
   },
   {
     "id": "HG-027",
@@ -559,18 +651,25 @@
     "fees_payout": "中国仅银行转账；通常周结或双周结，常见最低 10 美元，到账约周期结束后 2–3 个工作日，具体以项目 SOW 为准",
     "ai_policy": "project_specific；项目文件/SOW 决定，未找到统一允许外部生成式 AI 的规则",
     "automation_api": "禁止 VPN、代理、设备模拟器和冒用；未发现 contributor 自动做题 API",
-    "current_supply": "官方公开页本次显示 26 个 open projects，含 Worldwide 和 28 国（含 China）的项目",
-    "evidence_urls": ["https://www.oneforma.com/projects/", "https://www.oneforma.com/help-center/general-inquiries/how-payments-work-on-oneforma/", "https://www.oneforma.com/help-center/general-inquiries/how-to-complete-your-identity-verification-on-oneforma-steps-faqs/", "https://www.oneforma.com/help-center/general-inquiries/protecting-your-account/"],
-    "last_checked": "2026-08-24",
+    "current_supply": "2026-12-14 实测开放项目页（/projects/）显示当前共 28 个在招项目（其中标记 China 可申请 6 个），官方支付文档说明须先绑定有效收款方式且状态为 Connected。",
+    "evidence_urls": [
+      "https://www.oneforma.com/projects/",
+      "https://www.oneforma.com/help-center/general-inquiries/how-payments-work-on-oneforma/",
+      "https://www.oneforma.com/help-center/general-inquiries/how-to-complete-your-identity-verification-on-oneforma-steps-faqs/",
+      "https://www.oneforma.com/help-center/general-inquiries/protecting-your-account/"
+    ],
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "priority",
-    "notes": "四象限中中国资格与付款证据最完整的海外真人平台之一；仍应逐项目核语言、设备和 SOW。"
+    "notes": "四象限中中国资格与付款证据最完整的海外真人平台之一；仍应逐项目核语言、设备和 SOW。",
+    "policy_url": "https://www.oneforma.com/help-center/general-inquiries/how-payments-work-on-oneforma/",
+    "policy_checked_at": "2026-12-14"
   },
   {
     "id": "HG-028",
     "category": "真人国外",
-    "name": "CrowdGen by Appen",
-    "url": "https://crowdgen.com/",
+    "name": "Appen Experts（原 CrowdGen by Appen）",
+    "url": "https://appenexperts.com/",
     "official": true,
     "reachable": "yes",
     "status": "rolling",
@@ -580,12 +679,23 @@
     "fees_payout": "项目开始前显示费率；通过 Dots 提供本地银行、PayPal、Payoneer、Airtm 等，具体方式依地区；平台明确不收加入费",
     "ai_policy": "多数项目禁止 ChatGPT、DeepSeek、Perplexity 等自动/生成式 AI，除非项目明确允许",
     "automation_api": "bots 禁止；转包须 CrowdGen 直接同意，资格测试必须独立完成",
-    "current_supply": "官网称 1M+ remote members、500+ languages、200 countries，并有持续项目匹配；公开项目总量 not_found",
-    "evidence_urls": ["https://crowdgen.com/", "https://crowdgen.com/identity-verification/", "https://crowdgen.com/payments/", "https://crowdgen.com/docs/general-onboarding/getting-started/crowdgen-contributor-standards-what-crowdgen-expects-from-you/", "https://crowdgen.com/profile-survey/"],
-    "last_checked": "2026-08-24",
+    "current_supply": "2026-12-14 实测原 crowdgen.com 已正式迁移至 appenexperts.com，Help Centre 与 Contributor Standards（2026-11-18 更新）均在线；具体项目仍按地区与语言分配。",
+    "evidence_urls": [
+      "https://crowdgen.com/",
+      "https://crowdgen.com/identity-verification/",
+      "https://crowdgen.com/payments/",
+      "https://crowdgen.com/docs/general-onboarding/getting-started/crowdgen-contributor-standards-what-crowdgen-expects-from-you/",
+      "https://crowdgen.com/profile-survey/",
+      "https://appenexperts.com/",
+      "https://appenexperts.com/faq/",
+      "https://appenexperts.com/faq/general-onboarding/getting-started/appen-experts-contributor-standards-what-appen-experts-expects-from/"
+    ],
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "priority",
-    "notes": "这是收集真人判断训练 AI，不是允许 Agent 代做；AI/机器人违规可能失去资格。"
+    "notes": "这是收集真人判断训练 AI，不是允许 Agent 代做；AI/机器人违规可能失去资格。",
+    "policy_url": "https://appenexperts.com/faq/general-onboarding/getting-started/appen-experts-contributor-standards-what-appen-experts-expects-from/",
+    "policy_checked_at": "2026-12-14"
   },
   {
     "id": "HG-029",
@@ -601,12 +711,19 @@
     "fees_payout": "Mindrift 通过 Payoneer 或 Tipalti/PayPal 每月两次支付已接受任务；中国当前不支持",
     "ai_policy": "除任务明确允许外禁止 AI-generated content 和第三方协助",
     "automation_api": "脚本/机器人默认禁止；违规可封号并取消账户余额",
-    "current_supply": "Toloka contributor 任务已整体迁移，旧入口不再是独立可接单平台；Mindrift 有新任务但不支持中国",
-    "evidence_urls": ["https://toloka.ai/annotators", "https://mindrift.ai/welcome", "https://mindrift.ai/legal/eligibility-and-geographic-restrictions", "https://mindrift.zendesk.com/hc/en-us/articles/21414465632412-Why-You-Shouldn-t-Use-AI-Generated-Content-on-Mindrift"],
-    "last_checked": "2026-08-24",
+    "current_supply": "2026-12-14 实测 Mindrift 地理限制条款（2026-11-12 更新）明确写明 Toloka 任务已迁移至 Mindrift，China 仍在 Restricted Jurisdictions 受限名单内。",
+    "evidence_urls": [
+      "https://toloka.ai/annotators",
+      "https://mindrift.ai/welcome",
+      "https://mindrift.ai/legal/eligibility-and-geographic-restrictions",
+      "https://mindrift.zendesk.com/hc/en-us/articles/21414465632412-Why-You-Shouldn-t-Use-AI-Generated-Content-on-Mindrift"
+    ],
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "avoid",
-    "notes": "原清单需更正：Toloka 已不是当前独立众包机会；中国大陆不要尝试 VPN 绕过。"
+    "notes": "原清单需更正：Toloka 已不是当前独立众包机会；中国大陆不要尝试 VPN 绕过。",
+    "policy_url": "https://mindrift.ai/legal/eligibility-and-geographic-restrictions",
+    "policy_checked_at": "2026-12-14"
   },
   {
     "id": "HG-030",
@@ -622,12 +739,19 @@
     "fees_payout": "按任务计价；PayPal/Payoneer/SEPA/AirTM/eWallet/ACH 等依地区，最低常见 10 或 20 欧元/美元，部分方式收 0.18 欧元至 2%/固定费",
     "ai_policy": "not_found；须按单个任务说明，不能假设允许生成式 AI",
     "automation_api": "未发现 contributor 自动做题接口；真实个人独立完成，跨国登录可能触发风控",
-    "current_supply": "官网称 10M+ verified crowd、136 国；具体个人 job list 必须登录且随地区变化，公开当前任务数 not_found",
-    "evidence_urls": ["https://www.clickworker.com/", "https://support-workplace.clickworker.com/support/solutions/articles/80000671469-is-it-possible-to-work-for-clickworker-from-many-countries-all-over-the-world-", "https://support-workplace.clickworker.com/support/solutions/articles/80000671794-do-i-have-to-provide-my-real-name-address-to-register-", "https://support-workplace.clickworker.com/support/solutions/articles/80000672348-what-do-i-have-to-do-to-receive-payment-from-clickworker-"],
-    "last_checked": "2026-08-24",
+    "current_supply": "2026-12-14 实测官网在线（宣传 136 国、10M+ Clickworkers），实名、分国别开放注册及 PayPal/Payoneer/银行收款规则页面均正常可读；中国当日是否开放须注册时确认。",
+    "evidence_urls": [
+      "https://www.clickworker.com/",
+      "https://support-workplace.clickworker.com/support/solutions/articles/80000671469-is-it-possible-to-work-for-clickworker-from-many-countries-all-over-the-world-",
+      "https://support-workplace.clickworker.com/support/solutions/articles/80000671794-do-i-have-to-provide-my-real-name-address-to-register-",
+      "https://support-workplace.clickworker.com/support/solutions/articles/80000672348-what-do-i-have-to-do-to-receive-payment-from-clickworker-"
+    ],
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "watch",
-    "notes": "只有登录注册流程才能确认中国当日资格和付款；本轮不登录，因此保留 unknown。"
+    "notes": "只有登录注册流程才能确认中国当日资格和付款；本轮不登录，因此保留 unknown。",
+    "policy_url": "https://support-workplace.clickworker.com/support/solutions/articles/80000672348-what-do-i-have-to-do-to-receive-payment-from-clickworker-",
+    "policy_checked_at": "2026-12-14"
   },
   {
     "id": "HG-031",
@@ -643,12 +767,19 @@
     "fees_payout": "现金而非积分；达到 6 美元/英镑后提现到 PayPal/Hyperwallet，研究者最低费率要求为 8 美元/小时（推荐 12 美元）",
     "ai_policy": "研究必须由匹配的真人完成；统一生成式 AI 条款本轮 not_found，按 study instructions",
     "automation_api": "无参与者自动化许可；自动/虚假回答会破坏身份与研究真实性要求",
-    "current_supply": "官网称约每 2 分钟发布新任务，但新参与者先进入 waitlist；中国大陆通常无法完成注册验证",
-    "evidence_urls": ["https://www.prolific.com/participants", "https://participant-help.prolific.com/en/articles/445007-who-can-participate-in-studies-on-prolific", "https://participant-help.prolific.com/en/articles/580553-verification-and-onboarding-guide", "https://www.prolific.com/participants-how-it-works"],
-    "last_checked": "2026-08-24",
+    "current_supply": "2026-12-14 实测参与者资格文档在线，仍明确仅开放大部分 OECD 国家（不含中国大陆）。",
+    "evidence_urls": [
+      "https://www.prolific.com/participants",
+      "https://participant-help.prolific.com/en/articles/445007-who-can-participate-in-studies-on-prolific",
+      "https://participant-help.prolific.com/en/articles/580553-verification-and-onboarding-guide",
+      "https://www.prolific.com/participants-how-it-works"
+    ],
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "avoid",
-    "notes": "中国大陆不应作为当前收入渠道；不得用 VPN 或不同国家 PayPal 绕过验证。"
+    "notes": "中国大陆不应作为当前收入渠道；不得用 VPN 或不同国家 PayPal 绕过验证。",
+    "policy_url": "https://participant-help.prolific.com/en/articles/445007-who-can-participate-in-studies-on-prolific",
+    "policy_checked_at": "2026-12-14"
   },
   {
     "id": "HG-032",
@@ -664,12 +795,18 @@
     "fees_payout": "研究者确认完成后通常 7–10 个工作日经 Tremendous 发放；美元激励扣 5% fulfillment fee（最低 1 美元），地区可兑换选项不同",
     "ai_policy": "需真人参加访谈/研究并真实回答；统一 AI 政策 not_found",
     "automation_api": "不适合自动化；筛选问卷免费且虚假/矛盾信息可导致不付款",
-    "current_supply": "平台持续提供 remote/in-person studies，但无公开实时项目总数；被选中和收入均不保证",
-    "evidence_urls": ["https://www.respondent.io/become-a-participant", "https://help.respondent.io/en/articles/5456426-how-respondent-works-and-how-to-earn-money", "https://help.respondent.io/en/articles/12552519-getting-paid-on-respondent-timeline-currencies-how-to-redeem", "https://help.respondent.io/en/articles/5467826-why-do-i-have-to-verify-my-work-email"],
-    "last_checked": "2026-08-24",
+    "current_supply": "2026-12-14 实测付款帮助文档在线，明确研究确认完成后 7–10 个工作日经 Tremendous 发放激励；原 5456426 帮助链接已 404。",
+    "evidence_urls": [
+      "https://www.respondent.io/become-a-participant",
+      "https://help.respondent.io/en/articles/12552519-getting-paid-on-respondent-timeline-currencies-how-to-redeem",
+      "https://help.respondent.io/en/articles/5467826-why-do-i-have-to-verify-my-work-email"
+    ],
+    "last_checked": "2026-12-14",
     "confidence": "B",
     "recommendation": "watch",
-    "notes": "先确认 Tremendous 在中国的可兑换方式；高额标题只是研究激励，不是稳定时薪。"
+    "notes": "先确认 Tremendous 在中国的可兑换方式；高额标题只是研究激励，不是稳定时薪。",
+    "policy_url": "https://help.respondent.io/en/articles/12552519-getting-paid-on-respondent-timeline-currencies-how-to-redeem",
+    "policy_checked_at": "2026-12-14"
   },
   {
     "id": "HG-033",
@@ -686,8 +823,14 @@
     "ai_policy": "研究要求真人真实经验；视频筛选用于识别照读 ChatGPT 等欺诈，不能用 AI 冒充个人经历",
     "automation_api": "无参与者自动化；申请和研究需本人完成",
     "current_supply": "官网称 7.6M participants；官方提示普通参与者典型每年仅获批 1–2 项研究",
-    "evidence_urls": ["https://www.userinterviews.com/", "https://www.userinterviews.com/support/participant-countries", "https://www.userinterviews.com/support/create-participant-account", "https://www.userinterviews.com/support/incentive-payments", "https://www.userinterviews.com/support/video-screening"],
-    "last_checked": "2026-08-24",
+    "evidence_urls": [
+      "https://www.userinterviews.com/",
+      "https://www.userinterviews.com/support/participant-countries",
+      "https://www.userinterviews.com/support/create-participant-account",
+      "https://www.userinterviews.com/support/incentive-payments",
+      "https://www.userinterviews.com/support/video-screening"
+    ],
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "avoid",
     "notes": "当前中国大陆不支持且供给本就低频，不应计入可执行收入池。"
@@ -707,8 +850,13 @@
     "ai_policy": "任务要求本人表达真实观点；统一 AI 规则 not_found，不得用 AI 代替真人口述和体验",
     "automation_api": "无参与者自动化许可；账号和 PayPal 不得共享",
     "current_supply": "官网称每日有新 surveys/recorded tests/live conversations，但中国大陆不在当前招募范围",
-    "evidence_urls": ["https://www.usertesting.com/get-paid-to-test", "https://support.usertesting.com/hc/en-us/articles/4405064296083-I-don-t-live-in-the-United-States-Can-I-still-apply", "https://support.usertesting.com/hc/en-us/articles/4405063917075-Applicant-FAQ", "https://support.usertesting.com/hc/en-us/articles/11664442062867-How-do-I-get-paid"],
-    "last_checked": "2026-08-24",
+    "evidence_urls": [
+      "https://www.usertesting.com/get-paid-to-test",
+      "https://support.usertesting.com/hc/en-us/articles/4405064296083-I-don-t-live-in-the-United-States-Can-I-still-apply",
+      "https://support.usertesting.com/hc/en-us/articles/4405063917075-Applicant-FAQ",
+      "https://support.usertesting.com/hc/en-us/articles/11664442062867-How-do-I-get-paid"
+    ],
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "avoid",
     "notes": "中国大陆不要通过改地区或共享 PayPal 绕过；该机会应从当前可行动清单移除。"
@@ -728,8 +876,12 @@
     "ai_policy": "人工服务要求准确编辑和保密；统一禁止外部 AI 的 freelancer 条款本轮 not_found，客户文件不得擅自外传",
     "automation_api": "没有 freelancer 自动做题接口；Rev.ai API 是客户语音识别产品，不代表允许用来完成真人项目",
     "current_supply": "官网明确因申请量大处于 waitlist，但称获批者可访问持续音视频任务流",
-    "evidence_urls": ["https://www.rev.com/freelancers", "https://www.rev.ai/security", "https://support.rev.com/hc/en-us/articles/19550919738893-Available-Languages"],
-    "last_checked": "2026-08-24",
+    "evidence_urls": [
+      "https://www.rev.com/freelancers",
+      "https://www.rev.ai/security",
+      "https://support.rev.com/hc/en-us/articles/19550919738893-Available-Languages"
+    ],
+    "last_checked": "2026-12-14",
     "confidence": "B",
     "recommendation": "watch",
     "notes": "先通过官方申请入口实际显示确认地区；不购买账号、不使用 VPN、不把每音频分钟误当每工作分钟。"
@@ -749,10 +901,18 @@
     "ai_policy": "统一交付 AI 披露规则 not_found；需保证版权、真实性和客户要求",
     "automation_api": "有官方 OAuth API/SDK；只可按 API 条款与限流使用，禁止绕过安全措施或超量访问",
     "current_supply": "官网持续运营并显示历史 25.8M+ jobs posted、89.6M+ professionals；实时开放项目总数 not_found",
-    "evidence_urls": ["https://www.freelancer.com/", "https://www.freelancer.com/about/apiterms", "https://www.freelancer.com/support/payments/withdrawals/withdrawal-frequently-asked-questions", "https://www.freelancer.cn/verified"],
-    "last_checked": "2026-08-24",
+    "evidence_urls": [
+      "https://www.freelancer.com/",
+      "https://www.freelancer.com/about/apiterms",
+      "https://www.freelancer.com/support/payments/withdrawals/withdrawal-frequently-asked-questions",
+      "https://www.freelancer.cn/verified",
+      "https://www.freelancer.com/feesandcharges"
+    ],
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "priority",
-    "notes": "明确有中国人民币提现线索，但自动竞标和网页抓取不得超出官方 API 授权。"
+    "notes": "明确有中国人民币提现线索，但自动竞标和网页抓取不得超出官方 API 授权。",
+    "policy_url": "https://www.freelancer.com/feesandcharges",
+    "policy_checked_at": "2026-12-14"
   }
 ]

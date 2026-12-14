@@ -15,8 +15,8 @@
         "https://echoinggreen.org/fellowship/",
         "https://echoinggreen.org/fellowship/apply/"
       ],
-      "last_checked": "2026-08-30",
-      "notes": "2026 轮次已关闭，当前只能登记后续通知；下一轮日期、资格与资金条款仍需在重新开放时复核。"
+      "last_checked": "2026-12-14",
+      "notes": "2026-12-14 实测申请入口已合并至 Talent Platform，2026 常规 Fellowship 轮次已关闭；下一轮日期、资格与资金条款仍需在重新开放时复核。"
     },
     "AUD-HG-009": {
       "current_supply": "{\"observed_supply\":\"113 new jobs in Aug 2026\",\"risk\":\"crypto/Web3 employers and compensation require enhanced due diligence\"}",
@@ -24,26 +24,30 @@
     },
     "AUD-HG-012": {
       "url": "https://works-hub.com/jobs/search",
-      "reachable": "partial",
-      "status": "unclear",
+      "reachable": "no",
+      "status": "closed",
       "confidence": "B",
-      "recommendation": "watch",
-      "current_supply": "2026-12-01 实测：原 Javascript Works 跳转的 works-hub.com/jobs/search 仍返回 404（Role closed），主站 works-hub.com 首页仍在线但岗位计数未恢复。",
+      "recommendation": "avoid",
+      "current_supply": "2026-12-14 实测原 Javascript Works 跳转页 works-hub.com/jobs/search 仍持续返回 HTTP 404（Job not found / Role closed）。",
       "evidence_urls": [
         "https://javascript.works-hub.com/",
         "https://works-hub.com/jobs/search",
         "https://works-hub.com/"
       ],
-      "last_checked": "2026-12-01",
-      "notes": "原专站与搜索子页持续返回 404；确认有效岗位聚合入口前不应据旧计数投入时间。"
+      "last_checked": "2026-12-14",
+      "notes": "原专站与职位搜索页长期返回 404，已确认关闭，不再建议投入时间。"
     },
     "agent-cn-027": {
       "url": "https://zwfw.xinjiang.gov.cn/zcxw/tzgg/art/2026/art_ed288cc399d14978bd3aa9df65cec8a2.html",
       "evidence_urls": [
         "https://zwfw.xinjiang.gov.cn/zcxw/tzgg/art/2026/art_ed288cc399d14978bd3aa9df65cec8a2.html"
       ],
-      "last_checked": "2026-12-01",
+      "last_checked": "2026-12-14",
       "notes": "2026-12-01 实测公告原页已返回 HTTP 404；作为已结束赛事留档。"
+    },
+    "AUD-HG-056": {
+      "approved_redirect_domain": "groupon.com",
+      "last_checked": "2026-12-14"
     }
   }
 }

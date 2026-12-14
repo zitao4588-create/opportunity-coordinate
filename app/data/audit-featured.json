@@ -22,7 +22,9 @@
       "https://n8n.io/partners/",
       "https://docs.n8n.io/build/ways-of-building-workflows/use-templates/"
     ],
-    "last_checked": "2026-08-29",
+    "policy_url": "https://n8n.io/affiliates/",
+    "policy_checked_at": "2026-12-14",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "priority",
     "notes": "要求 PayPal；月结且余额至少 EUR 100；禁止付费广告。Agent 可辅助内容/模板制作，但账户与收款由真人控制。",
@@ -52,7 +54,7 @@
       "https://www.liveandworkinmaine.com/opportunity-maine",
       "https://www.liveandworkinmaine.com/maine-residents"
     ],
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "priority",
     "notes": "仅适用于满足美国身份、居住、工作和税务条件的人群；不等同于远程职位。",
@@ -111,12 +113,14 @@
       "https://apply.tulsaremote.com/applicant/application",
       "https://www.tulsaremote.com/program-terms-and-conditions"
     ],
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "priority",
     "notes": "仅适用于满足美国身份、居住、工作和税务条件的人群；不等同于远程职位。",
     "source_batch": "resource-audit-2026-08-29",
-    "collection_tier": "featured"
+    "collection_tier": "featured",
+    "policy_url": "https://www.tulsaremote.com/program-terms-and-conditions",
+    "policy_checked_at": "2026-12-14"
   },
   {
     "id": "AUD-HG-005",
@@ -140,7 +144,7 @@
       "https://echoinggreen.org/fellowship/",
       "https://echoinggreen.org/fellowship/apply/"
     ],
-    "last_checked": "2026-08-30",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "watch",
     "notes": "2026 轮次已关闭，当前只能登记后续通知；下一轮日期、资格与资金条款仍需在重新开放时复核。",
@@ -168,7 +172,7 @@
     "evidence_urls": [
       "https://www.ffwd.org/accelerator"
     ],
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "priority",
     "notes": "官方页存在申请入口或申请说明；轮次、截止日期、国籍、阶段和资金条款仍需在提交前复核。",
@@ -196,7 +200,7 @@
     "evidence_urls": [
       "https://solve.mit.edu/challenges"
     ],
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "priority",
     "notes": "官方页存在申请入口或申请说明；轮次、截止日期、国籍、阶段和资金条款仍需在提交前复核。",
@@ -224,7 +228,7 @@
     "evidence_urls": [
       "https://audaciousproject.org/"
     ],
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "priority",
     "notes": "官方页存在申请入口或申请说明；轮次、截止日期、国籍、阶段和资金条款仍需在提交前复核。",
@@ -308,7 +312,7 @@
     "evidence_urls": [
       "https://findadatajob.com/"
     ],
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "priority",
     "notes": "职位板当前有职位信号；来源合集描述不替代具体 JD 核验。",
@@ -324,22 +328,22 @@
     "name": "Javascript Works",
     "url": "https://works-hub.com/jobs/search",
     "official": true,
-    "reachable": "partial",
-    "status": "unclear",
+    "reachable": "no",
+    "status": "closed",
     "opportunity_type": "垂直职位板",
     "china_eligibility": "listing_or_program_dependent；中国大陆资格、工作许可、税务与收款方式须逐条核对",
     "identity_requirements": "not_found；最终申请、KYC、工作许可或面试要求须回到具体项目核对",
     "fees_payout": "not_found；工资、合同、平台费用或奖金以具体条目为准",
     "ai_policy": "not_found；不得把职位板或雇主存在推断为允许自动投递或代面试",
     "automation_api": "not_found",
-    "current_supply": "原 Javascript Works 专站会跳转到 WorksHub 搜索页，但本轮自动读取最终返回 404，未能复核原先的职位计数。",
+    "current_supply": "2026-12-14 实测原 Javascript Works 及其跳转页 works-hub.com/jobs/search 仍返回 HTTP 404（Role closed），已标为失效。",
     "evidence_urls": [
       "https://javascript.works-hub.com/",
       "https://works-hub.com/jobs/search"
     ],
-    "last_checked": "2026-08-30",
+    "last_checked": "2026-12-14",
     "confidence": "B",
-    "recommendation": "watch",
+    "recommendation": "avoid",
     "notes": "原专站入口已经失效；恢复为可验证的独立职位入口前，不应据旧计数投入时间。",
     "source_batch": "resource-audit-2026-08-29",
     "collection_tier": "featured"
@@ -365,7 +369,7 @@
     "evidence_urls": [
       "https://jsjobbs.com/"
     ],
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "priority",
     "notes": "职位板当前有职位信号；来源合集描述不替代具体 JD 核验。",
@@ -393,7 +397,7 @@
     "evidence_urls": [
       "https://reactnative-jobs.com"
     ],
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "priority",
     "notes": "职位板当前有职位信号；来源合集描述不替代具体 JD 核验。",
@@ -421,7 +425,7 @@
     "evidence_urls": [
       "https://www.remotebackendjobs.com"
     ],
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "priority",
     "notes": "来源页当前存在职位/申请信号；每个 JD 的雇佣地、工作许可、薪资与真实性仍须单独核验。",
@@ -477,7 +481,7 @@
     "evidence_urls": [
       "https://swissdevjobs.ch"
     ],
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "priority",
     "notes": "来源页当前存在职位/申请信号；每个 JD 的雇佣地、工作许可、薪资与真实性仍须单独核验。",

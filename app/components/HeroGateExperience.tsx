@@ -12,6 +12,7 @@ export type ShowcaseChannelItem = {
   rightLabel: string;
   current_supply: string;
   level?: number;
+  accessLabel?: string;
   decision_score?: number | null;
   quickstart?: {
     prerequisite: string;
@@ -116,7 +117,9 @@ export default function HeroGateExperience({
                 {hasScore ? (
                   <span className="s1-row-score tabular" title="证据完整度">L{item.level}</span>
                 ) : (
-                  <span className="s1-row-pill-meta">国内可参与</span>
+                  <span className="s1-row-pill-meta" title={item.level !== undefined ? `L${item.level} · 已核规则` : undefined}>
+                    {item.accessLabel ?? '国内可参与'}
+                  </span>
                 )}
 
                 <span className={`s1-chevron ${expanded ? 'rotated' : ''}`} aria-hidden="true">
@@ -145,6 +148,9 @@ export default function HeroGateExperience({
                     </div>
                     <a
                       href={`/opportunities/${encodeURIComponent(item.id)}`}
+                      data-event="opportunity_open"
+                      data-entry="home"
+                      data-record={item.id}
                       className="s1-detail-link"
                     >
                       查看详细资料与官网入口

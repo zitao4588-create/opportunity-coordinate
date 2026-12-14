@@ -49,16 +49,20 @@ try:
             for kind in ['tool_click','correction_click']:
                 page.locator('a[data-event="'+kind+'"]').first.click()
                 assert emitted(kind), kind
-            for index, path in enumerate(['/radar?view=agent&agentView=top', '/radar?view=human&category=human-cn', '/opportunities/AG-NEW-007']):
+            for index, path in enumerate(['/radar?view=agent&agentView=top', '/radar?view=human&category=human-cn', '/opportunities/AUD-HG-001']):
                 page.locator('.intent-links a').nth(index).click()
                 page.wait_for_url(base + path)
                 if index == 0 and not has_top:
                     page.get_by_text('当前分类下没有匹配条目').wait_for()
                 elif index == 2:
-                    page.locator('h1', has_text='微信').first.wait_for()
+                    page.locator('h1', has_text='n8n').first.wait_for()
                 else:
                     page.locator('.ledger-row').first.wait_for()
                 visit('/')
+            for tab_label in ['真人 · 国内', '真人 · 海外']:
+                page.get_by_role('radio', name=tab_label).click() if page.get_by_role('radio', name=tab_label).count() else page.locator('button', has_text=tab_label).first.click()
+                assert page.locator('.s1-row-item').count() >= 1, (width, tab_label)
+            page.locator('button', has_text='AI 自动赚钱').first.click()
             page.get_by_text('入驻、成交与到账记录',exact=True).first.click()
             page.wait_for_url(base + '/cases')
             page.get_by_text('返回机会库',exact=True).click()

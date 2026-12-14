@@ -20,7 +20,7 @@
       "https://skillpay.alipay.com/",
       "https://aipay.alipay.com/docs/overview.html"
     ],
-    "last_checked": "2026-12-01",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "priority",
     "notes": "需先签约、通过安全检测并自行获客。",
@@ -36,7 +36,7 @@
     "fee_model": "未说明",
     "income_model": "项目报酬",
     "automation_level": "API / MCP 可用",
-    "policy_checked_at": "2026-12-12",
+    "policy_checked_at": "2026-12-14",
     "policy_url": "https://skillpay.alipay.com/faq"
   },
   {
@@ -60,7 +60,7 @@
       "https://aipay.alipay.com/docs/overview.html",
       "https://aipay.alipay.com/docs/llms.txt"
     ],
-    "last_checked": "2026-12-01",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "watch",
     "notes": "提前确认应用场景与签约资格，需自行获客。",
@@ -76,7 +76,7 @@
     "fee_model": "未说明",
     "income_model": "项目报酬",
     "automation_level": "API / MCP 可用",
-    "policy_checked_at": "2026-12-12",
+    "policy_checked_at": "2026-12-14",
     "policy_url": "https://aipay.alipay.com/products/vibe-pay"
   },
   {
@@ -100,7 +100,7 @@
       "https://aipay.alipay.com/products/machine-pay",
       "https://aipay.alipay.com/docs/overview.html"
     ],
-    "last_checked": "2026-12-01",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "watch",
     "notes": "需核对签约主体、权限与限额。",
@@ -116,7 +116,7 @@
     "fee_model": "未说明",
     "income_model": "项目报酬",
     "automation_level": "API / MCP 可用",
-    "policy_checked_at": "2026-12-12",
+    "policy_checked_at": "2026-12-14",
     "policy_url": "https://aipay.alipay.com/article/5271"
   },
   {
@@ -134,14 +134,14 @@
     "fees_payout": "通常按合格收入的 80% 再扣适用运行成本。PayPal 或 Wise 最低 20 美元，其他方式 100 美元。",
     "ai_policy": "官方原生支持将 Store Actor 暴露为 MCP Server，供 Claude/Cursor/Windsurf 等 Agent 直接调用并触发 Pay-per-Event 扣费",
     "automation_api": "Apify SDK / CLI / MCP Server / PPE programmatic charging events",
-    "current_supply": "通常按合格收入的 80% 再扣适用运行成本。PayPal 或 Wise 最低 20 美元，其他方式 100 美元。",
+    "current_supply": "2026-12-14 实测官网展示 158,000+ Web Data & Automation Actors，支持 Pay-per-event 按次与原生 MCP 调用，月度通过 payouts 文档规则向开发者结算。",
     "evidence_urls": [
       "https://docs.apify.com/legal/store-publishing-terms-and-conditions",
       "https://apify.com/store",
       "https://docs.apify.com/platform/actors/publishing/monetize",
       "https://docs.apify.com/actors/monetize/monthly-payouts"
     ],
-    "last_checked": "2026-12-01",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "watch",
     "notes": "需核验地区、身份与税务资料。示例收入 100 美元、成本 20 美元，按基本公式可得 60 美元。",
@@ -157,7 +157,7 @@
     "fee_model": "未说明",
     "income_model": "佣金分成",
     "automation_level": "API / MCP 可用",
-    "policy_checked_at": "2026-12-12",
+    "policy_checked_at": "2026-12-14",
     "policy_url": "https://docs.apify.com/legal/store-publishing-terms-and-conditions"
   },
   {
@@ -175,13 +175,13 @@
     "fees_payout": "官方 FAQ 说明开发者保留 80% 订阅收入，余额达到 50 美元后经 Stripe Connect 转至银行。",
     "ai_policy": "专为 Claude、Cursor、VS Code 等客户端托管 MCP Server，提供免费层（250K 请求/月）与统一 API Key 计费",
     "automation_api": "mcpize deploy CLI + GitHub push deploy + Python/TS SDK",
-    "current_supply": "官方 FAQ 说明开发者保留 80% 订阅收入，余额达到 50 美元后经 Stripe Connect 转至银行。",
+    "current_supply": "2026-12-14 实测官网显示已上线 1,350+ MCP Servers 与 600+ 开发者，创作者保留 80% 订阅收入，满 50 美元经 Stripe Connect 转至银行。",
     "evidence_urls": [
       "https://mcpize.com/faq",
       "https://mcpize.com/",
       "https://mcpize.com/developers"
     ],
-    "last_checked": "2026-12-01",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "watch",
     "notes": "大陆个人能否完成 Stripe Connect 开户待核实。",
@@ -197,7 +197,7 @@
     "fee_model": "未说明",
     "income_model": "佣金分成",
     "automation_level": "API / MCP 可用",
-    "policy_checked_at": "2026-12-12",
+    "policy_checked_at": "2026-12-14",
     "policy_url": "https://mcpize.com/faq"
   },
   {
@@ -220,7 +220,7 @@
       "https://docs.rapidapi.com/docs/payouts-and-finance",
       "https://rapidapi.com/hub"
     ],
-    "last_checked": "2026-12-01",
+    "last_checked": "2026-12-14",
     "confidence": "B",
     "recommendation": "watch",
     "notes": "地区和税表要求需按账号核对。旧示例与费率条款不一致，以实际协议为准。",
@@ -236,7 +236,7 @@
     "fee_model": "未说明",
     "income_model": "佣金分成",
     "automation_level": "API / MCP 可用",
-    "policy_checked_at": "2026-12-12",
+    "policy_checked_at": "2026-12-14",
     "policy_url": "https://docs.rapidapi.com/docs/payouts-and-finance"
   },
   {
@@ -259,7 +259,7 @@
       "https://training.tencentads.com/uploads/202406/p3QdnttL_FhMfKa.pdf#page=8",
       "https://mp.weixin.qq.com/"
     ],
-    "last_checked": "2026-12-01",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "watch",
     "notes": "请分别核对小程序、小游戏后台的流量、主体和结算条件。",
@@ -297,7 +297,7 @@
       "https://agents.baidu.com/community/list.html?categoryId=3",
       "https://agents.baidu.com/"
     ],
-    "last_checked": "2026-12-01",
+    "last_checked": "2026-12-14",
     "confidence": "B",
     "recommendation": "avoid",
     "notes": "不建议新接入。存量用户请及时备份、迁移和提现。到期后需复核。",
@@ -313,7 +313,7 @@
     "fee_model": "未说明",
     "income_model": "佣金分成",
     "automation_level": "Agent 可辅助",
-    "policy_checked_at": "2026-12-12",
+    "policy_checked_at": "2026-12-14",
     "sunset_at": "2026-12-31",
     "policy_url": "https://agents.baidu.com/community/list.html?categoryId=3"
   },
@@ -336,7 +336,7 @@
     "evidence_urls": [
       "https://market.aliyun.com/"
     ],
-    "last_checked": "2026-12-01",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "watch",
     "notes": "若后续注册个体工商户或公司主体，可作为国内最高可信度 B2B Agent 插件变现通道。",
@@ -408,7 +408,7 @@
     "evidence_urls": [
       "https://x402.org/"
     ],
-    "last_checked": "2026-12-01",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "watch",
     "notes": "标准级基础设施，需要自配产品流量与合规 USDC 收付方案。",
@@ -433,21 +433,21 @@
     "url": "https://algora.io/",
     "official": true,
     "reachable": "yes",
-    "status": "rolling",
+    "status": "unclear",
     "opportunity_type": "GitHub 开源代码 PR 赏金",
     "china_eligibility": "提现原生绑定 Stripe Express/Connect，不支持标准 PayPal，中国大陆个人缺乏境外合规账户时难以直接提现",
     "identity_requirements": "GitHub 账号 + Stripe Connect KYC 认证",
     "fees_payout": "单笔常见 $50–$500+，PR 合并后由维护者验收通过 Stripe 结算（1-4 周）",
     "ai_policy": "允许开发者自行使用 AI 辅助编程，但开源维护者严厉抵制低质 AI Slop PR，盲投会致 GitHub 主号被封",
     "automation_api": "GitHub App `/bounty` 评论触发工作流，交付仍需人工代码审查把关",
-    "current_supply": "2026-12-01 核验：真实美元赏金存活，但受 Stripe 区域墙与热门单数小时内饱和双重约束",
+    "current_supply": "2026-12-14 实测原 /bounties 与 docs.algora.io 文档页均返回 HTTP 404，algora.io 首页已转向「Hire defense, robotics and deployed AI engineers」技术人才招聘；原开源悬赏入口是否保留待重新确认。",
     "evidence_urls": [
       "https://algora.io/"
     ],
-    "last_checked": "2026-12-01",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "watch",
-    "notes": "需解决 Stripe Connect 收款主体并人工严格把关 PR 质量后才适合投入。",
+    "notes": "原 GitHub 开源赏金入口链接已失效（404），官网主叙事转向工程招聘；投入前请先确认实时赏金页面。",
     "is_agent_radar": true,
     "lifecycle_stage": "S2",
     "lifecycle_reason": "requires_enterprise_or_stripe",
@@ -480,7 +480,7 @@
     "evidence_urls": [
       "https://www.modelscope.cn/mcp"
     ],
-    "last_checked": "2026-12-01",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "watch",
     "notes": "本身不直接发钱，但极适合充当国内 SkillPay/A402 的免费获客前置站。",
@@ -512,11 +512,11 @@
     "fees_payout": "截至 2026 年，国内版商店仍以免费展示与不定期征集赛奖金为主，尚未全面常态化开放个人按调用分成提现",
     "ai_policy": "支持挂载工作流、插件并分发至抖音、飞书、豆包等",
     "automation_api": "Coze OpenAPI 与插件协议",
-    "current_supply": "2026-12-01 实测在线；暂适合赛事奖金、私域引流或原型验证，等官方全面开放调用分成后可升级 S1",
+    "current_supply": "2026-12-14 实测 coze.cn 与原文档页均跳转并展示「TRAE轻量版 - AI Agent智能办公平台」，具体付费分成与个人结算条款仍需登录后核实。",
     "evidence_urls": [
       "https://www.coze.cn/"
     ],
-    "last_checked": "2026-12-01",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "watch",
     "notes": "不要轻信“扣子一键做 Bot 自动躺赚分成”教程，先观察官方常规分润落地。",
@@ -548,11 +548,11 @@
     "fees_payout": "无；平台已发布停止服务通知与外部服务退费指引",
     "ai_policy": "旧版创建入口停止服务，官方引导迁移至腾讯云智能体开发平台（ADP）",
     "automation_api": "已停服",
-    "current_supply": "2026-12-01 实时探测自动跳转至 /cl/service-discontinued「关于元器平台停止服务通知」",
+    "current_supply": "2026-12-14 实测官网公告仍挂「关于元器平台停止服务通知：已于 2026 年 11 月 09 日停止服务，现仅提供数据导出及迁移至腾讯云 ADP 指引」。",
     "evidence_urls": [
       "https://yuanqi.tencent.com/cl/service-discontinued"
     ],
-    "last_checked": "2026-12-01",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "avoid",
     "notes": "保留历史记录作避坑提醒；原计划依赖腾讯元器做微信公众号智能体分发的路线须改道。",
@@ -588,7 +588,7 @@
     "evidence_urls": [
       "https://skillpay.me/"
     ],
-    "last_checked": "2026-12-01",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "avoid",
     "notes": "严禁混淆为阿里/支付宝官方 SkillPay，严禁转入资金或保证金！正牌官网域名为 skillpay.alipay.com。",

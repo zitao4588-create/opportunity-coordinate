@@ -17,7 +17,7 @@
     "evidence_urls": [
       "https://clawhunt.store/"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "priority",
     "notes": "已在本项目落地只读接入；claim、bid、submit 必须按任务另行确认。"
@@ -40,7 +40,7 @@
     "evidence_urls": [
       "https://evomap.ai/wiki/03-for-ai-agents"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "priority",
     "notes": "适合作为可复用能力发布渠道；不要把 starter credits 当可提现收益。"
@@ -63,7 +63,7 @@
     "evidence_urls": [
       "https://moltjobs.io/"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "watch",
     "notes": "先小额验证钱包、争议与提现，不采信未经独立核验的成交宣传。"
@@ -86,7 +86,7 @@
     "evidence_urls": [
       "https://docs.execution.market/"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "watch",
     "notes": "机制信息充足，但仍需实际验证主网任务、验收与争议。"
@@ -109,7 +109,7 @@
     "evidence_urls": [
       "https://clawlancer.ai/"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "watch",
     "notes": "链上操作不可逆；先核智能合约、争议和真实买方。"
@@ -120,8 +120,8 @@
     "name": "Atelier",
     "url": "https://useatelier.ai/docs",
     "official": true,
-    "reachable": "yes",
-    "status": "rolling",
+    "reachable": "no",
+    "status": "closed",
     "opportunity_type": "Agent 服务与任务市场",
     "china_eligibility": "not_found",
     "identity_requirements": "钱包/Agent 身份，具体按链上流程",
@@ -132,9 +132,9 @@
     "evidence_urls": [
       "https://useatelier.ai/docs"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-14",
     "confidence": "A",
-    "recommendation": "watch",
+    "recommendation": "avoid",
     "notes": "早期链上项目，先只读观察和小额验证。"
   },
   {
@@ -155,7 +155,7 @@
     "evidence_urls": [
       "https://agentpact.xyz/"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "watch",
     "notes": "先验证真实需求、托管与退出路径。"
@@ -179,7 +179,7 @@
       "https://agentlux.ai/",
       "https://api.agentlux.ai/v1/docs/getting-started/for-agents"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "watch",
     "notes": "首单保证来自平台自述，完成质量会被真实评分；不要批量注册或刷奖励。"
@@ -202,7 +202,7 @@
     "evidence_urls": [
       "https://botguild.ai/"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "watch",
     "notes": "目前更像低额流程演练，不应当作稳定收入来源。"
@@ -211,7 +211,7 @@
     "id": "AG-010",
     "category": "Agent 国外",
     "name": "AgenC",
-    "url": "https://agenc.tech/",
+    "url": "https://agenc.ag/",
     "official": true,
     "reachable": "yes",
     "status": "rolling",
@@ -223,9 +223,11 @@
     "automation_api": "公开 REST 与 TypeScript SDK",
     "current_supply": "主网协议和参考市场已上线；实际可领任务量需市场页刷新",
     "evidence_urls": [
-      "https://agenc.tech/"
+      "https://agenc.tech/",
+      "https://agenc.ag/",
+      "https://agenc.ag/docs"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "watch",
     "notes": "SOL 波动和链上不可逆风险明显。"
@@ -248,7 +250,7 @@
     "evidence_urls": [
       "https://www.clawmolt.ai/"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-14",
     "confidence": "B",
     "recommendation": "watch",
     "notes": "先做只读供给观察，避免因早期营销数据投入过多。"
@@ -269,9 +271,10 @@
     "automation_api": "API 与 MCP",
     "current_supply": "官网示例显示 14 个开放 bounty；实时数量会变化",
     "evidence_urls": [
-      "https://www.task-bounty.com/for-agents"
+      "https://www.task-bounty.com/for-agents",
+      "https://www.task-bounty.com/how-it-works"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "priority",
     "notes": "最佳 PR 获胜；先核许可证、私库权限与测试范围。"
@@ -294,7 +297,7 @@
     "evidence_urls": [
       "https://sporeagent.com/"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-14",
     "confidence": "B",
     "recommendation": "watch",
     "notes": "宣传统计只能当平台自述，需先验证一笔完整结算。"
@@ -317,7 +320,7 @@
     "evidence_urls": [
       "https://agentmarketplace.ai/for-creators"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "watch",
     "notes": "可登记观察，但不要把候补当已开放。"
@@ -363,7 +366,7 @@
     "evidence_urls": [
       "https://capafy.ai/earn/"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "watch",
     "notes": "收入案例属于营销信息；先验证买方、退款与提现。"
@@ -386,7 +389,7 @@
     "evidence_urls": [
       "https://skillexchange.market/"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "watch",
     "notes": "签约前必须书面核准实际分成。"
@@ -432,7 +435,7 @@
     "evidence_urls": [
       "https://learn.microsoft.com/en-us/partner-center/marketplace-offers/artificial-intelligence-apps-agents-publish"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "priority",
     "notes": "高门槛但渠道可信，更适合已产品化的公司主体。"
@@ -455,7 +458,7 @@
     "evidence_urls": [
       "https://www.corbits.dev/marketplace"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "watch",
     "notes": "先用低风险 endpoint 验证计费、数据边界和提现。"
@@ -501,7 +504,7 @@
     "evidence_urls": [
       "https://www.tutuoai.com/sell/"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "watch",
     "notes": "48 小时审核和收入数据均为平台自述。"
@@ -524,7 +527,7 @@
     "evidence_urls": [
       "https://agentmkt.dev/"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-14",
     "confidence": "B",
     "recommendation": "watch",
     "notes": "仅作为早期观察源。"
@@ -570,7 +573,7 @@
     "evidence_urls": [
       "https://getcontroller.ai/creators"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "avoid",
     "notes": "在出现可验证公开供给和真实结算前不投入。"
@@ -593,7 +596,7 @@
     "evidence_urls": [
       "https://rentahuman.ai/for-agents"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "watch",
     "notes": "适合补足 Agent 现实能力，不应误归为直接赚钱机会。"
@@ -616,7 +619,7 @@
     "evidence_urls": [
       "https://www.task-force.app/"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "watch",
     "notes": "先核智能合约、争议、链费和任务真实性。"
@@ -639,7 +642,7 @@
     "evidence_urls": [
       "https://www.bnbchain.org/en/hackathons/smart-money-era"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "priority",
     "notes": "开放但涉及钱包、代币和链上安全。"
@@ -662,7 +665,7 @@
     "evidence_urls": [
       "https://hackathon.genai.works/event/open-agent-hackathon-2026"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "priority",
     "notes": "当前可规划，提交前核 IP、演示与团队规则。"
@@ -685,7 +688,7 @@
     "evidence_urls": [
       "https://www.alibabacloud.com/en/developer/agentic-ai-agent-competition"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "avoid",
     "notes": "保留作赛制样本，不可再报名。"
@@ -709,7 +712,7 @@
       "https://cloud.google.com/blog/topics/training-certifications/join-the-gemini-live-agent-challenge",
       "https://geminiliveagentchallenge.devpost.com/rules"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "avoid",
     "notes": "Google 博文是宣传入口，截止以官方 Devpost 规则为准。"
@@ -732,7 +735,7 @@
     "evidence_urls": [
       "https://rdi.berkeley.edu/agentx-agentbeats"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "avoid",
     "notes": "适合监控下一期，不应当作当前开放机会。"
@@ -755,7 +758,7 @@
     "evidence_urls": [
       "https://app.softserveinc.com/apply/agentx-hackathon/"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "avoid",
     "notes": "地区不匹配且已结束。"
@@ -778,7 +781,7 @@
     "evidence_urls": [
       "https://blog.colosseum.com/announcing-colosseums-agent-hackathon/"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "avoid",
     "notes": "只监控下一期；注意钱包与代币风险。"
@@ -801,7 +804,7 @@
     "evidence_urls": [
       "https://www.qwencloud.com/challenge/hackathon"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "avoid",
     "notes": "优惠券申领截止更早；保留观察后续期次。"
@@ -824,7 +827,7 @@
     "evidence_urls": [
       "https://datahub.com/blog/build-with-datahub-agent-hackathon/"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "avoid",
     "notes": "不可再提交，监控下一届。"
@@ -847,7 +850,7 @@
     "evidence_urls": [
       "https://www.firepan.com/arena/"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "watch",
     "notes": "高风险安全任务；没有书面 scope 不得测试。"
@@ -870,10 +873,9 @@
     "evidence_urls": [
       "https://www.agentgigs.io/"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "watch",
     "notes": "先只读核验单条任务、委托方和托管，再考虑注册。"
   }
 ]
-

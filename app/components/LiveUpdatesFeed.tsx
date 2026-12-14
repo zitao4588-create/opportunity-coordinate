@@ -52,7 +52,14 @@ export default function LiveUpdatesFeed({
               ? `/opportunities/${encodeURIComponent(item.target_id)}`
               : '/radar?view=agent&agentView=top&sort=latest';
             return (
-              <a key={item.id} href={href} className="live-update-row">
+              <a
+                key={item.id}
+                href={href}
+                className="live-update-row"
+                {...(item.target_id
+                  ? { 'data-event': 'opportunity_open', 'data-entry': 'home_updates', 'data-record': item.target_id }
+                  : {})}
+              >
                 <span className="live-update-date tabular">{item.date.slice(5)}</span>
                 <span className={`live-update-kind kind-${item.kind}`}>
                   {liveUpdateKindLabels[item.kind]}

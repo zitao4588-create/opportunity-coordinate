@@ -1,4 +1,4 @@
-import { casesPath } from '../../../lib/opportunity-schema';
+import { casesPath, directoryGroup } from '../../../lib/opportunity-schema';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Compass } from 'lucide-react';
@@ -15,7 +15,6 @@ import { getToolsForOpportunity, resolveOutboundTarget } from '../../../lib/outb
 import { getQuickstartGuide } from '../../../lib/quickstart-guides.mjs';
 import {
   categoryDisplayLabels,
-  confidenceLabels,
   getStageDisplay,
   isCampaignEnded,
   isTruePitfall,
@@ -26,9 +25,7 @@ import {
   payoutDisplayLabels,
   recommendationLabels,
   evidenceLabels,
-  scoreFieldLabels,
   statusLabels,
-  type ScoreBreakdown,
 } from '../../../lib/opportunity-schema';
 
 type PageProps = { params: Promise<{ id: string }> };
@@ -55,10 +52,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       ? '【避坑/停服提醒】'
       : '';
   const pageTitle = `${titlePrefix}${item.name}｜机会坐标`;
+  const indexable = directoryGroup(item) !== null;
   return {
     title: pageTitle,
     description,
     alternates: { canonical: url },
+    ...(indexable ? {} : { robots: { index: false, follow: true } }),
     openGraph: {
       title: pageTitle,
       description,
@@ -128,7 +127,7 @@ export default async function OpportunityPage({ params }: PageProps) {
       }
       return cand.category === item.category && cand.recommendation === item.recommendation;
     })
-    .sort((a, b) => (b.decision_score ?? 0) - (a.decision_score ?? 0))
+    .sort((a, b) => b.evidence_level - a.evidence_level || (b.decision_score ?? 0) - (a.decision_score ?? 0))
     .slice(0, 3);
 
   const structuredData = {
@@ -214,7 +213,7 @@ export default async function OpportunityPage({ params }: PageProps) {
                 </span>
               ) : null}
               <span>{statusLabels[item.status]}</span>
-              <span className={`grade-text grade-${item.confidence}`}>{confidenceLabels[item.confidence]}</span>
+              <span className="grade-text">L{item.evidence_level} · {evidenceLabels[item.evidence_level]}</span>
             </div>
 
             <h1>
@@ -227,35 +226,39 @@ export default async function OpportunityPage({ params }: PageProps) {
             <p className="archive-lead">{item.opportunity_type}</p>
           </div>
 
-          {item.top10_rank && typeof item.decision_score === 'number' ? (
-            <div className="archive-score-stamp" aria-label="证据完整度">
+          {item.top10_rank || item.evidence_level >= 2 ? (
+            <div className="archive-score-stamp" aria-label="证据等级">
               <div className="archive-score-top">
-                <span className="tabular">证据完整度</span>
-                <strong className="tabular">{item.decision_score}</strong>
-                <small className="tabular">/ 100</small>
+                <span className="tabular">证据等级</span>
+                <strong className="tabular">L{item.evidence_level}</strong>
+                <small className="tabular">/ L5</small>
               </div>
-              {item.score_breakdown ? (
-                <details className="archive-score-breakdown">
-                  <summary>查看证据完整度</summary>
-                  <div className="score-bars-grid compact tabular">
-                    {Object.entries(item.score_breakdown).map(([key, value]) => {
-                      const max = key === 'evidence' || key === 'payout' ? 25 : key === 'risk' ? 10 : 20;
-                      const ratio = Math.max(0, Math.min(1, value / max));
-                      return (
-                        <div key={key} className="score-bar-col">
-                          <div className="score-bar-head">
-                            <span>{scoreFieldLabels[key as keyof ScoreBreakdown] ?? key}</span>
-                            <b>{value}/{max}</b>
-                          </div>
-                          <div className="score-bar-track">
-                            <span className="score-bar-fill" style={{ transform: `scaleX(${ratio})` }} />
-                          </div>
-                        </div>
-                      );
-                    })}
+              <details className="archive-score-breakdown">
+                <summary>查看 L0–L5 核验明细</summary>
+                <div className="evidence-ladder-list tabular">
+                  <div className="evidence-ladder-row">
+                    <span>公开规则</span>
+                    <b>{item.policy_url && item.policy_checked_at ? '已核对' : '待核对'}</b>
                   </div>
-                </details>
-              ) : null}
+                  <div className="evidence-ladder-row">
+                    <span>费用说明</span>
+                    <b>{item.fee_model && item.fee_model !== '未说明' ? item.fee_model : '待补充'}</b>
+                  </div>
+                  <div className="evidence-ladder-row">
+                    <span>入驻凭证</span>
+                    <b>{item.evidence_level >= 3 ? '已核验' : '待实测'}</b>
+                  </div>
+                  <div className="evidence-ladder-row">
+                    <span>成交凭证</span>
+                    <b>{item.evidence_level >= 4 ? '已核验' : '待实测'}</b>
+                  </div>
+                  <div className="evidence-ladder-row">
+                    <span>到账凭证</span>
+                    <b>{item.evidence_level >= 5 ? '已核验' : '待实测'}</b>
+                  </div>
+                </div>
+                <a href="/cases#levels" className="archive-score-levels-link">了解 L0–L5 分级标准</a>
+              </details>
             </div>
           ) : null}
 
@@ -469,9 +472,7 @@ export default async function OpportunityPage({ params }: PageProps) {
                       {peerStage.shortLabel ? (
                         <span className={`stage-tag stage-${peerStage.cssStage}`}>{peerStage.shortLabel}</span>
                       ) : null}
-                      {typeof peer.decision_score === 'number' ? (
-                        <span>{peer.decision_score} 分</span>
-                      ) : null}
+                      <span>L{peer.evidence_level}</span>
                       <ArrowRight size={15} strokeWidth={1.5} absoluteStrokeWidth aria-hidden="true" />
                     </div>
                   </a>

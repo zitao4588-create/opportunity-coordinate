@@ -53,14 +53,14 @@ test('outbound tools enforce strict HTTPS & truthful affiliate disclosures', () 
       );
       assert.equal(resolved.url, new URL(tool.affiliate_url).href);
       assert.equal(resolved.isAffiliate, true);
-      assert.equal(resolved.rel, 'noopener noreferrer nofollow sponsored');
+      assert.equal(resolved.rel, 'noopener nofollow sponsored');
       assert.ok(resolved.disclosure.length > 0);
     } else {
       assert.equal(tool.is_affiliate, false);
       assert.equal(tool.affiliate_url, null);
       assert.equal(resolved.url, new URL(tool.official_url).href);
       assert.equal(resolved.isAffiliate, false);
-      assert.equal(resolved.rel, 'noopener noreferrer');
+      assert.equal(resolved.rel, 'noopener');
       assert.equal(resolved.disclosure, '官方网站直达，无推广关系。');
     }
     assert.ok(resolved.hostname.length > 3, `Missing hostname for ${tool.slug}`);
@@ -104,7 +104,7 @@ test('resolveOutboundTarget activates affiliate URL & rel=sponsored only when va
     url: 'https://official.example.com/?ref=jihui',
     hostname: 'official.example.com',
     isAffiliate: true,
-    rel: 'noopener noreferrer nofollow sponsored',
+    rel: 'noopener nofollow sponsored',
     disclosure: DEFAULT_AFFILIATE_DISCLOSURE,
   });
 
@@ -115,7 +115,7 @@ test('resolveOutboundTarget activates affiliate URL & rel=sponsored only when va
   assert.equal(insecure?.url, 'https://official.example.com/');
   assert.equal(insecure?.hostname, 'official.example.com');
   assert.equal(insecure?.isAffiliate, false);
-  assert.equal(insecure?.rel, 'noopener noreferrer');
+  assert.equal(insecure?.rel, 'noopener');
 });
 
 test('getToolsForOpportunity pairs targeted S1, overseas, and empty-pitfall channels cleanly', () => {

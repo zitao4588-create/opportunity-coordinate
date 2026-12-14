@@ -32,7 +32,7 @@
     ],
     "notes": "Diversify Tech - Connecting marginalized folks in tech with career opportunities",
     "next_step": "补读页面正文并确认当前机会数量、申请入口和截止时间。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -68,7 +68,7 @@
     ],
     "notes": "HN Hiring | who is hiring?",
     "next_step": "补读页面正文并确认当前机会数量、申请入口和截止时间。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -90,7 +90,7 @@
     ],
     "notes": "Public listings API returned an object with an empty listings array once; a second read timed out, so current supply is recorded as zero observed, not a guarantee that no direct private offers exist.",
     "next_step": "继续监测公开任务列表；出现可领取任务后重新核验资格与付款。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -106,9 +106,9 @@
     "evidence_urls": [
       "https://devopsprojectshq.com/"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（DevOps Jobs | Remote, EU & US | $80K-$250K Salarie），仍待人工核对当前供应与地区资格。",
     "next_step": "补读页面正文并确认当前机会数量、申请入口和截止时间。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -124,9 +124,9 @@
     "evidence_urls": [
       "https://www.google.com/search?q=remote&ibp=htl;jobs"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Google Search），仍待人工核对当前供应与地区资格。",
     "next_step": "补读页面正文并确认当前机会数量、申请入口和截止时间。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -162,7 +162,7 @@
     ],
     "notes": "Web3, Crypto and Blockchain jobs",
     "next_step": "补读页面正文并确认当前机会数量、申请入口和截止时间。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -196,9 +196,9 @@
     "evidence_urls": [
       "https://www.15five.com/about/careers"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Careers at 15Five），仍待人工核对当前供应与地区资格。",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -214,9 +214,9 @@
     "evidence_urls": [
       "https://agentfire.com/"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（AgentFire - #1 Rated Real Estate Websites for Agen），仍待人工核对当前供应与地区资格。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -250,9 +250,9 @@
     "evidence_urls": [
       "https://www.aha.io/company/careers/current-openings"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Remote Job Openings），仍待人工核对当前供应与地区资格。",
     "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -268,9 +268,9 @@
     "evidence_urls": [
       "https://airtreks.com/about"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（About AirTreks - RTW specialists since 1987 | AirT），仍待人工核对当前供应与地区资格。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -286,9 +286,9 @@
     "evidence_urls": [
       "https://alley.com/careers"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Careers - Alley），仍待人工核对当前供应与地区资格。",
     "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -322,9 +322,9 @@
     "evidence_urls": [
       "https://arkency.com/join-our-team"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Join Our Team | Arkency），仍待人工核对当前供应与地区资格。",
     "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -340,9 +340,9 @@
     "evidence_urls": [
       "https://array.com/company/careers"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Careers | Array），仍待人工核对当前供应与地区资格。",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -378,7 +378,7 @@
     ],
     "notes": "Fully Remote | We are a remote first team with office options too.",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -394,9 +394,9 @@
     "evidence_urls": [
       "https://www.okta.com/company/careers"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Careers | Explore Open Roles & Join Our Team | Okt），仍待人工核对当前供应与地区资格。",
     "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -412,9 +412,9 @@
     "evidence_urls": [
       "https://authenticff.com/"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Multifamily Branding, Marketing & Leasing | Authen），仍待人工核对当前供应与地区资格。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -432,7 +432,7 @@
     ],
     "notes": "Explore the remote job opportunities at Automattic. | Our hiring process | This is our standard process; however, the hiring steps may differ by role to ensure we choose candidates who will thrive as Automatticians.",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -448,9 +448,9 @@
     "evidence_urls": [
       "https://www.avallain.com/"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Avallain | Digital Education, solved.），仍待人工核对当前供应与地区资格。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -466,9 +466,9 @@
     "evidence_urls": [
       "https://apply.workable.com/avantstay"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（AvantStay - Current Openings），仍待人工核对当前供应与地区资格。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -484,9 +484,9 @@
     "evidence_urls": [
       "https://www.bandlab.com/careers"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（BandLab），仍待人工核对当前供应与地区资格。",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -504,7 +504,7 @@
     ],
     "notes": "And we’re achieving this with a remote team that is spread across the globe.",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -520,9 +520,9 @@
     "evidence_urls": [
       "https://basecamp.com/about"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Basecamp &mdash; Where we came from），仍待人工核对当前供应与地区资格。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -538,9 +538,9 @@
     "evidence_urls": [
       "https://www.baselayer.com"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Baselayer: Business Identity Verification, Risk, &），仍待人工核对当前供应与地区资格。",
     "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -556,9 +556,9 @@
     "evidence_urls": [
       "https://www.bebanjo.com/company/careers"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（BeBanjo - TV and VOD done right - Company - Career），仍待人工核对当前供应与地区资格。",
     "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -576,7 +576,7 @@
     ],
     "notes": "Location | Locations | Location",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -594,7 +594,7 @@
     ],
     "notes": "Salary commensurate with location, role, and experience.",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -610,9 +610,9 @@
     "evidence_urls": [
       "https://blend.com/company/careers"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Careers | Blend），仍待人工核对当前供应与地区资格。",
     "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -630,7 +630,7 @@
     ],
     "notes": "Remote | Ella loves where she has lived since her childhood, a very rural location in the South-West of France, yet it's also known for its low employment opportunities. | She wanted to just focus on one thing at the time, being able to be close to her loved ones and be 100% remote.",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -664,9 +664,9 @@
     "evidence_urls": [
       "https://buffer.com/journey"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Join the Buffer journey - Jobs at Buffer），仍待人工核对当前供应与地区资格。",
     "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -682,9 +682,9 @@
     "evidence_urls": [
       "https://bugfender.com/"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（App Logging & Error Monitoring Tool | Bugfender），仍待人工核对当前供应与地区资格。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -700,9 +700,9 @@
     "evidence_urls": [
       "https://www.buttercloud.com"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Agentic AI Development & Fractional CTO | Buttercl），仍待人工核对当前供应与地区资格。",
     "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -736,9 +736,9 @@
     "evidence_urls": [
       "https://canonical.com/careers/all"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（All job roles | Careers | Canonical），仍待人工核对当前供应与地区资格。",
     "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -754,9 +754,9 @@
     "evidence_urls": [
       "https://labs.ceros.com/jobs"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Ceros jobs | Ceros openings | Ceros careers），仍待人工核对当前供应与地区资格。",
     "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -772,9 +772,9 @@
     "evidence_urls": [
       "https://www.cloudbees.com/careers"
     ],
-    "notes": "Flexible, Remote Work",
+    "notes": "Flexible, Remote Work 2026-12-14 实测页面在线（A Note from Cloudbees’ New CEO），仍待人工核对当前供应与地区资格。",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -792,7 +792,7 @@
     ],
     "notes": "Embedded Linux Consultant Engineer (Remote/Anywhere) | Embedded Linux Consultant Engineer (Remote) | Linux Kernel Consultant (Remote/Anywhere)",
     "next_step": "确认页面是否列出真实岗位，而不是仅有雇主介绍或人才库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -808,9 +808,9 @@
     "evidence_urls": [
       "https://consensys.io/careers"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测已跳转至 consensys.com「Careers at Consensys: open roles」，仍待人工确认具体开放岗位与地区资格。",
     "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -826,9 +826,9 @@
     "evidence_urls": [
       "https://careers.coursera.com/jobs/search"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Jobs Search），仍待人工核对当前供应与地区资格。",
     "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -844,9 +844,9 @@
     "evidence_urls": [
       "https://app.crossover.com/x/marketplace/available-jobs"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（WorkSmart），仍待人工核对当前供应与地区资格。",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -862,9 +862,9 @@
     "evidence_urls": [
       "https://www.datacose.com"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（You Built a Great Business. Can It Run Without You），仍待人工核对当前供应与地区资格。",
     "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -882,7 +882,7 @@
     ],
     "notes": "Locations Americas | Remote | All Jobs",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -898,9 +898,9 @@
     "evidence_urls": [
       "https://www.datastax.com/company/careers"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测已跳转至 ibm.com「IBM DataStax」，仍待人工确认具体开放岗位与地区资格。",
     "next_step": "核实新品牌、并购关系与当前招聘主体后再归档。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -918,7 +918,7 @@
     ],
     "notes": "Join our team and be part of a company that's helping create positive change. | Our hiring takes place via our parent group, TPXimpact's centralised People Team. | At this stage, it’s time to meet the hiring manager for the role.",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -934,9 +934,9 @@
     "evidence_urls": [
       "https://doist.com/careers"
     ],
-    "notes": "Best Remote Team Culture | By Running Remote | Remote Excellence Awards",
+    "notes": "Best Remote Team Culture | By Running Remote | Remote Excellence Awards 2026-12-14 实测已跳转至 todoist.com「Careers | Todoist」，仍待人工确认具体开放岗位与地区资格。",
     "next_step": "核实新品牌、并购关系与当前招聘主体后再归档。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -952,9 +952,9 @@
     "evidence_urls": [
       "https://dotnetos.org/"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Home - Dotnetos - courses & conferences about .NET），仍待人工核对当前供应与地区资格。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -988,9 +988,9 @@
     "evidence_urls": [
       "https://duckduckgo.com/duckduckgo-help-pages/"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Welcome - DuckDuckGo Help Pages），仍待人工核对当前供应与地区资格。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -1006,9 +1006,9 @@
     "evidence_urls": [
       "https://www.easycomtec.com/homeoffice/developer"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Developers Form | Easy Communication and Technolog），仍待人工核对当前供应与地区资格。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -1024,9 +1024,9 @@
     "evidence_urls": [
       "https://www.eloquentix.com/join-us.html"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Eloquentix | Truth is in the code），仍待人工核对当前供应与地区资格。",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -1042,9 +1042,9 @@
     "evidence_urls": [
       "https://www.envato.com/about/careers"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测已跳转至 lever.co「Envato」，仍待人工确认具体开放岗位与地区资格。",
     "next_step": "核实新品牌、并购关系与当前招聘主体后再归档。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -1062,7 +1062,7 @@
     ],
     "notes": "We believe everyone has a right to professional growth and respect, no matter their location. | Flexible work hours, team events, and remote happy hours | Strong Remote Practices",
     "next_step": "确认页面是否列出真实岗位，而不是仅有雇主介绍或人才库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -1080,7 +1080,7 @@
     ],
     "notes": "Search by job title, location, department, category, etc. | All of our locations are environmentally friendly, exceptionally cozy, and showcase items made by Etsy sellers. | Etsy prioritizes hiring to our Office Hubs in Brooklyn, Mexico City and Dublin.",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -1114,9 +1114,9 @@
     "evidence_urls": [
       "https://feeld.co/"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Feeld: The Dating App for Open-Minded Individuals），仍待人工核对当前供应与地区资格。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -1132,9 +1132,9 @@
     "evidence_urls": [
       "https://maropost.com/careers"
     ],
-    "notes": "Careers at Maropost | Open Positions in Canada, India, Australia | See open positions | Explore our open positions to discover how your skills can help us accomplish our mission.",
+    "notes": "Careers at Maropost | Open Positions in Canada, India, Australia | See open positions | Explore our open positions to discover how your skills can help us accomplish our mission. 2026-12-14 实测已跳转至 maropost.com「Merchandising Cloud | Ecommerce Site Search | Maro」，仍待人工确认具体开放岗位与地区资格。",
     "next_step": "核实新品牌、并购关系与当前招聘主体后再归档。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -1152,7 +1152,7 @@
     ],
     "notes": "We've worked remotely since 2013 and, though everyone does it now, the way in which we've done it has always been to give people freedom and trust to do their best work &mdash; and live a fulfilling life beyond work. | Based on role, skill, experience and location. | The top 10 fully remote companies to work for in 2022 www.cnbc.com",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -1170,7 +1170,7 @@
     ],
     "notes": "We’re a global, fully remote cloud and AI solutions company where autonomy, continuous learning, and meaningful outcomes come first. | Remote-First | Fully Remote",
     "next_step": "确认页面是否列出真实岗位，而不是仅有雇主介绍或人才库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -1188,7 +1188,7 @@
     ],
     "notes": "Find Suitable Vacancies for your Qualification Here | DME Digital Marketing Executive Hyderabad / Remote | SMM Social Media Manager India (Remote) / Atlanta, GA",
     "next_step": "确认页面是否列出真实岗位，而不是仅有雇主介绍或人才库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -1206,7 +1206,7 @@
     ],
     "notes": "ACE New Cloud Test Lite New Cloud Test Go New Cloud Test Pro New Products HeadSpin Platform Cloud Test Lite New Cloud Test Go New Cloud Test Pro New TEM New Accessibility Testing New Image Injection New Solutions Mobile App Testing Cross Browser Testing AV Testing DRM Testing Performance Testing Smart TV Testing Experience & Performance Monitoring Appium & Selenium Test Automation Deployment Models Industries Telcos Media Gaming Banking Retail Digital Natives Automobile Healthcare Travel and Hos | Global network and location coverage | Grafana Dashboards Mini Remote ‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎‎",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -1222,9 +1222,9 @@
     "evidence_urls": [
       "https://app.gitbook.com/o/d8f63b60-89ae-11e7-8574-5927d48c4877/s/YmSpYQEfam70efpliUkA/"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测已跳转至 gitbook.com「GitBook」，仍待人工确认具体开放岗位与地区资格。",
     "next_step": "核实新品牌、并购关系与当前招聘主体后再归档。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -1240,9 +1240,9 @@
     "evidence_urls": [
       "https://gradle.com/careers"
     ],
-    "notes": "Fully remote, truly global | Develocity is one of the original remote-first organizations, founded by two engineers living on opposite sides of the world. | We offer all team members competitive salaries based on geographical location.",
+    "notes": "Fully remote, truly global | Develocity is one of the original remote-first organizations, founded by two engineers living on opposite sides of the world. | We offer all team members competitive salaries based on geographical location. 2026-12-14 实测已跳转至 develocity.ai「Explore careers | Develocity」，仍待人工确认具体开放岗位与地区资格。",
     "next_step": "核实新品牌、并购关系与当前招聘主体后再归档。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -1258,9 +1258,9 @@
     "evidence_urls": [
       "https://helply.com/careers"
     ],
-    "notes": "Helply blog About Careers Safety & security No SaaS AI First Helply Community Watch the demo Pricing Sign in Learn more about a Helply demo Careers We're hiring. | 01 Fully remote | Open roles 6 open positions.",
+    "notes": "Helply blog About Careers Safety & security No SaaS AI First Helply Community Watch the demo Pricing Sign in Learn more about a Helply demo Careers We're hiring. | 01 Fully remote | Open roles 6 open positions. 2026-12-14 实测已跳转至 helply.com「About Helply (formerly Groove): The AI-Native Supp」，仍待人工确认具体开放岗位与地区资格。",
     "next_step": "核实新品牌、并购关系与当前招聘主体后再归档。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -1296,7 +1296,7 @@
     ],
     "notes": "Hatica is a remote-first team that is excited about building analytics products for the future of work. | Remote | Remote",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -1312,9 +1312,9 @@
     "evidence_urls": [
       "https://www.heap.io/careers/jobs"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线，仍待人工核对当前供应与地区资格。",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -1330,9 +1330,9 @@
     "evidence_urls": [
       "https://www.heetch.com/jobs"
     ],
-    "notes": "Filter by location",
+    "notes": "Filter by location 2026-12-14 实测页面在线（Rejoignez nos équipes - Nos offres d'emploi | Heet），仍待人工核对当前供应与地区资格。",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -1348,9 +1348,9 @@
     "evidence_urls": [
       "https://www.helpscout.com/company/careers"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Careers at Help Scout - Work with us!），仍待人工核对当前供应与地区资格。",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -1368,7 +1368,7 @@
     ],
     "notes": "Careers at Honeybadger: Remote, 30-hour Weeks, Great Benefits - Honeybadger Honeybadger Open main menu Product Features Error Tracking Logging & Observability Dashboards & APM Uptime Monitoring Cron & Heartbeat Monitoring Status Pages Languages Ruby JavaScript Python Elixir PHP All languages Integrations GitHub Slack Datadog PagerDuty All integrations Pricing Changelog Blog Log in Start free trial Honeybadger Close menu Product Features Error Tracking Logging & Observability Dashboards & APM Upt | We work remotely and independently",
     "next_step": "确认页面是否列出真实岗位，而不是仅有雇主介绍或人才库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -1384,9 +1384,9 @@
     "evidence_urls": [
       "https://www.hotjar.com/careers"
     ],
-    "notes": "See open positions See open positions Careers Our values | Our locations | Jump to section Our values Our locations Our commitments Our benefits Our stories Our values",
+    "notes": "See open positions See open positions Careers Our values | Our locations | Jump to section Our values Our locations Our commitments Our benefits Our stories Our values 2026-12-14 实测已跳转至 contentsquare.com「Careers - Working at Contentsquare」，仍待人工确认具体开放岗位与地区资格。",
     "next_step": "核实新品牌、并购关系与当前招聘主体后再归档。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -1404,7 +1404,7 @@
     ],
     "notes": "Department/Location | Remote | Remote",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -1420,9 +1420,9 @@
     "evidence_urls": [
       "https://inn.users.membersuite.com/community/career-center/browse-jobs/allJobs/allCities/allStates"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Member Portal），仍待人工核对当前供应与地区资格。",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -1440,7 +1440,7 @@
     ],
     "notes": "Remote Culture | We are a remote organization that completely relies on the commitment and trust of responsible professionals who are self-starters and subscribe to the shared vision and mission of Intevity. | Join Our Team",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -1456,9 +1456,9 @@
     "evidence_urls": [
       "https://apply.workable.com/imachines"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Intuition Machines, Inc. - Current Openings），仍待人工核对当前供应与地区资格。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -1474,9 +1474,9 @@
     "evidence_urls": [
       "https://miro.com/"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测已跳转至 miro.com「AI Innovation Workspace | Miro」，仍待人工确认具体开放岗位与地区资格。",
     "next_step": "核实新品牌、并购关系与当前招聘主体后再归档。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -1492,9 +1492,9 @@
     "evidence_urls": [
       "https://iterative.notion.site/Iterative-ai-is-Hiring-852cb978129645e1906e2c9a878a4d22"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Notion），仍待人工核对当前供应与地区资格。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -1512,7 +1512,7 @@
     ],
     "notes": "Remote (Poland + USA) | Remote recruitment process | Remote job offers",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -1530,7 +1530,7 @@
     ],
     "notes": "Isos Technology Careers | Join Our Team | We are remote-friendly, outcome-focused, and genuinely collaborative. | In exchange, we are a remote-friendly organization that has a more fluid approach when it comes to work and life integration.",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -1548,7 +1548,7 @@
     ],
     "notes": "It looks like nothing was found at this location.",
     "next_step": "完整读取招聘页正文，记录岗位、资格和申请入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -1566,7 +1566,7 @@
     ],
     "notes": "%BUTTON_VIEW_OPENINGS% We’re a scale-up in the Workforce Management space that has fully embraced remote work since 2017. | Fully Remote Working Environment - Work from wherever you’re happiest and most productive. | We're a global, remote-first team.",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -1582,9 +1582,9 @@
     "evidence_urls": [
       "https://www.journy.io/about-us"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（journy.io | Prevent Churn Now），仍待人工核对当前供应与地区资格。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -1600,9 +1600,9 @@
     "evidence_urls": [
       "https://judge.me/"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Judge.me | #1 Product Reviews App for Shopify），仍待人工核对当前供应与地区资格。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -1636,9 +1636,9 @@
     "evidence_urls": [
       "https://lincolnloop.com/"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Perfect-fit software. Designed for ambition. Built），仍待人工核对当前供应与地区资格。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -1654,9 +1654,9 @@
     "evidence_urls": [
       "https://log.dog/"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（LogDog - The best debugging tool for iOS and Andro），仍待人工核对当前供应与地区资格。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -1672,9 +1672,9 @@
     "evidence_urls": [
       "https://logit.io/about-us/"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（About Logit.io — Managed OpenSearch, Prometheus & ），仍待人工核对当前供应与地区资格。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -1708,9 +1708,9 @@
     "evidence_urls": [
       "https://maintainer.io"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（maintainer.io - maintainer Resources and Informati），仍待人工核对当前供应与地区资格。",
     "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -1728,7 +1728,7 @@
     ],
     "notes": "We’re a global remote company that puts people first. | Hiring journey | Learn about how we build the world's best remote team.",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -1746,7 +1746,7 @@
     ],
     "notes": "It includes default security parameters to enforce account hygiene, block remote root and anonymous access, and set replication parameters to ensure durability. | It includes default security parameters to enforce account hygiene, block remote root and anonymous access, and set replication parameters to ensure durability. | It includes default security parameters to enforce account hygiene, block remote root and anonymous access, and set replication parameters to ensure durability.",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -1764,7 +1764,7 @@
     ],
     "notes": "We are an all-remote, async-first team and our work culture optimises for wellbeing and top-notch working conditions. | 100% Remote Read more Don't fit any position but still want to apply?",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -1782,7 +1782,7 @@
     ],
     "notes": "EN Contact us Log in Sign up Go to account Products Maps Navigation Search AI Data Self-Hosted Maps Back Maps Smooth, fast, cross-platform maps Overview → Mapbox GL JS Immersive maps for web Mobile Maps SDK Powerful maps for iOS and Android Studio Beautiful, custom map designs Static Maps Embed map images Add Custom Data With the Mapbox Tiling Service featured Blog Detailed architecture and new design flexibility enhance the latest release of Mapbox Standard Read more → Navigation Back Navigatio",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -1798,9 +1798,9 @@
     "evidence_urls": [
       "https://www.getmaxim.ai/"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Bifrost (by Maxim AI) | Enterprise AI Gateway Buil），仍待人工核对当前供应与地区资格。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -1834,9 +1834,9 @@
     "evidence_urls": [
       "https://www.devinsight.ai/"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（DevInsight - A powerful engineering platform to dr），仍待人工核对当前供应与地区资格。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -1852,9 +1852,9 @@
     "evidence_urls": [
       "https://www.mixmax.com/"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Mixmax | Turn Your Outreach Into Relationships），仍待人工核对当前供应与地区资格。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -1870,9 +1870,9 @@
     "evidence_urls": [
       "https://tri.be/careers"
     ],
-    "notes": "See Open Positions | Current Openings | Modern Tribe is a completely remote team dedicated to quality—in our products, in our relationships, and in our lives.",
+    "notes": "See Open Positions | Current Openings | Modern Tribe is a completely remote team dedicated to quality—in our products, in our relationships, and in our lives. 2026-12-14 实测已跳转至 moderntribeagency.com「Careers | Modern Tribe」，仍待人工确认具体开放岗位与地区资格。",
     "next_step": "核实新品牌、并购关系与当前招聘主体后再归档。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -1890,7 +1890,7 @@
     ],
     "notes": "Our Locations | Our Locations | Locations",
     "next_step": "确认页面是否列出真实岗位，而不是仅有雇主介绍或人才库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -1908,7 +1908,7 @@
     ],
     "notes": "5 0 + countries 1 0 + years as a remote org 2 0 0 + products launched OUR CULTURE | Our teams work remotely by design, spanning 55+ countries. | Top Companies for Remote Work",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -1944,7 +1944,7 @@
     ],
     "notes": "\\u003c/strong\\u003ePlease note that \\u003cstrong\\u003evisa sponsorship is not available\\u003c/strong\\u003e for this role.\\u003c/p\\u003e\\n\\u003cp\\u003eThis position also requires \\u003cstrong\\u003etraveling to client sites within the U.S.\\u003c/strong\\u003e, with\\u003cstrong\\u003e travel expenses covered by the company\\u003c/strong\\u003e.\\u003c/p\\u003e\\n\\u003cp\\u003e\\u003cstrong\\u003eAbout Nearform\\u003c/strong\\u003e\\u003c/p\\u003e\\n\\u003cp\\u003eNearform is an independent team of data \\u0026 AI ex | \\u003c/li\\u003e\\n\\u003cli\\u003e\\u003cstrong\\u003eWork Remotely and Flexibly -\\u003c/strong\\u003e We have a genuine dedication to work/life balance. | We also offer sick leave, marriage leave and many more.\\u003c/li\\u003e\\n\\u003cli\\u003e\\u003cstrong\\u003eRemote Working Allowance - \\u003c/strong\\u003eEvery 2 years, you will have a budget of up to €1250 (equivalent in USD) to help you set up a comfortable and productive workspace in addition to your essential equipment provided by Nearform when you join.\\u003c/li\\u003e\\n\\u003cli\\u003e\\u003cstrong\\u003eTraining and Development Allowance -\\u003c/strong\\u003e Nearform is committed to supporting and",
     "next_step": "确认页面是否列出真实岗位，而不是仅有雇主介绍或人才库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -1960,9 +1960,9 @@
     "evidence_urls": [
       "https://www.netlandish.com/"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（AI Integration for Small Business | Netlandish），仍待人工核对当前供应与地区资格。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -1980,7 +1980,7 @@
     ],
     "notes": "Hybrid/Remote Work | Explore all jobs | Depending on the position, you will meet your future hiring manager, collaborate with prospective teammates, or chat with our cross-functional global crew across Austin, Boston, Malta, Brno, and Turkey.",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -1996,9 +1996,9 @@
     "evidence_urls": [
       "https://nodesource.com/about"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（About — NodeSource），仍待人工核对当前供应与地区资格。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -2014,9 +2014,9 @@
     "evidence_urls": [
       "https://nozbe.com/careers"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（https://nozbe.com/job/），仍待人工核对当前供应与地区资格。",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -2052,7 +2052,7 @@
     ],
     "notes": "Learn more Truly Remote | We’ve been remote since our inception. | OpenCraft provides a remote and mostly asynchronous workspace that allows you to truly focus on the things you need to do, when you want to.",
     "next_step": "确认页面是否列出真实岗位，而不是仅有雇主介绍或人才库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -2070,7 +2070,7 @@
     ],
     "notes": "Parking Locations | Parking Locations | Location: Remote",
     "next_step": "确认页面是否列出真实岗位，而不是仅有雇主介绍或人才库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -2086,9 +2086,9 @@
     "evidence_urls": [
       "https://apply.workable.com/patients"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Patients Know Best - Current Openings），仍待人工核对当前供应与地区资格。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -2122,9 +2122,9 @@
     "evidence_urls": [
       "https://www.peakforce.dev/"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Peakforce - Atlassian & Splunk Partner），仍待人工核对当前供应与地区资格。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -2140,9 +2140,9 @@
     "evidence_urls": [
       "https://plane.com/"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Plane | Global payroll, HR and compliance），仍待人工核对当前供应与地区资格。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -2160,7 +2160,7 @@
     ],
     "notes": "Weekly breakfasts, office lunch, Pleo Dinners, home office supplies for remotes… Just to name a few. | Team Role and Location Commercial Commercial Solution Engineer - UK/I at location: Hybrid - London, Lisbon Commercial Account Executive UK/I at location: Hybrid - London Commercial Account Executive II at location: Hybrid - Amsterdam Commercial Account Executive II DACH at location: Berlin Commercial Manager, Sales UKI (Emerging Market-SMB) at location: Hybrid - Lisbon, London Commercial Solution Engineer II UK/I at location: Remote - London, Denmark, Germany, United Kingdom, Portugal, Spain, Ne",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -2176,9 +2176,9 @@
     "evidence_urls": [
       "https://www.precisionnutrition.com"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Nutrition Certification, Coaching & Courses | Prec），仍待人工核对当前供应与地区资格。",
     "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -2194,9 +2194,9 @@
     "evidence_urls": [
       "https://www.previousnext.com.au/"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（PreviousNext | Australia’s premium Drupal website ），仍待人工核对当前供应与地区资格。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -2214,7 +2214,7 @@
     ],
     "notes": "Sales & Customer Success New Business Sales Representative  Remote | We’re looking for curious, hardworking people to join our team, to help us do the best work of our lives. | The Prezly team is fully remote, spread across 15 different cities around the world.",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -2230,9 +2230,9 @@
     "evidence_urls": [
       "https://prodperfect.com/"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（ProdPerfect: Autonomous QA Testing from Live User ），仍待人工核对当前供应与地区资格。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -2250,7 +2250,7 @@
     ],
     "notes": "Our hiring process | Explore our hiring process to find out what to expect. | Our hiring process",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -2266,9 +2266,9 @@
     "evidence_urls": [
       "https://relevantbits.com/"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Relevant Bits: Real-time personalization and A/B t），仍待人工核对当前供应与地区资格。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -2284,9 +2284,9 @@
     "evidence_urls": [
       "https://www.renofi.com/careers"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Careers | RenoFi），仍待人工核对当前供应与地区资格。",
     "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -2302,9 +2302,9 @@
     "evidence_urls": [
       "https://riak.com/careers"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Enterprise NoSQL Database | Scalable Database Solu），仍待人工核对当前供应与地区资格。",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -2320,9 +2320,9 @@
     "evidence_urls": [
       "https://www.flexera.com/about-us/careers"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Join other professionals who want to grow | Flexer），仍待人工核对当前供应与地区资格。",
     "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -2340,7 +2340,7 @@
     ],
     "notes": "-d location=\"New York\" | var h=this||self;function l(){return window.google!==void 0&&window.google.kOPI!==void 0&&window.google.kOPI!==0?window.google.kOPI:null};var m,n=[];function p(a){for(var b;a&&(!a.getAttribute||!(b=a.getAttribute(\"eid\")));)a=a.parentNode;return b||m}function q(a){for(var b=null;a&&(!a.getAttribute||!(b=a.getAttribute(\"leid\")));)a=a.parentNode;return b}function r(a){/^http:/i.test(a)&&window.location.protocol===\"https:\"&&(google.ml&&google.ml(Error(\"a\"),!1,{src:a,glmm:1}),a=\"\");return a} | function N(a){M(a.timeStamp)&&A(document,\"visibilitychange\",N,!0)}google.c.fh=Infinity;z(document,\"visibilitychange\",N,!0);M(0);google.cv=function(a,b,c,d){if(!a||!b&&da(a))return 0;if(!a.getBoundingClientRect)return 1;var f=function(h){return h.getBoundingClientRect()};return!b&&ca(a,d,f)?0:ea(a,b,c,d,f)};function O(a){try{a()}catch(b){google.ml(b,!1)}}function ua(){if(google.aftq!==null){google.tick(\"load\",\"aftqf\",Date.now());for(var a,b=0,c;c=(a=google.aftq)==null?void 0:a[b++];)O(c);google.a",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -2356,9 +2356,9 @@
     "evidence_urls": [
       "https://www.sketch.com/about-us/"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（About Sketch · What makes us different），仍待人工核对当前供应与地区资格。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -2374,9 +2374,9 @@
     "evidence_urls": [
       "https://serpapi.com/team"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（SerpApi: Team and Careers），仍待人工核对当前供应与地区资格。",
     "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -2392,9 +2392,9 @@
     "evidence_urls": [
       "https://www.jobvite.com/support/job-seeker-support/?invalid=1"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Job Seeker FAQs and Support | Jobvite），仍待人工核对当前供应与地区资格。",
     "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -2410,9 +2410,9 @@
     "evidence_urls": [
       "https://www.shakacode.com/career"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Career opportunities | ShakaCode），仍待人工核对当前供应与地区资格。",
     "next_step": "改用浏览器或备用网络重新读取正文，再决定是否入库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -2428,9 +2428,9 @@
     "evidence_urls": [
       "https://shiphero.breezy.hr/?&remote=remote"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（空缺职位@ ShipHero），仍待人工核对当前供应与地区资格。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -2446,9 +2446,9 @@
     "evidence_urls": [
       "https://signal.org/workworkwork/"
     ],
-    "notes": "Work Remotely",
+    "notes": "Work Remotely 2026-12-14 实测页面在线（Signal >> Careers），仍待人工核对当前供应与地区资格。",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -2466,7 +2466,7 @@
     ],
     "notes": "Join the best remote tech company awarded by Great Place to Work. | Visit The best 100% remote company is waiting just for you! | 100% remote forever",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -2482,9 +2482,9 @@
     "evidence_urls": [
       "https://soshace.com/careers"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Revenue Systems for Real Estate and Local Service ），仍待人工核对当前供应与地区资格。",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -2518,9 +2518,9 @@
     "evidence_urls": [
       "https://streamnative.io/"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（The Streamhouse for the Age of AI | StreamNative），仍待人工核对当前供应与地区资格。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -2536,9 +2536,9 @@
     "evidence_urls": [
       "http://static.styleseat.com/jobs/index.html"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Redirecting to StyleSeat Careers），仍待人工核对当前供应与地区资格。",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -2556,7 +2556,7 @@
     ],
     "notes": "Skip to main content Nothing we do is more important than hiring and developing people | A remote (UK based) role. | Remote working",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -2608,9 +2608,9 @@
     "evidence_urls": [
       "https://www.taskade.com/create"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Contact Taskade: Demos, Support & Partnerships），仍待人工核对当前供应与地区资格。",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -2626,9 +2626,9 @@
     "evidence_urls": [
       "https://www.taxjar.com/"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（TaxJar: Sales Tax Compliance for Modern Commerce），仍待人工核对当前供应与地区资格。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -2644,9 +2644,9 @@
     "evidence_urls": [
       "http://at.teamed.io/join.html"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Software Developers for Hire），仍待人工核对当前供应与地区资格。",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -2664,7 +2664,7 @@
     ],
     "notes": "Our All Hands Meetings are quarterly, produced TED-style in our theater at TED HQ, and shared virtually for employees tuning in remotely.",
     "next_step": "确认页面是否列出真实岗位，而不是仅有雇主介绍或人才库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -2680,9 +2680,9 @@
     "evidence_urls": [
       "https://www.tesera.com/"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Tesera - Accurate and Scalable Forest Inventory So），仍待人工核对当前供应与地区资格。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -2698,9 +2698,9 @@
     "evidence_urls": [
       "https://thegrid.io/"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（The Grid），仍待人工核对当前供应与地区资格。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -2718,7 +2718,7 @@
     ],
     "notes": "Vacancies | Vacancies | Vacancies",
     "next_step": "确认页面是否列出真实岗位，而不是仅有雇主介绍或人才库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -2736,7 +2736,7 @@
     ],
     "notes": "Work with Toggl’s Global Remote Team | Toggl Products | Fully remote since 2014 | As a remote team, we know that virtual calls are not enough and face time is essential.",
     "next_step": "确认页面是否列出真实岗位，而不是仅有雇主介绍或人才库。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -2752,9 +2752,9 @@
     "evidence_urls": [
       "https://www.tortugabackpacks.com/pages/careers"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Careers at Tortuga: 100% Remote Travel Jobs | Tort），仍待人工核对当前供应与地区资格。",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -2770,9 +2770,9 @@
     "evidence_urls": [
       "https://trello.com/jobs"
     ],
-    "notes": "Browse all jobs Browse all jobs We’re looking for people who believe in the power of teamwork and want to join us in accomplishing the impossible, together. | They influence choices in identity, actions, and hiring. | \"As I work remotely, feeling connected is important to me.",
+    "notes": "Browse all jobs Browse all jobs We’re looking for people who believe in the power of teamwork and want to join us in accomplishing the impossible, together. | They influence choices in identity, actions, and hiring. | \"As I work remotely, feeling connected is important to me. 2026-12-14 实测已跳转至 atlassian.com「Atlassian Careers: Join the Team | Atlassian」，仍待人工确认具体开放岗位与地区资格。",
     "next_step": "核实新品牌、并购关系与当前招聘主体后再归档。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -2790,7 +2790,7 @@
     ],
     "notes": "Join our team | We’re distributed because the work demands it — and because we believe great teams aren’t limited to a single location. | Also, the flexibility with our remote work structure allows me to organize my time in a way that respects my work-life balance, while still supporting an international company.”",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -2806,9 +2806,9 @@
     "evidence_urls": [
       "https://vidalingua.com/join"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Do something Amazing at VidaLingua），仍待人工核对当前供应与地区资格。",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -2824,9 +2824,9 @@
     "evidence_urls": [
       "https://waterlilypond.co.uk/"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Water Lily Pond | Global Brand & Marketing Communi），仍待人工核对当前供应与地区资格。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -2842,9 +2842,9 @@
     "evidence_urls": [
       "https://wemake.services/meta"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Wemake.services - development of commercial and go），仍待人工核对当前供应与地区资格。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -2862,7 +2862,7 @@
     ],
     "notes": "Current Hiring Locations | Remote | Remote",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -2880,7 +2880,7 @@
     ],
     "notes": "Please confirm your location and we’ll send you to the appropriate site! | We've always been a fully remote team. | We love remote work around here, but we also love getting together in person.",
     "next_step": "等待官网出现明确岗位、申请按钮或正在招聘的正文信号。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -2914,9 +2914,9 @@
     "evidence_urls": [
       "https://zamphyr.com/"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Zamphyr &ndash; Free and common educational system），仍待人工核对当前供应与地区资格。",
     "next_step": "补查官网导航、ATS 页面和官方社交账号中的招聘入口。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -2943,16 +2943,16 @@
     "name": "GMI Jobs",
     "url": "https://gmijobs.com",
     "observation_status": "needs_fallback_or_current_supply",
-    "status_label": "待补验当前供应",
+    "status_label": "页面失效或已关闭",
     "source_record_ids": [
       "AJB-0023"
     ],
     "evidence_urls": [
       "https://gmijobs.com/"
     ],
-    "notes": "GMI Jobs — Crypto Hiring Signal",
+    "notes": "2026-12-14 实测页面失效或已过期（HTTP 404 (404 Not Found)）。GMI Jobs — Crypto Hiring Signal",
     "next_step": "补读页面正文并确认当前机会数量、申请入口和截止时间。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -2988,7 +2988,7 @@
     ],
     "notes": "Job board unavailable - Niceboard | This job board is unavailable.",
     "next_step": "补读页面正文并确认当前机会数量、申请入口和截止时间。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -3004,9 +3004,9 @@
     "evidence_urls": [
       "https://weworkremotely.com/categories/remote-ux-ui-design-jobs"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测已跳转至 weworkremotely.com「Remote UX/UI Design Jobs | We Work Remotely」，仍待人工确认具体开放岗位与地区资格。",
     "next_step": "补读页面正文并确认当前机会数量、申请入口和截止时间。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -3130,9 +3130,9 @@
     "evidence_urls": [
       "https://leadjobs.dev/"
     ],
-    "notes": "Leadjobs.dev",
+    "notes": "Leadjobs.dev 2026-12-14 实测页面在线（Leadjobs.dev），仍待人工核对当前供应与地区资格。",
     "next_step": "补读页面正文并确认当前机会数量、申请入口和截止时间。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -3148,9 +3148,9 @@
     "evidence_urls": [
       "https://germantechjobs.de/"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线，仍待人工核对当前供应与地区资格。",
     "next_step": "补读页面正文并确认当前机会数量、申请入口和截止时间。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -3166,9 +3166,9 @@
     "evidence_urls": [
       "https://swissdevjobs.ch/"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线，仍待人工核对当前供应与地区资格。",
     "next_step": "补读页面正文并确认当前机会数量、申请入口和截止时间。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -3186,7 +3186,7 @@
     ],
     "notes": "ClimateTechList: the web's most comprehensive climate, climate tech, clean tech, and green jobs site",
     "next_step": "补读页面正文并确认当前机会数量、申请入口和截止时间。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -3202,9 +3202,9 @@
     "evidence_urls": [
       "https://www.1024architecture.net/"
     ],
-    "notes": "Jobs / Internships",
+    "notes": "Jobs / Internships 2026-12-14 实测页面在线（1024），仍待人工核对当前供应与地区资格。",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -3222,7 +3222,7 @@
     ],
     "notes": "0 FAQs Can I work remotely?",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -3240,7 +3240,7 @@
     ],
     "notes": "A global creative studio that unlocks the full potential of space and culture - through art, design, strategy and experience working as one.",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -3276,7 +3276,7 @@
     ],
     "notes": "Careers Wurundjeri Country Palawa Country Please feel free to send us your CV or Folio if you think you have something special that we should consider.",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -3292,9 +3292,9 @@
     "evidence_urls": [
       "https://www.augmented-magic.com/"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（AUGMENTED MAGIC - Digital Magic Show Experience），仍待人工核对当前供应与地区资格。",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -3310,9 +3310,9 @@
     "evidence_urls": [
       "https://www.av-controls.com/jobs-current"
     ],
-    "notes": "Jobs &mdash; AV&C Jobs",
+    "notes": "Jobs &mdash; AV&C Jobs 2026-12-14 实测页面在线（AV&C），仍待人工核对当前供应与地区资格。",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -3330,7 +3330,7 @@
     ],
     "notes": "Role Contract Team Location Design Director — Digital Permanent Web (amsterdam) (barcelona) (berlin) (bonn) (london) (oslo) Lead Product Designer Permanent Product (amsterdam) (barcelona) (berlin) (bonn) (london) (oslo) Product Designer Permanent Product (amsterdam) (barcelona) (berlin) (bonn) (london) (oslo) Senior Brand Designer Permanent Brand (amsterdam) (barcelona) (berlin) (bonn) (london) (oslo) Strategists and Copywriters Freelance Brand, Web (remote) Product Designers Freelance Product (",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -3346,9 +3346,9 @@
     "evidence_urls": [
       "https://www.blackbow.cn/career/"
     ],
-    "notes": "CAREER",
+    "notes": "CAREER 2026-12-14 实测页面在线（北京黑弓 | BLACKBOW），仍待人工核对当前供应与地区资格。",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -3357,16 +3357,16 @@
     "name": "Blublu",
     "url": "http://www.blu-blu.com/",
     "observation_status": "job_channel_unconfirmed",
-    "status_label": "招聘入口未确认",
+    "status_label": "页面失效或已关闭",
     "source_record_ids": [
       "ACT-0025"
     ],
     "evidence_urls": [
       "https://blu-blu.com/"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "2026-12-14 实测页面失效或已过期（HTTP 404 (Squarespace - Website Expired)）。当前证据不足以进入正式机会库。",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -3382,9 +3382,9 @@
     "evidence_urls": [
       "https://www.bluecadet.com/contact/careers"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Home | Bluecadet），仍待人工核对当前供应与地区资格。",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -3400,9 +3400,9 @@
     "evidence_urls": [
       "https://brdg.co/careers/"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（BRDG Studios | Experiential Marketing Agency & Cre），仍待人工核对当前供应与地区资格。",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -3418,9 +3418,9 @@
     "evidence_urls": [
       "https://theartistbreakfast.com/jobs"
     ],
-    "notes": "Commissions Freelance · On-site, Brooklyn Navy Yard · $130–$165k annualized Freelance Production Technician The work is reaching major museums, high-level collectors, and global public spaces — and we are just getting started. Now we are looking for the person who can build the next phase of this rise: grow BREAKFAST into a globally known creative figure — using storytelling, modern media, and strategic brand building. This is not just a content job. Craft a video presence that feels premium, thoughtful, cinematic Apply for this role",
+    "notes": "Commissions Freelance · On-site, Brooklyn Navy Yard · $130–$165k annualized Freelance Production Technician The work is reaching major museums, high-level collectors, and global public spaces — and we are just getting started. Now we are looking for the person who can build the next phase of this rise: grow BREAKFAST into a globally known creative figure — using storytelling, modern media, and strategic brand building. This is not just a content job. Craft a video presence that feels premium, thoughtful, cinematic Apply for this role 2026-12-14 实测已跳转至 theartistbreakfast.com「BREAKFAST — Kinetic Artist | Flip-Disc, Brixel & W」，仍待人工确认具体开放岗位与地区资格。",
     "next_step": "找到该机构自己的官方招聘页，避免使用错配链接。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -3436,9 +3436,9 @@
     "evidence_urls": [
       "https://brig.ht/contact"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Bright），仍待人工核对当前供应与地区资格。",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -3456,7 +3456,7 @@
     ],
     "notes": "With teams working across global time zones, flexibility is built into how we work. Our hybrid model supports work‑life balance while keeping strong connections to a local studio and our wider global community. Our People Team supports development through mentoring, training, industry events, and regular check‑ins to help you grow in line with your career goals.",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -3474,7 +3474,7 @@
     ],
     "notes": "}@font-face {font-family: 'caudex'; font-style: normal; font-weight: 700; src: url('//static.parastorage.com/tag-bundler/api/v1/fonts-cache/googlefont/woff2/s/caudex/v9/esDT311QOP6BJUrwdteUnp8DOJKuGPLB.woff2') format('woff2'); unicode-range: U+1F00-1FFF;font-display: swap; @font-face {font-family: 'caudex'; font-style: italic; font-weight: 700; src: url('//static.parastorage.com/tag-bundler/api/v1/fonts-cache/googlefont/woff2/s/caudex/v9/esDV311QOP6BJUr4yMo4kK8NMpWMGsLAjdA.woff2') format('woff2'); unicode-range: U+1F00-1FFF;font-display: swap; @font-face {font-family: 'caudex'; font-style: italic; font-weight: 400; src: url('//static.parastorage.com/tag-bundler/api/v1/fonts-cache/googlefont/woff2/s/caudex/v9/esDS311QOP6BJUr4yMKPtbosEJimIMs.woff2') format('woff2'); unicode-range: U+1F00-1FFF;font-display: swap; @font-face {font-family: 'caudex'; font-style: normal; font-weight: 400; src: url('//static.parastorage.com/tag-bundler/api/v1/fonts-cache/googlefont/woff2/s/caudex/v9/esDQ311QOP",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -3492,7 +3492,7 @@
     ],
     "notes": "Careers - Code and Theory | Code and Theory Careers at Code and Theory play “Nothing is more important than creating the conditions where ambitious people feel supported and empowered to do the best work of their careers.” Finance | Manila, National Capital District, Philippines Apply for Client Finance Coordinator (Manila) Apply Program Director, Product (US) Program Director, Product (US) Apply for Program Director, Product (US) Apply Associate Director, Production, Marcom (US) Associate Director, Production, Marcom (US) Apply for Associate Director, Production, Marcom (US) Apply Client Engagement Director (US) Client Engagement Director (US) Growth | New York, New York, United States; Remote Apply for Client Engagement Director (US) Apply Associate Director, Security & Compliance (US) Associate Director, Security & Compliance (US)",
     "next_step": "找到该机构自己的官方招聘页，避免使用错配链接。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -3508,9 +3508,9 @@
     "evidence_urls": [
       "https://www.cosm.com/careers"
     ],
-    "notes": "Careers | Cosm",
+    "notes": "Careers | Cosm 2026-12-14 实测页面在线（Cosm | We Power Immersive Experiences Around the W），仍待人工核对当前供应与地区资格。",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -3528,7 +3528,7 @@
     ],
     "notes": "DE-YAN — Global brand experience studio Skip to content We use cookies to understand how visitors use our site. Decline Accept DE-YAN Home About Capabilities Work News View all Work World Cup Halftime Show Motion Louis Vuitton X Experiential Miracle Broth Experiential Louis Vuitton X NBA Experiential League Of Legends Experiential House of Hype Experiential Lemme Brand Identity Creative Strategy Meta Lab Experiential Snap x Vogue Experiential Versace Shanghai Experiential Moncler Genius Motion Ferragamo SoHo Flagship Experiential By Far Retail Experiential Puma World Cup Live SNL x Travis Scott Motion Ico",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -3546,7 +3546,7 @@
     ],
     "notes": "Careers at Digital Ambiance | Art, Tech & Architecture Careers We’re a community driven by a passion for public art, working flexible schedules, mostly remote, with in-office meetings as needed. Explore Career Opportunities Full-time or Contract We’re seeking a high-agency, hyper-organised Project Manager to lead complex, multi-disciplinary projects from concept through final commissioning. Own the full project lifecycle, driving milestones, budgets, and schedules from kickoff through final commissioning. Full-time or contract — we’re open to structure for the right person.",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -3562,9 +3562,9 @@
     "evidence_urls": [
       "https://dotdotdash.com/careers"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测已跳转至 dotdotdash.com「dotdotdash」，仍待人工确认具体开放岗位与地区资格。",
     "next_step": "找到该机构自己的官方招聘页，避免使用错配链接。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -3598,9 +3598,9 @@
     "evidence_urls": [
       "https://dpt.co/en/contact-us/"
     ],
-    "notes": "We're hiring",
+    "notes": "We're hiring 2026-12-14 实测页面在线（Dpt. | Immersive, Spatial computing, Artificial In），仍待人工核对当前供应与地区资格。",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -3616,9 +3616,9 @@
     "evidence_urls": [
       "https://www.eness.com/jobs"
     ],
-    "notes": "JOBS",
+    "notes": "JOBS 2026-12-14 实测页面在线（ENESS | Public Art & Art Installation），仍待人工核对当前供应与地区资格。",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -3636,7 +3636,7 @@
     ],
     "notes": "We design the stories, systems and spaces that make every encounter feel more meaningful and every place more alive. Concept Development for Immersive Environments Concept Development for Immersive Environments Concept Development for Immersive Environments Creative concept development is where strategy begins to take shape—translating imagination into the look, feel and experiential identity of a space. Interactive Experience Design Interactive Experience Design Interactive Experience Design The most powerful experiences are deeply considered but never feel overthought. Leadership Meet the passionate visionaries shaping the future of experience design. Experience Practice Leader | Management & Operations Read Bio Careers Read More Interested in a career with ESI? Job Openings Experience something different. © 2026 NBBJ ESI is a studio of global design and architecture firm NBBJ",
     "next_step": "找到该机构自己的官方招聘页，避免使用错配链接。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -3652,9 +3652,9 @@
     "evidence_urls": [
       "https://www.float4.com/"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Homepage | FLOAT4），仍待人工核对当前供应与地区资格。",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -3670,9 +3670,9 @@
     "evidence_urls": [
       "https://www.futurecolossal.com/contact"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Creative Technology Agency & Immersive Experience ），仍待人工核对当前供应与地区资格。",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -3688,9 +3688,9 @@
     "evidence_urls": [
       "https://www.futurecolossal.com/contact"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Home Page - G&A Strategy and Design - G&A Strategy），仍待人工核对当前供应与地区资格。",
     "next_step": "找到该机构自己的官方招聘页，避免使用错配链接。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -3706,9 +3706,9 @@
     "evidence_urls": [
       "https://gameseven.agency/careers"
     ],
-    "notes": "Careers",
+    "notes": "Careers 2026-12-14 实测已跳转至 gameseven.agency「Game Seven」，仍待人工确认具体开放岗位与地区资格。",
     "next_step": "找到该机构自己的官方招聘页，避免使用错配链接。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -3726,7 +3726,7 @@
     ],
     "notes": "GA星辰探索系列展览 中国(北京)航天科学中心 中国航天“无穹”沉浸式艺术展 我们拒绝千篇一律的重复。利用人工智能AI与生成艺术，让我们的装置拥有无限变化的可能。光影的流动不再是预设的录像，而是根据现场氛围实时生成的生命体，最大化强化人的 临场体验 。。",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -3744,7 +3744,7 @@
     ],
     "notes": "Careers careers @ giantspoon.com → Global Network of careers @ giantspoon.com",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -3778,9 +3778,9 @@
     "evidence_urls": [
       "https://hotelcreative.com/"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（H O T E L），仍待人工核对当前供应与地区资格。",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -3796,9 +3796,9 @@
     "evidence_urls": [
       "https://www.hovercraftstudio.com/careers?job&"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Work | Hovercraft Studio），仍待人工核对当前供应与地区资格。",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -3814,9 +3814,9 @@
     "evidence_urls": [
       "https://www.d2cid.co.jp/en/careers/"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测已跳转至 d2cid.co.jp「D2C Inc. - 株式会社 D2C マーケティング＆クリエイティブ事業本部」，仍待人工确认具体开放岗位与地区资格。",
     "next_step": "找到该机构自己的官方招聘页，避免使用错配链接。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -3832,9 +3832,9 @@
     "evidence_urls": [
       "https://intergalactic.com/careers"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Intergalactic | Creative Technology Agency, Vancou），仍待人工核对当前供应与地区资格。",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -3850,9 +3850,9 @@
     "evidence_urls": [
       "https://www.monks.com/careers"
     ],
-    "notes": "Careers | Monks Careers Shaping the future of our industry. We are a global community committed to continuous growth, building a collective that doesn’t just adapt to change, but helps shape it. +6000 Monks worldwide Locations Explore all locations An S4 Capital Company",
+    "notes": "Careers | Monks Careers Shaping the future of our industry. We are a global community committed to continuous growth, building a collective that doesn’t just adapt to change, but helps shape it. +6000 Monks worldwide Locations Explore all locations An S4 Capital Company 2026-12-14 实测已跳转至 monks.com「Monks」，仍待人工确认具体开放岗位与地区资格。",
     "next_step": "找到该机构自己的官方招聘页，避免使用错配链接。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -3870,7 +3870,7 @@
     ],
     "notes": "Building the AI Startup Reshaping Insurance Compliance Careers",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -3886,9 +3886,9 @@
     "evidence_urls": [
       "https://lg2.com/carrieres"
     ],
-    "notes": "C’est la force d’une équipe de 450 personnes et la rapidité décisionnelle d’associés qui travaillent avec elles, sur le plancher.",
+    "notes": "C’est la force d’une équipe de 450 personnes et la rapidité décisionnelle d’associés qui travaillent avec elles, sur le plancher. 2026-12-14 实测已跳转至 ref.digital「Move Fast. Build to Last | REF Digital Agency」，仍待人工确认具体开放岗位与地区资格。",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -3906,7 +3906,7 @@
     ],
     "notes": "Job Opportunities Location Job Type",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -3922,9 +3922,9 @@
     "evidence_urls": [
       "https://universal.pinpointhq.com/"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Map Project Office），仍待人工核对当前供应与地区资格。",
     "next_step": "找到该机构自己的官方招聘页，避免使用错配链接。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -3940,9 +3940,9 @@
     "evidence_urls": [
       "https://marshmallowlaserfeast.com/"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Features &#8212; Marshmallow Laser Feast），仍待人工核对当前供应与地区资格。",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -3960,7 +3960,7 @@
     ],
     "notes": "Careers at Moment Factory Careers",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -3978,7 +3978,7 @@
     ],
     "notes": "Work Brand Activation Partnerships & Sponsorships Experiential Commerce B2H Specialty Stack Make It Matter People Careers News Contact Us Careers © 2026 Momentum Worldwide",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -4012,9 +4012,9 @@
     "evidence_urls": [
       "https://www.mousetrappe.com/244-2/jobs/"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（MOUSETRAPPE &#8211; Mousetrappe | Themed Entertain），仍待人工核对当前供应与地区资格。",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -4030,9 +4030,9 @@
     "evidence_urls": [
       "https://apply.workable.com/nexusstudios/"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Homepage – EU - Nexus Studios），仍待人工核对当前供应与地区资格。",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -4066,9 +4066,9 @@
     "evidence_urls": [
       "https://normal.studio/en/"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Normal Studio - We’re a full-service creative stud），仍待人工核对当前供应与地区资格。",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -4104,7 +4104,7 @@
     ],
     "notes": "Optimist Careers - Optimist Inc. Optimist Career Openings — we always land on our feet.",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -4120,9 +4120,9 @@
     "evidence_urls": [
       "https://www.hyperquake.com/careers"
     ],
-    "notes": "Hyperquake Careers WORK ABOUT services Experiences Brand NEWS + Careers + Contact our Newsletter + Click to Subscribe Site links Home Work About Clients Press History News Careers Contact 513-563-6555 hello@hyperquake.com jobs@hyperquake.com Social Media Instagram Linkedin Behance Locations Cincinnati Salt Lake City Brooklyn Portland © 2026 Hyperquake.",
+    "notes": "Hyperquake Careers WORK ABOUT services Experiences Brand NEWS + Careers + Contact our Newsletter + Click to Subscribe Site links Home Work About Clients Press History News Careers Contact 513-563-6555 hello@hyperquake.com jobs@hyperquake.com Social Media Instagram Linkedin Behance Locations Cincinnati Salt Lake City Brooklyn Portland © 2026 Hyperquake. 2026-12-14 实测已跳转至 hyperquake.com「Potion Joins Hyperquake | Defining the Future of I」，仍待人工确认具体开放岗位与地区资格。",
     "next_step": "找到该机构自己的官方招聘页，避免使用错配链接。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -4138,9 +4138,9 @@
     "evidence_urls": [
       "https://random.studio/studio"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Random Studio），仍待人工核对当前供应与地区资格。",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -4156,9 +4156,9 @@
     "evidence_urls": [
       "http://rgicreative.com/contactform"
     ],
-    "notes": "Careers",
+    "notes": "Careers 2026-12-14 实测页面在线（RGI Creative | Event & Environment Design & Build ），仍待人工核对当前供应与地区资格。",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -4176,7 +4176,7 @@
     ],
     "notes": "SCHNELLE BUNTE BILDER — Jobs Jobs",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -4192,9 +4192,9 @@
     "evidence_urls": [
       "https://jobs.smartrecruiters.com/"
     ],
-    "notes": "SmartRecruiters Job Search SmartRecruiters Jobs",
+    "notes": "SmartRecruiters Job Search SmartRecruiters Jobs 2026-12-14 实测已跳转至 razorfish.com「Leaders In What's Next | Razorfish」，仍待人工确认具体开放岗位与地区资格。",
     "next_step": "找到该机构自己的官方招聘页，避免使用错配链接。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -4212,7 +4212,7 @@
     ],
     "notes": "Page not found: /careers/",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -4230,7 +4230,7 @@
     ],
     "notes": "Careers - v56 - space150 v56 Work Healthcare AI About Careers Contact v56 Work Healthcare AI About Careers Contact Careers Loading Jobs... We are 100% committed to making sure space150 is a safe, collaborative, and inclusive space where everyone feels comfortable being themselves.",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -4248,7 +4248,7 @@
     ],
     "notes": "Contact Sparks | Global Brand Experience Agency Careers – agency GLOBAL REACH Subscribe for our curated feed of the latest industry trends delivered straight to your inbox.",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -4264,9 +4264,9 @@
     "evidence_urls": [
       "https://www.staat.com/"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（ANDSTAAT），仍待人工核对当前供应与地区资格。",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -4282,9 +4282,9 @@
     "evidence_urls": [
       "https://storeystudio.com/content/vacancies"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线，仍待人工核对当前供应与地区资格。",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -4300,9 +4300,9 @@
     "evidence_urls": [
       "https://technologyarchitecturedesign.com/home/opportunities"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Technology Architecture Design），仍待人工核对当前供应与地区资格。",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -4318,9 +4318,9 @@
     "evidence_urls": [
       "https://tamschick.factorialhr.com/"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Tamschick Media + Space），仍待人工核对当前供应与地区资格。",
     "next_step": "找到该机构自己的官方招聘页，避免使用错配链接。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -4338,7 +4338,7 @@
     ],
     "notes": "WELCOME TO TEAM EPIPHANY Work About Careers CONTACT Menu Close We are a culture-first marketing agency, servicing iconic brands and building icons in the making. Time Goes Here Social Instagram LinkedIn LINKS WORK About CAREERS CONTACT ©2024 TEAM EPIPHANY® Back to top",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -4354,9 +4354,9 @@
     "evidence_urls": [
       "https://www.tellart.com/"
     ],
-    "notes": "Careers",
+    "notes": "Careers 2026-12-14 实测页面在线（Home - Tellart），仍待人工核对当前供应与地区资格。",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -4374,7 +4374,7 @@
     ],
     "notes": "Jobs - Territory Studio Career menu Jobs Locations Job openings Current job openings No matching jobs All jobs",
     "next_step": "找到该机构自己的官方招聘页，避免使用错配链接。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -4390,9 +4390,9 @@
     "evidence_urls": [
       "https://tetro.typeform.com/talents"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（TETRO），仍待人工核对当前供应与地区资格。",
     "next_step": "找到该机构自己的官方招聘页，避免使用错配链接。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -4408,9 +4408,9 @@
     "evidence_urls": [
       "https://thegathery.com/careers"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线，仍待人工核对当前供应与地区资格。",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -4426,9 +4426,9 @@
     "evidence_urls": [
       "https://www.taittowers.com/thinkwell"
     ],
-    "notes": "GET IN TOUCH Country --None-- Argentina Australia Austria Azerbaijan Bahamas Bahrain Belgium Bolivia, Plurinational State of Bonaire, Sint Eustatius and Saba Bouvet Island Brazil Bulgaria Cambodia Cameroon Canada Cayman Islands China Colombia Congo, the Democratic Republic of the Cook Islands Costa Rica Croatia Czech Republic Denmark Djibouti Dominica Dominican Republic Egypt Eritrea Estonia Faroe Islands Fiji Finland France Germany Greece Guernsey Hong Kong Hungary Iceland India Indonesia Irela Sitemap Home Work About TAIT Products Innovation Careers Announcements Follow us on social LinkedIn Instagram YouTube Facebook General inquiries US: +1-717-626-9571 UK: +44-208-208-6000 MENA: +971 4 422 6889 APAC: +852 39748628 General support for existing clients Submit Support Ticket Training Urgent support for existing clients Technical Support Legal Anti-Bribery and Anti-Corruption Statement GDPR Policy CCPA Policy Contractor’s Licenses Modern Slavery & Supply Chain Values EEOC Know Your Ri",
+    "notes": "GET IN TOUCH Country --None-- Argentina Australia Austria Azerbaijan Bahamas Bahrain Belgium Bolivia, Plurinational State of Bonaire, Sint Eustatius and Saba Bouvet Island Brazil Bulgaria Cambodia Cameroon Canada Cayman Islands China Colombia Congo, the Democratic Republic of the Cook Islands Costa Rica Croatia Czech Republic Denmark Djibouti Dominica Dominican Republic Egypt Eritrea Estonia Faroe Islands Fiji Finland France Germany Greece Guernsey Hong Kong Hungary Iceland India Indonesia Irela Sitemap Home Work About TAIT Products Innovation Careers Announcements Follow us on social LinkedIn Instagram YouTube Facebook General inquiries US: +1-717-626-9571 UK: +44-208-208-6000 MENA: +971 4 422 6889 APAC: +852 39748628 General support for existing clients Submit Support Ticket Training Urgent support for existing clients Technical Support Legal Anti-Bribery and Anti-Corruption Statement GDPR Policy CCPA Policy Contractor’s Licenses Modern Slavery & Supply Chain Values EEOC Know Your Ri 2026-12-14 实测已跳转至 taittowers.com「Thinkwell is now TAIT!」，仍待人工确认具体开放岗位与地区资格。",
     "next_step": "找到该机构自己的官方招聘页，避免使用错配链接。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -4446,7 +4446,7 @@
     ],
     "notes": "Careers – Trivium Interactive Our benefits include unlimited paid vacation, limited personal and sick days, paid holidays, a hybrid schedule with remote flexibility, subsidized medical coverage, generous parental leave, a 401(k), voluntary pet, vision, and dental insurance, Trivium-sponsored life insurance, and more. Trivium Interactive is committed to building an inclusive workplace where people of all backgrounds, identities, and perspectives feel welcomed, respected, and empowered to do their best work boston, ma 02114 Work Approach Team About Us Connect info@triviuminteractive.com Careers © 2026 All Rights Reserved",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -4462,9 +4462,9 @@
     "evidence_urls": [
       "https://www.unifiedfield.com/"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Home），仍待人工核对当前供应与地区资格。",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -4480,9 +4480,9 @@
     "evidence_urls": [
       "https://upswell.studio/contact"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测已跳转至 upswell.studio「Home | Upswell」，仍待人工确认具体开放岗位与地区资格。",
     "next_step": "找到该机构自己的官方招聘页，避免使用错配链接。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -4498,9 +4498,9 @@
     "evidence_urls": [
       "https://weareroyale.com/"
     ],
-    "notes": "WAR Locations",
+    "notes": "WAR Locations 2026-12-14 实测页面在线（We Are Royale | Design-Driven Creative Production ），仍待人工核对当前供应与地区资格。",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -4516,9 +4516,9 @@
     "evidence_urls": [
       "https://www.wonderlabsstudio.com/channels/219.html"
     ],
-    "notes": "招聘 上海，中国",
+    "notes": "招聘 上海，中国 2026-12-14 实测页面在线（Wonderlabsstudio-首页），仍待人工核对当前供应与地区资格。",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -4572,7 +4572,7 @@
     ],
     "notes": "Location Based Entertainment Careers What started in a small West Loop loft has grown into three locations across Chicago, with more than 70,000 square feet of production and creative space. Dedicated to workforce development, Eric works with local organizations to provide job training and create opportunities for the next generation of skilled professionals. Prior to that, he spent his long and varied career at the intersection of storytelling, technology, art, and science, while bringing world-class experiences to audiences of all kinds. His ability to help businesses navigate the financial system in support of their growth through access to capital, cash management and other banking solutions makes him the ideal person for this job. His experience allows him to think quick on his feet and solve problems that arise during the creative process. She is looking forward to applying all the tips and tricks she has learned over the years to make this team the best we can be.",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -4590,7 +4590,7 @@
     ],
     "notes": "Work with us | Career Opportunities | frog, part of Capgemini Invent Insights Work Services Culture Make Your Mark Contact Us Global Global EN France FR China CN Insights Work Services Culture Make Your Mark Contact Us Global Global EN France FR China CN Careers & Internships Since joining Capgemini Invent, frog has grown to a team of over 2000 designers, technologists, data scientists, consultants and digital strategists, and has expanded its global footprint to 70+ design and innovation studios and offices. Career growth Our global network of studios and portfolio of clients across industries ensures that every frog has the opportunity to hone their skills and build new ones through collaboration and iteration. Our commitment to hiring hybrid talents ensures that frogs learn from each other and provides opportunities for growth as new challenges emerge. Community events in each of our global studios are informed by the local culture and history as well as the passions of its frogs. f",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -4608,7 +4608,7 @@
     ],
     "notes": "Careers | Stink Studios Skip to main content Stink studios menu Work Careers We have recently become aware of individuals claiming to be from Stink Studios and promoting job roles. Don’t see the job you’re looking for?",
     "next_step": "从机构官网重新定位招聘入口，并确认当前是否有可申请岗位。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -4624,9 +4624,9 @@
     "evidence_urls": [
       "https://acumenacademy.org/fellowship"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Acumen Academy），仍待人工核对当前供应与地区资格。",
     "next_step": "等待新一轮申请开放或找到当前申请公告。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -4642,9 +4642,9 @@
     "evidence_urls": [
       "https://www.100ximpact.org/"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（100x Impact, powered by LSE...），仍待人工核对当前供应与地区资格。",
     "next_step": "等待新一轮申请开放或找到当前申请公告。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -4660,9 +4660,9 @@
     "evidence_urls": [
       "https://www.radical.partners/"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测页面在线（Radical Partners | Social Impact Consultancy in Mi），仍待人工核对当前供应与地区资格。",
     "next_step": "等待新一轮申请开放或找到当前申请公告。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   },
   {
@@ -4696,9 +4696,9 @@
     "evidence_urls": [
       "https://redefinealliance.org/ca-rise/"
     ],
-    "notes": "当前证据不足以进入正式机会库。",
+    "notes": "当前证据不足以进入正式机会库。 2026-12-14 实测已跳转至 redefinealliance.org「CA RISE - Redefine Alliance」，仍待人工确认具体开放岗位与地区资格。",
     "next_step": "等待新一轮申请开放或找到当前申请公告。",
-    "last_checked": "2026-08-29",
+    "last_checked": "2026-12-14",
     "source_batch": "resource-audit-2026-08-29"
   }
 ]

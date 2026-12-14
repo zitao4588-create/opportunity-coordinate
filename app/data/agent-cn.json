@@ -18,7 +18,7 @@
       "https://tch.cloud.tencent.com/claw/about",
       "https://tch.cloud.tencent.com/claw"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "watch",
     "notes": "原清单写成当前比赛，但对新参赛者已关闭；腾讯云另有新加坡 Agent Challenge，不应与本届国内赛混为一项。"
@@ -42,7 +42,7 @@
       "https://tch.cloud.tencent.com/",
       "https://tch.tencentcloud.com/"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "watch",
     "notes": "总入口开放不代表每场比赛开放；网站筛选必须展示单项截止日期，不能把目录状态继承给历史活动。"
@@ -65,7 +65,7 @@
     "evidence_urls": [
       "https://mylevis.com/contest/"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "priority",
     "notes": "规则页存在重大日期冲突：里程碑写 8 月 25 日截止，FAQ 表写 9 月 10 日截止。按最早日期处理；平台锁定、实名、原创检测和线下决赛要求较强。"
@@ -89,7 +89,7 @@
       "https://challenge.xfyun.cn/",
       "https://challenge.xfyun.cn/xinghuo"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "watch",
     "notes": "总入口还有算法赛，但本清单关心的智能体新报名窗口已关闭；页面的立即参赛按钮不能覆盖明确截止日期。"
@@ -112,7 +112,7 @@
     "evidence_urls": [
       "https://developer.huawei.com/consumer/cn/activity/incentive/ai/"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "priority",
     "notes": "高金额是封顶值，不是保底；有企业资质、开票、月活、在架运营、名额先到先得等硬门槛。"
@@ -135,7 +135,7 @@
     "evidence_urls": [
       "https://dev.mi.com/xiaomihyperos/documentation/detail?pId=2305"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "watch",
     "notes": "这是分发渠道而非悬赏市场；需另行核实用户量、商业化、开发者主体和提现机制。"
@@ -158,7 +158,7 @@
     "evidence_urls": [
       "https://dev.mi.com/xiaomihyperos/documentation/detail?pId=2160"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "avoid",
     "notes": "历史活动已完整结束，只能作为往届案例；不能因页面仍可访问而显示开放。"
@@ -181,7 +181,7 @@
     "evidence_urls": [
       "https://www.botlearn.ai/zh/events/opc-hackathon-2026"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "watch",
     "notes": "页面标题仍写开始征集，但荣誉墙和明确日程证明本期已结束；可监控下一届。"
@@ -204,7 +204,7 @@
     "evidence_urls": [
       "https://aiia.douyin.com/"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "watch",
     "notes": "高额奖金仅面向晋级团队；对非学生或未报名者当前不可行动。"
@@ -251,7 +251,7 @@
       "https://www.gzw.sh.gov.cn/shgzw_xwzx_gzyw/20260518/b779bb44d5c646f4901b01cf62e23c20.html",
       "http://sh.people.com.cn/n2/2026/0421/c134768-41558966.html"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "watch",
     "notes": "上海市国资委页面是活动启动报道而非报名页；133 支已报名队伍说明赛事已进入执行阶段。"
@@ -297,7 +297,7 @@
     "evidence_urls": [
       "http://mse.hust.edu.cn/info/1232/18570.htm"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "avoid",
     "notes": "严格校内资格且已结束。"
@@ -320,7 +320,7 @@
     "evidence_urls": [
       "https://startup.aliyun.com/info/1083206.html"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-14",
     "confidence": "B",
     "recommendation": "watch",
     "notes": "历史活动页；年份标注不足，不可当作 2026 当前机会。"
@@ -344,7 +344,7 @@
       "https://developer.aliyun.com/article/1689689",
       "https://tianchi.aliyun.com/competition/entrance/532442"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-14",
     "confidence": "B",
     "recommendation": "avoid",
     "notes": "阿里云社区文章可达，但缺少当前期次；本届明确为 2025 年历史活动。"
@@ -367,7 +367,7 @@
     "evidence_urls": [
       "https://developer.cloud.tencent.com/article/2556729"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "avoid",
     "notes": "使用 Agent/MCP 不等于允许 AI 写参赛文章；本期已结束。"
@@ -390,7 +390,7 @@
     "evidence_urls": [
       "https://cloud.tencent.com.cn/developer/article/2517337"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "avoid",
     "notes": "历史征文，不是持续 Agent 悬赏。"
@@ -413,7 +413,7 @@
     "evidence_urls": [
       "https://developer.aliyun.com/article/1662871"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-14",
     "confidence": "B",
     "recommendation": "avoid",
     "notes": "页面年份不突出，但明确的 5 月截止早于当前日期；不可显示为开放。"
@@ -436,7 +436,7 @@
     "evidence_urls": [
       "https://opencsg.com/campaigns"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-14",
     "confidence": "B",
     "recommendation": "watch",
     "notes": "活动状态元数据与正文日期冲突。需在不登录的情况下找到 2026 新公告，或人工向官方确认后才能升为 open。"
@@ -459,7 +459,7 @@
     "evidence_urls": [
       "https://help.apiyi.com/apiyi-open-source-plugin-bounty-coze-n8n-comfyui-2026.html"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-14",
     "confidence": "B",
     "recommendation": "watch",
     "notes": "非大型平台且提交依赖客服；在获得书面确认付款主体、验收、许可证和当前预算前，不应投入新开发。"
@@ -483,7 +483,7 @@
       "https://blog.gitee.com/2021/04/28/gitee-reward/",
       "https://gitee.com/rewards"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-14",
     "confidence": "C",
     "recommendation": "watch",
     "notes": "旧官方文章不能证明现行机制；必须看到可接受的活跃悬赏和当前结算条款后才能列为 rolling。"
@@ -506,7 +506,7 @@
     "evidence_urls": [
       "https://www.cicas.cn/News/Detail/303"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "watch",
     "notes": "产业化材料量大，不是轻量 Agent bounty；新报名已关闭。"
@@ -529,7 +529,7 @@
     "evidence_urls": [
       "https://www.isc.org.cn/article/27732116038217728.html"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "avoid",
     "notes": "本期已结束且要求成熟产品/解决方案，不适合从零轻量参赛。"
@@ -552,7 +552,7 @@
     "evidence_urls": [
       "https://www.szzg.gov.cn/2025/xwzx/qwfb/202602/t20260203_5280576.htm"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "avoid",
     "notes": "官方新闻仍保留报名措辞，但赛程已全部过去。"
@@ -577,7 +577,7 @@
       "https://www.caai.cn/site/content/7744.html",
       "https://www.changzhou.gov.cn/ns_news/979178649851529"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "avoid",
     "notes": "原页面未显示完整赛程，但常州市政府已发布决赛圆满落幕，故明确关闭。"
@@ -601,7 +601,7 @@
       "https://www.caai.cn/site/content/5476.html",
       "https://challenge.dobot-robots.com/"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "avoid",
     "notes": "已结束；硬件与线下门槛高。"
@@ -624,7 +624,7 @@
     "evidence_urls": [
       "https://zwfw.xinjiang.gov.cn/zcxw/tzgg/art/2026/art_ed288cc399d14978bd3aa9df65cec8a2.html"
     ],
-    "last_checked": "2026-08-30",
+    "last_checked": "2026-12-14",
     "confidence": "B",
     "recommendation": "avoid",
     "notes": "地域落地与法人材料门槛高；报名按钮文案仍在不代表 62 天赛程后仍开放。"
@@ -647,7 +647,7 @@
     "evidence_urls": [
       "http://jtyst.jiangsu.gov.cn/art/2026/8/12/art_86486_11815206.html"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "priority",
     "notes": "当前少数明确开放项之一；创新赛项目计划书门槛低于实战赛，但需核实决赛地点、差旅和官网报名链接的安全性。"
@@ -694,7 +694,7 @@
     "evidence_urls": [
       "https://support.huaweicloud.com/lowcode-agentarts/agentarts_05_0034.html"
     ],
-    "last_checked": "2026-08-24",
+    "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "watch",
     "notes": "需先验证企业商家资质、定价、抽佣、结算和真实需求；部署会持续产生成本。"

@@ -1,5 +1,50 @@
 [
   {
+    "id": "review-20261214-algora-pivot",
+    "target_id": "AG-NEW-012",
+    "kind": "watch",
+    "date": "2026-12-14",
+    "title": "Algora",
+    "summary": "2026-12-14 实测原 /bounties 与文档链接均返回 404，首页转向工程师招聘，下调为待重核。",
+    "source": "manual"
+  },
+  {
+    "id": "review-20261214-appen-experts",
+    "target_id": "HG-028",
+    "kind": "pass",
+    "date": "2026-12-14",
+    "title": "Appen Experts",
+    "summary": "原 CrowdGen（crowdgen.com）已正式迁至 appenexperts.com，规则中心与创作者规范完整可读并升为 L2。",
+    "source": "manual"
+  },
+  {
+    "id": "review-20261214-atelier-paused",
+    "target_id": "AG-006",
+    "kind": "closed",
+    "date": "2026-12-14",
+    "title": "Atelier",
+    "summary": "2026-12-14 实测官网与文档均返回 HTTP 402 Deployment Paused（部署已暂停），已移入避坑名单。",
+    "source": "manual"
+  },
+  {
+    "id": "review-20261214-full-audit",
+    "target_id": "AG-NEW-001",
+    "kind": "pass",
+    "date": "2026-12-14",
+    "title": "全库 646 档实测",
+    "summary": "正式库 347/385、观察库 222/261 刷新至 2026-12-14，L2 已核规则增至 45 个；反爬/超时 72 条诚实保留原日期。",
+    "source": "manual"
+  },
+  {
+    "id": "review-20261213-human-l2",
+    "target_id": "AUD-HG-001",
+    "kind": "pass",
+    "date": "2026-12-13",
+    "title": "首批 16 个国内外真人渠道完成公开规则核对",
+    "summary": "已逐页实测程序员客栈、电鸭、RemoteCN、n8n Affiliate、Remotive、Freelancer 等 16 个平台公开规则页并升级为 L2。",
+    "source": "manual"
+  },
+  {
     "id": "review-20261212-1",
     "target_id": "AG-NEW-008",
     "kind": "warning",

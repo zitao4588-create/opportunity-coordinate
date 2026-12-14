@@ -24,6 +24,8 @@ import {
   X,
 } from 'lucide-react';
 import { getQueryLengthBucket, trackMonitoringEvent } from '../../lib/monitoring.mjs';
+import { getToolsForOpportunity, resolveOutboundTarget } from '../../lib/outbound-tools.mjs';
+import { getQuickstartGuide } from '../../lib/quickstart-guides.mjs';
 import {
   AnimatedNumber,
   EditorialDialog,
@@ -34,17 +36,14 @@ import {
   type Manifest,
   type Observation,
   type Opportunity,
-  type ScoreBreakdown,
   type SortMode,
   type ViewMode,
   categoryDisplayLabels,
   categorySlugs,
-  confidenceLabels,
   getStageDisplay,
   isCampaignEnded,
   isCnIndividualPayoutSupported,
   evidenceLabels,
-  scoreFieldLabels,
   isTruePitfall,
   isUnreachableSite,
   lifecycleReasonLabels,
@@ -83,8 +82,17 @@ type CrossTabJump = {
   apply: () => void;
 };
 
-export default function RadarWorkspace() {
-  const [manifest, setManifest] = useState<Manifest | null>(null);
+export default function RadarWorkspace({
+  initialManifest,
+  initialTop10,
+  initialAgentItems,
+}: {
+  initialManifest?: Manifest;
+  initialTop10?: Opportunity[];
+  initialAgentItems?: Opportunity[];
+} = {}) {
+  const hasInitialAgent = Boolean(initialManifest && initialTop10 && initialAgentItems);
+  const [manifest, setManifest] = useState<Manifest | null>(initialManifest ?? null);
   const [manifestError, setManifestError] = useState('');
   const [view, setView] = useState<ViewMode>('agent');
   const [agentSubView, setAgentSubView] = useState<AgentSubView>('top');
@@ -114,11 +122,11 @@ export default function RadarWorkspace() {
   const [automationFilter, setAutomationFilter] = useState('');
   const [obsStatusFilter, setObsStatusFilter] = useState('');
 
-  const [sliceLoading, setSliceLoading] = useState(true);
+  const [sliceLoading, setSliceLoading] = useState(!hasInitialAgent);
   const [sliceError, setSliceError] = useState('');
   const [retryNonce, setRetryNonce] = useState(0);
-  const [agentItems, setAgentItems] = useState<Opportunity[]>([]);
-  const [top10Items, setTop10Items] = useState<Opportunity[]>([]);
+  const [agentItems, setAgentItems] = useState<Opportunity[]>(initialAgentItems ?? []);
+  const [top10Items, setTop10Items] = useState<Opportunity[]>(initialTop10 ?? []);
   const [humanItems, setHumanItems] = useState<Opportunity[]>([]);
   const [watchItems, setWatchItems] = useState<Observation[]>([]);
   const [globalCatalog, setGlobalCatalog] = useState<{
@@ -137,6 +145,7 @@ export default function RadarWorkspace() {
 
   const jsonCache = useRef<Map<string, unknown>>(new Map());
   const inFlightCache = useRef<Map<string, Promise<unknown>>>(new Map());
+  const seededInitialAgentRef = useRef(hasInitialAgent);
   const dossierColumnRef = useRef<HTMLElement | null>(null);
   const listTopRef = useRef<HTMLElement | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
@@ -274,8 +283,19 @@ export default function RadarWorkspace() {
     return () => window.clearTimeout(timer);
   }, [searchInput, searchQuery, view]);
 
-  // Step A: Load manifest independently
+  // Step A: Load manifest independently (skip when seeded from SSR on initial load)
   useEffect(() => {
+    if (retryNonce === 0 && initialManifest && seededInitialAgentRef.current) {
+      seededInitialAgentRef.current = false;
+      jsonCache.current.set('manifest:latest', initialManifest);
+      if (initialAgentItems) {
+        jsonCache.current.set(`agent-radar:${initialManifest.data_version}`, initialAgentItems);
+      }
+      if (initialTop10) {
+        jsonCache.current.set(`top10:${initialManifest.data_version}`, initialTop10);
+      }
+      return;
+    }
     let cancelled = false;
     async function loadManifest() {
       setManifestError('');
@@ -290,7 +310,7 @@ export default function RadarWorkspace() {
     return () => {
       cancelled = true;
     };
-  }, [fetchJson, retryNonce]);
+  }, [fetchJson, retryNonce, initialManifest, initialAgentItems, initialTop10]);
 
   // Step B: Load active slice only after URL hydration & manifest are ready
   useEffect(() => {
@@ -299,10 +319,30 @@ export default function RadarWorkspace() {
     const activeManifest = manifest;
 
     async function loadSlice() {
+      const versionQuery = `v=${encodeURIComponent(activeManifest.data_version)}`;
+      if (view === 'agent') {
+        const radarKey = `agent-radar:${activeManifest.data_version}`;
+        const top10Key = `top10:${activeManifest.data_version}`;
+        if (
+          retryNonce === 0
+          && (jsonCache.current.has(radarKey) || (initialManifest && initialAgentItems))
+          && (jsonCache.current.has(top10Key) || (initialManifest && initialTop10))
+        ) {
+          if (!jsonCache.current.has(radarKey) && initialAgentItems) {
+            jsonCache.current.set(radarKey, initialAgentItems);
+          }
+          if (!jsonCache.current.has(top10Key) && initialTop10) {
+            jsonCache.current.set(top10Key, initialTop10);
+          }
+          setSliceLoading(false);
+          setSliceError('');
+          return;
+        }
+      }
+
       setSliceLoading(true);
       setSliceError('');
       try {
-        const versionQuery = `v=${encodeURIComponent(activeManifest.data_version)}`;
         if (view === 'agent') {
           const [radar, top10] = await Promise.all([
             fetchJson<Opportunity[]>(`/data/agent-radar.json?${versionQuery}`, `agent-radar:${activeManifest.data_version}`),
@@ -339,7 +379,7 @@ export default function RadarWorkspace() {
     return () => {
       cancelled = true;
     };
-  }, [urlHydrated, manifest, view, humanCategory, watchCategory, retryNonce, fetchJson]);
+  }, [urlHydrated, manifest, view, humanCategory, watchCategory, retryNonce, fetchJson, initialManifest, initialAgentItems, initialTop10]);
 
   // Lazy-preload full catalog when user types a search query so cross-tab match counts stay exact
   useEffect(() => {
@@ -388,7 +428,7 @@ export default function RadarWorkspace() {
     const filtered = base.filter((item) => {
       if (agentRegion !== 'all' && item.category !== agentRegion) return false;
       if (onlyCnPay && !isCnIndividualPayoutSupported(item.payout_rail_cn)) return false;
-      if (onlyEvidenceA && item.confidence !== 'A') return false;
+      if (onlyEvidenceA && item.evidence_level < 2) return false;
       if (paradigmFilter && item.monetization_paradigm !== paradigmFilter) return false;
       if (liquidityFilter && item.liquidity_signal !== liquidityFilter) return false;
       if (freshnessFilter && item.freshness !== freshnessFilter) return false;
@@ -418,7 +458,7 @@ export default function RadarWorkspace() {
       if (onlyChinaHuman && (item.china_access !== '可参与' || !['open','rolling'].includes(item.status))) return false;
       if (onlyOpenHuman && item.status !== 'open' && item.status !== 'rolling') return false;
       if (onlyNoFeeHuman && item.fee_model !== '无前置费用') return false;
-      if (onlyEvidenceA && item.confidence !== 'A') return false;
+      if (onlyEvidenceA && item.evidence_level < 2) return false;
       if (typeFilter && item.facet_type !== typeFilter) return false;
       if (incomeFilter && item.income_model !== incomeFilter) return false;
       if (automationFilter && item.automation_level !== automationFilter) return false;
@@ -750,6 +790,19 @@ export default function RadarWorkspace() {
     };
   }
 
+  function isTargetCached(targetView: ViewMode, targetHuman = humanCategory, targetWatch = watchCategory) {
+    if (!manifest) return false;
+    if (targetView === 'agent') {
+      return (
+        jsonCache.current.has(`agent-radar:${manifest.data_version}`)
+        && jsonCache.current.has(`top10:${manifest.data_version}`)
+      );
+    }
+    const slug = categorySlugs[targetView === 'human' ? targetHuman : targetWatch];
+    const prefix = targetView === 'human' ? 'library' : 'watchlist';
+    return jsonCache.current.has(`${prefix}:${slug}:${manifest.data_version}`);
+  }
+
   function switchView(nextView: ViewMode) {
     if (nextView === view) return;
     const nextSort = nextView === 'watchlist' && sortMode === 'confidence' ? 'default' : sortMode;
@@ -762,7 +815,7 @@ export default function RadarWorkspace() {
         onlyEvidenceA: false,
       }),
     );
-    setSliceLoading(true);
+    setSliceLoading(!isTargetCached(nextView));
     setView(nextView);
     setFreshnessFilter('');
     setOnlyEvidenceA(false);
@@ -783,7 +836,7 @@ export default function RadarWorkspace() {
   function switchHumanCategory(cat: Category) {
     if (cat === humanCategory) return;
     pushViewHistory(currentSnapshot({ humanCategory: cat }));
-    setSliceLoading(true);
+    setSliceLoading(!isTargetCached('human', cat));
     setHumanCategory(cat);
     resetPosition();
   }
@@ -791,7 +844,7 @@ export default function RadarWorkspace() {
   function switchWatchCategory(cat: Category) {
     if (cat === watchCategory) return;
     pushViewHistory(currentSnapshot({ watchCategory: cat }));
-    setSliceLoading(true);
+    setSliceLoading(!isTargetCached('watchlist', humanCategory, cat));
     setWatchCategory(cat);
     resetPosition();
   }
@@ -947,7 +1000,7 @@ export default function RadarWorkspace() {
                 aria-pressed={onlyEvidenceA}
                 onClick={() => { trackMonitoringEvent('filter_apply', { filter: 'OnlyEvidenceA', value: !onlyEvidenceA }); setOnlyEvidenceA((v) => !v); resetPosition(); }}
               >
-                只看官网核实
+                已核规则 (L2+)
               </button>
             </div>
           </div>
@@ -1023,7 +1076,7 @@ export default function RadarWorkspace() {
                 aria-pressed={onlyEvidenceA}
                 onClick={() => { trackMonitoringEvent('filter_apply', { filter: 'OnlyEvidenceA', value: !onlyEvidenceA }); setOnlyEvidenceA((v) => !v); resetPosition(); }}
               >
-                只看官网核实
+                已核规则 (L2+)
               </button>
             </div>
           </div>
@@ -1443,7 +1496,7 @@ export default function RadarWorkspace() {
           ) : null}
 
           <p className="ledger-footer-note">
-            说明：所有结论均基于公开官网与实测访问记录整理，评分仅代表资料完整度，不构成收益保证；动手前请核对官网最新规则。
+            说明：所有结论均基于公开官网与实测访问记录整理，证据等级仅代表公开核实深度，不构成收益保证；动手前请核对官网最新规则。
           </p>
         </section>
 
@@ -1691,8 +1744,8 @@ function OpportunityList({
 
             {!isTopSubView ? (
               <>
-                <span className={`col-grade grade-text grade-${item.confidence} tabular`}>
-                  {confidenceLabels[item.confidence]}
+                <span className="col-grade grade-text tabular" title={evidenceLabels[item.evidence_level]}>
+                  L{item.evidence_level}
                 </span>
 
                 <span className="col-date tabular">
@@ -1806,6 +1859,10 @@ function OpportunityDossier({
   const plainPayout = item.payout_rail_cn
     ? (payoutDisplayLabels[item.payout_rail_cn] ?? item.payout_rail_cn)
     : undefined;
+  const quickstart = !pitfall && !ended && item.top10_rank ? getQuickstartGuide(item.id) : null;
+  const accessAlert = unreachable || item.access_result === 'sunset_notice';
+  const contextTools = pitfall || ended || accessAlert ? [] : getToolsForOpportunity(item);
+  const hasAffiliateTool = contextTools.some((tool) => Boolean(resolveOutboundTarget(tool)?.isAffiliate));
 
   return (
     <article className="dossier-sheet" style={compact ? { padding: 0 } : undefined}>
@@ -1833,7 +1890,7 @@ function OpportunityDossier({
           {statusLabels[item.status]}
         </span>
         <span className="tabular">{categoryDisplayLabels[item.category]}</span>
-        <span className={`grade-text grade-${item.confidence}`}>{confidenceLabels[item.confidence]}</span>
+        <a href="/cases#levels" className="grade-text">L{item.evidence_level} · {evidenceLabels[item.evidence_level]}</a>
         <span className={`fresh-text fresh-${item.freshness} tabular`}>
           {item.freshness_label} · {item.last_checked}
         </span>
@@ -1918,31 +1975,37 @@ function OpportunityDossier({
         </button>
       </div>
 
-      {item.top10_rank && typeof item.decision_score === 'number' && item.score_breakdown ? (
-        <section className="score-seal-block" aria-label="证据完整度">
+      {item.top10_rank || item.evidence_level >= 2 ? (
+        <section className="score-seal-block" aria-label="证据等级">
           <div className="score-seal-num">
-            <AnimatedNumber value={item.decision_score} className="score-seal-serif" />
-            <span className="tabular">/ 100</span>
+            <span className="score-seal-serif tabular">L{item.evidence_level}</span>
+            <span className="tabular">/ L5</span>
           </div>
           <div className="score-seal-meta">
-            <p>{item.top10_reason}</p>
+            <p>{evidenceLabels[item.evidence_level]} · {item.top10_reason ?? '按公开规则与真实交易凭证分级'}</p>
+            <a href="/cases#levels" className="archive-score-levels-link">了解 L0–L5 分级标准</a>
           </div>
-          <div className="score-bars-grid compact tabular">
-            {Object.entries(item.score_breakdown).map(([key, value]) => {
-              const max = key === 'evidence' || key === 'payout' ? 25 : key === 'risk' ? 10 : 20;
-              const ratio = Math.max(0, Math.min(1, value / max));
-              return (
-                <div key={key} className="score-bar-col">
-                  <div className="score-bar-head">
-                    <span>{scoreFieldLabels[key as keyof ScoreBreakdown] ?? key}</span>
-                    <b>{value}/{max}</b>
-                  </div>
-                  <div className="score-bar-track">
-                    <span className="score-bar-fill" style={{ transform: `scaleX(${ratio})` }} />
-                  </div>
-                </div>
-              );
-            })}
+          <div className="evidence-ladder-list tabular" style={{ gridColumn: '1 / -1' }}>
+            <div className="evidence-ladder-row">
+              <span>公开规则</span>
+              <b>{item.policy_url && item.policy_checked_at ? '已核对' : '待核对'}</b>
+            </div>
+            <div className="evidence-ladder-row">
+              <span>费用说明</span>
+              <b>{item.fee_model && item.fee_model !== '未说明' ? item.fee_model : '待补充'}</b>
+            </div>
+            <div className="evidence-ladder-row">
+              <span>入驻凭证</span>
+              <b>{item.evidence_level >= 3 ? '已核验' : '待实测'}</b>
+            </div>
+            <div className="evidence-ladder-row">
+              <span>成交凭证</span>
+              <b>{item.evidence_level >= 4 ? '已核验' : '待实测'}</b>
+            </div>
+            <div className="evidence-ladder-row">
+              <span>到账凭证</span>
+              <b>{item.evidence_level >= 5 ? '已核验' : '待实测'}</b>
+            </div>
           </div>
         </section>
       ) : null}
@@ -1999,10 +2062,68 @@ function OpportunityDossier({
           <p className="dossier-fact-body">{joinDistinctAiFields(item.ai_policy, item.automation_api)}</p>
         </div>
 
+        {quickstart ? (
+          <div className="dossier-fact-item">
+            <div className="dossier-fact-label">
+              <span className="icon-box" aria-hidden="true"><Compass size={18} strokeWidth={1.5} absoluteStrokeWidth /></span>
+              <span>新手 3 步上手指南</span>
+            </div>
+            <p className="dossier-fact-note" style={{ marginTop: 0, marginBottom: 8 }}>
+              <strong>前置条件：</strong>{quickstart.prerequisite}
+            </p>
+            <ol className="archive-checklist tabular">
+              {quickstart.steps.map((step: string, index: number) => (
+                <li key={index}>{step}</li>
+              ))}
+            </ol>
+          </div>
+        ) : null}
+
+        {contextTools.length > 0 ? (
+          <div className="dossier-fact-item">
+            <div className="dossier-fact-label">
+              <span className="icon-box" aria-hidden="true"><ArrowUpRight size={18} strokeWidth={1.5} absoluteStrokeWidth /></span>
+              <span>常用配套工具</span>
+            </div>
+            <p className="tools-ledger-disclosure" style={{ marginBottom: 10 }}>
+              {hasAffiliateTool
+                ? '标有「推广」的链接含站长推荐参数，不影响平台核实结论。'
+                : '以下均为官方网站直达入口，无推广返佣关系。'}
+            </p>
+            <div className="archive-tools-list">
+              {contextTools.map((tool) => {
+                const resolved = resolveOutboundTarget(tool);
+                if (!resolved) return null;
+                return (
+                  <a
+                    key={tool.slug}
+                    data-event="tool_click"
+                    data-entry="radar"
+                    data-tool={tool.slug}
+                    href={`/go/${encodeURIComponent(tool.slug)}`}
+                    target="_blank"
+                    rel={resolved.rel}
+                    className="archive-tool-row"
+                  >
+                    <div className="archive-tool-info">
+                      <strong>{tool.name}</strong>
+                      <span>{tool.use_case}</span>
+                    </div>
+                    <span className={`tools-ledger-badge ${resolved.isAffiliate ? 'is-affiliate' : ''}`}>
+                      {resolved.isAffiliate ? `推广 · ${resolved.hostname}` : `官网 · ${resolved.hostname}`}
+                      <ArrowUpRight size={14} strokeWidth={1.5} absoluteStrokeWidth aria-hidden="true" />
+                    </span>
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+        ) : null}
+
         <div className="dossier-fact-item">
           <div className="dossier-fact-label">
             <span className="icon-box" aria-hidden="true"><ShieldCheck size={18} strokeWidth={1.5} absoluteStrokeWidth /></span>
-            <span>官网核实记录 ({confidenceLabels[item.confidence]})</span>
+            <span>官网核实记录 (L{item.evidence_level})</span>
           </div>
           <div className="evidence-links-col">
             {item.evidence_urls.map((url, idx) => (

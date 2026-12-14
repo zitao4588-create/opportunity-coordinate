@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-12T00:00:00+08:00",
-  "reference_date": "2026-12-12",
-  "latest_checked": "2026-12-12",
-  "data_version": "2026-12-12-c18157e6",
-  "content_hash": "c18157e63cac8241",
+  "generated_at": "2026-12-14T00:00:00+08:00",
+  "reference_date": "2026-12-14",
+  "latest_checked": "2026-12-14",
+  "data_version": "2026-12-14-396effcf",
+  "content_hash": "396effcfd22c8915",
   "page_size": 30,
   "totals": {
     "agent_radar": 84,
@@ -15,12 +15,12 @@
       "S1": 1,
       "S2": 9,
       "S3": 11,
-      "S5": 49,
+      "S5": 50,
       "ended": 32,
-      "pitfall": 19,
-      "watch_all": 32,
+      "pitfall": 20,
+      "watch_all": 31,
       "spend": 2,
-      "pending_review": 12
+      "pending_review": 11
     }
   },
   "counts": {
@@ -39,12 +39,12 @@
         "S1": 1,
         "S2": 9,
         "S3": 11,
-        "S5": 49,
+        "S5": 50,
         "ended": 32,
-        "pitfall": 19,
-        "watch_all": 32,
+        "pitfall": 20,
+        "watch_all": 31,
         "spend": 2,
-        "pending_review": 12
+        "pending_review": 11
       }
     },
     "library": {
@@ -142,6 +142,7 @@
       "网络或解析失败",
       "未找到官方招聘页",
       "项目页无当前申请信号",
+      "页面失效或已关闭",
       "招聘入口未确认",
       "招聘信号不足",
       "招聘页无当前岗位信号",

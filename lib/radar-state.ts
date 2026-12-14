@@ -214,7 +214,11 @@ export function sortOpportunities(items: Opportunity[], mode: SortMode, preferTo
       return b.last_checked.localeCompare(a.last_checked) || (a.age_days ?? 0) - (b.age_days ?? 0);
     }
     if (mode === 'confidence') {
-      return confidenceRank[a.confidence] - confidenceRank[b.confidence] || b.last_checked.localeCompare(a.last_checked);
+      return (
+        (b.evidence_level ?? 0) - (a.evidence_level ?? 0) ||
+        (confidenceRank[a.confidence] ?? 9) - (confidenceRank[b.confidence] ?? 9) ||
+        String(b.last_checked ?? '').localeCompare(String(a.last_checked ?? ''))
+      );
     }
     if (mode === 'name') {
       return a.name.localeCompare(b.name, 'zh-CN');
@@ -234,9 +238,10 @@ export function sortOpportunities(items: Opportunity[], mode: SortMode, preferTo
       if (accessDiff !== 0) return accessDiff;
     }
     return (
-      confidenceRank[a.confidence] - confidenceRank[b.confidence] ||
-      b.last_checked.localeCompare(a.last_checked) ||
-      a.id.localeCompare(b.id, 'en')
+      (b.evidence_level ?? 0) - (a.evidence_level ?? 0) ||
+      (confidenceRank[a.confidence] ?? 9) - (confidenceRank[b.confidence] ?? 9) ||
+      String(b.last_checked ?? '').localeCompare(String(a.last_checked ?? '')) ||
+      String(a.id ?? '').localeCompare(String(b.id ?? ''), 'en')
     );
   });
 
