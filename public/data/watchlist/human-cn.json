@@ -21,7 +21,7 @@
     "access_result": "verified_online",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 3,
     "derived_facets_version": "2026-12-14-v2"
   },
   {
@@ -46,7 +46,7 @@
     "access_result": null,
     "freshness": "stale",
     "freshness_label": "已陈旧",
-    "age_days": 107,
+    "age_days": 110,
     "derived_facets_version": "2026-08-29-v2"
   },
   {
@@ -71,7 +71,7 @@
     "access_result": "verified_online",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 3,
     "derived_facets_version": "2026-12-14-v2"
   }
 ]
