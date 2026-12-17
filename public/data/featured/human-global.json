@@ -43,7 +43,7 @@
     "fee_model": "未说明",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 3,
     "derived_facets_version": "fresh-2026-12-14"
   },
   {
@@ -87,7 +87,7 @@
     "automation_level": "仅真人流程",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 3,
     "derived_facets_version": "fresh-2026-12-14"
   },
   {
@@ -131,7 +131,7 @@
     "automation_level": "仅真人流程",
     "freshness": "stale",
     "freshness_label": "已陈旧",
-    "age_days": 107,
+    "age_days": 110,
     "derived_facets_version": "stale-2026-08-29"
   },
   {
@@ -178,7 +178,7 @@
     "automation_level": "仅真人流程",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 3,
     "derived_facets_version": "fresh-2026-12-14"
   },
   {
@@ -222,7 +222,7 @@
     "automation_level": "仅真人流程",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 3,
     "derived_facets_version": "fresh-2026-12-14"
   },
   {
@@ -265,7 +265,7 @@
     "automation_level": "仅真人流程",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 3,
     "derived_facets_version": "fresh-2026-12-14"
   },
   {
@@ -308,7 +308,7 @@
     "automation_level": "仅真人流程",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 3,
     "derived_facets_version": "fresh-2026-12-14"
   },
   {
@@ -351,7 +351,7 @@
     "automation_level": "仅真人流程",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 3,
     "derived_facets_version": "fresh-2026-12-14"
   },
   {
@@ -394,7 +394,7 @@
     "automation_level": "仅真人流程",
     "freshness": "stale",
     "freshness_label": "已陈旧",
-    "age_days": 106,
+    "age_days": 109,
     "derived_facets_version": "stale-2026-08-30"
   },
   {
@@ -437,7 +437,7 @@
     "automation_level": "仅真人流程",
     "freshness": "stale",
     "freshness_label": "已陈旧",
-    "age_days": 107,
+    "age_days": 110,
     "derived_facets_version": "stale-2026-08-29"
   },
   {
@@ -480,7 +480,7 @@
     "automation_level": "仅真人流程",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 3,
     "derived_facets_version": "fresh-2026-12-14"
   },
   {
@@ -525,7 +525,7 @@
     "automation_level": "仅真人流程",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 3,
     "derived_facets_version": "fresh-2026-12-14"
   },
   {
@@ -568,7 +568,7 @@
     "automation_level": "仅真人流程",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 3,
     "derived_facets_version": "fresh-2026-12-14"
   },
   {
@@ -611,7 +611,7 @@
     "automation_level": "仅真人流程",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 3,
     "derived_facets_version": "fresh-2026-12-14"
   },
   {
@@ -654,7 +654,7 @@
     "automation_level": "仅真人流程",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 3,
     "derived_facets_version": "fresh-2026-12-14"
   },
   {
@@ -697,7 +697,7 @@
     "automation_level": "仅真人流程",
     "freshness": "stale",
     "freshness_label": "已陈旧",
-    "age_days": 107,
+    "age_days": 110,
     "derived_facets_version": "stale-2026-08-29"
   },
   {
@@ -740,7 +740,7 @@
     "automation_level": "仅真人流程",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 3,
     "derived_facets_version": "fresh-2026-12-14"
   },
   {
@@ -783,7 +783,7 @@
     "automation_level": "仅真人流程",
     "freshness": "stale",
     "freshness_label": "已陈旧",
-    "age_days": 107,
+    "age_days": 110,
     "derived_facets_version": "stale-2026-08-29"
   }
 ]
