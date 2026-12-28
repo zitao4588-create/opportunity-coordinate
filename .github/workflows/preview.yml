@@ -1,0 +1,56 @@
+name: Check and preview website
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      WRANGLER_SEND_METRICS: 'false'
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install and validate
+        run: |
+          npm ci
+          export OPPORTUNITY_REFERENCE_DATE="$(node -p "require('./public/data/manifest.json').reference_date")"
+          npm run data:validate
+          npm run test:monitoring
+          npm run lint
+          npm run build
+          git diff --exit-code -- public/data/
+          test -f dist/server/index.js
+          test -f dist/server/wrangler.json
+      - name: Preview on the runner
+        run: |
+          npm install --prefix "$RUNNER_TEMP/preview" --ignore-scripts --no-audit --no-fund playwright-core@1.55.0
+          cp .github/preview.mjs "$RUNNER_TEMP/preview/"
+          node_modules/.bin/vinext start --hostname 127.0.0.1 --port 3728 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          curl --fail --silent --show-error --retry 10 --retry-connrefused --retry-delay 2 --max-time 15 http://127.0.0.1:3728/ -o /dev/null
+          node "$RUNNER_TEMP/preview/preview.mjs"
+      - uses: actions/upload-artifact@v4
+        if: success() || failure()
+        with:
+          name: website-preview-${{ github.event.pull_request.number }}
+          path: ${{ runner.temp }}/preview/images/*.png
+          retention-days: 1
+          if-no-files-found: error
