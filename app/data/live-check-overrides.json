@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
-  "reference_date": "2026-12-14",
+  "reference_date": "2026-12-28",
   "description": "Automated live-check reachability and shutdown overrides (WAF 403/429 and timeouts omitted honestly).",
   "overrides": {
     "AG-001": {
       "last_checked": "2026-12-10",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AG-002": {
@@ -14,13 +14,16 @@
     },
     "AG-003": {
       "last_checked": "2026-12-10",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AG-004": {
       "last_checked": "2026-12-10",
-      "access_checked_at": "2026-12-14",
-      "access_result": "verified_online"
+      "access_checked_at": "2026-12-28",
+      "access_result": "verified_online",
+      "policy_access_checked_at": "2026-12-28",
+      "policy_access_result": "verified_online",
+      "policy_content_hash": "9a1d9ab306538f71"
     },
     "AG-005": {
       "access_checked_at": "2026-12-14",
@@ -36,27 +39,36 @@
     },
     "AG-008": {
       "last_checked": "2026-12-10",
-      "access_checked_at": "2026-12-14",
-      "access_result": "verified_online"
+      "access_checked_at": "2026-12-28",
+      "access_result": "verified_online",
+      "policy_access_checked_at": "2026-12-28",
+      "policy_access_result": "verified_online",
+      "policy_content_hash": "94d475fcf8545d44"
     },
     "AG-009": {
       "last_checked": "2026-12-10",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AG-010": {
-      "access_checked_at": "2026-12-14",
-      "access_result": "verified_online"
+      "access_checked_at": "2026-12-28",
+      "access_result": "verified_online",
+      "policy_access_checked_at": "2026-12-28",
+      "policy_access_result": "verified_online",
+      "policy_content_hash": "75427b043bdc37a4"
     },
     "AG-011": {
       "last_checked": "2026-12-10",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AG-012": {
       "last_checked": "2026-12-10",
-      "access_checked_at": "2026-12-14",
-      "access_result": "verified_online"
+      "access_checked_at": "2026-12-28",
+      "access_result": "verified_online",
+      "policy_access_checked_at": "2026-12-28",
+      "policy_access_result": "verified_online",
+      "policy_content_hash": "28d403f56dc9fc82"
     },
     "AG-013": {
       "access_checked_at": "2026-12-14",
@@ -68,18 +80,24 @@
     },
     "AG-016": {
       "last_checked": "2026-12-10",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AG-017": {
       "last_checked": "2026-12-10",
-      "access_checked_at": "2026-12-14",
-      "access_result": "verified_online"
+      "access_checked_at": "2026-12-28",
+      "access_result": "verified_online",
+      "policy_access_checked_at": "2026-12-28",
+      "policy_access_result": "verified_online",
+      "policy_content_hash": "dc1330cf2ed410f0"
     },
     "AG-019": {
       "last_checked": "2026-12-10",
-      "access_checked_at": "2026-12-14",
-      "access_result": "verified_online"
+      "access_checked_at": "2026-12-28",
+      "access_result": "verified_online",
+      "policy_access_checked_at": "2026-12-28",
+      "policy_access_result": "verified_online",
+      "policy_content_hash": "1b6d9afdc08b6182"
     },
     "AG-020": {
       "access_checked_at": "2026-12-14",
@@ -87,8 +105,11 @@
     },
     "AG-022": {
       "last_checked": "2026-12-10",
-      "access_checked_at": "2026-12-14",
-      "access_result": "verified_online"
+      "access_checked_at": "2026-12-28",
+      "access_result": "verified_online",
+      "policy_access_checked_at": "2026-12-28",
+      "policy_access_result": "verified_online",
+      "policy_content_hash": "cae59366cb9822c5"
     },
     "AG-023": {
       "access_checked_at": "2026-12-14",
@@ -100,12 +121,12 @@
     },
     "AG-026": {
       "last_checked": "2026-12-10",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AG-027": {
       "last_checked": "2026-12-10",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AG-028": {
@@ -161,55 +182,55 @@
     },
     "AG-NEW-001": {
       "last_checked": "2026-12-10",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online",
-      "policy_access_checked_at": "2026-12-14",
+      "policy_access_checked_at": "2026-12-28",
       "policy_access_result": "verified_online",
-      "policy_content_hash": "771337db53b49dbf"
+      "policy_content_hash": "497b87f8dbadd6be"
     },
     "AG-NEW-002": {
       "last_checked": "2026-12-10",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online",
-      "policy_access_checked_at": "2026-12-14",
+      "policy_access_checked_at": "2026-12-28",
       "policy_access_result": "verified_online",
-      "policy_content_hash": "1f1090aa17bc3f51"
+      "policy_content_hash": "d442e4e7394a7c9f"
     },
     "AG-NEW-003": {
       "last_checked": "2026-12-10",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online",
-      "policy_access_checked_at": "2026-12-14",
+      "policy_access_checked_at": "2026-12-28",
       "policy_access_result": "verified_online",
       "policy_content_hash": "2cc25a112f7cbbd3"
     },
     "AG-NEW-004": {
       "last_checked": "2026-12-10",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online",
-      "policy_access_checked_at": "2026-12-14",
+      "policy_access_checked_at": "2026-12-28",
       "policy_access_result": "verified_online",
       "policy_content_hash": "ecc3871cfb650984"
     },
     "AG-NEW-005": {
       "last_checked": "2026-12-10",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online",
-      "policy_access_checked_at": "2026-12-14",
+      "policy_access_checked_at": "2026-12-28",
       "policy_access_result": "verified_online",
-      "policy_content_hash": "f12779f1adc66ab7"
+      "policy_content_hash": "4c90f3f84e953a3d"
     },
     "AG-NEW-006": {
       "last_checked": "2026-12-10",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online",
-      "policy_access_checked_at": "2026-12-14",
+      "policy_access_checked_at": "2026-12-28",
       "policy_access_result": "verified_online",
       "policy_content_hash": "cbf39d4abf38026b"
     },
     "AG-NEW-007": {
       "last_checked": "2026-12-10",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AG-NEW-008": {
@@ -222,30 +243,32 @@
     },
     "AG-NEW-009": {
       "last_checked": "2026-12-10",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AG-NEW-010": {
-      "last_checked": "2026-12-07"
+      "last_checked": "2026-12-07",
+      "access_checked_at": "2026-12-28",
+      "access_result": "verified_online"
     },
     "AG-NEW-011": {
       "last_checked": "2026-12-10",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AG-NEW-012": {
       "last_checked": "2026-12-10",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AG-NEW-013": {
       "last_checked": "2026-12-10",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AG-NEW-014": {
       "last_checked": "2026-12-10",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AG-NEW-015": {
@@ -263,7 +286,7 @@
     },
     "agent-cn-002": {
       "last_checked": "2026-12-10",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "agent-cn-003": {
@@ -277,13 +300,16 @@
     },
     "agent-cn-005": {
       "last_checked": "2026-12-10",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "agent-cn-006": {
       "last_checked": "2026-12-10",
-      "access_checked_at": "2026-12-14",
-      "access_result": "verified_online"
+      "access_checked_at": "2026-12-28",
+      "access_result": "verified_online",
+      "policy_access_checked_at": "2026-12-28",
+      "policy_access_result": "verified_online",
+      "policy_content_hash": "bfffb36d02e391d7"
     },
     "agent-cn-007": {
       "last_checked": "2026-12-01",
@@ -334,17 +360,17 @@
     },
     "agent-cn-019": {
       "last_checked": "2026-12-10",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "agent-cn-020": {
       "last_checked": "2026-12-10",
-      "access_checked_at": "2026-12-14",
-      "access_result": "verified_online"
+      "access_checked_at": "2026-12-28",
+      "access_result": "dead_or_closed"
     },
     "agent-cn-021": {
       "last_checked": "2026-12-10",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "agent-cn-022": {
@@ -385,63 +411,69 @@
     },
     "agent-cn-030": {
       "last_checked": "2026-12-10",
-      "access_checked_at": "2026-12-14",
-      "access_result": "verified_online"
+      "access_checked_at": "2026-12-28",
+      "access_result": "verified_online",
+      "policy_access_checked_at": "2026-12-28",
+      "policy_access_result": "verified_online",
+      "policy_content_hash": "41f971a5387996e0"
     },
     "AUD-HG-001": {
       "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online",
-      "policy_access_checked_at": "2026-12-14",
+      "policy_access_checked_at": "2026-12-28",
       "policy_access_result": "verified_online",
-      "policy_content_hash": "82492baa5a4d688b"
+      "policy_content_hash": "e6fd5fcad2f16b60"
     },
     "AUD-HG-002": {
       "last_checked": "2026-12-07",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AUD-HG-004": {
       "last_checked": "2026-12-07",
-      "access_checked_at": "2026-12-14",
-      "access_result": "verified_online"
+      "access_checked_at": "2026-12-28",
+      "access_result": "verified_online",
+      "policy_access_checked_at": "2026-12-28",
+      "policy_access_result": "verified_online",
+      "policy_content_hash": "d045ab2a9491684c"
     },
     "AUD-HG-005": {
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AUD-HG-006": {
       "last_checked": "2026-12-07",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AUD-HG-007": {
       "last_checked": "2026-12-07",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AUD-HG-008": {
       "last_checked": "2026-12-07",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AUD-HG-011": {
       "last_checked": "2026-12-07",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AUD-HG-012": {
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "dead_or_closed"
     },
     "AUD-HG-013": {
       "last_checked": "2026-12-07",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AUD-HG-014": {
       "last_checked": "2026-12-07",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AUD-HG-015": {
@@ -450,7 +482,7 @@
     },
     "AUD-HG-017": {
       "last_checked": "2026-12-07",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AUD-HG-019": {
@@ -480,7 +512,7 @@
     },
     "AUD-HG-024": {
       "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AUD-HG-025": {
@@ -495,7 +527,7 @@
     },
     "AUD-HG-027": {
       "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AUD-HG-028": {
@@ -515,7 +547,7 @@
     },
     "AUD-HG-031": {
       "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AUD-HG-032": {
@@ -525,7 +557,7 @@
     },
     "AUD-HG-033": {
       "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AUD-HG-034": {
@@ -545,12 +577,12 @@
     },
     "AUD-HG-037": {
       "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AUD-HG-038": {
       "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AUD-HG-039": {
@@ -579,7 +611,7 @@
     },
     "AUD-HG-044": {
       "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AUD-HG-045": {
@@ -609,7 +641,7 @@
     },
     "AUD-HG-050": {
       "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AUD-HG-051": {
@@ -624,7 +656,7 @@
     },
     "AUD-HG-053": {
       "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AUD-HG-054": {
@@ -690,7 +722,7 @@
     },
     "AUD-HG-066": {
       "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AUD-HG-067": {
@@ -713,7 +745,7 @@
     },
     "AUD-HG-071": {
       "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AUD-HG-072": {
@@ -723,7 +755,7 @@
     },
     "AUD-HG-073": {
       "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AUD-HG-074": {
@@ -743,7 +775,7 @@
     },
     "AUD-HG-077": {
       "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AUD-HG-078": {
@@ -802,12 +834,12 @@
     },
     "AUD-HG-088": {
       "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AUD-HG-089": {
       "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AUD-HG-091": {
@@ -842,7 +874,7 @@
     },
     "AUD-HG-098": {
       "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AUD-HG-099": {
@@ -862,7 +894,7 @@
     },
     "AUD-HG-102": {
       "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AUD-HG-103": {
@@ -881,7 +913,7 @@
     },
     "AUD-HG-107": {
       "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AUD-HG-108": {
@@ -896,7 +928,7 @@
     },
     "AUD-HG-110": {
       "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AUD-HG-111": {
@@ -929,7 +961,7 @@
     },
     "AUD-HG-117": {
       "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AUD-HG-118": {
@@ -944,7 +976,7 @@
     },
     "AUD-HG-120": {
       "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AUD-HG-121": {
@@ -959,7 +991,7 @@
     },
     "AUD-HG-123": {
       "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AUD-HG-124": {
@@ -969,7 +1001,7 @@
     },
     "AUD-HG-125": {
       "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AUD-HG-126": {
@@ -993,7 +1025,7 @@
     },
     "AUD-HG-130": {
       "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AUD-HG-131": {
@@ -1013,7 +1045,7 @@
     },
     "AUD-HG-134": {
       "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AUD-HG-135": {
@@ -1043,7 +1075,7 @@
     },
     "AUD-HG-140": {
       "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AUD-HG-141": {
@@ -1068,7 +1100,7 @@
     },
     "AUD-HG-145": {
       "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AUD-HG-146": {
@@ -1088,7 +1120,7 @@
     },
     "AUD-HG-150": {
       "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AUD-HG-151": {
@@ -1098,17 +1130,17 @@
     },
     "AUD-HG-152": {
       "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AUD-HG-153": {
       "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AUD-HG-154": {
       "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AUD-HG-155": {
@@ -1128,17 +1160,17 @@
     },
     "AUD-HG-158": {
       "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AUD-HG-159": {
       "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AUD-HG-161": {
       "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AUD-HG-162": {
@@ -1168,7 +1200,7 @@
     },
     "AUD-HG-167": {
       "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AUD-HG-168": {
@@ -1234,6 +1266,10 @@
       "access_checked_at": "2026-12-14",
       "access_result": "verified_online"
     },
+    "AUD-HG-181": {
+      "access_checked_at": "2026-12-28",
+      "access_result": "verified_online"
+    },
     "AUD-HG-182": {
       "last_checked": "2026-12-07",
       "access_checked_at": "2026-12-14",
@@ -1241,12 +1277,12 @@
     },
     "AUD-HG-183": {
       "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AUD-HG-184": {
       "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AUD-HG-185": {
@@ -1281,7 +1317,7 @@
     },
     "AUD-HG-193": {
       "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AUD-HG-194": {
@@ -1296,7 +1332,7 @@
     },
     "AUD-HG-196": {
       "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AUD-HG-197": {
@@ -1331,7 +1367,7 @@
     },
     "AUD-HG-204": {
       "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AUD-HG-205": {
@@ -1376,7 +1412,7 @@
     },
     "AUD-HG-213": {
       "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AUD-HG-215": {
@@ -1394,7 +1430,7 @@
     },
     "AUD-HG-218": {
       "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AUD-HG-219": {
@@ -1404,7 +1440,7 @@
     },
     "AUD-HG-220": {
       "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AUD-HG-221": {
@@ -1419,12 +1455,12 @@
     },
     "AUD-HG-223": {
       "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AUD-HG-224": {
       "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AUD-HG-225": {
@@ -1444,7 +1480,7 @@
     },
     "AUD-HG-228": {
       "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "AUD-HG-229": {
@@ -1469,22 +1505,22 @@
     },
     "AUD-HG-233": {
       "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "HC-001": {
       "last_checked": "2026-12-07",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online",
-      "policy_access_checked_at": "2026-12-14",
+      "policy_access_checked_at": "2026-12-28",
       "policy_access_result": "verified_online",
-      "policy_content_hash": "8428e344dde98fdf"
+      "policy_content_hash": "beb3d4c93a4cd5e1"
     },
     "HC-002": {
       "last_checked": "2026-12-07",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online",
-      "policy_access_checked_at": "2026-12-14",
+      "policy_access_checked_at": "2026-12-28",
       "policy_access_result": "verified_online",
       "policy_content_hash": "5462943d01adee03"
     },
@@ -1495,27 +1531,30 @@
       ],
       "last_checked": "2026-12-07",
       "notes": "2026-12-01 实测：原 epwk.cn 安全证书已过期，官方主站已切换为 https://www.epwk.com/ 并正常在线。",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "HC-004": {
       "last_checked": "2026-12-07",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online",
-      "policy_access_checked_at": "2026-12-14",
+      "policy_access_checked_at": "2026-12-28",
       "policy_access_result": "verified_online",
-      "policy_content_hash": "84cbf665d76240f1"
+      "policy_content_hash": "f7e208ec10ef95fb"
     },
     "HC-005": {
       "last_checked": "2026-12-07",
-      "access_checked_at": "2026-12-14",
-      "access_result": "verified_online"
+      "access_checked_at": "2026-12-28",
+      "access_result": "verified_online",
+      "policy_access_checked_at": "2026-12-28",
+      "policy_access_result": "verified_online",
+      "policy_content_hash": "6e9de63391c3f803"
     },
     "HC-006": {
       "last_checked": "2026-12-07",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online",
-      "policy_access_checked_at": "2026-12-14",
+      "policy_access_checked_at": "2026-12-28",
       "policy_access_result": "verified_online",
       "policy_content_hash": "0ff8874d2bc597d3"
     },
@@ -1528,34 +1567,34 @@
       "recommendation": "avoid",
       "last_checked": "2026-12-07",
       "notes": "2026-12-07 自动巡检：连接失败（TypeError: fetch failed (CERT_HAS_EXPIRED)），当前无法正常打开。",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "dead_or_closed"
     },
     "HC-009": {
       "last_checked": "2026-12-07",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "HC-010": {
       "last_checked": "2026-12-07",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online",
-      "policy_access_checked_at": "2026-12-14",
+      "policy_access_checked_at": "2026-12-28",
       "policy_access_result": "verified_online",
-      "policy_content_hash": "6fe3695893de2208"
+      "policy_content_hash": "f4ae069a81e0901f"
     },
     "HC-011": {
       "last_checked": "2026-12-07",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online",
-      "policy_access_checked_at": "2026-12-14",
+      "policy_access_checked_at": "2026-12-28",
       "policy_access_result": "verified_online",
-      "policy_content_hash": "61d7b766705e1c15"
+      "policy_content_hash": "4dba11193ea4b69c"
     },
     "HC-012": {
       "last_checked": "2026-12-07",
-      "access_checked_at": "2026-12-14",
-      "access_result": "dead_or_closed"
+      "access_checked_at": "2026-12-28",
+      "access_result": "verified_online"
     },
     "HC-013": {
       "last_checked": "2026-12-01",
@@ -1564,32 +1603,32 @@
     },
     "HC-014": {
       "last_checked": "2026-12-07",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "HC-015": {
       "last_checked": "2026-12-07",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online",
-      "policy_access_checked_at": "2026-12-14",
+      "policy_access_checked_at": "2026-12-28",
       "policy_access_result": "verified_online",
-      "policy_content_hash": "b6e9ca3b8df507ec"
+      "policy_content_hash": "aa4b160cc8165027"
     },
     "HC-016": {
       "last_checked": "2026-12-07",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online",
-      "policy_access_checked_at": "2026-12-14",
+      "policy_access_checked_at": "2026-12-28",
       "policy_access_result": "verified_online",
-      "policy_content_hash": "ffb6d49a008faf0a"
+      "policy_content_hash": "a90507a256415e74"
     },
     "HC-017": {
       "last_checked": "2026-12-07",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online",
-      "policy_access_checked_at": "2026-12-14",
+      "policy_access_checked_at": "2026-12-28",
       "policy_access_result": "verified_online",
-      "policy_content_hash": "109e29dbc31e4337"
+      "policy_content_hash": "80d9e7703c9bb615"
     },
     "HC-018": {
       "last_checked": "2026-12-01",
@@ -1608,8 +1647,11 @@
     },
     "HC-020": {
       "last_checked": "2026-12-07",
-      "access_checked_at": "2026-12-14",
-      "access_result": "verified_online"
+      "access_checked_at": "2026-12-28",
+      "access_result": "verified_online",
+      "policy_access_checked_at": "2026-12-28",
+      "policy_access_result": "verified_online",
+      "policy_content_hash": "843962e3eba1971a"
     },
     "HC-021": {
       "url": "https://joinbrix.com/",
@@ -1622,18 +1664,25 @@
       "recommendation": "watch",
       "last_checked": "2026-12-07",
       "notes": "2026-12-01 实测：原中文子站 zh.joinbrix.com.cn 返回 404，主站 joinbrix.com 仍可访问。",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
+      "access_result": "verified_online"
+    },
+    "HC-022": {
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "HC-023": {
       "last_checked": "2026-12-07",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "HC-024": {
       "last_checked": "2026-12-07",
-      "access_checked_at": "2026-12-14",
-      "access_result": "verified_online"
+      "access_checked_at": "2026-12-28",
+      "access_result": "verified_online",
+      "policy_access_checked_at": "2026-12-28",
+      "policy_access_result": "verified_online",
+      "policy_content_hash": "5a488c0fb76aaa3c"
     },
     "HC-025": {
       "reachable": "no",
@@ -1641,99 +1690,98 @@
       "recommendation": "avoid",
       "last_checked": "2026-12-07",
       "notes": "2026-12-07 自动巡检：连接失败（TypeError: fetch failed (CERT_HAS_EXPIRED)），当前无法正常打开。",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "dead_or_closed"
     },
     "HC-026": {
       "last_checked": "2026-12-07",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "HC-027": {
       "last_checked": "2026-12-07",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "HC-028": {
       "last_checked": "2026-12-07",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "HC-029": {
       "last_checked": "2026-12-07",
-      "access_checked_at": "2026-12-14",
-      "access_result": "verified_online"
+      "access_checked_at": "2026-12-28",
+      "access_result": "verified_online",
+      "policy_access_checked_at": "2026-12-28",
+      "policy_access_result": "verified_online",
+      "policy_content_hash": "6962146034d77486"
     },
     "HC-031": {
       "last_checked": "2026-12-07",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "HC-032": {
-      "reachable": "no",
-      "status": "closed",
-      "recommendation": "avoid",
       "last_checked": "2026-12-07",
-      "notes": "2026-12-07 自动巡检：官网返回 HTTP 410 Gone，页面已永久下线。",
-      "access_checked_at": "2026-12-14",
-      "access_result": "dead_or_closed"
+      "access_checked_at": "2026-12-28",
+      "access_result": "verified_online"
     },
     "HG-002": {
       "last_checked": "2026-12-07",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online",
-      "policy_access_checked_at": "2026-12-14",
+      "policy_access_checked_at": "2026-12-28",
       "policy_access_result": "verified_online",
-      "policy_content_hash": "f6152da5a1c35cb4"
+      "policy_content_hash": "b85d36dcd72c0246"
     },
     "HG-003": {
       "last_checked": "2026-12-07",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online",
-      "policy_access_checked_at": "2026-12-14",
+      "policy_access_checked_at": "2026-12-28",
       "policy_access_result": "verified_online",
       "policy_content_hash": "1a15aeeade6c4462"
     },
     "HG-005": {
       "last_checked": "2026-12-07",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "HG-006": {
       "last_checked": "2026-12-07",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "HG-007": {
       "last_checked": "2026-12-07",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "HG-008": {
       "last_checked": "2026-12-07",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "HG-009": {
       "last_checked": "2026-12-07",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "HG-010": {
       "last_checked": "2026-12-07",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online",
-      "policy_access_checked_at": "2026-12-14",
+      "policy_access_checked_at": "2026-12-28",
       "policy_access_result": "verified_online",
-      "policy_content_hash": "edf621f3a8ab01cf"
+      "policy_content_hash": "c4352b8a4211354b"
     },
     "HG-012": {
       "last_checked": "2026-12-07",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online",
-      "policy_access_checked_at": "2026-12-14",
+      "policy_access_checked_at": "2026-12-28",
       "policy_access_result": "verified_online",
-      "policy_content_hash": "1718c660d82f4f16"
+      "policy_content_hash": "29ae6c97235f6e06"
     },
     "HG-013": {
       "access_checked_at": "2026-12-14",
@@ -1741,96 +1789,120 @@
     },
     "HG-014": {
       "last_checked": "2026-12-07",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "HG-015": {
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "HG-016": {
       "last_checked": "2026-12-07",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "HG-017": {
       "last_checked": "2026-12-07",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "HG-020": {
       "last_checked": "2026-12-07",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "HG-021": {
       "last_checked": "2026-12-07",
-      "access_checked_at": "2026-12-14",
-      "access_result": "verified_online"
+      "access_checked_at": "2026-12-28",
+      "access_result": "verified_online",
+      "policy_access_checked_at": "2026-12-28",
+      "policy_access_result": "verified_online",
+      "policy_content_hash": "8021b5234ab7ee9e"
     },
     "HG-023": {
       "last_checked": "2026-12-07",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "HG-024": {
       "last_checked": "2026-12-07",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "HG-026": {
-      "access_checked_at": "2026-12-14",
-      "access_result": "verified_online"
+      "access_checked_at": "2026-12-28",
+      "access_result": "verified_online",
+      "policy_access_checked_at": "2026-12-28",
+      "policy_access_result": "verified_online",
+      "policy_content_hash": "81fef3a08eae8aa4"
     },
     "HG-027": {
       "last_checked": "2026-12-07",
-      "access_checked_at": "2026-12-14",
-      "access_result": "verified_online"
+      "access_checked_at": "2026-12-28",
+      "access_result": "verified_online",
+      "policy_access_checked_at": "2026-12-28",
+      "policy_access_result": "verified_online",
+      "policy_content_hash": "83d0260303857766"
     },
     "HG-028": {
-      "access_checked_at": "2026-12-14",
-      "access_result": "verified_online"
+      "access_checked_at": "2026-12-28",
+      "access_result": "verified_online",
+      "policy_access_checked_at": "2026-12-28",
+      "policy_access_result": "verified_online",
+      "policy_content_hash": "a55e8b44ec98eaaa"
     },
     "HG-029": {
       "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-14",
-      "access_result": "verified_online"
+      "access_checked_at": "2026-12-28",
+      "access_result": "verified_online",
+      "policy_access_checked_at": "2026-12-28",
+      "policy_access_result": "verified_online",
+      "policy_content_hash": "d4c8d8ab8faa5f74"
     },
     "HG-030": {
       "last_checked": "2026-12-07",
-      "access_checked_at": "2026-12-14",
-      "access_result": "verified_online"
+      "access_checked_at": "2026-12-28",
+      "access_result": "verified_online",
+      "policy_access_checked_at": "2026-12-28",
+      "policy_access_result": "verified_online",
+      "policy_content_hash": "a93eabca9aab3454"
     },
     "HG-031": {
       "last_checked": "2026-12-07",
-      "access_checked_at": "2026-12-14",
-      "access_result": "verified_online"
+      "access_checked_at": "2026-12-28",
+      "access_result": "verified_online",
+      "policy_access_checked_at": "2026-12-28",
+      "policy_access_result": "verified_online",
+      "policy_content_hash": "05d57350ff594ba5"
     },
     "HG-032": {
       "last_checked": "2026-12-07",
-      "access_checked_at": "2026-12-14",
-      "access_result": "verified_online"
+      "access_checked_at": "2026-12-28",
+      "access_result": "verified_online",
+      "policy_access_checked_at": "2026-12-28",
+      "policy_access_result": "verified_online",
+      "policy_content_hash": "dcdef4fa6ecc1eed"
     },
     "HG-033": {
       "last_checked": "2026-12-07",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "HG-034": {
       "last_checked": "2026-12-07",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "HG-035": {
       "last_checked": "2026-12-07",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online"
     },
     "HG-036": {
       "last_checked": "2026-12-07",
-      "access_checked_at": "2026-12-14",
+      "access_checked_at": "2026-12-28",
       "access_result": "verified_online",
-      "policy_access_checked_at": "2026-12-14",
+      "policy_access_checked_at": "2026-12-28",
       "policy_access_result": "verified_online",
       "policy_content_hash": "7701b1b23473bf72"
     },
