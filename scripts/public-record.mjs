@@ -21,7 +21,7 @@ const labels = {
 export const publicFields = ['current_supply','identity_requirements','fees_payout','china_eligibility',
   'ai_policy','automation_api','notes','next_step','status_label'];
 
-export const ALLOWED_PUBLIC_RECORD_KEYS = Object.freeze(new Set([
+const sourceFields = new Set([
   'id', 'route_id', 'category', 'name', 'url', 'official', 'reachable', 'status',
   'opportunity_type', 'china_eligibility', 'identity_requirements', 'fees_payout',
   'ai_policy', 'automation_api', 'current_supply', 'evidence_urls', 'last_checked',
@@ -32,8 +32,12 @@ export const ALLOWED_PUBLIC_RECORD_KEYS = Object.freeze(new Set([
   'liquidity_signal', 'agent_automation_role', 'facet_type', 'income_model',
   'china_access', 'fee_model', 'automation_level', 'freshness', 'freshness_label',
   'age_days', 'derived_facets_version', 'decision_score', 'score_breakdown',
-  'top10_reason', 'top10_rank', 'sunset_at',
+  'top10_reason', 'top10_rank', 'sunset_at', 'expires',
   'observation_status', 'status_label', 'next_step', 'related_library_id',
+]);
+// Editorial fields may only come from the checked and allowlisted review file.
+export const ALLOWED_PUBLIC_RECORD_KEYS = Object.freeze(new Set([
+  ...sourceFields, 'field_review', 'spotlight_order', 'alert_order',
 ]));
 
 export function publicText(value) {
@@ -68,7 +72,7 @@ export function cleanLiveUpdate(entry) {
 export function cleanRecord(item) {
   const out = {};
   for (const [key, value] of Object.entries(item ?? {})) {
-    if (!ALLOWED_PUBLIC_RECORD_KEYS.has(key)) continue;
+    if (!sourceFields.has(key)) continue;
     out[key] = value;
   }
   for (const field of publicFields) if (field in out) out[field] = publicText(out[field]);

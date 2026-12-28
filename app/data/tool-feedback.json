@@ -1,0 +1,96 @@
+{
+  "cherry-studio": {
+    "limit": "需要先设置翻译提示词，再给选中的文字补充语境。",
+    "notes": [
+      {
+        "author": "Sosocould",
+        "date": "2026-01-12",
+        "url": "https://v2ex.com/t/1184639#r50",
+        "summary": "他在要翻译的文字后加一对花括号，注明是商务邮件还是社交帖子，让同一句话换一种语气。"
+      }
+    ]
+  },
+  "astrbot": {
+    "license": "AGPL-3.0",
+    "source": "https://github.com/AstrBotDevs/AstrBot/blob/master/LICENSE",
+    "limit": "多人协作前，先试一下同事的回复能否回到最初的任务。",
+    "notes": [
+      {
+        "author": "1012444347",
+        "date": "2026-09-07",
+        "url": "https://github.com/AstrBotDevs/AstrBot/issues/9967",
+        "summary": "团队给飞书接了机器人，让它拆任务、找同事要资料。机器人能发出请求，但同事的回复留在了另一个会话里。"
+      },
+      {
+        "author": "burtnonald2",
+        "date": "2025-04-16",
+        "url": "https://v2ex.com/t/1125958",
+        "summary": "他在云平台上用容器部署 AstrBot，接好官方 QQ 机器人和模型接口，再到 QQ 里对话。"
+      }
+    ]
+  },
+  "t3-code": {
+    "license": "MIT",
+    "source": "https://github.com/pingdotgg/t3code/blob/main/LICENSE",
+    "limit": "需先接入自己的编程助手。开源客户端不含模型用量。",
+    "notes": [
+      {
+        "author": "Riley Brown",
+        "date": "2026-12-10",
+        "url": "https://x.com/rileybrown/status/2130868898950263194",
+        "summary": "他把视频制作拆给三个模型。一个决定剪哪里、怎么排版，一个叠加图形，最后一个负责上传到各个平台。"
+      },
+      {
+        "author": "Matthew Berman",
+        "date": "2026-12-06",
+        "url": "https://x.com/MatthewBerman/status/2129647113877516523",
+        "summary": "一台不在手边的电脑退出了代码托管账号，他用关联电脑功能把工作转到了另一台机器上。"
+      }
+    ]
+  },
+  "orca": {
+    "license": "MIT",
+    "source": "https://github.com/stablyai/orca/blob/main/LICENSE",
+    "limit": "并行修改同一段代码时，合并前仍要核对冲突。",
+    "notes": [
+      {
+        "author": "Dave Fano",
+        "date": "2026-08-23",
+        "url": "https://x.com/davidfano/status/2091541254446170352",
+        "summary": "他把几台电脑接到编程服务器，再连上手机。在 Linux 上用了一天，他特别提到任务通知很实用。"
+      },
+      {
+        "author": "Trevin Chow",
+        "date": "2026-07-24",
+        "url": "https://x.com/trevin/status/2080772520320630785",
+        "summary": "他把技能、角色素材包和官网的三个代码库放进同一目录。打开上级目录后，一个会话就能跨库修改。"
+      }
+    ]
+  },
+  "pi": {
+    "license": "MIT",
+    "source": "https://github.com/earendil-works/pi/blob/main/LICENSE",
+    "limit": "先接入模型订阅或密钥。额外功能需要安装或编写扩展。",
+    "notes": [
+      {
+        "author": "Tobi Lütke",
+        "date": "2026-02-03",
+        "url": "https://x.com/tobi/status/2018506396321419760",
+        "summary": "他想用熟悉的任务清单，就让 Pi 参考另一款工具，给自己写了一个任务管理扩展，连交互方式也一起做了。"
+      }
+    ]
+  },
+  "hermes-agent": {
+    "license": "MIT",
+    "source": "https://github.com/NousResearch/hermes-agent/blob/main/LICENSE",
+    "limit": "接入自己的业务系统可能要写接口。发信前确认也需自己设置。",
+    "notes": [
+      {
+        "author": "Marc Bara",
+        "date": "2026-09-13",
+        "url": "https://x.com/marc_bara/status/2099052224496140593",
+        "summary": "他记录了连续 15 天的用法。助手定时查两个邮箱，按来信语言拟回复，等他确认才发。每天早上还会合并日历和任务，标出时间冲突。"
+      }
+    ]
+  }
+}

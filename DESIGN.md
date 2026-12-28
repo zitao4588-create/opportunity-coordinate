@@ -1,13 +1,27 @@
-# DESIGN.md — 机会坐标（Mineral Stone × Maritime Cobalt Photography Contract）
+# 机会坐标 · 页面与交互设计
 
-- **Aesthetic Direction (`DESIGN_SPEC` v2.1 · Swiss Architectural Minimalism)**: Pure single-theme **Mineral Stone Light** (`color-scheme: light`, `<html data-theme="light">`), zero dark mode / zero `ThemeToggle`, zero warm beige/terracotta, zero purple, and zero wireframe line-art.
-  - **`/` Flagship Showcase (`AI 与线上赚钱实测台`)**: Full-bleed aerial glacial braided river photography (`glacial-river-dawn.webp` tagged `data-glisse-backdrop=""`) bleeding behind ONE unified `960px` single-axis Swiss editorial column (`landing-nav`, `landing-hero-content`, Band 2–5, and footer all aligned to the exact same `960px` axis):
-    - Hero (`--bg`): Top-right real optical **Glisse** Liquid Glass navigation dock (`HeroGlassNav`, `variant="regular"`, light-locked, single `避坑名单` capsule on mobile), single solid Cobalt primary CTA (`浏览全部机会库`), zero eyebrow watermarks and zero duplicate underlines.
-    - Band 2 (`--paper`): **最新实测动态** live verification feed with 2-phase GPU gliding-thumb `SlidingSegmentedRail` (`全部动态` / `避坑与停服` / `可提现与观望`) visible at the first viewport fold.
-    - Band 3 (`--bg-2`): **精选能直接上手的渠道** 3-way `SlidingSegmentedRail` (`AI 自动赚钱` · `真人 · 国内` · `真人 · 海外`) flush accordion ledger (`inert` collapsed state, unified `±12px` expanded sheet).
-    - Band 4 (`--paper`): Aligned 3-row plain-Chinese pitfall contrast (`为什么排除了 {pitfallTotal} 个避坑平台？`) matching the shared `.s1-header-row` & `--col-name: 220px` ledger axis, clearly separating real pitfalls (`18`) from archived ended events (`32`).
-    - Band 5 (`--bg-2`): **建站与收款常用工具** 2-way `SlidingSegmentedRail` (`建站与云服务` default first · `海外收款与结汇`) linking via `/go/[slug]` (`302` + `noindex`) with neutral gray `推广链接` badges & destination domain clarity -> Restrained closing footer (`--paper`, inline CTA, share button + `@QZTTT3` + issue contribution link).
-  - **`/radar` & `/opportunities/[id]`**: Shared `Noto Serif SC 500` display hierarchy (`18px–40px`) + `Geist` UI (`18/28 · 15/24 · 13/20`, `14px` controls, `strong` `600`, `44px` touch targets on `pointer: coarse`), 2-bar compact sticky `/radar` workbench with global cross-tab search (`⌘K`) and mobile `<dialog>` history sync, separated `ended` archive vs `avoid` pitfall states, and targeted outbound tool matching.
-- **Materials & Icons**: Light Only (`#F8FAFC` / `#F1F5F9` mineral stone · `#0B1320` / `#334155` / `#526277` ink · `#E2E8F0` / `#CBD5E1` hairlines · Maritime Cobalt `#0F4C81` accent · WCAG AA semantic hues `#157347`, `#A16207`, `#B42318`); `lucide-react` with `absoluteStrokeWidth strokeWidth={1.5}` (`ArrowRight` for internal links, `ArrowUpRight` strictly for `target="_blank"` external links).
-- **Motion**: 2-frame `SlidingTabList` / `SlidingSegmentedRail` glide indicator (`T2 200ms`), unified `:active` tactile press without overridden transitions, `reveal-on-scroll` `entry 0% entry 100%`, native `<dialog>` lazy body mount + history stack sync, strict `prefers-reduced-motion` & `@media (hover: hover) and (pointer: fine)` gating.
-- **Intentionally Left Out**: Wireframe hero art, nested glass-on-glass, eyebrow watermarks/kickers, redundant green affiliate badges, login/database/in-app payments.
+## 视觉基准
+
+- 首页保留冰川河流航拍原图 `glacial-river-dawn.webp`，导航、标题、精选、避坑、工具和页脚共用 960px 的中轴。主要操作使用钴蓝色，数据采用齐线排版。
+- 默认是浅色矿石白。用户主动切换的深色模式在首次绘制前恢复，存储受限时仍可在当前页面切换。主题只影响显示。
+- 浅色以 `#F8FAFC`、`#F1F5F9` 为底，正文 `#0B1320`，强调色 `#0F4C81`。深色以 `#0F171E`、`#141F29` 为底，正文 `#F0F6FA`，强调色 `#8ACFFF`。风险、状态和证据等级均有文字说明。
+- 标题用 Noto Serif SC 500，正文为 Geist 与系统中文无衬线字体。正文 15px，次要信息 13px，控件 14px，触屏主要操作的点击高度至少 44px。外部新窗口链接用斜箭头，站内链接用直箭头。
+- 原图和标题字体均由本站提供。标题分为拉丁字母、常用标题和档案名称三组，浏览器只取当前文字需要的字形。授权文本在 `public/fonts/OFL.txt`。增补标题或变更收录名单后可用 `uv run scripts/subset-display-font.py` 刷新字体与字符范围。未覆盖的字形交给系统字体。正常构建无需 Python。
+
+## 各页职责
+
+- **首页**展示已筛选总量、可参与机会数和避坑数。主入口下方提供产品收款、技能接单、推广佣金和开工工具。精选一次列出本期全部入选项，四个分类和全部视图都可以切换“只看真人反馈”。首次展开时加载该项说明，收起后不可聚焦。相同原文涉及多个渠道时可对照查阅。避坑每条只列名称、一句具体限制和独立箭头。开工工具分国内、国外两组，宽屏双列、窄屏单列。每个工具显示名称、用途、图标和外链箭头。附有用户经历时，反馈按钮与外链分开，手机端可下拉关闭。反馈注明原作者、日期、原帖和使用限制，许可证独立链接。可选购买与参与、查规则分开。
+- **机会库**保留上方搜索与分类栏。1120px 起使用列表和详情分栏，窄屏在原生对话框中阅读。筛选时可预览结果数，确认后保留条件，取消时恢复。跨分类查找保留关键词和收藏条件。手机收起详情后保留选中行，在收藏中移除一条后回到列表。
+- **首屏与搜索**只在首屏传入当前需要的 AI 档案。AI 精选不附带整份目录。切到有条件项目或避坑时共用一次读取。综合与真人列表按需读取，保留原有分类和历史链接。全库搜索失败时仍然显示当前分类的结果，保留重试入口。
+- **资源加载**生产构建使用 `vinext build --precompress` 预压缩脚本和样式，保留原文件。本机服务按浏览器支持的编码返回对应版本。线上实际传输量以部署环境的响应为准。
+- **平台详情**先交代来源、核查程度与状态，再列条件、收款、费用、参与步骤、核验明细与原文。仅在有真实指南时显示步骤。停服、避坑和正常结束的活动分别说明。顶部返回保留来自机会库的分类和筛选。
+- **案例**把已核验交易和公开反馈分开展示。没有凭证时说明当前证据边界，L0 至 L5 可逐级查看。未知档案及失效站内地址可以直接搜索机会库，也能从顶部返回。
+- **亲历与风险**首页每行保留工作内容、准入门槛和来源标记。未核到亲历时仅展示规则或核对标记。展开可查原文、受阻经历和上手步骤。详情页以来源和日期排列，使用文字标记亲历、受阻、访谈、规则、公告和核对。配套样式在 `app/field-notes.css`。拉丁正文 Geist 与中文标题子集均随站点提供。
+
+## 动效与可用性
+
+- 首屏高光沿河道短暂移动。照片只作背景，不响应指针移动。
+- 首页场景和工具用液态滑块，内容按实际高度收放。机会库采用移动下划线、层叠步骤卡和可拖动抽屉。上手指南用矢量河道绘出路线，展开时依次点亮沿途坐标，直接打开机会库无需下载首页照片。收藏用轻回弹，取消收藏及清空搜索时粒子向外消散。
+- 复制、收藏、筛选反馈由短时胶囊展示，不抢焦点。主按钮沿边高光限时运行。主题切换立即应用颜色选择，日夜图标镜像翻转，文字与底色同步更新，仅在河道区域渐变夜色。切换不截取整页，也不阻断连续点击。
+- 支持左右键、Home、End、Esc 以及 ⌘K 或 Ctrl+K 搜索。遵循 `prefers-reduced-motion`，禁用位移、粒子和渐变动画后，内容与操作仍然可用。
+- 样式基准和断点在 `app/globals.css`，页面细节在 `app/surfaces.css`，动效在 `app/motion.css`。在生产构建后运行 `python3 tests/ui-smoke.py` 验证主要流程，需要时通过 `CHROMIUM_PATH` 指定 Chrome。

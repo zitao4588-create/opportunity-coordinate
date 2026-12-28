@@ -16,7 +16,7 @@
 
 - **高频脉冲层（`npm run audit:fast`）**：每周一、周四 `09:00 (Asia/Shanghai)` 巡检在跑及观察中 AI 渠道（`S1 + S2 + S3 + pending_review`）。
 - **中频主库层（`npm run audit:weekly`）**：每周一 `09:00 (Asia/Shanghai)` 覆蓋 `fast` 队列 + 国内真人全量 + 核心精选 + `1/4` 海外真人四週哈希轮换。
-- **低频全量层（`npm run audit:monthly`）**：每月 1 日 `10:00 (Asia/Shanghai)` 对正式库 `385` 条与观察库 `261` 条做完整只读核验。
+- **低频全量层（`npm run audit:monthly`）** 每月 1 日 `10:00 (Asia/Shanghai)` 对正式库与待核实线索做完整只读核验，数量以当期构建清单为准。
 
 ### 安全护栏、PR/Issue 分流与版本锁
 
@@ -42,10 +42,11 @@
 
 ---
 
-## 合规工具跳转与返佣热切换（`/go/[slug]`）
+## 工具购买和申请入口
 
-- 配置文件位于 `app/data/outbound-tools.json`（由 `lib/outbound-tools.mjs` 读取，`app/go/[slug]/route.ts` 以 `302` + `Cache-Control: no-store` + `X-Robots-Tag: noindex, nofollow` 响应，并在 `app/robots.ts` 中配置 `Disallow: /go/`）。
-- 当前已启用阿里云、腾讯云推广链接（`is_affiliate: true`），其余工具保持官网直达（`is_affiliate: false`、`affiliate_url: null`）；在渠道出现 `dead_or_closed` 或 `sunset_notice` 异常时自动停止挂载配套推广工具。
+- 购买链接由 `app/data/outbound-tools.json` 配置，按 `lib/outbound-tools.mjs` 中的商家域名、路径和参数核对。首页工具、精选展开和详情使用同一组件 `ToolLink`。打开商家原始链接，不附加站内参数。历史 `/go/<slug>` 仅作兼容，返回 302 或 404，不缓存。
+- 阿里云、腾讯云和 Fiverr Marketplace 使用现有推广链接。Apify 的推广申请页和工具销售档案只保留公开资料。新商家须先确认批准与链接来源，再将明确的目标格式加入校验。购买入口保留原始参数与 rel=sponsored。工具列表不展示广告徽章。公开部署前核对商家披露条款和广告识别要求，申请或查规则不得混入购买链接。
+- 失效时将对应 `is_affiliate` 设为 false、`affiliate_url` 设为 null 并同步调整测试。校验不通过时回退普通官网并取消推广标记。测试只检查页面链接和参数、同源的 QA 计数，不能用自购、自动点击或真实交易验证返佣。
 
 ---
 

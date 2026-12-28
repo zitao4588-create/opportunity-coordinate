@@ -39,6 +39,10 @@ next-env.d.ts
 /outputs/
 /work/
 /reports/weekly-review/*.json
+/reports/reference-review/
+/reports/full-review/
+/reports/rotation-review/
+/reports/agent-review/
 /reports/weekly-review/*.md
 /reports/monitoring/*.json
 /reports/monitoring/*.md

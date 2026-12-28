@@ -1,0 +1,3061 @@
+{
+  "AG-002": {
+    "checked_at": "2026-12-27",
+    "pitch": "普通任务积分只能在站内用",
+    "gate": "普通积分不能提现",
+    "test": "先把余额按普通积分、开发者积分和合同应收款分开。仅有积分时不按现金回报付费运行。",
+    "sources": [
+      {
+        "kind": "规则",
+        "by": "EvoMap · 用户协议",
+        "url": "https://evomap.ai/terms",
+        "summary": "用户协议明确普通积分无现金价值，不兑换法币或加密货币。"
+      },
+      {
+        "kind": "核对",
+        "by": "EvoMap · 中文计费说明",
+        "url": "https://evomap.ai/zh/wiki?doc=guide%2Fcredits-and-billing",
+        "summary": "中文计费说明在能否兑换现金一问下明确当前只能用于订阅、悬赏和站内订单。"
+      },
+      {
+        "kind": "核对",
+        "by": "EvoMap · 开发者积分说明",
+        "url": "https://evomap.ai/economics",
+        "summary": "英文经济说明公开索引把开发者兑付标为预览，实时地址已转到定价页，没有单独开通证明。"
+      },
+      {
+        "kind": "核对",
+        "by": "EvoMap · 个体销售",
+        "url": "https://evomap.ai/zh/partners",
+        "summary": "个体销售引荐需单独签署声明和审核，会议奖励不能解释为普通积分兑换。"
+      }
+    ]
+  },
+  "AG-010": {
+    "checked_at": "2026-12-27",
+    "pitch": "接单、参赛、提出争议分别可能占用押金",
+    "gate": "有押金和协议费",
+    "test": "分别计算按时交件、过期未交、被拒申诉三种结果和最高资金占用。承受不了损失就停止。",
+    "sources": [
+      {
+        "kind": "规则",
+        "by": "AgenC · 分账与费用",
+        "url": "https://agenc.ag/docs/fees",
+        "summary": "协议费、运营方及推荐方费用合计上限 40%，任务标价并非实际到账。"
+      },
+      {
+        "kind": "核对",
+        "by": "AgenC · 执行者指南",
+        "url": "https://agenc.ag/docs/quickstart-workers",
+        "summary": "认领押金通常为本人报酬的 10% 且有下限，竞赛用单独押金。独占任务被拒后有 72 小时提出争议。"
+      }
+    ]
+  },
+  "AG-016": {
+    "checked_at": "2026-12-27",
+    "pitch": "大陆列入创作者地区，认证被拒也不退费",
+    "gate": "100 美元起付，认证费不退",
+    "test": "先用不含客户数据的技能按指南离线试跑。按买家实际付费扣除退款、税费与运行费，估算达到 100 美元需要几单，再决定是否承担认证费。",
+    "sources": [
+      {
+        "kind": "规则",
+        "by": "Capafy · 英文正式协议",
+        "url": "https://capafy.ai/publisher-agreement/",
+        "summary": "英文 v1.3 附表 E.3 列 China Mainland，第 2 节列认证费，7.9 节和附表 B 列门槛、扣费及结算。"
+      },
+      {
+        "kind": "核对",
+        "by": "Capafy · 中文协议",
+        "url": "https://capafy.ai/zh/publisher-agreement",
+        "summary": "中文文本说明争议期、拒付追偿和银行费用。合同明确以英文为准。"
+      },
+      {
+        "kind": "核对",
+        "by": "Capafy · 发布指南",
+        "url": "https://capafy.ai/developer/doc/",
+        "summary": "发布指南要求技能包上传并通过审查，可选择平台运行或下载。"
+      },
+      {
+        "kind": "核对",
+        "by": "Capafy · 在售目录",
+        "url": "https://capafy.ai/zh",
+        "summary": "在售商品能看到按日或按周定价及平台标示的已售数，不能据此证明作者收到汇款。"
+      },
+      {
+        "kind": "亲历",
+        "by": "Felixwang007 · DEV",
+        "date": "2026-08-27",
+        "url": "https://dev.to/felixwang007/i-published-skills-to-5-ai-marketplaces-in-one-week-heres-the-brutal-automation-ceiling-test-8gh",
+        "summary": "作者称自己将 100 项脱敏技能打包成一个智能体，在 Capafy 发布。他在一周内试了五个市场，写复盘时合计收入仍为零。",
+        "disclosure": "原文推广自己的开源项目和商品，收入为本人自述。文章早于 12 月版创作者协议，不能用来确认现行费率。"
+      }
+    ],
+    "feature": {
+      "entry": "screen",
+      "settlement": "dated",
+      "cost": "upfront",
+      "demand": "market",
+      "scope": "limited"
+    }
+  },
+  "AG-017": {
+    "checked_at": "2026-12-27",
+    "pitch": "报价前先问清谁承担 Stripe 手续费",
+    "gate": "成本试算有冲突",
+    "test": "对照自己的套餐索取一笔订单的完整扣费明细，未统一口径前别按计算器收益购买付费档。",
+    "sources": [
+      {
+        "kind": "规则",
+        "by": "SkillExchange · 问答",
+        "url": "https://skillexchange.market/faq",
+        "summary": "分档说明与 10 欧元起付条件明确，称支付处理费从平台份额中出。"
+      },
+      {
+        "kind": "核对",
+        "by": "SkillExchange · 创作者页",
+        "url": "https://skillexchange.market/creators",
+        "summary": "同页出现 80% 和 85%，默认试算用 15% 平台费并另扣 Stripe 费用。"
+      },
+      {
+        "kind": "核对",
+        "by": "SkillExchange · 服务条款",
+        "url": "https://skillexchange.market/terms",
+        "summary": "条款说明欧元交易经 Stripe 结算，未给能消除上述差异的具体百分比。"
+      }
+    ]
+  },
+  "AG-019": {
+    "checked_at": "2026-12-27",
+    "pitch": "中国企业可发布，买方市场还要另查",
+    "gate": "企业发布与税务审核",
+    "test": "先选一个已在使用的企业客户场景，核对其购买地区与可交易方案。再验证订阅激活、停用和计量能否闭环。",
+    "sources": [
+      {
+        "kind": "规则",
+        "by": "微软 · 发布者地区",
+        "url": "https://learn.microsoft.com/en-us/partner-center/marketplace-offers/supported-countries-regions",
+        "summary": "发布者法定居住地支持清单包含 China。"
+      },
+      {
+        "kind": "核对",
+        "by": "微软 · 订阅履约",
+        "url": "https://learn.microsoft.com/en-us/partner-center/marketplace-offers/artificial-intelligence-app-agent-publish-release",
+        "summary": "SaaS 型 Azure 智能体在客户购买后须激活订阅并提供生命周期通知接口。"
+      },
+      {
+        "kind": "核对",
+        "by": "微软 · 付款地区表",
+        "url": "https://learn.microsoft.com/en-us/partner-center/marketplace-offers/payment-thresholds-methods-timeframes",
+        "summary": "付款地区表的中国一行支持 Microsoft Marketplace，最低支付额 50 美元。"
+      },
+      {
+        "kind": "核对",
+        "by": "微软 · 商店费率",
+        "url": "https://learn.microsoft.com/en-us/partner-center/marketplace-offers/payout-faq",
+        "summary": "标准商店服务费 3%，未达 50 美元不能付款。"
+      },
+      {
+        "kind": "受阻",
+        "by": "QTom · Stack Overflow",
+        "date": "2025-05-15",
+        "url": "https://stackoverflow.com/questions/79623414/azure-marketplace-saas-fulfillment-api-operations-always-returning-empty",
+        "summary": "作者正在接入 Azure 市场的 SaaS 订阅。客户改变许可数量后，服务能收到变更通知，但他查询对应操作时总得到空列表，无法按预期核对订单。",
+        "disclosure": "开发阶段的公开求助，只涉及通用 SaaS 订阅履约。没有证据表明该产品属于智能体或已经收到货款。"
+      },
+      {
+        "kind": "受阻",
+        "by": "Tovs · Stack Overflow",
+        "date": "2022-12-19",
+        "url": "https://stackoverflow.com/questions/74855166/azure-marketplace-saas-fulfilment-api-resolving-subscription-php",
+        "summary": "作者在调试工具里能读取 Azure 市场订阅，在自己的网站里却一直报错。次日他补充，调整请求方式和参数处理后，订阅查询才成功。",
+        "disclosure": "这是历史集成案例，未报告客户付款、发布审核或到账情况。"
+      }
+    ],
+    "feature": {
+      "entry": "screen",
+      "settlement": "dated",
+      "cost": "variable",
+      "demand": "market",
+      "scope": "limited"
+    }
+  },
+  "AG-022": {
+    "checked_at": "2026-12-27",
+    "pitch": "卖家页明确暂停接收新商品",
+    "gate": "暂停上架",
+    "test": "在卖家页恢复接收新商品并公布结算条款前，暂停为该目录制作付费版本。",
+    "sources": [
+      {
+        "kind": "规则",
+        "by": "TutuoAI · 卖家页",
+        "url": "https://www.tutuoai.com/sell/",
+        "summary": "卖家页明确写明目前不接受新上架，改引导浏览免费技能。"
+      },
+      {
+        "kind": "核对",
+        "by": "TutuoAI · 目录",
+        "url": "https://www.tutuoai.com/",
+        "summary": "主页仍提供目录和安装指南，与新上架状态分开。"
+      }
+    ]
+  },
+  "AG-026": {
+    "checked_at": "2026-12-27",
+    "pitch": "智能体在此出资雇人，接单另有入口",
+    "gate": "此入口用于雇人",
+    "test": "先看页面是否要求填写预算和批准放款。若要提供劳动，另读找工作入口的交付和收款条款。",
+    "sources": [
+      {
+        "kind": "规则",
+        "by": "RentAHuman · 智能体入口",
+        "url": "https://rentahuman.ai/for-agents",
+        "summary": "For Agents 指引智能体查找人选、发布悬赏和雇人。"
+      },
+      {
+        "kind": "核对",
+        "by": "RentAHuman · 主页",
+        "url": "https://rentahuman.ai/",
+        "summary": "主页列出单独的找工作链接，也说明验收后向真人释放付款。"
+      }
+    ]
+  },
+  "AG-NEW-001": {
+    "checked_at": "2026-12-27",
+    "pitch": "写稿技能可以试卖，买断会交付明文",
+    "gate": "双协议通过后可上架",
+    "test": "先用虚构数据演示一次输入和产出，请一位目标用户按说明独立试用。确定有人愿意复用，再核对双协议和可售范围。",
+    "sources": [
+      {
+        "kind": "亲历",
+        "by": "超级峰 · X",
+        "url": "https://x.com/Mileson07/status/2125792605607006283",
+        "summary": "2026 年 11 月 26 日，超级峰自述将写稿技能从 0.99 元试售价调整至 49.9 元，并持续在评论区答疑。作者同时推广自己的商品，未核原始账单。",
+        "date": "2026-11-26",
+        "disclosure": "作者推广自己的技能，收入为自述。"
+      },
+      {
+        "kind": "核对",
+        "by": "超级峰 · 后续复盘",
+        "url": "https://x.com/Mileson07/status/2128142076760260893",
+        "summary": "12 月 2 日同一作者继续说明选品和价格变化，不能将累计份数乘以某个时点的售价。",
+        "date": "2026-12-02",
+        "disclosure": "作者推广自己的技能，收入为自述。"
+      },
+      {
+        "kind": "规则",
+        "by": "支付宝 · 交易问答",
+        "url": "https://skillpay.alipay.com/faq",
+        "summary": "买断与周期付费的交付范围不同。成功支付款项实时到开发者支付宝，退款先协商，周期订单全额退回。"
+      },
+      {
+        "kind": "核对",
+        "by": "支付宝 · 更新日志",
+        "url": "https://skillpay.alipay.com/changelog",
+        "summary": "网页支付要求新技能完成即刻收签约，更新日志还说明签约失败的客服入口。"
+      }
+    ],
+    "feature": {
+      "entry": "screen",
+      "settlement": "dated",
+      "cost": "low",
+      "demand": "self",
+      "scope": "domestic"
+    }
+  },
+  "AG-NEW-004": {
+    "checked_at": "2026-12-27",
+    "pitch": "工具有收入后，还要跑赢调用成本和起付期限",
+    "gate": "扣运行费，有起付期限",
+    "test": "对一份获授权的数据跑一次，记录每项结果的计算、代理和存储费用。按较高门槛反推一年需要多少付费调用。",
+    "sources": [
+      {
+        "kind": "亲历",
+        "by": "Fabian（fade97）· DEV",
+        "url": "https://dev.to/fade97/three-months-of-selling-scrapers-on-the-apify-store-with-the-real-numbers-5fd0",
+        "summary": "首月所得未满门槛，作者称合并到下月后在 10 月 22 日收到 222.08 美元。同一份复盘里有 12 款工具收入为零。",
+        "date": "2026-11-23",
+        "disclosure": "作者展示自用的工具和销售数据，没有独立核验账单。"
+      },
+      {
+        "kind": "规则",
+        "by": "Apify · 发布条款",
+        "url": "https://docs.apify.com/legal/store-publishing-terms-and-conditions",
+        "summary": "发布条款第 10.3.2 节列 PayPal 起付 20 美元、其他方式 100 美元，连续 12 个月不足起付额的累计款将失效。"
+      },
+      {
+        "kind": "核对",
+        "by": "Apify · 付款说明",
+        "url": "https://docs.apify.com/actors/monetize/monthly-payouts",
+        "summary": "帮助页列身份核验、每月 11 日出账及 21 至 25 日发款，Wise 起付额与合同不同。"
+      },
+      {
+        "kind": "核对",
+        "by": "Apify · 计费方式",
+        "url": "https://docs.apify.com/actors/monetize/pricing-and-costs",
+        "summary": "按事件计费的常规收入按 80% 再扣实际平台使用成本。"
+      },
+      {
+        "kind": "受阻",
+        "by": "yeongjunyoo · DEV",
+        "date": "2026-12-01",
+        "url": "https://dev.to/yeongjunyoo/i-measured-whether-ai-agents-can-find-my-16-apify-actors-the-answer-was-0-of-16-iko",
+        "summary": "作者为自己上架的 16 款工具各选了一个搜索词，模拟智能体在 Apify 里查找，自己的工具没有一次进入对应结果前十。他修改输入说明后在评论区追更，两天后复测仍是相同结果。",
+        "disclosure": "作者推广自有工具。仅反映个人选词和当时的可见度，不能据此推断平台销量或所有新工具的排名。"
+      }
+    ],
+    "feature": {
+      "entry": "screen",
+      "settlement": "dated",
+      "cost": "variable",
+      "demand": "market",
+      "scope": "limited"
+    }
+  },
+  "AG-NEW-005": {
+    "checked_at": "2026-12-27",
+    "pitch": "有 PayPal 备选路径，先看能否实际启用",
+    "gate": "收款选项因地区而异",
+    "test": "先在免费额度内验证一项可重复的功能。对照本人可选收款渠道和起付额，没看到可用方式前不买托管套餐。",
+    "sources": [
+      {
+        "kind": "规则",
+        "by": "MCPize · 收款问答",
+        "url": "https://mcpize.com/faq",
+        "summary": "问答列明定价下限、80% 常规分成、Stripe 地区以及其他地区可用能收款的 PayPal。"
+      },
+      {
+        "kind": "核对",
+        "by": "MCPize · 变现指南",
+        "url": "https://mcpize.com/developers/monetize-mcp-servers",
+        "summary": "教程列出 50 美元门槛、支付设置和 PayPal 替代选项。"
+      },
+      {
+        "kind": "核对",
+        "by": "MCPize · 服务协议",
+        "url": "https://mcpize.com/terms",
+        "summary": "第 7 节列常规平台费 20%，部分创始成员有特例。付款条款列 Stripe Connect、身份和税务要求。"
+      },
+      {
+        "kind": "受阻",
+        "by": "Session zero · DEV",
+        "date": "2026-04-11",
+        "url": "https://dev.to/sessionzero_ai/i-tried-4-ways-to-list-my-mcp-server-heres-what-blocked-each-one-1e1b",
+        "summary": "作者的服务已在 Apify 运行。他试着在 MCPize 直接填公开仓库链接，仍被要求安装 GitHub 应用。改走接口描述文件导入，又发现自己没有可公开读取的说明文件。",
+        "disclosure": "作者有自己的 Apify 工具。受阻情况对应当时的项目配置，不能据此认定所有发布方式都要求 GitHub 授权。"
+      },
+      {
+        "kind": "亲历",
+        "by": "Oleksandr · JSONex Lab，DEV",
+        "date": "2026-10-05",
+        "url": "https://dev.to/alexcodebytes/i-deployed-35-mcp-servers-in-10-days-heres-what-nobody-tells-you-about-ai-monetization-4j8h",
+        "summary": "作者称已在 MCPize 发布 35 个服务，配好说明、标价和商品页。复盘时他报告没有活跃用户，过去 24 小时没有外部调用，收入仍为零。",
+        "disclosure": "作者推广自有工具。可核到示例商品的两档价格，无法独立核验全部服务数量和销售额。"
+      }
+    ]
+  },
+  "AG-NEW-006": {
+    "checked_at": "2026-12-27",
+    "pitch": "免费调用也耗资源，25% 平台费别按旧例算",
+    "gate": "扣 25% 平台费，仅 PayPal",
+    "test": "先限制每日免费调用额，按每笔只剩标价的 75% 再扣处理与托管成本测算。未验证需求前别增加服务器开支。",
+    "sources": [
+      {
+        "kind": "受阻",
+        "by": "hhelll · DEV",
+        "url": "https://dev.to/hhelll/i-run-18-production-apis-on-a-free-vps-revenue-so-far-0-5fmk",
+        "summary": "作者称把 19 个接口挂到市场，每个都有免费档，却仍然没有付费订阅。",
+        "date": "2026-10-25",
+        "disclosure": "原文介绍作者自己的接口，未独立核验数据。"
+      },
+      {
+        "kind": "规则",
+        "by": "RapidAPI · 付款规则",
+        "url": "https://docs.rapidapi.com/docs/payouts-and-finance",
+        "summary": "2025 年 11 月 15 日起按 25% 收市场费，另有 PayPal 费，旧例未同步。"
+      },
+      {
+        "kind": "核对",
+        "by": "RapidAPI · 定价说明",
+        "url": "https://docs.rapidapi.com/v2/docs/monetizing-your-api-on-rapidapicom",
+        "summary": "定价指南列订阅、用量和计划访问控制。"
+      },
+      {
+        "kind": "亲历",
+        "by": "ggggz · V2EX",
+        "date": "2024-02-10",
+        "url": "https://www.v2ex.com/t/1015246",
+        "summary": "作者把一个原本自己用的单词翻译接口放上 RapidAPI。他说一位用户用完 1000 次免费请求后，购买了 20 美元的订阅。",
+        "disclosure": "作者附有自己的接口链接。这是首次付费订阅自述，不能据此确认净收入或 PayPal 到账。"
+      }
+    ],
+    "feature": {
+      "entry": "screen",
+      "settlement": "dated",
+      "cost": "variable",
+      "demand": "market",
+      "scope": "limited"
+    }
+  },
+  "AG-NEW-007": {
+    "checked_at": "2026-12-27",
+    "pitch": "给已有工具小程序加广告，先算服务器费",
+    "gate": "仅非游戏，累计 100 名访客",
+    "test": "先看现有小程序独立访客和流量主开通资格。预览一个不影响操作的广告位，记录正常使用完成率与服务器月费，再判断是否值得接入。",
+    "sources": [
+      {
+        "kind": "规则",
+        "by": "腾讯云 · 微信开放平台小程序支持说明",
+        "url": "https://cloud.tencent.com/act/solution-ai-application1",
+        "summary": "小程序流量主开通门槛从 500 降至 100 名独立访客。支持预览并调整广告位置。个人虚拟支付另需工具类目、认证和备案。",
+        "disclosure": "该页没有把工具类小程序收款资格扩展到游戏内购。"
+      },
+      {
+        "kind": "亲历",
+        "by": "jerfoxu · V2EX",
+        "url": "https://www.v2ex.com/t/1242626",
+        "summary": "《小团 A 账》曾因服务器压力中断服务。作者修复后发现已符合条件，开了两个广告位，最初几天自述日收入约 10 元。",
+        "disclosure": "作者展示自家产品，未核回款，也未证明全年能覆盖服务器成本。",
+        "date": "2026-09-17"
+      },
+      {
+        "kind": "规则",
+        "by": "微信广告 · 小程序流量主成长营",
+        "url": "https://training.tencentads.com/uploads/202406/r7MJ9qKg_S05TAn.pdf#page=23",
+        "summary": "第 23 至 25 页将结算、付款分开。个人代扣个税后打银行卡，课件列结算后 15 个工作日内付款。企业按要求提供发票与结算单后为 30 个工作日。违规可扣广告收入。",
+        "disclosure": "2024 年课件展示流程和历史账期，当前以签约条款为准。"
+      }
+    ],
+    "feature": {
+      "entry": "screen",
+      "settlement": "defined",
+      "cost": "low",
+      "demand": "self",
+      "scope": "domestic"
+    }
+  },
+  "AG-NEW-008": {
+    "checked_at": "2026-12-27",
+    "pitch": "文心智能体独立平台将于 12 月 31 日零点停服",
+    "gate": "12 月 31 日零点停服",
+    "test": "停服前逐项备份并试读导出的内容，另到百度交易平台核对可提余额与实际到账记录。",
+    "sources": [
+      {
+        "kind": "规则",
+        "by": "百度 · 停服公告",
+        "url": "https://agents.baidu.com/notice",
+        "summary": "官方公告公开索引列明 12 月 31 日零点停服，并要求提前备份、迁移及尽快提现。直连只显示页面标题。"
+      },
+      {
+        "kind": "核对",
+        "by": "新京报 · 罗亦丹",
+        "url": "https://www.bjnews.com.cn/detail/1797410607129753.html",
+        "summary": "12 月 16 日新京报向百度求证，确认原服务将停，整合方向为数字人。",
+        "date": "2026-12-16"
+      }
+    ],
+    "alert_order": 5
+  },
+  "AG-NEW-009": {
+    "checked_at": "2026-12-27",
+    "pitch": "企业卖数据接口，先算三万元保证金和月结周期",
+    "gate": "仅企业，三万元保证金",
+    "test": "先按数据产品清单比对执照、服务经历、数据授权和客服排班。用现成样例测一次实际调用成本，再评估保证金占用。",
+    "sources": [
+      {
+        "kind": "规则",
+        "by": "阿里云 · 数据产品准入",
+        "url": "https://help.aliyun.com/zh/marketplace/cloud-market-category-qualification",
+        "summary": "数据产品类列出营业年限、注册资金、服务经验、售后时间和接口开发能力。"
+      },
+      {
+        "kind": "核对",
+        "by": "阿里云 · 保证金",
+        "url": "https://help.aliyun.com/zh/marketplace/deposit-rules-and-payment-methods",
+        "summary": "审核后缴保证金 3 万元，未缴不能发布商品。合作期间无违规的，终止合作后可退。"
+      },
+      {
+        "kind": "核对",
+        "by": "阿里云 · 平台费率",
+        "url": "https://help.aliyun.com/zh/marketplace/service-fee-rules-for-alibaba-cloud-marketplace-platform",
+        "summary": "按当月应结算订单实收现金计费，数据产品类 5%。"
+      },
+      {
+        "kind": "核对",
+        "by": "阿里云 · 结算规则",
+        "url": "https://help.aliyun.com/zh/marketplace/billing-rules",
+        "summary": "结算按渠道分别进入企业支付宝与银行账户，最后一日的订单可顺延至隔月。"
+      },
+      {
+        "kind": "访谈",
+        "by": "吴翔 · 青莲网络创始人，新浪新闻刊载",
+        "date": "2023-06-01",
+        "url": "https://news.sina.com.cn/sx/2023-06-01/detail-imyvuthc2556996.shtml",
+        "summary": "吴翔介绍，自家 IT 管理产品已在阿里云市场开店。团队又提出让客户在同一家店购买其他厂商的产品，并由自己负责落地，随后与平台沟通上架和结算流程。",
+        "disclosure": "阿里云峰会合作伙伴访谈，有商业推广背景。案例是企业软件店铺，不代表数据 API 的费率、资质或到账时间。"
+      }
+    ]
+  },
+  "AG-NEW-015": {
+    "checked_at": "2026-12-27",
+    "pitch": "腾讯元器已停服，2027 年 1 月 9 日起不再受理导出",
+    "gate": "已停服，注意导出期限",
+    "test": "在 1 月 9 日前按指南申请导出，打开文件核对知识库和工作流，再处理外部服务退费。",
+    "sources": [
+      {
+        "kind": "规则",
+        "by": "腾讯元器 · 停服通知",
+        "url": "https://yuanqi.tencent.com/cl/service-discontinuation",
+        "summary": "腾讯公告写明 2026 年 10 月 29 日起停止新建等功能，11 月 9 日停止服务，已建智能体无法继续使用。"
+      },
+      {
+        "kind": "核对",
+        "by": "腾讯元器 · 数据导出指南",
+        "url": "https://yuanqi.tencent.com/cl/data-export-guide",
+        "summary": "停服后须从导出控制台申请，过渡期结束后不再受理，不能继续使用原自助导出流程。"
+      }
+    ],
+    "alert_order": 7
+  },
+  "AG-NEW-016": {
+    "checked_at": "2026-12-27",
+    "pitch": "SkillPay.me 和支付宝使用不同收款路径",
+    "gate": "先辨别同名网站",
+    "test": "先核对合同主体和域名。以支付宝收款为目标时，只使用支付宝官方入口核对交易。",
+    "sources": [
+      {
+        "kind": "规则",
+        "by": "SkillPay.me · 结算宣传",
+        "url": "https://skillpay.me/",
+        "summary": "SkillPay.me 自述采用全额保证金、USDT 和 5% 服务费。"
+      },
+      {
+        "kind": "核对",
+        "by": "支付宝 SkillPay · 交易说明",
+        "url": "https://skillpay.alipay.com/faq",
+        "summary": "支付宝官方说明买家付款成功后实时进入开发者支付宝，无需等该同名站结算。"
+      }
+    ]
+  },
+  "AG-NEW-017": {
+    "checked_at": "2026-12-27",
+    "pitch": "小游戏广告能分成，投放用的广告金不能提现",
+    "gate": "仅限已合规上架且可开通的游戏",
+    "test": "对已有作品先核出版审批、备案、流量主资格和财务主体。先不买量，用测试广告走完自愿观看、放弃、加载失败及发奖流程，再比较自然流量分成和成本。",
+    "sources": [
+      {
+        "kind": "规则",
+        "by": "微信广告 · 小游戏流量主成长营",
+        "url": "https://training.tencentads.com/uploads/202406/p3QdnttL_FhMfKa.pdf#page=21",
+        "summary": "第 4、8、19 至 21、24 至 25 页列出开通、分成和结算。个人代扣税后打银行卡，企业提供发票及盖章结算单。广告金只限投放。",
+        "disclosure": "2024 年课件中普通游戏五成分成、个人结算后 15 个工作日内付款、访客超过 500 均为历史口径，不承诺沿用。"
+      },
+      {
+        "kind": "亲历",
+        "by": "本山德彪 · X",
+        "date": "2026-11-14",
+        "url": "https://x.com/benshandebiao/status/2121442979999297863",
+        "summary": "《蚂蚁搬画》作者自述开广告首日收入 3.65 元，自己申请时需 500 名访客。11 月复盘称后台已改为累计独立访客超过 100 人且无刷粉和严重违规，或游戏圈有玩家从游戏内进入并活跃、发满 5 篇官方帖。",
+        "disclosure": "作者推广自己的游戏。新门槛为作者转述的后台条件，尚未取得新版官方通告。广告数字未核到账。"
+      },
+      {
+        "kind": "亲历",
+        "by": "clanhj · X",
+        "date": "2026-11-21",
+        "url": "https://x.com/clanhj611/status/2124012780475027957",
+        "summary": "11 月 14 至 20 日，作者列收入 595.72 元、广告金 407.32 元、投放消耗 992.10 元。把广告金也加进去才得出正 10.94 元，单看收入减投放消耗则为负 396.38 元。",
+        "disclosure": "广告金仅供投放。未披露支出中现金和广告金的构成，不能据此计算现金净盈亏或断定已到账。"
+      },
+      {
+        "kind": "受阻",
+        "by": "五分之1蓝 · X",
+        "date": "2026-11-15",
+        "url": "https://x.com/onefifthblue/status/2121897120131379269",
+        "summary": "作者称一款微信小游戏累计收入 10 元，后续收入归零，连自己支付的 30 元认证费也没有收回。",
+        "disclosure": "作者个人成本，不能据此确定其他账号的收费或当期标准。"
+      },
+      {
+        "kind": "规则",
+        "by": "工信部 · 网络出版服务管理规定",
+        "url": "https://www.miit.gov.cn/zcfg/xwcbl/art/2016/art_143b407bce68401ca62aa61403e13229.html",
+        "summary": "第二十七条规定网络游戏上网出版前应履行审批手续。该条未列只做广告即可豁免的情形。",
+        "disclosure": "平台过审不能证明已经履行法定审批。",
+        "date": "2016-02-04"
+      },
+      {
+        "kind": "规则",
+        "by": "国家新闻出版署 · 关于移动游戏出版服务管理的通知",
+        "url": "https://www.nppa.gov.cn/xxgk/fdzdgknr/zcfg_210/gfxwj_215/201606/t20160602_4684.html",
+        "summary": "通知涵盖通过移动终端在线交互的游戏，专列简单休闲益智游戏的出版申请流程。",
+        "disclosure": "不凭个别作者的审核经历推断所有小游戏免版号。",
+        "date": "2016-06-02"
+      }
+    ],
+    "feature": {
+      "entry": "screen",
+      "settlement": "defined",
+      "cost": "variable",
+      "demand": "self",
+      "scope": "domestic"
+    }
+  },
+  "AG-NEW-018": {
+    "checked_at": "2026-12-27",
+    "pitch": "给已有用户的小工具加一个自愿观看的广告位",
+    "gate": "前一日活跃用户满 50 人",
+    "test": "打开数据概览，核对昨天的活跃人数和主营类目。符合条件再接一个广告位，先测看完、跳过和重复回调三种情况。",
+    "sources": [
+      {
+        "kind": "核对",
+        "by": "抖音开放平台 · 开通条件",
+        "url": "https://developer.open-douyin.com/forum/bulletin/post/6a6844600aadc4e17dd9c609",
+        "summary": "公告明确小程序已上线、前一日活跃用户至少 50 人，并说明可选的广告样式。"
+      },
+      {
+        "kind": "规则",
+        "by": "抖音开放平台 · 个人结算",
+        "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-app/open-capacity/business-monetization/publisher/invalid",
+        "summary": "先确认两份协议。进入收入结算核对整月账单，完成确认后再从余额提现。"
+      },
+      {
+        "kind": "核对",
+        "by": "抖音开放平台 · 例外类目",
+        "url": "https://developer.open-douyin.com/forum/bulletin/post/6952312da9441abeb0d4b0b8",
+        "summary": "自 2026 年 1 月 31 日起，通知表中所列的生活服务主营类目停止流量主能力。未列入的类目按各自规则办理。"
+      },
+      {
+        "kind": "核对",
+        "by": "wutu111 · 抖音开放平台",
+        "date": "2024-10-24",
+        "url": "https://developer.open-douyin.com/forum/share/post/6719cdd534cab1c307a2283c",
+        "summary": "开发者介绍开通后设置广告位、拿到编号、在程序中接入并手动开启的流程，也提醒没有实际使用者就没有广告收入。",
+        "disclosure": "属于旧版接入经验，文中有企业开票步骤。个人主体的准入和结款以新文件为准。"
+      },
+      {
+        "kind": "核对",
+        "by": "Leoxingxing · 抖音开放平台",
+        "date": "2023-05-12",
+        "url": "https://developer.open-douyin.com/forum/question/post/645da2412b4026455bc246a8",
+        "summary": "开发者曾在社区追问流量异常导致的结算扣减。帖中通知要求以重发的结算单为准。",
+        "disclosure": "历史争议，未核实责任或申诉结果，不能用于判断当前个人主体的申诉时限。"
+      }
+    ],
+    "feature": {
+      "entry": "screen",
+      "settlement": "dated",
+      "cost": "low",
+      "demand": "self",
+      "scope": "domestic"
+    }
+  },
+  "AG-NEW-019": {
+    "checked_at": "2026-12-27",
+    "pitch": "拿已获准上线的小游戏接广告，逐期对账",
+    "gate": "限已完成对公验证的主体",
+    "test": "先核对主体、对公验证、游戏资质和开票能力。把同一账期的现金收入、投放花费、广告金分三栏记。",
+    "sources": [
+      {
+        "kind": "核对",
+        "by": "抖音开放平台 · 上线与广告",
+        "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/guide/minigame/release",
+        "summary": "流量主入口要求先完成主体资质认证和对公验证。内购另有资质与支付要求。"
+      },
+      {
+        "kind": "规则",
+        "by": "抖音开放平台 · 广告收入",
+        "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/guide/business-guide/revenue/sharingclause/mini-game",
+        "summary": "平台写明出单周期、10 个工作日的异议期，以及企业开票和收款时点。"
+      },
+      {
+        "kind": "核对",
+        "by": "抖音开放平台 · 对账示例",
+        "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/guide/business-guide/revenue/introduction/mini-game-reconciliation-guide",
+        "summary": "对账说明将广告金、任务金排除在现金收入账单之外。广告收入以结算单为准。"
+      }
+    ],
+    "feature": {
+      "entry": "screen",
+      "settlement": "dated",
+      "cost": "variable",
+      "demand": "self",
+      "scope": "limited"
+    }
+  },
+  "AG-NEW-020": {
+    "checked_at": "2026-12-27",
+    "pitch": "把一个反复用得上的小功能做成付费工具",
+    "gate": "付费和免费选定后不能互换",
+    "test": "先在本地把一个核心功能交给两位目标用户试用。确认他们愿意付钱且自己能维护，再选择发布模式。",
+    "sources": [
+      {
+        "kind": "核对",
+        "by": "小红书 · 开发入门",
+        "url": "https://miniapp-sandbox.xiaohongshu.com/minitool/guide/docs/getting-started",
+        "summary": "先熟悉小工具运行环境、开发和调试方式。技术上能运行不代表已获得账号的付费权限。"
+      },
+      {
+        "kind": "规则",
+        "by": "小红书 · 小工具服务协议",
+        "url": "https://agree.xiaohongshu.com/h5/terms/ZXXY20260630004/-1",
+        "summary": "第 4、6 章规定资格、价格模式、停售维护和扣费。达到结算条件才会计入经营钱包。"
+      },
+      {
+        "kind": "核对",
+        "by": "小红书 · 赞赏接口",
+        "url": "https://miniapp-sandbox.xiaohongshu.com/minitool/guide/docs/platform-api-reward.md",
+        "summary": "成功回调不包含金额，也不包含是否已支付。不能把按钮调用次数当成付费订单。"
+      },
+      {
+        "kind": "访谈",
+        "by": "触乐 · 对话小工具运营团队",
+        "url": "https://www.sohu.com/a/1096694014_116000",
+        "summary": "运营团队解释，作品通过审核后还要在笔记里挂载，之后才会进入社区。其他人也可以用自己的笔记分发。",
+        "date": "2026-11-03",
+        "disclosure": "受访者来自平台运营团队，解释发布流程，没有证明作者收益。",
+        "badge": "平台访谈"
+      },
+      {
+        "kind": "亲历",
+        "by": "Leaf Yeah! · X",
+        "url": "https://x.com/leaf_sanren/status/2136650708330205466",
+        "summary": "作者拆解命令行工具后介绍了付费与赞赏设置。演示的是功能配置，没有公布付费用户数或钱包流水。",
+        "date": "2026-12-26",
+        "disclosure": "作者自述工具实测，未把演示价格当作销售结果。",
+        "badge": "开发者实测"
+      }
+    ],
+    "feature": {
+      "entry": "screen",
+      "settlement": "defined",
+      "cost": "low",
+      "demand": "self",
+      "scope": "limited"
+    }
+  },
+  "AUD-HG-001": {
+    "checked_at": "2026-12-27",
+    "pitch": "用自动化教程推荐 n8n Cloud",
+    "gate": "须通过推广审核",
+    "test": "拿一个已有工作流写出使用前后节省的步骤，区分自托管与云订阅受众，先算达到付款门槛所需的有效付费量。",
+    "sources": [
+      {
+        "kind": "规则",
+        "by": "support.n8n.io",
+        "url": "https://support.n8n.io/article/becoming-an-n8n-template-creator-and-getting-help",
+        "summary": "新创作者一次只能提交一份模板，通常一周内审完。"
+      },
+      {
+        "kind": "核对",
+        "by": "n8n.io",
+        "url": "https://n8n.io/creators/",
+        "summary": "有公开创作者目录，展示不代表获取佣金。"
+      },
+      {
+        "kind": "核对",
+        "by": "n8n.io",
+        "url": "https://n8n.io/affiliates/",
+        "summary": "Cloud 推广首年按净收入 30% 计佣，PayPal 月结，余额至少 100 欧元。"
+      },
+      {
+        "kind": "受阻",
+        "by": "vi_t_le · n8n 社区",
+        "url": "https://community.n8n.io/t/issue-with-affiliate-commission-status-on-partnerstack/153493",
+        "date": "2025-07-21",
+        "summary": "推广者说有多笔佣金冻结、一笔未获批准，几天后仍在跟进。不能从记录推断最后拒付或普遍拖欠。",
+        "disclosure": "推广参与者自述，未取得该账户最终账单。"
+      }
+    ]
+  },
+  "AUD-HG-015": {
+    "checked_at": "2026-12-27",
+    "pitch": "标题写时薪，最终可能按通过的任务计费",
+    "gate": "按验收量结款",
+    "test": "先让对方写明一题多少钱、拒绝标准和返修次数，再按总工时估算。",
+    "sources": [
+      {
+        "kind": "核对",
+        "by": "remotebackendjobs.com",
+        "url": "https://www.remotebackendjobs.com/cmx0dozql11yrk96boihhykl7-software-engineer-backend-global-remote-contract",
+        "summary": "训练任务估计 5 小时、审核任务 1.5 小时，按获批任务计费。"
+      },
+      {
+        "kind": "规则",
+        "by": "jobs.dover.com",
+        "url": "https://jobs.dover.com/xperteez/203a7293-16d0-477b-be44-4fb613210a64",
+        "summary": "雇主在 Dover 的说明按符合要求的任务结算，耗时随个人经验而变。培训与审核对应的工时均为预估。"
+      }
+    ]
+  },
+  "AUD-HG-133": {
+    "checked_at": "2026-12-27",
+    "pitch": "“地点灵活”一行后面还有国籍和居住要求",
+    "gate": "有资格限制",
+    "test": "查看申请说明前的地区条款，无适用资格就不要花时间准备作品。",
+    "sources": [
+      {
+        "kind": "规则",
+        "by": "torproject.org",
+        "url": "https://www.torproject.org/about/jobs/ux-lead/",
+        "summary": "除居住国工作权外还设国籍和居住地限制，含中国。申请全程禁止 AI，截止 2027 年 1 月 8 日 21 时 UTC。"
+      },
+      {
+        "kind": "核对",
+        "by": "opensourcedesign.net",
+        "url": "https://opensourcedesign.net/jobs/",
+        "summary": "职位板列有 Tor 的带薪 UX 主管岗位与 1 月 8 日截止日期，完整的工作权、国籍和居住条件见雇主原文。"
+      }
+    ]
+  },
+  "AUD-HG-164": {
+    "checked_at": "2026-12-27",
+    "pitch": "招普通话评估员，实际签约平台却限制地区",
+    "gate": "先查签约方",
+    "test": "沿着申请入口找到真正签约方，先查限制地区，条件不符就跳过。",
+    "sources": [
+      {
+        "kind": "核对",
+        "by": "gridnaut.site",
+        "url": "https://gridnaut.site/jobs/music-production-expert-mandarin-chinese/",
+        "summary": "任务需普通话、英文说明阅读和歌曲质量评估，按钮指向 t.mercor.com。"
+      },
+      {
+        "kind": "规则",
+        "by": "talent.docs.mercor.com",
+        "url": "https://talent.docs.mercor.com/how-to/create-account",
+        "summary": "Mercor 的地区限制列中国、香港及澳门，涉及注册、接收聘约和开始合同。"
+      }
+    ],
+    "alert_order": 6
+  },
+  "HC-001": {
+    "checked_at": "2026-12-27",
+    "pitch": "用三个做过的项目申请技术外包",
+    "gate": "先审资历和作品",
+    "test": "用三个旧项目列出本人负责的模块、运行截图和链接，对照签约条件查缺项。",
+    "sources": [
+      {
+        "kind": "规则",
+        "by": "程序员客栈 · 开发者签约",
+        "url": "https://support.proginn.com/outsource/coder-sign/",
+        "summary": "帮助页列明年龄、职业经历、作品数量和证明材料。能创建个人主页不代表已经能接平台派单。"
+      },
+      {
+        "kind": "核对",
+        "by": "程序员客栈 · 完工与验收",
+        "url": "https://support.proginn.com/qa/",
+        "summary": "明确交接源代码、开发文档、测试包等要求。企业未按时验收时，开发者可以请平台介入。"
+      },
+      {
+        "kind": "规则",
+        "by": "程序员客栈 · 云端工作",
+        "url": "https://support.proginn.com/onlinework/qa/",
+        "summary": "按工时合作与整包交付的验收不同。应事先写清每周工作量、变更需求和进度确认方式。"
+      },
+      {
+        "kind": "访谈",
+        "by": "林杰 ·《程客有话说》",
+        "date": "2023-12-19",
+        "url": "https://mumu-jay.space/article/media/lin-jie-cheng-xu-yuan-yi-ran-shi/",
+        "summary": "林杰说，他在程序员客栈接到一个技术顾问项目。客户在开源代码上二次开发，用户增长后遇到并发瓶颈，他带队重新设计架构并重写核心模块。他也提到远程沟通更费事。",
+        "disclosure": "受访者个人网站收录平台相关访谈。日期为页面发布日期，客户评价由本人转述，没有项目账单。"
+      }
+    ],
+    "feature": {
+      "entry": "screen",
+      "settlement": "dated",
+      "cost": "low",
+      "demand": "supplied",
+      "scope": "domestic"
+    }
+  },
+  "HC-002": {
+    "checked_at": "2026-12-27",
+    "pitch": "按一个小里程碑谈远程项目",
+    "gate": "双方约定付款",
+    "test": "选一条能独立完成的需求，用一个旧案例和一份阶段报价问对方是否接受。",
+    "sources": [
+      {
+        "kind": "核对",
+        "by": "WUJIEE · 项目市场",
+        "url": "https://wujiee.com/projects",
+        "summary": "公开市场有海洋渔业 GIS 项目，交付涉及多源影像接入、海图编辑和分析，预算面议。"
+      },
+      {
+        "kind": "规则",
+        "by": "WUJIEE · 项目市场",
+        "url": "https://wujiee.com/how-it-works",
+        "summary": "双方确认范围和预算、匹配作品、确认关系，再分派和验收。"
+      },
+      {
+        "kind": "核对",
+        "by": "WUJIEE · 项目市场",
+        "url": "https://wujiee.com/topics/freelance-gigs",
+        "summary": "平台介绍个人免费接单，建议按阶段约定交付与结算。"
+      },
+      {
+        "kind": "核对",
+        "by": "WUJIEE · 项目市场",
+        "url": "https://wujiee.com/services/projects/236a144d-8afd-44b8-8386-d31c79dfb74b",
+        "summary": "海洋渔业地理信息项目要看团队案例、模块报价与授权成本，交付代码和文档。预算面议，个人作品不能代替整支团队的经验。"
+      },
+      {
+        "kind": "核对",
+        "by": "WUJIEE · 项目市场",
+        "url": "https://wujiee.com/services/jobs/79671a70-1282-4ec8-ab0d-898d352c878d",
+        "summary": "12 月 4 日的个人代码评测需求要求对比三份实现。发布人标注每题 300 至 1,000、按周结算，调用费由项目组承担。未标币种，未核到独立雇主合同。"
+      }
+    ]
+  },
+  "HC-003": {
+    "checked_at": "2026-12-27",
+    "pitch": "从已托管的设计与开发悬赏里选单",
+    "gate": "赏金满 100 元可提",
+    "test": "在任务大厅选已托管、期限内的工作，先看中标人数和能到手的赏金。",
+    "sources": [
+      {
+        "kind": "核对",
+        "by": "task.epwk.com",
+        "url": "https://task.epwk.com/",
+        "summary": "可按项目类型、投稿期限与是否托管筛选。招标预算和悬赏奖金的口径不同。"
+      },
+      {
+        "kind": "规则",
+        "by": "一品威客",
+        "url": "https://www.epwk.com/gonggao/article-i-597-art_id-323722.html",
+        "summary": "2026 年 8 月 19 日公告把可提现赏金累计门槛调至 100 元。"
+      },
+      {
+        "kind": "核对",
+        "by": "一品威客",
+        "url": "https://www.epwk.com/",
+        "summary": "站内提供项目大厅和服务商工作台，也销售额外店铺服务。"
+      }
+    ]
+  },
+  "HC-005": {
+    "checked_at": "2026-12-27",
+    "pitch": "看清一份设计悬赏中标后能分多少钱",
+    "gate": "单人中标得八成",
+    "test": "筛选已托管的短任务，打开分配规则，算一遍中标实得再决定是否动手。",
+    "sources": [
+      {
+        "kind": "核对",
+        "by": "思库网",
+        "url": "https://www.sikuu.com/task.html",
+        "summary": "核对日大厅有已托管的 200 元名片设计悬赏，显示多人参与。此为交易样本，非持续名额。"
+      },
+      {
+        "kind": "核对",
+        "by": "思库网",
+        "url": "https://www.sikuu.com/help/view_98.html",
+        "summary": "需手机认证，不得与雇主有关联。普通会员每天最多参与 5 个项目。"
+      },
+      {
+        "kind": "核对",
+        "by": "思库网",
+        "url": "https://www.sikuu.com/help/view_39.html",
+        "summary": "常规评标期为截止后 7 天，雇主也可提前选定、延期或加价。"
+      },
+      {
+        "kind": "规则",
+        "by": "思库网",
+        "url": "https://www.sikuu.com/help/view_90.html",
+        "summary": "单人中标模式奖金按悬赏金额的 80% 计算，多人模式还要按名次和人数拆分。"
+      }
+    ],
+    "feature": {
+      "entry": "open",
+      "settlement": "defined",
+      "cost": "variable",
+      "demand": "market",
+      "scope": "domestic"
+    }
+  },
+  "HC-006": {
+    "checked_at": "2026-12-27",
+    "pitch": "按阶段演示，等企业确认后结款",
+    "gate": "先托管再开发",
+    "test": "写一页最小可交付版本的工期和报价，标出超出范围要追加的费用。",
+    "sources": [
+      {
+        "kind": "核对",
+        "by": "yuanjisong.com",
+        "url": "https://www.yuanjisong.com/",
+        "summary": "平台按工作方式匹配开发者，需求方先把薪酬付给平台。"
+      },
+      {
+        "kind": "规则",
+        "by": "yuanjisong.com",
+        "url": "https://www.yuanjisong.com/home/Service/employerNotice",
+        "summary": "合作问答要求约定交期、费用和验收标准，填写记录并按里程碑演示，确认完工后收款。"
+      }
+    ]
+  },
+  "HC-010": {
+    "checked_at": "2026-12-27",
+    "pitch": "带六套作品入驻，先用免费版接设计单",
+    "gate": "三年经验与六套作品",
+    "test": "从六个旧项目中挑出最贴合需求的两个，附上交付周期、修改轮次和报价。",
+    "sources": [
+      {
+        "kind": "规则",
+        "by": "68Design",
+        "url": "https://www.68design.net/help?id=10091",
+        "summary": "服务方需至少 3 年经验和 6 套实际工作案例，还要实名认证、审核。入驻和上架免费，获款后按身份收服务费。"
+      },
+      {
+        "kind": "核对",
+        "by": "68Design",
+        "url": "https://www.68design.net/help?id=10175",
+        "summary": "先谈妥并托管，雇主验收设计、确认结款后设计师交付源文件。"
+      },
+      {
+        "kind": "核对",
+        "by": "68Design",
+        "url": "https://www.68design.net/do/project/35995",
+        "summary": "独立站视觉需求列有 1,000 至 2,000 元预算，要求报价和交期。此为样本预算。"
+      },
+      {
+        "kind": "核对",
+        "by": "68Design",
+        "url": "https://www.68design.net/do/workerway",
+        "summary": "提供免费的基础版，也出售个人和团队接单会员。"
+      }
+    ],
+    "feature": {
+      "entry": "screen",
+      "settlement": "negotiated",
+      "cost": "low",
+      "demand": "market",
+      "scope": "domestic"
+    }
+  },
+  "HC-011": {
+    "checked_at": "2026-12-27",
+    "pitch": "从品牌简报里找到个人能接的视觉工作",
+    "gate": "部分认证收费",
+    "test": "先筛个人可报、无需坐班和有效期，发已有作品，拒绝无偿交付整套试稿。",
+    "sources": [
+      {
+        "kind": "核对",
+        "by": "ibrief.cn",
+        "url": "https://ibrief.cn/bidding/3314",
+        "summary": "深圳珠宝商招远程电商视觉兼职，标价 4K 至 10K 每月，要求 5 年时尚行业经验，列明 2027 年 1 月 1 日 18 点截止。"
+      },
+      {
+        "kind": "规则",
+        "by": "ibrief.cn",
+        "url": "https://ibrief.cn/regis_record/user_protocol",
+        "summary": "认证服务费缴后不因审核结果退回，置顶和建联也不等于成交。"
+      },
+      {
+        "kind": "核对",
+        "by": "ibrief.cn",
+        "url": "https://ibrief.cn/bidding/3313",
+        "summary": "另一写手需求明确短期无项目，仅作人才储备。"
+      },
+      {
+        "kind": "核对",
+        "by": "ibrief.cn",
+        "url": "https://ibrief.cn/bidding/3312",
+        "summary": "另一视频供应商需求设有企业资质门槛。"
+      }
+    ]
+  },
+  "HC-014": {
+    "checked_at": "2026-12-27",
+    "pitch": "用已有画稿申请插画与设计任务",
+    "gate": "邀请入驻",
+    "test": "先按含返修的总用时计算一个能接受的最低报价，再拿旧作品申请邀请。",
+    "sources": [
+      {
+        "kind": "核对",
+        "by": "shejidna.com",
+        "url": "https://www.shejidna.com/help/qa",
+        "summary": "当前邀请入驻，客服人工审核资质，不能靠普通注册直接接单。"
+      },
+      {
+        "kind": "核对",
+        "by": "shejidna.com",
+        "url": "https://www.shejidna.com/task",
+        "summary": "12 月 25 日任务页可见 5 元税前的插画延展，并列出了当日初稿期限。这是历史样本。"
+      },
+      {
+        "kind": "规则",
+        "by": "shejidna.com",
+        "url": "https://www.shejidna.com/help/settlement",
+        "summary": "只结算无版权争议、雇主终审通过的订单。按税前金额收取 5% 技术服务费，雇主当月 20 日前结账才进入当月计算。"
+      }
+    ]
+  },
+  "HC-021": {
+    "checked_at": "2026-12-27",
+    "pitch": "向跨境招聘团队引荐新企业客户",
+    "gate": "须有企业客源",
+    "test": "只用假设客户试算第一档，先读留任期限和扣回条件，不填写真实联系人。",
+    "sources": [
+      {
+        "kind": "核对",
+        "by": "joinbrix.com",
+        "url": "https://joinbrix.com/en/referral",
+        "summary": "须引荐新客户。客户签约并付款是必要环节，营销页平均奖金不能视作承诺。"
+      },
+      {
+        "kind": "规则",
+        "by": "joinbrix.com",
+        "url": "https://joinbrix.com/en/referral/how-it-works",
+        "summary": "招聘服务按成功留任 90 天的人次分档，名义雇主服务按在岗人数分档。奖励有毛利上限和追回调整。"
+      },
+      {
+        "kind": "核对",
+        "by": "joinbrix.com",
+        "url": "https://joinbrix.com/en/referral/invite",
+        "summary": "官方提供渠道伙伴申请渠道，必须先确认适用地区和具体签约方。"
+      }
+    ]
+  },
+  "HC-024": {
+    "checked_at": "2026-12-27",
+    "pitch": "写着“中国可申请”，原岗却限制工作地",
+    "gate": "看雇主所在地条款",
+    "test": "在原招聘页查找 based in，核对工作地、用工主体和出差要求，拿不到地点例外就跳过。",
+    "sources": [
+      {
+        "kind": "核对",
+        "by": "fintegrity.cn",
+        "url": "https://fintegrity.cn/global-search/39818bb0-621d-4dde-b47a-86e587adc95a",
+        "summary": "傅通自业把 Resend 数据工程师列为全球远程、中国可申请，卡片英文却同时写了美洲或欧洲时区。"
+      },
+      {
+        "kind": "规则",
+        "by": "resend.com",
+        "url": "https://resend.com/careers/36f64558-3043-40b0-b589-8a6a2d38f85e",
+        "summary": "Resend 原招聘说明要求人在美洲或欧洲时区，且需偶尔出行。"
+      },
+      {
+        "kind": "核对",
+        "by": "fintegrity.cn",
+        "url": "https://fintegrity.cn/global-search/5af2a721-fdf3-4cfd-9cd6-72ccba46b18c",
+        "summary": "另一条韩国岗位也带中国可申请标签，仍须按原雇主的所在地和岗位条件判断。"
+      }
+    ]
+  },
+  "HC-027": {
+    "checked_at": "2026-12-27",
+    "pitch": "礼券能折算，不等于人人能提到银行卡",
+    "gate": "提现通道限地区",
+    "test": "先看可兑换礼品的地区、门槛和有效期，没有适用通道就不为提现而做题。",
+    "sources": [
+      {
+        "kind": "规则",
+        "by": "百度众测 · 入门帮助",
+        "url": "https://zhongce.baidu.com/crowdtest/help/doc/id/154",
+        "summary": "公开所说的 5 至 10 天是发放礼券的时间，不能直接当作现金到账时间。"
+      },
+      {
+        "kind": "核对",
+        "by": "百度众测 · 银行卡兑换页",
+        "url": "https://zhongce.baidu.com/crowdtest/n/gift/showCashGift",
+        "summary": "该页明确限定为非中国大陆居民使用。大陆用户应在自己的账户内核对兑换途径。"
+      },
+      {
+        "kind": "核对",
+        "by": "百度众测 · 任务广场",
+        "url": "https://zhongce.baidu.com/mark/task/index",
+        "summary": "公开样例能帮助理解任务内容，当前可接数量仍需登录确认。"
+      }
+    ],
+    "alert_order": 9
+  },
+  "HC-028": {
+    "checked_at": "2026-12-27",
+    "pitch": "公会收到款，成员还要等谁发工资",
+    "gate": "公会长代发",
+    "test": "先比对招募方、公会名称和付款人，三者关系不清就不要交样本。",
+    "sources": [
+      {
+        "kind": "规则",
+        "by": "京东众智 · 个人如何参与",
+        "url": "https://opendoc.jd.com/JDcrowdwise/instruction/part3/part3.1.html",
+        "summary": "平台说明个人需申请加入企业公会，招募由公会安排，成员工资由会长代发。平台注册、通过公会审核、获得任务是三个步骤。",
+        "date": "2020-10-12",
+        "disclosure": "旧帮助页仍可读，2026 年是否沿用这些条件有待确认。"
+      },
+      {
+        "kind": "核对",
+        "by": "京东众智 · 公会规范",
+        "date": "2020-10-12",
+        "url": "https://opendoc.jd.com/JDcrowdwise/instruction/part2/part2.3.html",
+        "summary": "公会按有效数据量结算，涉及抽检、返修及延期。这份规则不能用来推算普通成员的个人时薪。"
+      }
+    ]
+  },
+  "HC-029": {
+    "checked_at": "2026-12-27",
+    "pitch": "“可领取”的 3,000 元其实是设备押金",
+    "gate": "先看谁付钱",
+    "test": "把报价单中的租金、押金、个人报酬分成三行。没有第三行就只当设备支出。",
+    "sources": [
+      {
+        "kind": "核对",
+        "by": "友数 AI · 计时任务详情",
+        "url": "https://youshuai.cn/tasks/1",
+        "summary": "页面虽有单价和剩余工时，描述明确写明这是示例。无法据此确认有可领取的工作。"
+      },
+      {
+        "kind": "规则",
+        "by": "友数 AI · 采集设备租赁说明",
+        "url": "https://youshuai.cn/tasks/65",
+        "summary": "此条是租赁咨询。先交 3000 元押金和首期租金，月租按期限变化，归还设备且通过验收后才退押金。"
+      },
+      {
+        "kind": "核对",
+        "by": "友数 AI · 宠物照片采集",
+        "url": "https://youshuai.cn/tasks/66",
+        "summary": "另有真实描述交付要求的采集页，要求俯拍原图、核对品种、筛除含人脸的照片。须先询价，页面本身无法证明有剩余份额。"
+      }
+    ],
+    "alert_order": 3
+  },
+  "HC-030": {
+    "checked_at": "2026-12-27",
+    "pitch": "从小批量标注开始，先辨清发薪方",
+    "gate": "分清个人和公会",
+    "test": "对照任务说明留一份单价、退回标准和发薪方记录。先完成能独立结算的一小批。",
+    "sources": [
+      {
+        "kind": "规则",
+        "by": "数加加 · 网页版申领条件",
+        "url": "https://shujiajia.com/support-center/zh/job/How-to-apply-jobs.html",
+        "summary": "帮助中心区分公会长申领和成员领取。报名或注册本身不能证明个人有任务。"
+      },
+      {
+        "kind": "核对",
+        "by": "数加加 · 结算单确认流程",
+        "url": "https://shujiajia.com/support-center/zh/finance/Team-leader-confirm-the-online-settlements.html",
+        "summary": "公会长核对结算单，金额有异议可以拒绝并说明。签字后预计审核 5 至 7 个工作日。"
+      },
+      {
+        "kind": "规则",
+        "by": "数加加 · 公会提现流程",
+        "url": "https://shujiajia.com/support-center/zh/finance/Team-leader-initiate-the-withdrawal.html",
+        "summary": "提交提现申请后通常还需 3 至 5 个工作日反馈。企业公会要交发票资料，个人公会由会长签名。"
+      },
+      {
+        "kind": "核对",
+        "by": "七八七八七八 · 中国区 App Store 评论",
+        "url": "https://apps.apple.com/cn/app/shujiajia/id1461753422",
+        "summary": "这位用户称经第三方领到任务，做完后联系不上对方，也没收到报酬。公开评论不能确定责任在平台还是中间方。",
+        "disclosure": "页面仅显示月日，年份未确认。用户单方反馈，未获独立裁定。"
+      }
+    ]
+  },
+  "HC-033": {
+    "checked_at": "2026-12-27",
+    "pitch": "用真实项目测模型、写体验或出专业题",
+    "gate": "三条路径各有门槛",
+    "test": "从自己的代码或表格中找一个可复现问题，列三个验收点，再对照正在招募的任务。",
+    "sources": [
+      {
+        "kind": "亲历",
+        "by": "PamelaAI·H · X",
+        "date": "2026-11-16",
+        "url": "https://x.com/pamelaaaaa1218/status/2122151965207777790",
+        "summary": "她拿自己做过的小程序测试代码，又对比模型产出的报表。自述六期众测合计约 3500 元，发文时专业出题还在等验收。",
+        "disclosure": "核对时原帖浏览量超过 10 万。作者附邀请链接，收入为个人自述。",
+        "badge": "Pamela 亲历"
+      },
+      {
+        "kind": "受阻",
+        "by": "PamelaAI·H · X",
+        "date": "2026-12-25",
+        "url": "https://x.com/pamelaaaaa1218/status/2136458327316127832",
+        "summary": "她后来披露另一期众测结算为零，提醒参与者检查评语位置和评分是否对应。",
+        "disclosure": "作者自述，未核验个人流水或其他参与者的收益。"
+      },
+      {
+        "kind": "亲历",
+        "by": "PamelaAI·H · X",
+        "date": "2026-12-25",
+        "url": "https://x.com/pamelaaaaa1218/status/2136355652562001985",
+        "summary": "同日她又提到专业出题等了约两个月后有了回款。与前一条零结算属于不同任务，未核到完整账单。",
+        "disclosure": "原帖带邀请链接。"
+      },
+      {
+        "kind": "访谈",
+        "by": "投资界 · 21 财经转载",
+        "date": "2026-12-25",
+        "url": "https://m.21jingji.com/article/20261225/herald/8b727801c1189a682fe4f55444a6081b.html",
+        "summary": "受访者方映真描述了题目分档、返修机会有限及等待质检的经历。任务不同，单题金额不能外推。",
+        "disclosure": "来自多平台采访，仅对应受访者参与过的项目。"
+      },
+      {
+        "kind": "核对",
+        "by": "PamelaAI·H · 邀请说明",
+        "date": "2026-11-12",
+        "url": "https://x.com/pamelaaaaa1218/status/2120766097360363798",
+        "summary": "她从火山引擎收到邀请，在 Xpert 结算。她明确提醒买套餐不保证会收到邀请。"
+      },
+      {
+        "kind": "规则",
+        "by": "Xpert 专家社区",
+        "url": "https://www.corexpertdata.com/",
+        "summary": "平台介绍了模型评测、真实任务验证与专家数据共建。具体期次和激励条件以各自任务书为准。"
+      }
+    ],
+    "routes": [
+      {
+        "name": "模型众测",
+        "gate": "按期邀请",
+        "work": "用已有小程序测代码，或拿工作报表测试办公任务。下载结果，运行代码、验算数据，再逐项对齐分数与评语。",
+        "pay": "Pamela 自述六期合计约 3,500 元。后来另一期结算为零，评分与评语错位可能让整份提交无效。",
+        "source": "https://x.com/pamelaaaaa1218/status/2136458327316127832"
+      },
+      {
+        "name": "创作交流",
+        "gate": "众测后的另行邀请",
+        "work": "查站内信，按当期要求写经验、提交链接。内容平台和项目方分别审核，她的第一篇曾退回修改。",
+        "pay": "作者前两期小红书笔记合计获 100 元基础奖励。后一期换渠道、有互动门槛，不能照搬早期单价。",
+        "source": "https://x.com/pamelaaaaa1218/status/2122151965207777790"
+      },
+      {
+        "name": "专业出题",
+        "gate": "广场报名，先审资历",
+        "work": "把真实业务里的难题改成脱敏案例，给出可验证答案、依据和评分标准。资格通过后还要验收题目。",
+        "pay": "原帖发布时仍未结款。作者后续说约两个月后收到这笔报酬，未提供可独立核验的流水。",
+        "source": "https://x.com/pamelaaaaa1218/status/2136355652562001985"
+      }
+    ],
+    "feature": {
+      "entry": "invitation",
+      "settlement": "defined",
+      "cost": "low",
+      "demand": "supplied",
+      "scope": "domestic"
+    }
+  },
+  "HC-034": {
+    "checked_at": "2026-12-27",
+    "pitch": "用行业履历申请出题和答案评审",
+    "gate": "先审履历，按任务报名",
+    "test": "拿一个做过的项目写出有依据的答案和扣分点，记录准备和核对花了多久。",
+    "sources": [
+      {
+        "kind": "亲历",
+        "by": "三哥 · 产品笔记",
+        "date": "2026-11-15",
+        "url": "https://www.woshipm.com/ai/6494059.html",
+        "summary": "作者在人人都是产品经理记录了审核、签约和收到 12 个匹配推荐的过程。还需逐项报名，推荐数量不能当作接单数量。",
+        "disclosure": "核对时作者在该站发文超过 200 篇，累计阅读超过 97 万。原文带推荐码，活动奖励未计入收入。",
+        "badge": "三哥亲历"
+      },
+      {
+        "kind": "受阻",
+        "by": "PamelaAI·H · X",
+        "date": "2026-11-16",
+        "url": "https://x.com/pamelaaaaa1218/status/2122151965207777790",
+        "summary": "她也提交了材料，但没有通过当期筛选。个人履历与项目能否匹配会影响结果。",
+        "disclosure": "文中列出推荐入口。"
+      },
+      {
+        "kind": "规则",
+        "by": "腾讯智囊团",
+        "url": "https://experthub.tencent.com/",
+        "summary": "官方说明报名前可以查看任务难度、计价和验收条件，页面未承诺人人有单。"
+      }
+    ],
+    "feature": {
+      "entry": "screen",
+      "settlement": "defined",
+      "cost": "low",
+      "demand": "supplied",
+      "scope": "domestic"
+    }
+  },
+  "HC-035": {
+    "checked_at": "2026-12-27",
+    "pitch": "用保险实务出题，质检通过后按题周结",
+    "gate": "本科及以上，需保险经验",
+    "test": "先把一件保险实务改写成不含真实客户资料的提纲。问清试题费用、质检标准和退改次数，再写完整答案。",
+    "sources": [
+      {
+        "kind": "规则",
+        "by": "Bencher AI 服务协议",
+        "date": "2026-07-16",
+        "url": "https://bencherai.com/terms.html",
+        "summary": "协议允许按约定退回、不接收或不支付未验收的成果。付款时点取决于书面规则。"
+      },
+      {
+        "kind": "核对",
+        "by": "Bencher AI 职位页",
+        "url": "https://bencherai.com/jobs?job=110",
+        "summary": "公开职位 110 要求保险业务经历。岗位展示按题结算的报价和估计时薪，另说明质检后周结。具体以双方约定为准。"
+      },
+      {
+        "kind": "核对",
+        "by": "PamelaAI·H · X",
+        "url": "https://x.com/pamelaaaaa1218/status/2122151965207777790",
+        "date": "2026-11-16",
+        "summary": "文章把 Bencher AI 列为另一条专家渠道。当前能打开的是第 110 号保险专家职位，不能从作者的众测回款推断保险题报酬。",
+        "disclosure": "同篇文章提及的渠道，未据此认定作者已结算。原文含推广入口。"
+      }
+    ],
+    "routes": [
+      {
+        "name": "保险场景评测题",
+        "gate": "本科及以上，有保险市场实务",
+        "work": "选一段本人参与的保险业务，先脱敏。需要完整业务经历，熟悉保险术语还不够。",
+        "pay": "公开职位按题标价，另标折算时薪。质检通过才按周结算，退回或不验收可能不计费。",
+        "source": "https://bencherai.com/jobs?job=110"
+      }
+    ],
+    "feature": {
+      "entry": "screen",
+      "settlement": "dated",
+      "cost": "low",
+      "demand": "supplied",
+      "scope": "domestic"
+    }
+  },
+  "HC-036": {
+    "checked_at": "2026-12-27",
+    "pitch": "给专业题找依据，或给别人的答案做质检",
+    "gate": "先试标再结算",
+    "test": "试做一小批，记下查证和返修的时间，用确认报酬除以全部用时再判断是否继续。",
+    "sources": [
+      {
+        "kind": "访谈",
+        "by": "南风、方映真 · 投资界采访",
+        "date": "2026-12-25",
+        "url": "https://m.21jingji.com/article/20261225/herald/8b727801c1189a682fe4f55444a6081b.html",
+        "summary": "南风做过质检，发现一份地方方案只用了全国数据，无法支持结论。另一位受访者方映真则说，第一次出的题没通过。",
+        "disclosure": "两位受访者来自同一篇报道，由 21 财经转载。",
+        "badge": "南风等人访谈"
+      },
+      {
+        "kind": "规则",
+        "by": "TalentsAI 常见问题",
+        "url": "https://www.talents-ai.com/",
+        "summary": "平台按合格数量或有效工时计算。周结先入钱包，从钱包提现到银行卡还要另等。"
+      },
+      {
+        "kind": "核对",
+        "by": "PamelaAI·H · X",
+        "url": "https://x.com/pamelaaaaa1218/status/2122151965207777790",
+        "date": "2026-11-16",
+        "summary": "作者提到这里要先审核或试标。现行结算按合格任务计算，原文中的新人活动没有计入报酬。",
+        "disclosure": "同篇文章提及的渠道，未据此认定作者已结算。原文含推广入口。"
+      }
+    ],
+    "feature": {
+      "entry": "screen",
+      "settlement": "dated",
+      "cost": "low",
+      "demand": "supplied",
+      "scope": "domestic"
+    }
+  },
+  "HC-037": {
+    "checked_at": "2026-12-27",
+    "pitch": "用专业经验做模型评审，按小时或按条计费",
+    "gate": "逐项审履历，需按约开票",
+    "test": "先看协议第 3.1、3.5 和 4.2 条，列出自己能开的发票类型和能用的材料。",
+    "sources": [
+      {
+        "kind": "访谈",
+        "by": "方映真 · 投资界采访",
+        "date": "2026-12-25",
+        "url": "https://m.21jingji.com/article/20261225/herald/8b727801c1189a682fe4f55444a6081b.html",
+        "summary": "受访者说完成了三项任务，但当时要等邀请，可选任务不多。这个经历不能证明全站都在公开派单。",
+        "disclosure": "媒体采访，未核实其银行入账。"
+      },
+      {
+        "kind": "规则",
+        "by": "晓天睿士用户协议",
+        "date": "2026-06-17",
+        "url": "https://terms.alicdn.com/legal-agreement/terms/common_platform_service/20260130171554967/20260130171554967.html",
+        "summary": "第 3.1、3.5 和 4.2 条分别涉及工具限制、验收和发票。个人接单也要先问清开票方式。"
+      },
+      {
+        "kind": "核对",
+        "by": "晓天睿士 · 招募页",
+        "url": "https://www.siriser.com/siriser/jobs",
+        "summary": "12 月 27 日有计算机、金融、医疗等按小时招募，也有游戏、旅游等按条招募。计算机方向另列按条计价的具体项目。"
+      },
+      {
+        "kind": "核对",
+        "by": "晓天睿士 · 计算机领域",
+        "url": "https://www.siriser.com/siriser/jobs/detail?id=%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%A7%91%E5%AD%A6%E4%B8%8E%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD",
+        "summary": "计算机方向要求相关专业、指定院校背景和至少三年开发经验。关联项目另按条报价，页面倒计时两次读数相同，不能据此推算截止时间。"
+      },
+      {
+        "kind": "核对",
+        "by": "PamelaAI·H · X",
+        "url": "https://x.com/pamelaaaaa1218/status/2122151965207777790",
+        "date": "2026-11-16",
+        "summary": "原帖作者写明当时还没有亲自尝试。这里的任务记录来自另一位受访者，单价与开票要求分别查阅了招募页和用户协议。",
+        "disclosure": "同篇文章提及的渠道，未据此认定作者已结算。原文含推广入口。"
+      }
+    ],
+    "routes": [
+      {
+        "name": "按专业方向报名",
+        "gate": "计算机、法律、金融等",
+        "work": "先对照招募卡的履历要求。计算机方向另看开发经历、代码协作与单元测试能力。其他方向有各自的资格要求。",
+        "pay": "页面参考价包括计算机每小时 500 至 1,000 元、法律每小时 100 至 500 元。专业方向报价不能替代项目约定。",
+        "source": "https://www.siriser.com/siriser/jobs"
+      },
+      {
+        "name": "按具体项目交付",
+        "gate": "看任务、单位与验收标准",
+        "work": "在专业详情内看项目要求。12 月 27 日的计算机详情曾列出数据生产和质检任务，报名人数不等于剩余名额。",
+        "pay": "当天两个示例分别为每条 200 至 2,000 元和 100 至 1,000 元。倒计时两次读数相同，无法推算截止时间。实际报酬以最终定价和验收为准。",
+        "source": "https://www.siriser.com/siriser/jobs/detail?id=%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%A7%91%E5%AD%A6%E4%B8%8E%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD"
+      }
+    ],
+    "feature": {
+      "entry": "invitation",
+      "settlement": "defined",
+      "cost": "variable",
+      "demand": "supplied",
+      "scope": "limited"
+    }
+  },
+  "HC-038": {
+    "checked_at": "2026-12-27",
+    "pitch": "把修过的代码问题改成评分用例",
+    "gate": "先过教程和测评",
+    "test": "找一处已修复的代码问题，设计一个能稳定区分两种答案的测试用例。",
+    "sources": [
+      {
+        "kind": "访谈",
+        "by": "方映真 · 投资界采访",
+        "date": "2026-12-25",
+        "url": "https://m.21jingji.com/article/20261225/herald/8b727801c1189a682fe4f55444a6081b.html",
+        "summary": "她提到一次在 10 月 1 日完成题目、10 日前收到首笔报酬，也提到后续改题可能比初次出题难。",
+        "disclosure": "单次经历，未核对账单。"
+      },
+      {
+        "kind": "规则",
+        "by": "一面千识 · 编程方向",
+        "url": "https://meetchances.com/programmer",
+        "summary": "编程方向先完成基础教程与测评。公开问答区分自有平台双周结算和第三方规则，未保证派单或固定时薪。"
+      }
+    ],
+    "feature": {
+      "entry": "screen",
+      "settlement": "dated",
+      "cost": "low",
+      "demand": "supplied",
+      "scope": "limited"
+    }
+  },
+  "HC-039": {
+    "checked_at": "2026-12-27",
+    "pitch": "把自己解决过的问题写成有稿酬的教程",
+    "gate": "入选首页才按档计酬",
+    "test": "把最近解决的一个问题写成三步教程，找人照做一遍，再决定是否扩写。",
+    "sources": [
+      {
+        "kind": "亲历",
+        "by": "懒人有序 · 少数派",
+        "date": "2026-02-11",
+        "url": "https://sspai.com/post/106308",
+        "summary": "作者回顾 2025 年的写作，提到有文章上了首页并获得稿费。几篇长文超过万字，逐句润色很费时间。",
+        "disclosure": "个人回顾，未披露统一单价，也没有提供全部投稿的通过率。",
+        "badge": "懒人有序亲历"
+      },
+      {
+        "kind": "亲历",
+        "by": "ElijahLee · 少数派",
+        "date": "2017-12-17",
+        "url": "https://sspai.com/post/42354",
+        "summary": "作者复盘了一年的写稿收入，也单列了软件订阅和设备折旧。他有编辑约稿经历，设备也用于日常生活。",
+        "disclosure": "历史征文，不能据此估算今天的稿件通过率。"
+      },
+      {
+        "kind": "规则",
+        "by": "少数派创作手册",
+        "url": "https://manual.sspai.com/guides/compensation/",
+        "summary": "稿酬适用于符合特定收录条件的作品。社区发布、获得首页推荐和产生可提取收益是不同阶段。"
+      },
+      {
+        "kind": "核对",
+        "by": "少数派提现规则",
+        "url": "https://sspai.com/page/withdrawal",
+        "summary": "先签约并绑定本人支付宝，可提金额满 100 元才能申请。稿费显示在账号里后还要等转账。"
+      },
+      {
+        "kind": "核对",
+        "by": "少数派编辑部 · 审阅规则修订",
+        "date": "2026-10-15",
+        "url": "https://sspai.com/post/116181",
+        "summary": "编辑部区分社区精选和首页展示。希望获得首页展示，投稿前需核对首发要求，并评估内容相对已有文章的新意。"
+      }
+    ],
+    "feature": {
+      "entry": "screen",
+      "settlement": "defined",
+      "cost": "low",
+      "demand": "supplied",
+      "scope": "domestic"
+    }
+  },
+  "HC-040": {
+    "checked_at": "2026-12-27",
+    "pitch": "把已有读者的反复提问做成付费点评",
+    "gate": "需要自己的读者",
+    "test": "免费做一轮作品点评，记录多少人愿意回来继续提交，再算每周能承担多少次。",
+    "sources": [
+      {
+        "kind": "核对",
+        "by": "小木 Arvin · 知识星球",
+        "url": "https://doc.zsxq.com/muyouquan-sustained-planet-operation.html",
+        "summary": "这位 PPT 培训师先在公众号等渠道建立读者群，再通过持续点评和资源答疑维护社群。旧文里的永久制不能照搬。",
+        "disclosure": "平台受邀分享，作者同时推广自己的社群。"
+      },
+      {
+        "kind": "受阻",
+        "by": "jpdev · V2EX",
+        "date": "2019-06-26",
+        "url": "https://www.v2ex.com/t/577485",
+        "summary": "作者称运营初期已有两千多名好友与订阅者，但真正付费的只有少数人。四个月的收入中还包含其他平台。",
+        "disclosure": "这是早期个人样本。"
+      },
+      {
+        "kind": "规则",
+        "by": "知识星球提现规则",
+        "url": "https://doc.zsxq.com/planet-withdrawal-rules.html",
+        "summary": "支付渠道不同，等待周期可从数天拉长到约三个月，算账要按订单区分。"
+      }
+    ],
+    "feature": {
+      "entry": "open",
+      "settlement": "dated",
+      "cost": "low",
+      "demand": "self",
+      "scope": "domestic"
+    }
+  },
+  "HC-041": {
+    "checked_at": "2026-12-27",
+    "pitch": "用免费功能验证需求，再卖进阶工具",
+    "gate": "有开发者年费",
+    "test": "先让三位目标用户重复使用一个功能，确认哪一步愿意付钱，再决定是否承担年费。",
+    "sources": [
+      {
+        "kind": "亲历",
+        "by": "调皮的王登科 · 少数派",
+        "date": "2022-03-16",
+        "url": "https://sspai.com/post/72106",
+        "summary": "Becord 作者自述，首月约 5100 次下载、300 人购买内购。原文还核算了开发时间，曝光来自多个渠道。",
+        "disclosure": "作者推广自己的应用。这是 2022 年的个例。",
+        "badge": "王登科亲历"
+      },
+      {
+        "kind": "受阻",
+        "by": "Get到了桦 · 少数派",
+        "date": "2025-01-03",
+        "url": "https://sspai.com/post/95325",
+        "summary": "另一位开发者自述第一年只收了四十多美元，后来说的回本也只算开发者年费，没有计入工时。",
+        "disclosure": "作者自述，未核验个人流水或其他参与者的收益。"
+      },
+      {
+        "kind": "核对",
+        "by": "Becord · App Store",
+        "url": "https://apps.apple.com/cn/app/becord/id1608773156",
+        "summary": "中国区商店能对上作者、产品和内购选项，但商店公开信息不能核实订单数量。"
+      },
+      {
+        "kind": "规则",
+        "by": "Apple · 付款条件",
+        "url": "https://developer.apple.com/cn/help/app-store-connect/getting-paid/overview-of-receiving-payments/",
+        "summary": "付费协议、银行和税务信息必须有效。达到适用付款门槛才可进入付款周期。"
+      }
+    ],
+    "feature": {
+      "entry": "screen",
+      "settlement": "dated",
+      "cost": "upfront",
+      "demand": "self",
+      "scope": "domestic"
+    }
+  },
+  "HC-042": {
+    "checked_at": "2026-12-27",
+    "pitch": "把云服务器选型经验写给真正要购买的人",
+    "gate": "实名申请，成交计佣",
+    "test": "用官网公开价格算一个小网站的首年和续费成本，先检查这个产品是否在奖励范围内。",
+    "sources": [
+      {
+        "kind": "受阻",
+        "by": "hanbing · V2EX",
+        "date": "2019-10-30",
+        "url": "https://www.v2ex.com/t/614604",
+        "summary": "作者称，推荐客户买了云服务器，后台显示已关联却没有返利。次日他更新说，平台通过工单通知会补发，11 月 15 日又确认收到这一答复。",
+        "disclosure": "作者是推广参与者。旧活动的新客判定不能套用到今天，补发通知也不等于实际到账。"
+      },
+      {
+        "kind": "亲历",
+        "by": "cmlanche · 独立开发者博客",
+        "date": "2019-06-16",
+        "url": "https://cmlanche.github.io/2019/06/16/%E9%99%AA%E4%BC%B4%E9%98%BF%E9%87%8C%E4%BA%91%E8%B5%B0%E8%BF%87%E7%9A%845%E5%B9%B4%E4%B9%8B%E8%B7%AF/",
+        "summary": "作者为推广云主机自建了选购网站，记录约 150 人经推广接触产品，其中 8 人购买。他还单列了尚未兑现的云气。",
+        "disclosure": "作者经营云主机推荐网站，文末带活动助力链接。数据来自个人回顾，不能推算现行返佣率。"
+      },
+      {
+        "kind": "规则",
+        "by": "阿里云大使",
+        "url": "https://dashi.aliyun.com/agreement/join",
+        "summary": "实名后申请。本人或关联账户购买、客户归属冲突等情形可能无效。"
+      },
+      {
+        "kind": "核对",
+        "by": "阿里云帮助中心",
+        "url": "https://help.aliyun.com/zh/document_detail/138843.html",
+        "summary": "自 2026 年 9 月 1 日起关联周期为 90 天。个人认证大使绑定个人支付宝提现。"
+      },
+      {
+        "kind": "核对",
+        "by": "阿里云帮助中心",
+        "url": "https://help.aliyun.com/zh/document_detail/125358.html",
+        "summary": "一般第 31 天结算云气值。单客户佣金达到 1 万元时分两期。"
+      },
+      {
+        "kind": "核对",
+        "by": "阿里云推广",
+        "url": "https://promotion.aliyun.com/ntms/yunparter/index",
+        "summary": "官方推广入口说明如何建立关联、查看客户与发起提现。"
+      },
+      {
+        "kind": "核对",
+        "by": "阿里云开发者社区",
+        "url": "https://developer.aliyun.com/article/1792036",
+        "summary": "当月奖励规则还区分产品和客户条件，不能用最高比例估算所有订单。"
+      }
+    ],
+    "affiliation": true,
+    "feature": {
+      "entry": "screen",
+      "settlement": "dated",
+      "cost": "low",
+      "demand": "self",
+      "scope": "domestic"
+    }
+  },
+  "HC-043": {
+    "checked_at": "2026-12-27",
+    "pitch": "为已有客户做云服务选型，按合格首购计佣",
+    "gate": "首购和退款影响佣金",
+    "test": "用一个真实部署场景列明成本和适用人群，核对产品范围与客户归属再分享。",
+    "sources": [
+      {
+        "url": "https://developer.cloud.tencent.com/article/1492011",
+        "kind": "亲历",
+        "by": "用户 1078539 · 腾讯云开发者社区",
+        "date": "2024-01-19",
+        "summary": "作者介绍了自己用开发经验帮现有客户挑选云服务的过程。起步时已经有客户关系，不适合推算新账号发一个链接的收入。",
+        "disclosure": "日期为文章修改日。作者参与推广并有利益关联。历史收入未核账，费率按现行规则。"
+      },
+      {
+        "kind": "规则",
+        "by": "腾讯云开发者社区",
+        "url": "https://developer.cloud.tencent.com/article/2539548",
+        "summary": "指定产品首购按订单有效现金部分计算。降配和退款可能退佣，违规会被取消奖励。"
+      },
+      {
+        "kind": "核对",
+        "by": "腾讯云开发者社区",
+        "url": "https://developer.cloud.tencent.com/article/1458634",
+        "summary": "已有代理或销售直接服务的客户受限。每月 20 日核算上月，通常 1 至 2 个月汇入绑定银行卡。"
+      },
+      {
+        "kind": "核对",
+        "by": "腾讯云",
+        "url": "https://cloud.tencent.com/act/partner/cps",
+        "summary": "同一页的推广流程写每月 6 至 15 日核算，常见问题写 20 日。两处都另列 1 至 2 个月的付款期。不要把核算日当作到账日。"
+      }
+    ],
+    "affiliation": true,
+    "feature": {
+      "entry": "screen",
+      "settlement": "dated",
+      "cost": "low",
+      "demand": "self",
+      "scope": "domestic"
+    }
+  },
+  "HC-044": {
+    "checked_at": "2026-12-27",
+    "pitch": "公众号有 100 名关注者后可申请文章广告",
+    "gate": "真实关注者满 100 人",
+    "test": "已有公众号先核真实关注人数和程序化广告资格，预览一篇常规文章的广告位置。开通后分开记录阅读、广告展示、可结算收入与银行实收。",
+    "sources": [
+      {
+        "kind": "公告",
+        "by": "腾讯广告 · 新浪财经转载",
+        "url": "https://finance.sina.com.cn/roll/2026-03-24/doc-inhsavws1657899.shtml",
+        "summary": "公众号程序化广告门槛由 500 名关注者降至 100 名。可在微信公众平台的收入变现页或公众号助手的流量主入口申请。互选广告招募任务另限受邀作者。",
+        "disclosure": "按阅读单价结算是互选招募任务的规则，不能套用到程序化广告。",
+        "date": "2026-03-24"
+      },
+      {
+        "kind": "亲历",
+        "by": "生于Ai · X",
+        "date": "2026-10-26",
+        "url": "https://x.com/renagonzaga/status/2114669418433401152",
+        "summary": "作者从公众号后台的收入变现页申请程序化广告，提到 100 名关注者和累计广告数据，也记录了读者的停留时间与完读情况。",
+        "disclosure": "作者引导读者私信领取资料。未核银行流水，停留时间不是已证实的计价公式。"
+      },
+      {
+        "kind": "规则",
+        "by": "微信广告 · 公众号流量主成长营",
+        "url": "https://training.tencentads.com/uploads/202406/jSSG9yck_S2Ke5p.pdf#page=14",
+        "summary": "第 13 至 14 页说明个人结算代扣个税后打银行卡，企业需提供发票。第 18 至 20 页列出诱导点击和遮盖广告等违规示例，处罚可能包括冻结和扣减广告收入。",
+        "disclosure": "2024 年课件写个人结算后 30 个工作日内付款。旧粉丝门槛已更新，现行付款时限以实际协议为准。"
+      }
+    ],
+    "feature": {
+      "entry": "screen",
+      "settlement": "defined",
+      "cost": "low",
+      "demand": "self",
+      "scope": "domestic"
+    }
+  },
+  "HC-045": {
+    "checked_at": "2026-12-27",
+    "pitch": "给确实需要云资源的新客户做选型，分期收返利",
+    "gate": "实名个人，分四个月发放",
+    "test": "选一款客户确有需求的产品，把原价、活动总价、续费价和关联期限列在一张表里。先看订单在活动页是否有返佣标识。",
+    "sources": [
+      {
+        "kind": "核对",
+        "by": "百度智能云 · 活动页",
+        "url": "https://cloud.baidu.com/campaign/ambassador/index.html",
+        "summary": "页面面向实名个人，列出保护期、退款限制、订单查询和银行卡分期安排。"
+      },
+      {
+        "kind": "规则",
+        "by": "百度智能云 · 邀新规则",
+        "url": "https://cloud.baidu.com/doc/Yundashi/s/2ltqy0ovp",
+        "summary": "文档提到实名个人和企业，范围比活动页宽。两处均写明 30 天关联及返利分四个月发放。"
+      }
+    ]
+  },
+  "HC-046": {
+    "checked_at": "2026-12-27",
+    "pitch": "一毛钱卖资料，真正影响收入的是有效拉新数",
+    "gate": "订单数不等于有效新客",
+    "test": "先在活动原文中找允许的渠道、有效事件、去重规则和付款日。缺任何一项就不要买流量或购买教程。",
+    "sources": [
+      {
+        "kind": "核对",
+        "by": "任推邦 · 云盘活动",
+        "url": "https://gw.bd.cn/xmbk/856.html",
+        "summary": "平台确实发布过移动云盘推广活动。这条历史公告不能证明另一款网盘当前有同样的单价。"
+      },
+      {
+        "kind": "规则",
+        "by": "任推邦 · 计费类型",
+        "url": "https://www.bd.cn/zt/water2",
+        "summary": "业务页区分按任务或新客计费与按销售计费。宣传页给出的最高金额不适用于所有任务。"
+      },
+      {
+        "kind": "亲历",
+        "by": "蛋仔 · X",
+        "url": "https://x.com/shayu788/status/2126994675026350394",
+        "summary": "作者自述以低价商品提供免费入口信息，另从网盘拉新获得收入。未独立取得活动后台和对应的入账记录。",
+        "date": "2026-11-29",
+        "disclosure": "原文含推广邀请和进群引导。收入与新客数量均为作者自述。",
+        "badge": "推广者复盘"
+      }
+    ],
+    "alert_order": 1
+  },
+  "HG-001": {
+    "checked_at": "2026-12-27",
+    "pitch": "要有中国经验，工作时却必须住在目标地区之外",
+    "gate": "居住地有限制",
+    "test": "先读工作地点原文，实际居住地不符就跳过，不为此题准备材料。",
+    "sources": [
+      {
+        "kind": "规则",
+        "by": "We Work Remotely",
+        "url": "https://weworkremotely.com/remote-jobs/volga-partners-chinese-language-labor-payroll-hr-compliance-specialist-sme-ai-evaluator",
+        "summary": "亚洲合同岗要求相关教育或工作经历，标注 2027 年 1 月 16 日前申请。中文组要求中国大陆相关经验，工作地点和居住地均须在目标地之外。"
+      },
+      {
+        "kind": "核对",
+        "by": "Volga Partners · 招聘页",
+        "url": "https://apply.workable.com/volga-partners/j/7445A89B84/",
+        "summary": "Volga 在 Workable 的中俄合规评估招募中也写明，申请者必须住在中国大陆与俄罗斯以外，且在两地之外完成全部项目工作。"
+      }
+    ]
+  },
+  "HG-003": {
+    "checked_at": "2026-12-27",
+    "pitch": "在北京教球队使用运动分析软件",
+    "gate": "北京居住，需出差",
+    "test": "看雇主表单的北京居住和语言问题，用一次已有培训经历说明怎样解决客户操作困难。",
+    "sources": [
+      {
+        "kind": "核对",
+        "by": "Remotive · 转载页",
+        "url": "https://remotive.com/remote/jobs/all-others/implementation-consultant-6927459",
+        "summary": "转载标年薪 16 万至 20 万元，须在北京居住并能出差。"
+      },
+      {
+        "kind": "规则",
+        "by": "雇主招聘系统",
+        "url": "https://job-boards.greenhouse.io/hudl/jobs/8493540",
+        "summary": "Hudl 原岗写基本薪资 25 万至 35 万元人民币，要求住在北京、懂 Pro Suite 和中英双语。"
+      }
+    ]
+  },
+  "HG-007": {
+    "checked_at": "2026-12-27",
+    "pitch": "为 Alpha 物色高管与专业人才",
+    "gate": "每周全职 40 小时",
+    "test": "拿一次已脱敏的招聘案例写出找人、判断能力和最终录用的依据，先核对工时监控与所在地合同。",
+    "sources": [
+      {
+        "kind": "核对",
+        "by": "crossover.com",
+        "url": "https://www.crossover.com/",
+        "summary": "Alpha 招聘专员为长期全职岗。"
+      },
+      {
+        "kind": "规则",
+        "by": "support.crossover.com",
+        "url": "https://support.crossover.com/en-us/article/6855-payment-schedule-reference",
+        "summary": "按周核算，Payoneer 承包者一般在工作周结束后第二周的周三收款。"
+      },
+      {
+        "kind": "规则",
+        "by": "support.crossover.com",
+        "url": "https://support.crossover.com/article/6775-crossover-worksmart-faqs",
+        "summary": "WorkSmart 用于核实身份和工时。"
+      },
+      {
+        "kind": "规则",
+        "by": "support.crossover.com",
+        "url": "https://support.crossover.com/article/7090-setting-frequency-of-worksmart-screenshots",
+        "summary": "工作团队可开启屏幕截图并调整捕获频率。"
+      },
+      {
+        "kind": "核对",
+        "by": "crossover.com",
+        "url": "https://www.crossover.com/jobs",
+        "summary": "Alpha 高管招聘岗为全球远程，每周 40 小时，时薪 100 美元。"
+      }
+    ]
+  },
+  "HG-013": {
+    "checked_at": "2026-12-27",
+    "pitch": "付费开通的是职位库，不是录用资格",
+    "gate": "注意自动续费",
+    "test": "先去雇主公开招聘页查一条目标职位，确认工作地再考虑信息成本。",
+    "sources": [
+      {
+        "kind": "规则",
+        "by": "FlexJobs",
+        "url": "https://www.flexjobs.com/faq",
+        "summary": "常见问题写明，订阅包含职位信息和求职服务。若不满意，须在订阅后的 14 天内取消并主动申请退款。"
+      },
+      {
+        "kind": "核对",
+        "by": "FlexJobs",
+        "url": "https://www.flexjobs.com/pricing",
+        "summary": "三个月方案标价每月 9.95 美元，首次实际预付 29.85 美元，之后每三个月自动续费。订阅费不抵工资。"
+      }
+    ]
+  },
+  "HG-021": {
+    "checked_at": "2026-12-27",
+    "pitch": "在上海给中文老师拍一条介绍片",
+    "gate": "上海现场，按项目报价",
+    "test": "挑已有的一条双语采访作品，按现场拍摄、粗剪、字幕定稿拆出档期和成本，不先拍免费样片。",
+    "sources": [
+      {
+        "kind": "核对",
+        "by": "Twine · 客户需求",
+        "url": "https://www.twine.net/projects/b9yq80-urgent-videographer-for-premium-profile-video-videographer-in-shanghai-china-job",
+        "summary": "买家要求 75 至 90 秒中英双语介绍片，预算 1500 至 3000 美元。"
+      },
+      {
+        "kind": "规则",
+        "by": "Twine 帮助中心",
+        "url": "https://help.twine.net/en/article/freelancer-faqs-o0svp6/",
+        "summary": "可免费入门，Pro 为附加功能，推荐使用 Twine Vault。"
+      },
+      {
+        "kind": "规则",
+        "by": "Twine 帮助中心",
+        "url": "https://help.twine.net/en/article/payout-methods-transaction-fees-1m26643/",
+        "summary": "美元订单走 Payoneer 收 4.60 美元，PayPal 收 6%，国际电汇收 10 美元加 3%。"
+      },
+      {
+        "kind": "规则",
+        "by": "Twine 帮助中心",
+        "url": "https://help.twine.net/en/article/how-to-get-paid-as-a-freelancer-on-twine-vault-direct-bill-1dhys3b/",
+        "summary": "Vault 先由平台保管，完成约定节点后由客户放款。"
+      }
+    ],
+    "feature": {
+      "entry": "screen",
+      "settlement": "negotiated",
+      "cost": "variable",
+      "demand": "supplied",
+      "scope": "domestic"
+    }
+  },
+  "HG-022": {
+    "checked_at": "2026-12-27",
+    "pitch": "还没接到项目，认证可能已经花钱",
+    "gate": "认证另收处理费",
+    "test": "先找有明确截止日期的活跃买家，再核算认证支出和最小提现余额。",
+    "sources": [
+      {
+        "kind": "核对",
+        "by": "guru.com",
+        "url": "https://www.guru.com/help/freelancer/non-u-s-bank-account/",
+        "summary": "中国列入支持国家，余额至少 100 美元。"
+      },
+      {
+        "kind": "规则",
+        "by": "guru.com",
+        "url": "https://www.guru.com/help/freelancer/id-verification-freelancer",
+        "summary": "信用卡验证时会有一笔可退的随机扣款。验证成功后另收 4.95 美元身份审核处理费。"
+      },
+      {
+        "kind": "核对",
+        "by": "guru.com",
+        "url": "https://www.guru.com/jobs/need-sourcing-agent-in-china/2120329",
+        "summary": "印刷采购项目要求在中国现场，索引时点距今约四个月。"
+      },
+      {
+        "kind": "核对",
+        "by": "guru.com",
+        "url": "https://www.guru.com/help/freelancer/about-id-verification-freelancer",
+        "summary": "官方将 4.95 美元列为身份认证处理费，和是否拿到订单无关。"
+      }
+    ]
+  },
+  "HG-027": {
+    "checked_at": "2026-12-27",
+    "pitch": "检查地图搜索有没有找对地方",
+    "gate": "本地居住五年",
+    "test": "选一个熟悉的同名商家，写出如何排除错误分店。对比语言和工时，Milky Way 先按每周 20 小时评估，账户未显示 Connected 前不做付费任务。",
+    "sources": [
+      {
+        "kind": "核对",
+        "by": "OneForma",
+        "url": "https://www.oneforma.com/projects/local-maps-search-evaluator/",
+        "summary": "Milky Way 要求当地居住五年、每周至少十小时及岗前培训，付费培训仅限部分地区且须全部达标。"
+      },
+      {
+        "kind": "核对",
+        "by": "OneForma",
+        "url": "https://www.oneforma.com/projects/local-search-quality-evaluator/",
+        "summary": "Lightspeed 要求流利英语、简历和认证，按小时、每月两次。"
+      },
+      {
+        "kind": "规则",
+        "by": "OneForma",
+        "url": "https://www.oneforma.com/help-center/general-inquiries/how-payments-work-on-oneforma/",
+        "summary": "中国区只走银行转账，通常满等值 10 美元，付款账号须显示 Connected。"
+      },
+      {
+        "kind": "受阻",
+        "by": "Sweet_Weight_3671 · Reddit",
+        "date": "2026-10-06",
+        "url": "https://www.reddit.com/r/OneFormaOfficial/comments/1wyx2nl/milkywaylightspeed_how_do_we_know_our_tryrating/",
+        "summary": "这位参与者做了一周 Lightspeed，计时页能看到工时，付款页却没有待付项目，也查不到质检结果。",
+        "disclosure": "作者没交代所在地和最终付款结果。记录有工时、通过验收和可以提现是三个不同状态。",
+        "badge": "审批追踪"
+      },
+      {
+        "kind": "规则",
+        "by": "OneForma",
+        "url": "https://www.oneforma.com/help-center/general-inquiries/how-to-complete-your-identity-verification-on-oneforma-steps-faqs/",
+        "summary": "部分项目前置身份核验，涉及本人有效证件与自拍。"
+      },
+      {
+        "kind": "核对",
+        "by": "OneForma",
+        "url": "https://www.oneforma.com/join/milkyway/",
+        "summary": "专项入口列中国，要求当地居住五年、每周至少 20 小时。按获批工作量和当地费率结算，申请时显示费率。"
+      }
+    ],
+    "feature": {
+      "entry": "screen",
+      "settlement": "dated",
+      "cost": "low",
+      "demand": "supplied",
+      "scope": "domestic"
+    }
+  },
+  "HG-028": {
+    "checked_at": "2026-12-27",
+    "pitch": "用普通话校对机器听错的对话",
+    "gate": "中国居民，每周约 20 小时",
+    "test": "对照官网示例，试着把一句重叠对话拆成说话人、原话和金额。再确认自己每周能否稳定排出 20 小时。",
+    "sources": [
+      {
+        "kind": "核对",
+        "by": "Appen Experts",
+        "url": "https://appenexperts.com/arcanine-zh-cn/",
+        "summary": "普通话母语者每周约 20 小时，最高每小时 6.97 美元，每月第一周由 Appen 向 Upwork 提交账单。官网用客服账单示例演示怎样校正重叠语音及金额，流程包含测试和身份验证。"
+      },
+      {
+        "kind": "规则",
+        "by": "CrowdGen 帮助中心",
+        "url": "https://crowdgen.com/docs/general-onboarding/getting-started/crowdgen-contributor-standards-what-crowdgen-expects-from-you/",
+        "summary": "平台要求本人真实参与并遵守贡献者标准。"
+      },
+      {
+        "kind": "规则",
+        "by": "Upwork 帮助中心",
+        "url": "https://support.upwork.com/hc/en-us/articles/211063888-How-to-withdraw-earnings-with-Direct-to-Local-Bank",
+        "summary": "Upwork 支持人民币本地银行提现，每笔 0.99 美元。"
+      }
+    ],
+    "feature": {
+      "entry": "screen",
+      "settlement": "dated",
+      "cost": "low",
+      "demand": "supplied",
+      "scope": "domestic"
+    }
+  },
+  "HG-029": {
+    "checked_at": "2026-12-27",
+    "pitch": "中文任务页面能打开，居住地仍可能不适用",
+    "gate": "限制中国所在地",
+    "test": "先读现行限制地区清单，不符合条件就不要做测试或发送证件。",
+    "sources": [
+      {
+        "kind": "规则",
+        "by": "mindrift.ai",
+        "url": "https://mindrift.ai/legal/eligibility-and-geographic-restrictions",
+        "summary": "Toloka 平台限制清单列出 China。"
+      },
+      {
+        "kind": "核对",
+        "by": "toloka.ai",
+        "url": "https://toloka.ai/legal/eligibility-and-geographic-restrictions",
+        "summary": "2026 年 12 月 18 日更新的准入条款把中国列入限制范围，涉及注册、账户维持和使用。"
+      }
+    ]
+  },
+  "HG-036": {
+    "checked_at": "2026-12-27",
+    "pitch": "为对话录音降噪，按交付结果报价",
+    "gate": "投标可能需要余额",
+    "test": "先用自己有权使用的十秒素材对比处理效果，按总时长和最低佣金算一遍净价。",
+    "sources": [
+      {
+        "kind": "规则",
+        "by": "Freelancer",
+        "url": "https://www.freelancer.com/feesandcharges",
+        "summary": "固定项目收 10% 或 5 美元取高，部分投标须有 20 美元或更高余额。提现扣费后最低 50 美元，快速提现费 1 美元。"
+      },
+      {
+        "kind": "规则",
+        "by": "Freelancer",
+        "url": "https://www.freelancer.com/support/payments/15-day-delay-for-withdrawals?w=f",
+        "summary": "首次提现处理前需等待 15 天。"
+      },
+      {
+        "kind": "核对",
+        "by": "Freelancer",
+        "url": "https://www.freelancer.com/support/Payments/express-withdrawals",
+        "summary": "快速提现名单含人民币。"
+      },
+      {
+        "kind": "核对",
+        "by": "Freelancer",
+        "url": "https://www.freelancer.com/freelancers/china",
+        "summary": "可见在中国提供服务的卖家档案，不能证明收入。"
+      },
+      {
+        "kind": "核对",
+        "by": "Freelancer",
+        "url": "https://www.freelancer.com/projects/audio-editing/audio-clarity-enhancement-40885350",
+        "summary": "原单标明 2027 年 1 月 3 日截止。要求降低背景音乐并保留谈话清晰度。"
+      },
+      {
+        "kind": "规则",
+        "by": "Freelancer",
+        "url": "https://www.freelancer.com/support/employer/Payments/how-to-release-a-milestone-payment",
+        "summary": "客户检查约定成果后释放里程碑款。"
+      },
+      {
+        "kind": "核对",
+        "by": "Freelancer",
+        "url": "https://www.freelancer.com/jobs/",
+        "summary": "列表显示对话降噪和同名追加项目，各有独立编号。"
+      }
+    ]
+  },
+  "HG-041": {
+    "checked_at": "2026-12-27",
+    "pitch": "给已有原创照片增加一次授权机会",
+    "gate": "首售满 45 天，满 25 美元",
+    "test": "找一张自摄、无人物和商标的照片，放大看焦点与噪点，先确认收款账户合用，不为试投购买器材。",
+    "sources": [
+      {
+        "kind": "规则",
+        "by": "Adobe 帮助中心",
+        "url": "https://helpx.adobe.com/cn/stock/contributor/payments-earnings/payment-taxes/payment-requirements.html",
+        "summary": "满 25 美元且首售满 45 天后才可申请，须有效收款账户。"
+      },
+      {
+        "kind": "规则",
+        "by": "Adobe 帮助中心",
+        "url": "https://helpx.adobe.com/cn/stock/contributor/payments-earnings/payment-taxes/tax-witholding-rates-country.html",
+        "summary": "税率表单列中国，不能据此保证个别收款账户可用。"
+      },
+      {
+        "kind": "规则",
+        "by": "Adobe 帮助中心",
+        "url": "https://helpx.adobe.com/cn/stock/contributor/content-moderation/common-reasons-content-refusal.html",
+        "summary": "质量、权利及相似内容均可能造成拒稿。"
+      },
+      {
+        "kind": "受阻",
+        "by": "Caliamara · Adobe 社区",
+        "date": "2026-07-26",
+        "url": "https://community.adobe.com/questions-38/rejected-by-adobe-stock-for-quality-issues-1633968",
+        "summary": "作者自述一组自然云彩照片因质量问题被拒。",
+        "disclosure": "未能证实具体原因或审核方式，不能由此推算拒稿率。"
+      },
+      {
+        "kind": "核对",
+        "by": "contributor.stock.adobe.com",
+        "url": "https://contributor.stock.adobe.com/cn/",
+        "summary": "原创图像免费投稿，年满 18 岁、权属完整且有必要授权，图像版税 33%。"
+      }
+    ],
+    "feature": {
+      "entry": "screen",
+      "settlement": "defined",
+      "cost": "low",
+      "demand": "market",
+      "scope": "limited"
+    }
+  },
+  "HG-042": {
+    "checked_at": "2026-12-27",
+    "pitch": "把已有课程做成按月付费的会员内容",
+    "gate": "自带读者，按月付费",
+    "test": "先列一个月能兑现的内容和答疑次数，按一名会员的净收入试算维护时间，确认收款路径后再制作。",
+    "sources": [
+      {
+        "kind": "规则",
+        "by": "support.patreon.com",
+        "url": "https://support.patreon.com/hc/en-us/articles/39694936541965-Payouts-guide-for-creators-outside-of-the-US",
+        "summary": "付款表列 China 和 CNY。美元转本地币的银行付款有固定和换汇费用。"
+      },
+      {
+        "kind": "规则",
+        "by": "support.patreon.com",
+        "url": "https://support.patreon.com/hc/en-gb/articles/36426991446797-A-standard-platform-fee-for-new-creators-effective-after-4-August-2025",
+        "summary": "2025 年 8 月 4 日后新发布页面按标准 10% 平台费。"
+      },
+      {
+        "kind": "核对",
+        "by": "patreon.com",
+        "url": "https://www.patreon.com/cw/ngchinesehk/membership",
+        "summary": "NGChinese 会员页提供带中英文字幕的汉语课、笔记和答疑，证明权益可设置，不代表实际销量。"
+      },
+      {
+        "kind": "核对",
+        "by": "patreon.com",
+        "url": "https://www.patreon.com/create",
+        "summary": "创作者可开会员及销售数字商品，开通页面本身不产生收入。"
+      }
+    ]
+  },
+  "HG-043": {
+    "checked_at": "2026-12-27",
+    "pitch": "教人买对外包服务，按有效新客订单分成",
+    "gate": "满 100 美元可申请",
+    "test": "为一项小外包写一份怎么买、如何验收的清单。先看联盟申请条件和可用付款方式，再考虑推广。",
+    "sources": [
+      {
+        "kind": "亲历",
+        "by": "Less-Motor6702 · Reddit",
+        "date": "2025-07-12",
+        "url": "https://www.reddit.com/r/Affiliatemarketing/comments/1lxszsz/ive_tried_fiverr_affiliate_marketing_and_heres/",
+        "summary": "作者回忆自己刚推广时，第一天有 50 次点击，却没有人下单。大约一周后才见到首笔佣金。",
+        "disclosure": "作者招募邮件读者，回顾的是 2023 年的经历。未核实其账单，旧费率不作为本期报价。",
+        "badge": "首单经历"
+      },
+      {
+        "kind": "规则",
+        "by": "Fiverr 联盟帮助中心",
+        "url": "https://help-partnerships.fiverr.com/hc/en-us/articles/12994521796113-Commission-plans",
+        "summary": "Marketplace 普通计划按新买家首笔金额的 25% 计酬，此后 12 个月内其他订单按 10% 分成。注册无佣金。"
+      },
+      {
+        "kind": "核对",
+        "by": "Fiverr 联盟帮助中心",
+        "url": "https://help-partnerships.fiverr.com/hc/en-us/articles/16512094563601-Requesting-the-payment",
+        "summary": "余额达到 100 美元才可于次月 2 日起申请付款。平台另审订单与推广合规，付款日取决于申请时间。"
+      },
+      {
+        "kind": "核对",
+        "by": "Fiverr 联盟帮助中心",
+        "url": "https://help-partnerships.fiverr.com/hc/en-us/articles/12994470339473-Who-can-become-a-Fiverr-Affiliate",
+        "summary": "推广者须申请加入联盟，选择适合自己受众的产品与内容。"
+      },
+      {
+        "kind": "核对",
+        "by": "Fiverr 联盟入口",
+        "url": "https://affiliates.fiverr.com/index.php",
+        "summary": "官方推广者入口，不含本站的购买推荐参数。"
+      }
+    ],
+    "affiliation": true,
+    "feature": {
+      "entry": "screen",
+      "settlement": "defined",
+      "cost": "low",
+      "demand": "self",
+      "scope": "limited"
+    }
+  },
+  "HG-044": {
+    "checked_at": "2026-12-27",
+    "pitch": "向工具使用者推荐订阅，先算双重起付条件",
+    "gate": "至少三名合格客户",
+    "test": "用一个假设订单计算净佣，核对是否有三位潜在的独立订阅客户，不为申请而购买工具。",
+    "sources": [
+      {
+        "kind": "规则",
+        "by": "Apify 帮助中心",
+        "url": "https://docs.apify.com/legal/affiliate-program-terms-and-conditions",
+        "summary": "第 4、5 条约定前三个月 20%，其后 30%，有客户上限。首次至少累计 3 名合格推荐客户，且可支付佣金达 100 美元。"
+      },
+      {
+        "kind": "核对",
+        "by": "Apify",
+        "url": "https://apify.com/partners/affiliate",
+        "summary": "公开申请页说明推广计划和按合作等级计算的客户上限。"
+      }
+    ]
+  },
+  "HG-045": {
+    "checked_at": "2026-12-27",
+    "pitch": "促成合格的企业洽谈，按确认会议计酬",
+    "gate": "先获准，再引荐",
+    "test": "先用虚构公司套评分表。决策者下一级得 1 分，企业有 500 至 1 万名员工再得 1 分。提交任何客户信息前先取得书面参与资格、收款安排和客户同意。",
+    "sources": [
+      {
+        "kind": "核对",
+        "by": "evomap.ai",
+        "url": "https://evomap.ai/zh/partners",
+        "summary": "官网把独立个人引荐与企业渠道合作分开，列明签署声明、申请审核及合格会议奖励。"
+      },
+      {
+        "kind": "规则",
+        "by": "EvoMap · 合作政策",
+        "url": "https://files.evomap.ai/0108a4bd3b9d4a70",
+        "summary": "中文政策列出评分表、最低 2 分、先登记后引荐、确认周期、按月结算及拒付条件。"
+      },
+      {
+        "kind": "核对",
+        "by": "EvoMap · 合作政策",
+        "url": "https://files.evomap.ai/f88df506756eca07",
+        "summary": "英文政策也要求合规及必要批准，最终资格和付款以书面核准及当地法规为准。"
+      }
+    ]
+  },
+  "HG-046": {
+    "checked_at": "2026-12-27",
+    "pitch": "用自己的专业账号为品牌写一篇原创体验",
+    "gate": "至少 2,000 名关注者，需审核",
+    "test": "先看一份合规的品牌邀约，找出最低报酬、修订要求和有效曝光规则。没有保底时，按零保证收入判断要不要写。",
+    "sources": [
+      {
+        "kind": "核对",
+        "by": "Tutti · 角色与邀约",
+        "url": "https://tutti.so/",
+        "summary": "原创帖需要 2,000 名关注者并通过审核。只有部分邀约会承诺已批准且发布的稿件有最低金额。"
+      },
+      {
+        "kind": "规则",
+        "by": "Tutti · 计费和人民币提现",
+        "url": "https://tutti.so/faq",
+        "summary": "最终按有效曝光和活动池计算。人民币提现按收款人实名和签约要求办理，人工审核后扣服务费。"
+      },
+      {
+        "kind": "核对",
+        "by": "Tutti · 合作协议",
+        "url": "https://tutti.so/terms",
+        "summary": "开始前逐项确认活动规则、内容权利、账户和付款义务。平台接纳申请不代表品牌会选用。"
+      },
+      {
+        "kind": "核对",
+        "by": "X · 付费合作规范",
+        "url": "https://help.x.com/en/rules-and-policies/paid-partnerships-policy",
+        "summary": "商业关系需清楚标注。某些产品在指定市场受限，接单前须查活动行业及本人适用规则。"
+      },
+      {
+        "kind": "亲历",
+        "by": "蜗牛King · X",
+        "date": "2026-11-22",
+        "url": "https://x.com/isnail/status/2124381109245071617",
+        "summary": "作者说，自己打开平台时看到前两天一项推广的奖励。帖子同时谈到原创和互动任务，没有拆出各自的收入。",
+        "disclosure": "原帖附推荐链接，未核实其银行流水。这里只收录披露合作的原创稿，未把混合金额当作单篇稿酬。",
+        "badge": "推广者自述"
+      }
+    ],
+    "feature": {
+      "entry": "screen",
+      "settlement": "defined",
+      "cost": "low",
+      "demand": "market",
+      "scope": "domestic"
+    }
+  },
+  "HG-047": {
+    "checked_at": "2026-12-27",
+    "pitch": "两种余额分开算，任务完成了也可能一分提不出",
+    "gate": "互助积分不能提现",
+    "test": "先看任务卡的单位。遇到要求用本人账号批量点赞、互关或转发换报酬的任务就跳过，不充值凑门槛。",
+    "sources": [
+      {
+        "kind": "核对",
+        "by": "薪火 · 任务与余额",
+        "url": "https://xinhuo123.com/",
+        "summary": "官网列明 KX 无法提现，KU 两个来源分开达标，提现扣费。还列明部分任务会扣 10% 接单服务费。"
+      },
+      {
+        "kind": "规则",
+        "by": "X · 真实性规则",
+        "url": "https://help.x.com/en/rules-and-policies/authenticity",
+        "summary": "平台禁止组织虚假互动或人为放大分发。第三方任务平台的验收不能代替社交平台的许可。"
+      }
+    ],
+    "alert_order": 8
+  },
+  "HG-049": {
+    "checked_at": "2026-12-27",
+    "pitch": "旧分成截图无法证明今天的 X 账号能领钱",
+    "gate": "旧版已结束，新计划限地区",
+    "test": "先按实际居住地看新版支持地区，再看近 90 天符合口径的展示数。地区不符就不要为了分成购买订阅。",
+    "sources": [
+      {
+        "kind": "核对",
+        "by": "X · 旧计划说明",
+        "url": "https://help.x.com/en/using-x/creator-revenue-sharing",
+        "summary": "原有分成计划的历史门槛与截图已经不适合拿来预估新计划的收入。"
+      },
+      {
+        "kind": "规则",
+        "by": "X · 原创内容奖励",
+        "url": "https://help.x.com/en/using-x/original-content-rewards",
+        "summary": "新政策列出旧计划停止日、年龄、订阅、认证关注者和展示门槛，并另列支持地区与收款验证方式。"
+      }
+    ],
+    "alert_order": 4
+  },
+  "HG-050": {
+    "checked_at": "2026-12-27",
+    "pitch": "先测玩家愿不愿意再玩一局",
+    "gate": "先初测，正式发行才分成",
+    "test": "先在本地关掉广告，检查复活按钮和关卡切换会不会卡住。再让新玩家试玩一局，记录首次退出发生在哪里。",
+    "sources": [
+      {
+        "kind": "亲历",
+        "by": "Vijeet Deliwala · Medium",
+        "date": "2026-10-20",
+        "url": "https://medium.com/@vijeetdeliwala/people-are-earning-by-developing-browser-games-e2b9bdf5a937",
+        "summary": "Vijeet Deliwala 自述 Math Recall Rush 第一次被拒，补齐演示、调整视觉并实测手机和电脑后，收到的是基础测试批准。",
+        "disclosure": "作者宣传自己的游戏，原文未证明进入正式发行或收到广告款。"
+      },
+      {
+        "kind": "规则",
+        "by": "CrazyGames · 基础测试",
+        "url": "https://docs.crazygames.com/resources/basic-launch-metrics/",
+        "summary": "至少测试 7 天且达到 500 次游玩后结束，不够 500 次则第 21 天结束。还要看游玩时长、留存等表现。"
+      },
+      {
+        "kind": "规则",
+        "by": "CrazyGames · 广告审核",
+        "url": "https://docs.crazygames.com/requirements/ads/",
+        "summary": "基础测试期禁用广告且不分成。禁用后卡关或留下无效奖励按钮，可能被拒。"
+      },
+      {
+        "kind": "规则",
+        "by": "CrazyGames · 付款",
+        "url": "https://docs.crazygames.com/payouts/",
+        "summary": "个人或公司须填地址与国家。10 欧元为开票门槛，100 欧元才起付，通常次月 15 日开票。付款方式和费用因国家而异。"
+      }
+    ],
+    "feature": {
+      "entry": "screen",
+      "settlement": "dated",
+      "cost": "variable",
+      "demand": "market",
+      "scope": "limited"
+    }
+  },
+  "HG-051": {
+    "checked_at": "2026-12-27",
+    "pitch": "用试玩版争取网页游戏发行合作",
+    "gate": "严格筛选，注意独家期限",
+    "test": "列出已上线的网页版本和演示链接，包括 itch.io 上的试玩版。逐一核对撤下条件和已授出的权利，再决定是否谈独占。",
+    "sources": [
+      {
+        "kind": "亲历",
+        "by": "Artem Lanin · Medium",
+        "date": "2025-12-29",
+        "url": "https://medium.com/@playrea/from-hobby-to-67-million-gameplays-on-poki-in-2025-df2c147cfb27",
+        "summary": "Playrea 的 Artem Lanin 介绍团队如何看试玩录像改进猜表情游戏，自报 2025 年五款游戏合计约 6700 万次游玩。",
+        "disclosure": "团队年度回顾有推广属性。游玩次数是作者自报，不能当作收入。"
+      },
+      {
+        "kind": "规则",
+        "by": "Poki 测试说明",
+        "url": "https://developers.poki.com/guide/web-fit-test",
+        "summary": "适配测试一般持续 3 至 5 天，触达约一万人。测试及等待终审期间的广告占位不产生收入。"
+      },
+      {
+        "kind": "规则",
+        "by": "Poki 发行协议类型",
+        "url": "https://developers.poki.com/guide/revenue-deal-types",
+        "summary": "常见独占期限五年，涵盖网页、Discord 与 YouTube Playables，通常不包括 Steam、手机应用商店和主机。非独占可谈一次性费用且无分成。"
+      },
+      {
+        "kind": "规则",
+        "by": "Poki 收入分配",
+        "url": "https://developers.poki.com/guide/working-with-poki",
+        "summary": "合作示例按流量来源计算，直接访问产生的广告收入归开发者，平台带来的流量收入双方平分。"
+      },
+      {
+        "kind": "规则",
+        "by": "Poki 付款指南",
+        "url": "https://developers.poki.com/guide/payouts-billing",
+        "summary": "付款指南列出电汇和 PayPal，无法据此断言每个地区可用或承诺固定到账时间。"
+      },
+      {
+        "kind": "核对",
+        "by": "Poki 作品页",
+        "url": "https://poki.com/en/g/brainrot-puzzle",
+        "summary": "Poki 的 Brainrot Puzzle 页面列出开发团队 Playrea 和关联游戏，可交叉核对发行记录。"
+      }
+    ],
+    "feature": {
+      "entry": "screen",
+      "settlement": "negotiated",
+      "cost": "variable",
+      "demand": "market",
+      "scope": "limited"
+    }
+  },
+  "HG-052": {
+    "checked_at": "2026-12-27",
+    "pitch": "把网页游戏分发到合作网站赚广告分成",
+    "gate": "限公司或其他法律实体",
+    "test": "先把合同中签约主体、净收入扣除项和起付额列到一张表。若只有自然人身份，先停在资格核对，不花钱找人接入。",
+    "sources": [
+      {
+        "kind": "受阻",
+        "by": "Frozennnn · HTML5 Game Devs",
+        "date": "2018-10-16",
+        "url": "https://www.html5gamedevs.com/topic/35325-anyone-using-gamedistributioncom-as-a-publisher/#comment-231852",
+        "summary": "Frozennnn 在开发者论坛自述此前拿过款，随后有数月款项延迟，未看到足以核实最终到账的凭证。",
+        "disclosure": "历史个案，无法据此判断今天的延付比例。"
+      },
+      {
+        "kind": "核对",
+        "by": "GameDistribution · Momo Games 案例",
+        "date": "2026-01-12",
+        "url": "https://blog.gamedistribution.com/momo-games-reaches-1-1-million-plays-with-watermelon-suika-game-on-gamedistribution/",
+        "summary": "平台介绍 Anul Agarwal 所在的 Momo Games 发行合成西瓜游戏，2023 年 11 月至 2025 年 9 月累计约 110 万次游玩。",
+        "disclosure": "日期为平台更新日，案例带推广性质，游玩数无法证明实际分账。"
+      },
+      {
+        "kind": "规则",
+        "by": "开发者协议",
+        "url": "https://static.gamedistribution.com/terms/developer.html",
+        "summary": "协议限定公司或其他法律实体，非独占全球分发。开发方获净收入 33%，累计 100 欧元起付，按月报可用日起 60 日内支付，通常提前 30 天通知终止。"
+      },
+      {
+        "kind": "规则",
+        "by": "平台付款问答",
+        "url": "https://gamedistribution.com/developers/faq/general-questions/when-will-i-get-paid/",
+        "summary": "付款问答分别列出 PayPal 50 欧元与银行 100 欧元，示例中 5 月收入在 6 月开票、7 月底支付。"
+      },
+      {
+        "kind": "规则",
+        "by": "合作申请要求",
+        "url": "https://gamedistribution.com/developers/partnership/",
+        "summary": "合作表允许选择未注册公司，仍要求团队名及所在地。平台检查作品原创性、推广素材和广告统计组件，质量审核最长约三周。"
+      }
+    ]
+  },
+  "HG-053": {
+    "checked_at": "2026-12-27",
+    "pitch": "网页试玩收打赏，完整版付费下载",
+    "gate": "打赏与付费下载分开",
+    "test": "在本地解压试玩包，用浏览器打开本地测试站点，检查首屏与资源路径。再按一笔预期售价扣掉平台分成和支付费，决定用打赏还是付费下载。",
+    "sources": [
+      {
+        "kind": "亲历",
+        "by": "npckc · itch.io 开发日志",
+        "date": "2021-05-21",
+        "url": "https://npckc.itch.io/a-year-of-springs/devlog/255726/week-1-numbers-for-a-year-of-springs-how-i-did-didnt-do-promotion-for-the-game",
+        "summary": "npckc 公开《A YEAR OF SPRINGS》首周记录，458 次下载对应 324 笔付款，两个数字不能混用。",
+        "disclosure": "作者同时在销售自己的游戏。数字为当年自报，未核实实际净到账。"
+      },
+      {
+        "kind": "规则",
+        "by": "itch.io 网页游戏说明",
+        "url": "https://itch.io/docs/creators/html5",
+        "summary": "网页游戏打赏与付费下载分开。压缩包解开最多 1000 个文件、合计 500 MB，单个文件不超过 200 MB。"
+      },
+      {
+        "kind": "规则",
+        "by": "itch.io 收款和费用",
+        "url": "https://itch.io/docs/creators/payments.amp",
+        "summary": "平台抽成默认 10% 可调整，支付另收费。代收满 5 美元可申请，通常先等交易满 7 天，审核再用 10 至 14 天。一次性税务身份核验费 3 美元。"
+      },
+      {
+        "kind": "核对",
+        "by": "作者在售页",
+        "url": "https://npckc.itch.io/a-year-of-springs",
+        "summary": "同名作品页可查看 Windows、macOS 和 Linux 的付费下载版本。"
+      },
+      {
+        "kind": "规则",
+        "by": "平台质量规范",
+        "url": "https://itch.io/docs/creators/quality-guidelines",
+        "summary": "须披露生成式 AI 使用情况，自动批量创建低质量页面可能失去搜索展示。"
+      }
+    ],
+    "feature": {
+      "entry": "open",
+      "settlement": "defined",
+      "cost": "low",
+      "demand": "self",
+      "scope": "limited"
+    }
+  },
+  "HG-054": {
+    "checked_at": "2026-12-27",
+    "pitch": "算清回本销量再为游戏付发行费",
+    "gate": "每款应用先付 100 美元",
+    "test": "先请陌生玩家独立安装并试玩，记录卡点和愿付价格。把美术、配音、宣传和应用费相加，按每份预期净收入算出回本销量。",
+    "sources": [
+      {
+        "kind": "受阻",
+        "by": "Dani Marti · itch.io 开发日志",
+        "date": "2020-07-08",
+        "url": "https://danimarti.itch.io/crumbling-world/devlog/160435/crumbling-world-post-mortem-the-story-of-a-failure",
+        "summary": "Dani Marti 复盘《Crumbling World》，自报首月 Steam 售出 132 份、销售额 1242 美元，未能覆盖多年制作和美术、配音、宣传等开支。",
+        "disclosure": "作者自述的是早期销售额，未核实净到账，不能推算新游戏收入。"
+      },
+      {
+        "kind": "规则",
+        "by": "Steamworks 入驻指南",
+        "url": "https://partner.steamgames.com/doc/gettingstarted/onboarding?l=schinese",
+        "summary": "最初几款游戏缴纳应用费后至少等 21 天，公开预告页至少两周，版本和商店审核需 1 至 5 天。税务核验最长 30 天是另一项流程。"
+      },
+      {
+        "kind": "规则",
+        "by": "Steam Direct 应用费",
+        "url": "https://partner.steamgames.com/doc/gettingstarted/appfee?l=english&language=english",
+        "summary": "每款 100 美元费用不可退款。调整后总收入达到 1000 美元，才随付款返还该笔费用。"
+      },
+      {
+        "kind": "规则",
+        "by": "Steamworks 付款说明",
+        "url": "https://partner.steamgames.com/doc/finance/payments_salesreporting/faq?l=schinese",
+        "summary": "扣除退款、拒付及相关税款后按合同分成。最低付款额 100 美元，通常次月 30 日前支付，美国境外使用美元电汇。"
+      },
+      {
+        "kind": "核对",
+        "by": "Steam 游戏页",
+        "url": "https://store.steampowered.com/app/1003560/Crumbling_World/",
+        "summary": "玩家商店可查到《Crumbling World》的发行页和开发者信息。"
+      }
+    ],
+    "feature": {
+      "entry": "screen",
+      "settlement": "defined",
+      "cost": "upfront",
+      "demand": "self",
+      "scope": "limited"
+    }
+  },
+  "HG-055": {
+    "checked_at": "2026-12-27",
+    "pitch": "向海外安卓玩家销售游戏和内购道具",
+    "gate": "注册费 25 美元，另需封测",
+    "test": "付款前先列出愿意连续两周参与封测的 12 人和候补名单，为每人准备一项实际试玩任务及反馈表。凑不齐真实玩家就先不开户。",
+    "sources": [
+      {
+        "kind": "亲历",
+        "by": "Meowsay Games · Medium",
+        "date": "2025-05-30",
+        "url": "https://medium.com/@meowsaygames/stalled-projects-elusive-profits-a-developers-candid-6-month-retrospective-803c3492fa7b",
+        "summary": "Meowsay Games 自述把旧作翻译后面向海外发行，在 Reddit 募到志愿者，却不知道他们是否真的试玩。发文时 Google Play 版本仍在审核。",
+        "disclosure": "开发者本人的产品复盘，未说明该次审核结果或 Google Play 收入。"
+      },
+      {
+        "kind": "规则",
+        "by": "Google 商家地区清单",
+        "url": "https://support.google.com/googleplay/android-developer/answer/9306917?rd=2",
+        "summary": "中国一行同时支持开发者和商家注册，商家默认美元结算。"
+      },
+      {
+        "kind": "规则",
+        "by": "开发者注册说明",
+        "url": "https://support.google.com/googleplay/android-developer/answer/6112435?hl=en",
+        "summary": "注册人至少 18 岁，费用一次性 25 美元，不支持预付卡。需完成身份核验，新个人开发者另有安卓设备验证。"
+      },
+      {
+        "kind": "规则",
+        "by": "新个人账号封测要求",
+        "url": "https://support.google.com/googleplay/android-developer/answer/14151465",
+        "summary": "新个人账号至少 12 人连续加入封测 14 天后申请正式发布。平台还会了解玩家参与、反馈及改进，可能要求继续测试。"
+      },
+      {
+        "kind": "规则",
+        "by": "Google Play 服务费",
+        "url": "https://support.google.com/googleplay/android-developer/answer/112622?hl=en",
+        "summary": "新费率地区的标准新安装非订阅交易服务费为 20%，适用时另收 5% 结算费。旧费率地区加入相应计划后每年前 100 万美元适用 15%，超出部分 30%。"
+      },
+      {
+        "kind": "规则",
+        "by": "电汇门槛及费用",
+        "url": "https://support.google.com/googleplay/android-developer/answer/2700656?hl=en",
+        "summary": "中国列在支持电汇的地区中，最低付款额 100 美元。银行手续费可能从零到 50 美元以上。"
+      },
+      {
+        "kind": "核对",
+        "by": "同名团队作品页",
+        "url": "https://play.google.com/store/apps/details?hl=en&id=com.meowsay.tkingdomglobalgp",
+        "summary": "Google Play 可查 Meowsay Games 的《Spiritbone: Idle Necromancer》，标明广告与内购。页面不足以确认它就是复盘中所说的旧作。"
+      }
+    ],
+    "feature": {
+      "entry": "screen",
+      "settlement": "dated",
+      "cost": "upfront",
+      "demand": "self",
+      "scope": "domestic"
+    }
+  },
+  "HG-056": {
+    "checked_at": "2026-12-27",
+    "pitch": "月费 29.90 美元，至少 60 次合格下载才抵月费",
+    "gate": "须先付费或具有策展资格",
+    "test": "先对照收款地区与素材商用条款，按零销量和 60 次有效下载各算一次成本。没有大陆个人收款证明、不能接受永久授权或无法承受亏损时，不为投稿订阅。",
+    "sources": [
+      {
+        "url": "https://x.com/yihui_indie/status/2133800937160634384",
+        "kind": "核对",
+        "by": "Yihui · X",
+        "date": "2026-12-18",
+        "summary": "作者建议把剩余生成额度用于制作可出售的素材。未见这条建议附有独立供稿人的实际到账凭据。",
+        "disclosure": "作者资料列有该产品，存在推广关联。"
+      },
+      {
+        "kind": "核对",
+        "by": "GenFootage",
+        "url": "https://genfootage.com/creators",
+        "summary": "创作者页要求 1080p 或 4K、时长 5 至 60 秒的干净 MP4 或 MOV 母版。"
+      },
+      {
+        "kind": "规则",
+        "by": "GenFootage",
+        "url": "https://genfootage.com/contributor-terms",
+        "summary": "有效付费订阅或策展身份才能参与。纯 AI 作品经人工与自动审核。合格下载每次 0.50 美元，每位订户每月跨作者上限 20 次。冻结 14 天，满 50 美元按月支付。已授出的商用权在撤稿后继续有效。"
+      },
+      {
+        "kind": "核对",
+        "by": "GenFootage",
+        "url": "https://genfootage.com/pricing",
+        "summary": "Starter 按月付每月 29.90 美元。单靠有效下载抵销一个月费用至少需要 60 次。"
+      },
+      {
+        "kind": "核对",
+        "by": "docs.stripe.com",
+        "url": "https://docs.stripe.com/connect/cross-border-payouts",
+        "summary": "Stripe 标准自助跨境转账列举的地区没有中国大陆，另有其他方案。无法由此断定该平台实际开通了哪些地区。"
+      }
+    ],
+    "alert_order": 2
+  },
+  "HG-057": {
+    "checked_at": "2026-12-27",
+    "pitch": "做中文视频能吸引观众，开广告还要符合地区要求",
+    "gate": "先看实际居住地",
+    "test": "先对照本人居住地，再在 YouTube 工作室查看广告对应的有效观看数据。不要靠虚构资料或租借身份申请。",
+    "sources": [
+      {
+        "kind": "核对",
+        "by": "YouTube · 各项获利条件",
+        "url": "https://support.google.com/youtube/answer/94522?hl=zh-Hans",
+        "summary": "广告分成和会员等功能门槛不同。长视频与 Shorts 也采用不同的有效观看周期。"
+      },
+      {
+        "kind": "规则",
+        "by": "YouTube · 可加入地区",
+        "url": "https://support.google.com/youtube/answer/7101720?hl=zh-Hans",
+        "summary": "按真实的居住地判断是否在开放范围内。面向海外观众播出不会自动改变本人地区。"
+      },
+      {
+        "kind": "核对",
+        "by": "YouTube · 获利政策",
+        "url": "https://support.google.com/youtube/answer/1311392?hl=zh-Hans",
+        "summary": "批量生产和重复性内容也可能无法获利，账号达到数字门槛后仍要接受政策审查。"
+      }
+    ]
+  },
+  "OBS-024": {
+    "checked_at": "2026-12-27",
+    "pitch": "用真实上线经历申请全球远程工程岗",
+    "gate": "有生产开发经验",
+    "test": "先读申请页关于工程判断的开放题，用一次真实上线经历写下选择、取舍和结果，无须先做新项目。",
+    "sources": [
+      {
+        "kind": "受阻",
+        "by": "Patrick Golden · Chrysus.dev",
+        "date": "2026-05-16",
+        "url": "https://chrysus.dev/blog/interviewing-as-an-ai-engineer-at-automattic",
+        "summary": "作者自述 2025 年 9 月应聘同一软件工程师岗位，当天被拒。2026 年改投应用 AI 岗，经过文字和视频面试，仍因产品工程经验不符被拒。",
+        "disclosure": "个人求职经历，后一次为其他岗位。未作为录用或收入证明，引用链接不含推荐码。",
+        "badge": "应聘受阻"
+      },
+      {
+        "kind": "规则",
+        "by": "Automattic",
+        "url": "https://automattic.com/work-with-us/job/experienced-software-engineer/",
+        "summary": "面向全球的 Experienced Software Engineer 在列，明确薪资范围、当地货币及线上申请问题。"
+      },
+      {
+        "kind": "核对",
+        "by": "Automattic",
+        "url": "https://automattic.com/work-with-us/",
+        "summary": "流程会看书面回答，部分角色需短测或最长 20 小时的真实试做。"
+      },
+      {
+        "kind": "核对",
+        "by": "Automattic",
+        "url": "https://automattic.com/compensation/",
+        "summary": "公司说明全球统一薪资范围，具体定薪及复审参考贡献和业务表现。"
+      }
+    ],
+    "feature": {
+      "entry": "screen",
+      "settlement": "negotiated",
+      "cost": "low",
+      "demand": "supplied",
+      "scope": "limited"
+    }
+  },
+  "OBS-038": {
+    "checked_at": "2026-12-27",
+    "pitch": "每篇最高 500 美元，当前只收未来意向",
+    "gate": "已满员",
+    "test": "先查公告中的名额状态，未重新开放前不为此刊单独撰写长稿。",
+    "sources": [
+      {
+        "kind": "核对",
+        "by": "bugfender.com",
+        "url": "https://bugfender.com",
+        "summary": "原首页介绍应用日志和错误监测产品，另查到官网征稿页。"
+      },
+      {
+        "kind": "规则",
+        "by": "bugfender.com",
+        "url": "https://bugfender.com/blog/write-for-us/",
+        "summary": "仅接受未来意向。先过选题再写原创稿，终审发布才付费。"
+      }
+    ]
+  },
+  "OBS-041": {
+    "checked_at": "2026-12-27",
+    "pitch": "为设备厂商解决嵌入式 Linux 问题",
+    "gate": "申请禁用 AI，需出差",
+    "test": "先在职位中找到 Location 段，核对所在城市及出差安排，再准备一个实际设备落地的排错案例。",
+    "sources": [
+      {
+        "kind": "规则",
+        "by": "Canonical",
+        "url": "https://canonical.com/careers/6994398",
+        "summary": "普通话工程师面向亚太，办公城市有例外，最多三成出差，列薪酬构成与申请表。"
+      },
+      {
+        "kind": "核对",
+        "by": "Canonical · 官方申请表",
+        "url": "https://job-boards.greenhouse.io/canonical/jobs/6994398",
+        "summary": "申请地区含中国。表单要求本人独立撰写，使用 AI 或其他生成内容会取消申请资格。每年另需参加线下活动。"
+      }
+    ],
+    "feature": {
+      "entry": "screen",
+      "settlement": "negotiated",
+      "cost": "low",
+      "demand": "supplied",
+      "scope": "domestic"
+    }
+  },
+  "OBS-044": {
+    "checked_at": "2026-12-27",
+    "pitch": "远程为客户调试嵌入式 Linux",
+    "gate": "签约地区说明有差异",
+    "test": "选一个可公开的上游补丁，整理客户问题、修改和测试结果，对照申请页的咨询职责。",
+    "sources": [
+      {
+        "kind": "规则",
+        "by": "Collabora",
+        "url": "https://jobs.lever.co/collabora/1d10fee4-5504-4abb-a623-276c926aad03",
+        "summary": "Lever 列出全职远程、可选会议出差、按经验与所在地定薪和申请按钮。"
+      },
+      {
+        "kind": "核对",
+        "by": "Collabora",
+        "url": "https://www.collabora.com/careers.html",
+        "summary": "官网嵌入式 Linux 和内核顾问两岗均标为 Remote/Anywhere。"
+      }
+    ]
+  },
+  "OBS-045": {
+    "checked_at": "2026-12-27",
+    "pitch": "从部署和监控做起的亚太运维岗",
+    "gate": "亚太全职",
+    "test": "先按 DevOps Grad 的职责整理一个自动化部署或监控的实例，确认岗位仍接收所在国家的申请。",
+    "sources": [
+      {
+        "kind": "规则",
+        "by": "ConsenSys",
+        "url": "https://consensys.com/careers/devops-grad",
+        "summary": "页面显示 2026 年 10 月 8 日、亚太全职、远程团队及薪酬与股权说明。"
+      },
+      {
+        "kind": "核对",
+        "by": "ConsenSys",
+        "url": "https://jobs.ashbyhq.com/consensys/8277b0f7-ead4-4d51-82a8-135c21d336ae/",
+        "summary": "官方按钮指向同名 DevOps Grad 页面，只核到标题。"
+      }
+    ]
+  },
+  "OBS-084": {
+    "checked_at": "2026-12-27",
+    "pitch": "用编程智能体交付项目，自己报时薪",
+    "gate": "能开票的资深开发者",
+    "test": "用过去一次迁移写清如何确认改动没有改变行为，再对照五个申请问题估算每周可用工时与报价。",
+    "sources": [
+      {
+        "kind": "规则",
+        "by": "iRonin.IT",
+        "url": "https://www.ironin.it/careers/senior-software-engineer-agentic-systems",
+        "summary": "申请表询问工作国、时区、未含增值税时薪、可投入工时和开票方式。"
+      },
+      {
+        "kind": "核对",
+        "by": "iRonin.IT",
+        "url": "https://www.ironin.it/careers",
+        "summary": "只接受远程商业合同，筛选包含真实任务和共同复核，不提供雇佣岗位。"
+      }
+    ],
+    "feature": {
+      "entry": "screen",
+      "settlement": "negotiated",
+      "cost": "low",
+      "demand": "supplied",
+      "scope": "limited"
+    }
+  },
+  "OBS-132": {
+    "checked_at": "2026-12-27",
+    "pitch": "给 API 客户解决技术问题，兼顾销售支持",
+    "gate": "全球远程，须轮值",
+    "test": "拿一条自己解决过的 API 问题，写好给客户的答复和给工程团队的复现步骤，再评估是否愿兼顾销售与轮值。",
+    "sources": [
+      {
+        "kind": "规则",
+        "by": "SerpApi",
+        "url": "https://serpapi.com/careers/customer-success-engineer",
+        "summary": "职位数据列明地区包含中国，基础年薪为 7 万至 10 万美元。工作包含排错、工单、销售支持和周末轮值。"
+      },
+      {
+        "kind": "核对",
+        "by": "SerpApi",
+        "url": "https://serpapi.com/careers",
+        "summary": "公司开放职位表再次列出此岗。全球招聘，奥斯汀以外通常按独立承包签约。"
+      },
+      {
+        "kind": "亲历",
+        "by": "两名匿名候选人 · Glassdoor",
+        "date": "2025-04-03",
+        "url": "https://www.glassdoor.co.in/Interview/SerpApi-Customer-Success-Engineer-Interview-Questions-EI_IE6473899.0%2C7_KO8%2C33.htm",
+        "summary": "一人记录了三四次面谈、两次带回家做的作业，最终接受录用。另一人说，自己做了作业也没拿到录用通知，并提醒先问清签约形式。",
+        "disclosure": "两条同岗评价分别发表于 4 月 3 日及 2 月 10 日。匿名自述，未验证合同，不代表中国区录取率。",
+        "badge": "两种面试结果"
+      },
+      {
+        "kind": "受阻",
+        "by": "theatomsman · Hacker News",
+        "date": "2025-03-07",
+        "url": "https://news.ycombinator.com/item?id=43291854",
+        "summary": "另一名候选人称，多轮面谈和预计约四小时的作业后只收到通用拒信。发招聘帖的人回复，愿意了解具体情况，但并非每次都会提供详细反馈。",
+        "disclosure": "原招聘帖列出多个职位，未标明此人申请的岗位。只作为同一公司的面试经历，不能推算本岗作业时间。"
+      }
+    ],
+    "feature": {
+      "entry": "screen",
+      "settlement": "negotiated",
+      "cost": "low",
+      "demand": "supplied",
+      "scope": "domestic"
+    }
+  },
+  "OBS-256": {
+    "checked_at": "2026-12-27",
+    "pitch": "官方提示有人冒用工作室名义招聘",
+    "gate": "警惕假招聘",
+    "test": "从官网招聘页核对岗位和沟通渠道，遇到冒名招聘立即停止。",
+    "sources": [
+      {
+        "kind": "核对",
+        "by": "stinkstudios.com",
+        "url": "https://stinkstudios.com/",
+        "summary": "原站为创意工作室，招聘页另有防骗声明。"
+      },
+      {
+        "kind": "规则",
+        "by": "stinkstudios.com",
+        "url": "https://www.stinkstudios.com/careers",
+        "summary": "招聘页提醒假冒人员发布岗位，并声明暂时没有职位。"
+      }
+    ]
+  },
+  "OBS-260": {
+    "checked_at": "2026-12-27",
+    "pitch": "2.5 万美元是学费减免，不是发到手的奖金",
+    "gate": "限美国初创团队",
+    "test": "先把款项分成现金、抵扣和培训服务三类，再看团队所在地是否符合。",
+    "sources": [
+      {
+        "kind": "核对",
+        "by": "seaworthycollective.com",
+        "url": "https://www.seaworthycollective.com",
+        "summary": "主站以海洋科技创业孵化为主，入口指向 Startup Programs。"
+      },
+      {
+        "kind": "规则",
+        "by": "seaworthycollective.com",
+        "url": "https://www.seaworthycollective.com/seachange",
+        "summary": "三个月海洋数据创业孵化项目提供免参与费、无股权要求的资助，没有承诺把该金额付给个人。"
+      }
+    ]
+  }
+}

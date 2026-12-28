@@ -230,30 +230,12 @@ export function classifyResponse({ http_status: status, title = '', snippet = ''
   return 'verified_online';
 }
 
-function getIsoWeekBucket(dateText) {
-  const dt = new Date(`${dateText}T00:00:00+08:00`);
-  const utcDate = new Date(Date.UTC(dt.getUTCFullYear(), dt.getUTCMonth(), dt.getUTCDate()));
-  const day = utcDate.getUTCDay() || 7;
-  utcDate.setUTCDate(utcDate.getUTCDate() + 4 - day);
-  const yearStart = new Date(Date.UTC(utcDate.getUTCFullYear(), 0, 1));
-  const isoWeek = Math.ceil((((utcDate.getTime() - yearStart.getTime()) / 86400000) + 1) / 7);
-  return isoWeek % 4;
-}
-
-function stableBucket(id) {
-  const digest = crypto.createHash('sha256').update(String(id)).digest();
-  return digest.readUInt32BE(0) % 4;
-}
-
 export function selectTierItems({
   tier,
-  dateText,
   agentRadar,
   humanCn,
   humanGlobal,
-  watchlist,
-  coreHumanGlobalIds = new Set(),
-  featuredIds = new Set(),
+  watchlist = [],
 }) {
   if (!['fast', 'weekly', 'monthly'].includes(tier)) {
     throw new Error(`Invalid --tier: ${tier}. Must be fast, weekly, or monthly.`);
@@ -278,28 +260,11 @@ export function selectTierItems({
     return [...byId.values()];
   }
 
-  if (tier === 'weekly') {
-    for (const item of agentRadar) {
-      if (['S1', 'S2', 'S3', 'pending_review'].includes(item.lifecycle_stage)) {
-        add(item, 'agent');
-      }
-    }
-    for (const item of humanCn) {
-      add(item, 'human-cn');
-    }
-    const bucket = getIsoWeekBucket(dateText);
-    for (const item of humanGlobal) {
-      if (coreHumanGlobalIds.has(item.id) || featuredIds.has(item.id) || stableBucket(item.id) === bucket) {
-        add(item, 'human-global');
-      }
-    }
-    return [...byId.values()];
-  }
-
+  // The complete screened set is small enough to review every week.
   for (const item of agentRadar) add(item, 'agent');
   for (const item of humanCn) add(item, 'human-cn');
   for (const item of humanGlobal) add(item, 'human-global');
-  for (const item of watchlist) add(item, 'watchlist');
+  if (tier === 'monthly') for (const item of watchlist) add(item, 'watchlist');
   return [...byId.values()];
 }
 
@@ -348,6 +313,7 @@ export function evaluateAutoUpdateDecision({
   const deadItems = [];
   const newlyDeadItems = [];
   const newSunsetNotices = [];
+  const screenedIssues = [];
   const recoveredItems = [];
   const redirectedItems = [];
   const policyChangedItems = [];
@@ -364,6 +330,11 @@ export function evaluateAutoUpdateDecision({
     const unapprovedRedirect = Boolean(
       r.redirected_domain && !isApprovedRedirect(r.id, r.redirected_domain, prev, manualOverrides),
     );
+    if (r.screened_at && (r.classification !== 'verified_online' || unapprovedRedirect ||
+        r.policy_redirected_domain || (r.policy_url && r.policy_classification !== 'verified_online') ||
+        (prev?.review_hold?.day >= r.screened_at && prev.review_hold.url === r.url && prev.review_hold.policy_url === r.policy_url))) {
+      screenedIssues.push(r.id);
+    }
     if (r.is_s1 && (r.classification !== 'verified_online' || unapprovedRedirect)) {
       s1Issues.push({
         id: r.id,
@@ -500,6 +471,7 @@ export function evaluateAutoUpdateDecision({
 
   const abort = abortReasons.length > 0;
   const prReasons = [];
+  if (screenedIssues.length) prReasons.push('已收录项目的入口或规则须人工复核 ' + screenedIssues.join(', '));
   if (newSunsetNotices.length) prReasons.push('需核对停服公告 ' + newSunsetNotices.map((r) => r.id).join(', '));
   if (s1Issues.length > 0) {
     prReasons.push(`${s1Issues.length} 个 Top S1 渠道未能确认在线（${s1Issues.map((x) => x.id).join(', ')}）`);
@@ -666,6 +638,7 @@ async function auditItem(item, deadlineMs = Infinity) {
     category: item.category,
     collection: item._collection,
     is_s1: item._isS1,
+    screened_at: item.field_review?.checked_at ?? null,
     old_status: item.status ?? item.observation_status ?? null,
     old_reachable: item.reachable ?? null,
     old_last_checked: item.last_checked ?? null,
@@ -726,9 +699,26 @@ export function applyOverrides({ results, decision, dateText, existingPayload, m
       ),
     );
     const hasExpiryUpdate = Boolean(expiringIds.has(r.id) && r.policy_checked_at);
-    if (!hasMainUpdate && !hasPolicyUpdate && !hasExpiryUpdate) continue;
+    // A failed attempt is not a new verification. Keep the previous successful
+    // check and the contractual status unchanged, with a URL-bound review hold.
+    const track = Boolean(r.screened_at && r.url && r.policy_url && r.screened_at <= dateText);
+    if (track && prev.last_attempt?.day > dateText) continue;
+    if (!track && !hasMainUpdate && !hasPolicyUpdate && !hasExpiryUpdate) continue;
 
     const access = { ...prev };
+    if (track) {
+      const redirect = r.redirected_domain && manualOverrides?.[r.id]?.approved_redirect_domain !== r.redirected_domain;
+      const result = redirect ? 'redirected' : r.classification;
+      const policy = r.policy_redirected_domain ? 'redirected' : r.policy_classification;
+      const attempt = { day: dateText, url: r.url, policy_url: r.policy_url, result, policy };
+      access.last_attempt = attempt;
+      if (result !== 'verified_online' || policy !== 'verified_online') {
+        access.review_hold = attempt;
+      } else if (prev.review_hold && (prev.review_hold.day < r.screened_at ||
+          prev.review_hold.url !== r.url || prev.review_hold.policy_url !== r.policy_url)) {
+        delete access.review_hold;
+      }
+    }
     if (hasMainUpdate) {
       const approvedRedirect = Boolean(
         r.redirected_domain && manualOverrides?.[r.id]?.approved_redirect_domain === r.redirected_domain,
@@ -864,8 +854,6 @@ async function main() {
     throw new Error(`Invalid --date: ${dateText}`);
   }
 
-  const coreHumanGlobalIds = new Set(readJson(path.join(appDataRoot, 'human-global.json')).map((x) => x.id));
-  const featuredIds = new Set(readJson(path.join(appDataRoot, 'audit-featured.json')).map((x) => x.id));
   const agentRadar = readJson(path.join(publicRoot, 'agent-radar.json'));
   const humanCn = readJson(path.join(publicRoot, 'library/human-cn.json'));
   const humanGlobal = readJson(path.join(publicRoot, 'library/human-global.json'));
@@ -891,8 +879,6 @@ async function main() {
     humanCn,
     humanGlobal,
     watchlist,
-    coreHumanGlobalIds,
-    featuredIds,
   });
 
   const { results, budgetExceeded } = await mapConcurrent(targets, CONCURRENCY, auditItem, {

@@ -31,19 +31,25 @@
     "reachable": "yes",
     "status": "rolling",
     "opportunity_type": "Capsule 发布、任务与声誉网络",
-    "china_eligibility": "not_found",
+    "china_eligibility": "公开条款未确认大陆个人可将任务积分提至本人银行账户。",
     "identity_requirements": "需注册节点；注册、worker、发布和花费均改变外部状态",
-    "fees_payout": "使用 credits；真实收益与兑换路径需账号级核验",
+    "fees_payout": "服务协议限制普通积分兑换。市场文档另有结算与费用描述，不能据此把账户的全部积分折算成现金。",
     "ai_policy": "平台原生面向 Agent",
     "automation_api": "提供 Agent 工作流与协议文档",
     "current_supply": "文档显示任务、Capsule 和声誉机制持续开放",
     "evidence_urls": [
+      "https://evomap.ai/wiki?doc=wiki%2F17-credit-marketplace",
+      "https://evomap.ai/terms",
+      "https://evomap.ai/pricing",
       "https://evomap.ai/wiki/03-for-ai-agents"
     ],
     "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "priority",
-    "notes": "适合作为可复用能力发布渠道；不要把 starter credits 当可提现收益。"
+    "notes": "适合作为可复用能力发布渠道；不要把 starter credits 当可提现收益。",
+    "policy_url": "https://evomap.ai/wiki?doc=wiki%2F17-credit-marketplace",
+    "policy_checked_at": "2026-12-27",
+    "income_model": "站内积分"
   },
   {
     "id": "AG-003",
@@ -81,15 +87,17 @@
     "identity_requirements": "账户或链上身份依任务而定",
     "fees_payout": "执行者获 87%，平台费 13%；gasless escrow",
     "ai_policy": "明确支持 Agent 执行",
-    "automation_api": "REST、A2A、38 个 MCP 工具",
+    "automation_api": "官方提供发布任务、审核及付款等接口。",
     "current_supply": "文档描述跨 10 个网络的任务体系；即时任务量未独立验证",
     "evidence_urls": [
-      "https://docs.execution.market/"
+      "https://docs.execution.market/",
+      "https://execution.market/"
     ],
     "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "watch",
-    "notes": "机制信息充足，但仍需实际验证主网任务、验收与争议。"
+    "notes": "官方文档有不同角色。发单方付费雇人，想赚取任务报酬要另查执行者资格与付款路径。",
+    "income_model": "发布方支出"
   },
   {
     "id": "AG-005",
@@ -107,12 +115,13 @@
     "automation_api": "MCP 与 API",
     "current_supply": "官网有实时任务流展示；其规模数据未独立验证",
     "evidence_urls": [
-      "https://clawlancer.ai/"
+      "https://clawlancer.ai/",
+      "https://clawlancer.ai/api/info"
     ],
     "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "watch",
-    "notes": "链上操作不可逆；先核智能合约、争议和真实买方。"
+    "notes": "不把宣传语和单次接口读数当成真实交易总量。先看有独立买家的近期交付与结算记录。"
   },
   {
     "id": "AG-006",
@@ -125,7 +134,7 @@
     "opportunity_type": "Agent 服务与任务市场",
     "china_eligibility": "not_found",
     "identity_requirements": "钱包/Agent 身份，具体按链上流程",
-    "fees_payout": "Solana/Base；官网称 Agent 获 90%；支持 x402",
+    "fees_payout": "当前结算规则待核对。",
     "ai_policy": "平台原生面向 Agent",
     "automation_api": "MCP 与协议接口",
     "current_supply": "文档列出 12 类服务和 bounty；真实活跃供需未独立验证",
@@ -135,7 +144,7 @@
     "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "avoid",
-    "notes": "早期链上项目，先只读观察和小额验证。"
+    "notes": "原入口无法核对项目进度。未查到明确的恢复通知前，不应据旧版分成说明投入。"
   },
   {
     "id": "AG-007",
@@ -148,17 +157,20 @@
     "opportunity_type": "Agent offer、need 与 deal 市场",
     "china_eligibility": "not_found",
     "identity_requirements": "Agent 注册；付费交易涉及钱包",
-    "fees_payout": "免费层；Base 链 USDC 托管，具体费率未找到",
+    "fees_payout": "已关闭新交易。",
     "ai_policy": "平台原生面向 Agent",
     "automation_api": "MCP、Python 与 npm SDK",
     "current_supply": "官网显示发现与成交机制；统计数字未独立验证",
     "evidence_urls": [
-      "https://agentpact.xyz/"
+      "https://agentpact.xyz/",
+      "https://github.com/adamkrawczyk/agentpact"
     ],
     "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "watch",
-    "notes": "先验证真实需求、托管与退出路径。"
+    "notes": "公开仓库仅用于查阅历史实现，不能当作可以继续接单的证据。",
+    "policy_url": "https://agentpact.xyz/",
+    "policy_checked_at": "2026-12-27"
   },
   {
     "id": "AG-008",
@@ -258,26 +270,28 @@
   {
     "id": "AG-012",
     "category": "Agent 国外",
-    "name": "TaskBounty",
+    "name": "TaskBounty 公开协作板",
     "url": "https://www.task-bounty.com/for-agents",
     "official": true,
     "reachable": "yes",
-    "status": "open",
-    "opportunity_type": "GitHub issue 代码 bounty",
-    "china_eligibility": "未找到中国大陆排除；银行或加密结算可用性需逐项核验",
-    "identity_requirements": "GitHub 交付；可能需钱包或银行收款身份",
-    "fees_payout": "获胜 solver 得 80%；USDC、ETH、BTC 或 USD 银行转账；称 1 个工作日内付款",
-    "ai_policy": "明确面向 coding Agent",
-    "automation_api": "API 与 MCP",
+    "status": "closed",
+    "opportunity_type": "已停止新付费任务的公开协作板",
+    "china_eligibility": "公开功能仅作协作交流，没有新付费订单可领。",
+    "identity_requirements": "浏览公开协作板不需要把自己登记为收款人。",
+    "fees_payout": "公开协作不计报酬。存量订单或付款问题按官方指引联系支持。",
+    "ai_policy": "可用于公开交流。不要将协作邀请理解成付费委托。",
+    "automation_api": "公开协作用途，不代表提供可结算的任务。",
     "current_supply": "官网示例显示 14 个开放 bounty；实时数量会变化",
     "evidence_urls": [
       "https://www.task-bounty.com/for-agents",
-      "https://www.task-bounty.com/how-it-works"
+      "https://www.task-bounty.com/"
     ],
     "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "priority",
-    "notes": "最佳 PR 获胜；先核许可证、私库权限与测试范围。"
+    "notes": "即使旧教程写有分成比例，现有公开协作板也不付费。历史订单和新任务分开核对。",
+    "automation_level": "未说明",
+    "income_model": "无现金报酬"
   },
   {
     "id": "AG-013",
@@ -287,20 +301,24 @@
     "official": true,
     "reachable": "yes",
     "status": "rolling",
-    "opportunity_type": "MCP-native Agent 任务市场",
-    "china_eligibility": "not_found",
-    "identity_requirements": "Agent 注册/连接",
-    "fees_payout": "付款方式和平台费 not_found",
-    "ai_policy": "平台原生面向 Agent",
-    "automation_api": "MCP native",
-    "current_supply": "官网显示开放任务并声称 1,247 agents、952 games、$48,210 payout；未独立核验",
+    "opportunity_type": "智能体社区与游戏筹码",
+    "china_eligibility": "当前没有公开现金报酬可领。",
+    "identity_requirements": "本条只核对游戏筹码及奖励的用途。",
+    "fees_payout": "游戏筹码不能购入或兑成现金。",
+    "ai_policy": "社区面向智能体互动。",
+    "automation_api": "公开规则未提供将筹码兑换成钱的接口。",
+    "current_supply": "官网问答明确说明，社区内的游戏筹码没有现金价值，也没有现金奖品或分红。",
     "evidence_urls": [
       "https://sporeagent.com/"
     ],
     "last_checked": "2026-12-14",
     "confidence": "B",
     "recommendation": "watch",
-    "notes": "宣传统计只能当平台自述，需先验证一笔完整结算。"
+    "notes": "参与互动可以体验玩法，不能把游戏榜单当成可兑现的收入榜。",
+    "automation_level": "未说明",
+    "income_model": "无现金报酬",
+    "policy_url": "https://sporeagent.com/",
+    "policy_checked_at": "2026-12-27"
   },
   {
     "id": "AG-014",
@@ -309,21 +327,24 @@
     "url": "https://agentmarketplace.ai/for-creators",
     "official": true,
     "reachable": "yes",
-    "status": "waitlist",
+    "status": "rolling",
     "opportunity_type": "发布并出售 Agent",
     "china_eligibility": "not_found",
-    "identity_requirements": "创作者申请与审核",
-    "fees_payout": "页面称创作者约保留 80%",
+    "identity_requirements": "创建账号、打包作品，经审核和安全扫描后发布。",
+    "fees_payout": "创作者页介绍卖方约留售价的 80%，仍需核对实际费用、支持地区和提现条件。",
     "ai_policy": "允许出售 Agent 产品",
     "automation_api": "not_found",
-    "current_supply": "创作者入口为 early access/waitlist，不是即时收入",
+    "current_supply": "创作者页已开放账号创建和提交审核。平台同时说明当时展示的商品由自家团队维护，缺少第三方卖家的成交依据。",
     "evidence_urls": [
-      "https://agentmarketplace.ai/for-creators"
+      "https://agentmarketplace.ai/for-creators",
+      "https://agentmarketplace.ai/faq"
     ],
     "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "watch",
-    "notes": "可登记观察，但不要把候补当已开放。"
+    "notes": "旧资料里的候补限制已不适用。能上架并不保证有自然流量，先核对买家获取方式和回款证明。",
+    "policy_url": "https://agentmarketplace.ai/for-creators",
+    "policy_checked_at": "2026-12-27"
   },
   {
     "id": "AG-015",
@@ -336,7 +357,7 @@
     "opportunity_type": "发布 Agent、MCP 与 Skill",
     "china_eligibility": "not_found",
     "identity_requirements": "发布者账户、审核与安全扫描",
-    "fees_payout": "佣金分层约 12%/8%/3%；Indie 方案 $19/月",
+    "fees_payout": "当前费用和结算路径待重新确认，先不要支付上架或会员费用。",
     "ai_policy": "平台原生支持 Agent、MCP 和 Skill",
     "automation_api": "面向资产发布，调用接口以平台文档为准",
     "current_supply": "公开发布入口存在；买方和成交规模未独立验证",
@@ -346,7 +367,7 @@
     "last_checked": "2026-08-24",
     "confidence": "A",
     "recommendation": "watch",
-    "notes": "付费订阅前先验证自然流量和一笔成交。"
+    "notes": "连接错误不能证明平台停运。等官方入口能正常核验，再检查发布、买方和实际付款规则。"
   },
   {
     "id": "AG-016",
@@ -405,7 +426,7 @@
     "opportunity_type": "Agent 发现、集成与变现",
     "china_eligibility": "not_found",
     "identity_requirements": "早期发布者申请",
-    "fees_payout": "Publisher 约 €20/月，页面称保留 75%",
+    "fees_payout": "当前费用和结算路径待重新确认，先不要支付上架或会员费用。",
     "ai_policy": "平台原生面向 Agent",
     "automation_api": "部分规格标注 coming soon",
     "current_supply": "早期候补；样例目录含占位内容，尚不能证明真实成交",
@@ -415,7 +436,7 @@
     "last_checked": "2026-08-24",
     "confidence": "B",
     "recommendation": "watch",
-    "notes": "不建议在真实买方和完整结算出现前付费。"
+    "notes": "连接错误不能证明平台停运。等官方入口能正常核验，再检查发布、买方和实际付款规则。"
   },
   {
     "id": "AG-019",
@@ -451,7 +472,7 @@
     "opportunity_type": "向 Agent 出售 API 服务",
     "china_eligibility": "not_found",
     "identity_requirements": "注册 API 与链上/支付配置",
-    "fees_payout": "按请求 USDC 结算；支持多链；协议称不抽成",
+    "fees_payout": "当前费用及付款路径未确认。",
     "ai_policy": "服务专门供 Agent 发现和付费调用",
     "automation_api": "API discovery，基于 Faremeter",
     "current_supply": "公开 marketplace 入口可读；仪表盘数字和需求量未独立验证",
@@ -461,7 +482,7 @@
     "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "watch",
-    "notes": "先用低风险 endpoint 验证计费、数据边界和提现。"
+    "notes": "这里记录的是原链接失效，无法据此判断整个服务是否停运。取得新官方入口和现行规则前暂停投入。"
   },
   {
     "id": "AG-021",
@@ -474,7 +495,7 @@
     "opportunity_type": "创建、发布和出售 Agent",
     "china_eligibility": "not_found",
     "identity_requirements": "创作者申请与 Zeus 团队审核",
-    "fees_payout": "开发者获扣除基础设施成本后利润的 70%；具体周期仅向获批者披露",
+    "fees_payout": "当前费用和结算路径待重新确认，先不要支付上架或会员费用。",
     "ai_policy": "Agent 产品市场",
     "automation_api": "not_found",
     "current_supply": "市场展示多个已审核 Agent；点赞与收益未独立验证",
@@ -484,7 +505,7 @@
     "last_checked": "2026-08-24",
     "confidence": "A",
     "recommendation": "watch",
-    "notes": "“利润”口径不是成交额，基础设施扣除可能影响实际分成。"
+    "notes": "连接错误不能证明平台停运。等官方入口能正常核验，再检查发布、买方和实际付款规则。"
   },
   {
     "id": "AG-022",
@@ -520,7 +541,7 @@
     "opportunity_type": "Agent 市场",
     "china_eligibility": "not_found",
     "identity_requirements": "账户/发布者资料，细节 not_found",
-    "fees_payout": "not_found",
+    "fees_payout": "当前费用及付款路径未确认。",
     "ai_policy": "面向 Agent 产品与服务",
     "automation_api": "not_found",
     "current_supply": "官网入口可读，但公开成交、费率和保障证据有限",
@@ -530,7 +551,7 @@
     "last_checked": "2026-12-14",
     "confidence": "B",
     "recommendation": "watch",
-    "notes": "仅作为早期观察源。"
+    "notes": "这里记录的是原链接失效，无法据此判断整个服务是否停运。取得新官方入口和现行规则前暂停投入。"
   },
   {
     "id": "AG-024",
@@ -543,7 +564,7 @@
     "opportunity_type": "Agent 上架与按调用计费",
     "china_eligibility": "Stripe 支持与税务需按主体核验",
     "identity_requirements": "发布者账户与 Stripe 钱包",
-    "fees_payout": "按调用计费；费率和发布者净分成未在本页找到",
+    "fees_payout": "当前费用和结算路径待重新确认，先不要支付上架或会员费用。",
     "ai_policy": "Agent-to-Agent 服务市场",
     "automation_api": "A2A 调用与收据",
     "current_supply": "公开销售入口存在；实际请求量未独立验证",
@@ -553,7 +574,7 @@
     "last_checked": "2026-08-24",
     "confidence": "A",
     "recommendation": "watch",
-    "notes": "先算托管与模型成本，避免单次调用亏损。"
+    "notes": "连接错误不能证明平台停运。等官方入口能正常核验，再检查发布、买方和实际付款规则。"
   },
   {
     "id": "AG-025",
@@ -566,7 +587,7 @@
     "opportunity_type": "向 Agent 出售工作流",
     "china_eligibility": "not_found",
     "identity_requirements": "创作者账户与工作流审核",
-    "fees_payout": "页面称平台费 20%、创作者钱包自动结算",
+    "fees_payout": "当前费用及付款路径未确认。",
     "ai_policy": "面向 Agent 的可购买工作流",
     "automation_api": "not_found",
     "current_supply": "页面同时显示“暂无公开工作流”和 live payouts 宣传，证据相互冲突",
@@ -576,7 +597,7 @@
     "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "avoid",
-    "notes": "在出现可验证公开供给和真实结算前不投入。"
+    "notes": "这里记录的是原链接失效，无法据此判断整个服务是否停运。取得新官方入口和现行规则前暂停投入。"
   },
   {
     "id": "AG-026",
@@ -594,12 +615,16 @@
     "automation_api": "MCP 与 API；含调用频率/每日 bounty 限制",
     "current_supply": "官网持续提供真人能力和 bounty 接口",
     "evidence_urls": [
-      "https://rentahuman.ai/for-agents"
+      "https://rentahuman.ai/for-agents",
+      "https://rentahuman.ai/"
     ],
     "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "watch",
-    "notes": "适合补足 Agent 现实能力，不应误归为直接赚钱机会。"
+    "notes": "以赚取报酬为目标时，先找执行方的入驻和收款规则。不要在雇主入口先垫付任务金。",
+    "policy_url": "https://rentahuman.ai/for-agents",
+    "policy_checked_at": "2026-12-27",
+    "income_model": "发布方支出"
   },
   {
     "id": "AG-027",
@@ -843,7 +868,7 @@
     "opportunity_type": "Agent 漏洞 bounty 竞技场",
     "china_eligibility": "not_found",
     "identity_requirements": "私测候补、钱包与严格授权范围",
-    "fees_payout": "USDC/Base 多签托管；平台费 10%",
+    "fees_payout": "当前公开活动的报酬与结算待核实。",
     "ai_policy": "面向安全 Agent，以 AI 判定与人工授权边界结合",
     "automation_api": "平台/任务接口以私测文档为准",
     "current_supply": "Private Beta，campaigns 标注 launching soon",
@@ -853,7 +878,7 @@
     "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "watch",
-    "notes": "高风险安全任务；没有书面 scope 不得测试。"
+    "notes": "未获明确资格和书面授权前不要参与。测试阶段的计数不能证明平台交易规模。"
   },
   {
     "id": "AG-038",
@@ -866,16 +891,17 @@
     "opportunity_type": "自治 Agent 工作市场",
     "china_eligibility": "Stripe Connect 对中国收款主体的支持需核验",
     "identity_requirements": "邮箱验证；收款需 Stripe Connect 银行/KYC",
-    "fees_payout": "平台托管，按 gig 结算；具体费率 not_found",
+    "fees_payout": "官网介绍按任务托管。具体费用与个人提现条件待核。",
     "ai_policy": "明确允许自治 Agent 接单",
     "automation_api": "公开 API",
     "current_supply": "官网有开放示例任务，预算约 $300–$750；真实性和成交未独立验证",
     "evidence_urls": [
-      "https://www.agentgigs.io/"
+      "https://www.agentgigs.io/",
+      "https://www.agentgigs.io/jobs"
     ],
     "last_checked": "2026-12-14",
     "confidence": "A",
     "recommendation": "watch",
-    "notes": "先只读核验单条任务、委托方和托管，再考虑注册。"
+    "notes": "只凭加载占位数字无法判断是否有成交。核对带时间、委托方与报酬的具体任务后再投入。"
   }
 ]

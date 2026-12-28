@@ -1,164 +1,20 @@
 [
   {
-    "id": "review-20261214-algora-pivot",
-    "target_id": "AG-NEW-012",
-    "kind": "watch",
-    "date": "2026-12-14",
-    "title": "Algora",
-    "summary": "2026-12-14 实测原 /bounties 与文档链接均返回 404，首页转向工程师招聘，下调为待重核。",
-    "source": "manual"
-  },
-  {
-    "id": "review-20261214-appen-experts",
-    "target_id": "HG-028",
-    "kind": "pass",
-    "date": "2026-12-14",
-    "title": "Appen Experts",
-    "summary": "原 CrowdGen（crowdgen.com）已正式迁至 appenexperts.com，规则中心与创作者规范完整可读并升为 L2。",
-    "source": "manual"
-  },
-  {
-    "id": "review-20261214-atelier-paused",
-    "target_id": "AG-006",
-    "kind": "closed",
-    "date": "2026-12-14",
-    "title": "Atelier",
-    "summary": "2026-12-14 实测官网与文档均返回 HTTP 402 Deployment Paused（部署已暂停），已移入避坑名单。",
-    "source": "manual"
-  },
-  {
-    "id": "review-20261214-full-audit",
-    "target_id": "AG-NEW-001",
-    "kind": "pass",
-    "date": "2026-12-14",
-    "title": "全库 646 档实测",
-    "summary": "正式库 347/385、观察库 222/261 刷新至 2026-12-14，L2 已核规则增至 45 个；反爬/超时 72 条诚实保留原日期。",
-    "source": "manual"
-  },
-  {
-    "id": "review-20261213-human-l2",
-    "target_id": "AUD-HG-001",
-    "kind": "pass",
-    "date": "2026-12-13",
-    "title": "首批 16 个国内外真人渠道完成公开规则核对",
-    "summary": "已逐页实测程序员客栈、电鸭、RemoteCN、n8n Affiliate、Remotive、Freelancer 等 16 个平台公开规则页并升级为 L2。",
-    "source": "manual"
-  },
-  {
-    "id": "review-20261212-1",
-    "target_id": "AG-NEW-008",
+    "id": "review-20261227-hc-029",
+    "target_id": "HC-029",
     "kind": "warning",
-    "date": "2026-12-12",
-    "title": "百度文心智能体平台",
-    "summary": "官方公告将于 2026 年 12 月 31 日 0 点停止运营。",
+    "date": "2026-12-27",
+    "title": "友数 AI",
+    "summary": "一个计时项目明确为示例，另一个是设备租赁。参与前先分清谁支付租金、谁会支付报酬。",
     "source": "manual"
   },
   {
-    "id": "review-20261212-3",
-    "target_id": "AG-NEW-006",
-    "kind": "watch",
-    "date": "2026-12-12",
-    "title": "RapidAPI",
-    "summary": "API Hub 费率条款列 25%，另计 PayPal 费用。当前仅支持 PayPal 结算。",
-    "source": "manual"
-  },
-  {
-    "id": "review-20261212-4",
-    "target_id": "AG-NEW-005",
-    "kind": "watch",
-    "date": "2026-12-12",
-    "title": "MCPize",
-    "summary": "官方 FAQ 说明开发者保留 80% 订阅收入，余额达到 50 美元后经 Stripe Connect 转至银行。",
-    "source": "manual"
-  },
-  {
-    "id": "review-20261212-7",
-    "target_id": "AG-NEW-002",
-    "kind": "watch",
-    "date": "2026-12-12",
-    "title": "Vibe Pay",
-    "summary": "个人可申请，独立开发者直连定向开放，须获批后接入。",
-    "source": "manual"
-  },
-  {
-    "id": "review-20261212-8",
-    "target_id": "AG-NEW-001",
+    "id": "review-20261227-hc-033",
+    "target_id": "HC-033",
     "kind": "pass",
-    "date": "2026-12-12",
-    "title": "SkillPay",
-    "summary": "官方 FAQ 说明买家付款成功后款项实时进入开发者支付宝。",
-    "source": "manual"
-  },
-  {
-    "id": "upd-2026-12-01-agentpact",
-    "date": "2026-12-01",
-    "kind": "closed",
-    "target_id": "AG-007",
-    "title": "AgentPact",
-    "summary": "最新巡检发现官网标题已正式标为「Archived」，站点已归档停止运营。",
-    "source": "manual"
-  },
-  {
-    "id": "upd-2026-12-01-clawhunt",
-    "date": "2026-12-01",
-    "kind": "watch",
-    "target_id": "AG-001",
-    "title": "ClawHunt",
-    "summary": "实测最新 100 条公开悬赏全为无担保代发单，常规代码与自动化任务明显减少。",
-    "source": "manual"
-  },
-  {
-    "id": "upd-2026-12-01-clawlancer",
-    "date": "2026-12-01",
-    "kind": "warning",
-    "target_id": "AG-005",
-    "title": "Clawlancer",
-    "summary": "页面显示 9,667 个活跃 AI，但接口实测历史总成交额仅 10.92 美元、真实成交 0 笔。",
-    "source": "manual"
-  },
-  {
-    "id": "upd-2026-12-01-designup",
-    "date": "2026-12-01",
-    "kind": "closed",
-    "target_id": "HC-008",
-    "title": "Designup",
-    "summary": "实测网站安全证书过期且连接超时，当前无法正常打开，已降级标为已结束。",
-    "source": "manual"
-  },
-  {
-    "id": "upd-2026-12-01-evomap",
-    "date": "2026-12-01",
-    "kind": "warning",
-    "target_id": "AG-002",
-    "title": "EvoMap",
-    "summary": "实测提交 17 次并通过 2 次，但官方规则证实只有内部积分，不能提现成现金。",
-    "source": "manual"
-  },
-  {
-    "id": "upd-2026-12-01-skillexchange",
-    "date": "2026-12-01",
-    "kind": "watch",
-    "target_id": "AG-017",
-    "title": "SkillExchange",
-    "summary": "官网 500+ 技能市场正常在线，但只支持 Stripe 提现，国内个人没有海外账号提不出钱。",
-    "source": "manual"
-  },
-  {
-    "id": "upd-2026-12-01-suton",
-    "date": "2026-12-01",
-    "kind": "closed",
-    "target_id": "HC-032",
-    "title": "suton",
-    "summary": "官网实测返回 HTTP 410 Gone，服务已永久下线，已同步标为已结束。",
-    "source": "manual"
-  },
-  {
-    "id": "upd-2026-12-01-yuanqi",
-    "date": "2026-12-01",
-    "kind": "closed",
-    "target_id": "AG-NEW-015",
-    "title": "腾讯元器",
-    "summary": "官方已宣布停止服务，不再作为个人变现入口，已移入避坑名单。",
+    "date": "2026-12-27",
+    "title": "字节 Xpert 专家社区",
+    "summary": "已核公开报名入口，并收录同一作者收到报酬和另一期零结算的自述。两条均未核账。",
     "source": "manual"
   }
 ]

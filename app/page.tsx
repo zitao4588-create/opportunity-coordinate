@@ -1,20 +1,17 @@
+import { projectTool } from '../lib/outbound-tools.mjs';
 import { casesPath } from '../lib/opportunity-schema';
 import type { Metadata } from 'next';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ShieldCheck } from 'lucide-react';
 import FooterUtilityBar from './components/FooterUtilityBar';
 import HeroGateExperience, { type ShowcaseChannelItem } from './components/HeroGateExperience';
 import HeroGlassNav from './components/HeroGlassNav';
 import LegacyHomeRedirect from './components/LegacyHomeRedirect';
-import LiveUpdatesFeed from './components/LiveUpdatesFeed';
 import OutboundToolkitBand from './components/OutboundToolkitBand';
-import { top10, liveUpdates, manifest, opportunities, opportunityPath, SITE_URL } from '../lib/opportunity-data';
+import RiverLight from './components/RiverLight';
+import { currentCatalog, opportunityPath, SITE_URL } from '../lib/opportunity-data';
 import { getQuickstartGuide } from '../lib/quickstart-guides.mjs';
-import {
-  lifecycleReasonLabels,
-  payoutDisplayLabels,
-  plainDetailTag,
-  splitOpportunityName,
-} from '../lib/opportunity-schema';
+import { primaryAccount } from '../lib/opportunity-schema';
+import { sharedAccounts } from '../lib/shared-accounts';
 
 export const metadata: Metadata = {
   title: '机会坐标｜AI 赚钱渠道与国内外远程接单规则导航',
@@ -23,61 +20,41 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
 };
 
+export const dynamic = 'force-dynamic';
+
+// Compact titles and one consequence per row. Each key is the reviewed pitch:
+// when the facts change, fall back to the new review instead of an old warning.
+const shortAlerts: Record<string, [string, string]> = {
+  '一毛钱卖资料，真正影响收入的是有效拉新数': ['任推邦 · 网盘拉新', '按有效新客计酬，订单数不能当收入'],
+  '月费 29.90 美元，至少 60 次合格下载才抵月费': ['GenFootage', '每月要有 60 次有效下载才够抵月费'],
+  '“可领取”的 3,000 元其实是设备押金': ['友数 AI', '3000 元是你要交的设备押金'],
+  '旧分成截图无法证明今天的 X 账号能领钱': ['X 创作者分成', '旧计划已结束，新名单未列中国大陆'],
+  '文心智能体独立平台将于 12 月 31 日零点停服': ['文心智能体独立平台', '12 月 31 日停服，余额需另行提现'],
+  '招普通话评估员，实际签约平台却限制地区': ['Gridnaut · 音乐评估', '签约平台不接受中国大陆居民'],
+  '腾讯元器已停服，2027 年 1 月 9 日起不再受理导出': ['腾讯元器', '2027 年 1 月 9 日起无法导出'],
+  '两种余额分开算，任务完成了也可能一分提不出': ['薪火 · 互助任务', '互助积分只能站内用，不能提现'],
+  '礼券能折算，不等于人人能提到银行卡': ['百度众测', '礼券直提仅限非中国大陆居民'],
+};
+
 export default function LandingPage() {
-  const { lifecycle } = manifest.totals;
+  const { manifest, riskSpotlight, spotlight, opportunities } = currentCatalog();
+  const shared = sharedAccounts(opportunities);
+  const { totals } = manifest;
   const latestChecked = manifest.latest_checked ?? manifest.reference_date;
-  const freshCount = opportunities.filter((item) => item.freshness === 'fresh').length;
-  const truePitfallTotal = lifecycle.pitfall ?? (lifecycle.S5 + lifecycle.spend);
-  const watchTotal = lifecycle.watch_all ?? (lifecycle.S2 + lifecycle.S3 + lifecycle.pending_review);
-  const endedTotal = lifecycle.ended ?? 0;
-
-
-  const aiItems: ShowcaseChannelItem[] = top10
-    .map((item) => {
-      const { shortName, detailTag } = splitOpportunityName(item.name);
-      return {
-        id: item.id,
-        shortName,
-        detailTag: plainDetailTag(item.id, detailTag),
-        rankLabel: `#${item.top10_rank ?? 0}`,
-        rightLabel: payoutDisplayLabels[item.payout_rail_cn ?? '待核验'] ?? '收款方式待核实',
-        current_supply: item.current_supply,
-        level: item.evidence_level,
-        decision_score: item.decision_score ?? 0,
-        quickstart: getQuickstartGuide(item.id),
-      };
-    });
-
-  function humanSelection(category: '真人国内' | '真人国外'): ShowcaseChannelItem[] {
-    return opportunities
-      .filter((item) =>
-        item.category === category
-        && item.recommendation === 'priority'
-        && item.freshness === 'fresh'
-        && (category === '真人国内' ? item.china_access === '可参与' : item.china_access !== '不可参与')
-        && item.evidence_level >= 2
-        && !['dead_or_closed', 'sunset_notice', 'redirected'].includes(item.access_result ?? '')
-        && ['rolling', 'open'].includes(item.status),
-      )
-      .slice(0, 6)
-      .map((item, i) => ({
-        id: item.id,
-        shortName: splitOpportunityName(item.name).shortName,
-        detailTag: item.facet_type,
-        rankLabel: String(i + 1).padStart(2, '0'),
-        rightLabel: item.income_model,
-        current_supply: item.current_supply,
-        level: item.evidence_level,
-        accessLabel: item.china_access === '可参与' ? '国内可参与' : '逐岗核地区',
-        decision_score: null,
-      }));
-  }
-  const cnHumanItems = humanSelection('真人国内');
-  const globalHumanItems = humanSelection('真人国外');
-
-  const pitfallSpotlight = ['AG-NEW-008', 'AG-002', 'AG-026']
-    .map((id) => opportunities.find((item) => item.id === id))
-    .filter((item): item is NonNullable<typeof item> => Boolean(item));
+  const featuredItems: ShowcaseChannelItem[] = spotlight.map((item) => {
+    const review = item.field_review!;
+    return {
+      id: item.id, name: item.name, category: item.category,
+      pitch: review.pitch, gate: review.gate, work: item.current_supply,
+      eligibility: item.china_eligibility, pay: item.fees_payout, caution: item.notes,
+      limited: item.china_access !== '可参与',
+      voice: primaryAccount(review), policy: item.policy_url!,
+      shared: shared.get(item.id),
+      routes: review.routes, tool: projectTool(item),
+      quickstart: getQuickstartGuide(item.id),
+    };
+  });
+  const pitfallSpotlight = riskSpotlight;
 
   const structuredData = {
     '@context': 'https://schema.org',
@@ -92,12 +69,12 @@ export default function LandingPage() {
       },
       {
         '@type': 'ItemList',
-        name: '精选 AI 自动赚钱渠道',
-        numberOfItems: aiItems.length,
-        itemListElement: aiItems.map((item, idx) => ({
+        name: '按参与条件与报酬筛选的机会',
+        numberOfItems: featuredItems.length,
+        itemListElement: featuredItems.map((item, idx) => ({
           '@type': 'ListItem',
           position: idx + 1,
-          name: item.shortName,
+          name: item.name,
           url: `${SITE_URL}${opportunityPath(item.id)}`,
         })),
       },
@@ -105,153 +82,119 @@ export default function LandingPage() {
   };
 
   return (
-    <div className="landing-root">
+    <div className="landing-root" id="top">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replaceAll('<', '\\u003c') }}
       />
       <LegacyHomeRedirect />
 
-      {/* Band 1: Full-Bleed Aerial Glacial River Photography Hero */}
-      <section className="landing-hero">
-        <div className="hero-art-layer" aria-hidden="true">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/glacial-river-dawn.webp"
-            alt=""
-            width={1376}
-            height={768}
-            fetchPriority="high"
-            decoding="async"
-            className="hero-art"
-          />
-          <div className="hero-horizon-fade" />
-        </div>
+      <main>
+        {/* Band 1: Full-Bleed Aerial Glacial River Photography Hero */}
+        <section className="landing-hero">
+          <RiverLight />
 
-        <header className="landing-nav">
-          <div className="landing-nav-inner">
-            {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-            <a href="/" className="landing-brand" aria-current="page">
-              机会坐标
-            </a>
-            <HeroGlassNav />
-          </div>
-        </header>
-
-        <div className="landing-hero-content">
-          <div className="hero-title-lockup">
-            <h1 className="hero-title-display">
-              <span className="hero-title-line">在 AI 时代的浪潮里，</span>
-              <span className="hero-title-line">
-                普通人的<span className="hero-title-accent">赚钱坐标</span>
-              </span>
-            </h1>
-          </div>
-          <p className="landing-hero-copy">
-            <span className="hero-copy-phrase">AI 自动赚钱、真人远程接单，</span>
-            <span className="hero-copy-phrase">查准入、看收款规则、避开已知风险。</span>
-          </p>
-          <div className="landing-hero-cta-wrap">
-            <a href="/radar" className="landing-primary-cta btn-press">
-              浏览全部机会库
-              <span className="icon-box" aria-hidden="true">
-                <ArrowRight size={18} strokeWidth={1.5} absoluteStrokeWidth />
-              </span>
-            </a>
-          </div>
-          <nav className="intent-links" aria-label="按需求查找">
-            <a href="/radar?view=agent&agentView=top">有产品，想收款</a>
-            <a href="/radar?view=human&category=human-cn">有技能，想找买家</a>
-            <a href={opportunityPath('AUD-HG-001')}>已有流量，想变现</a>
-          </nav>
-          <p className="landing-hero-status tabular">
-            近 30 天已复核 {freshCount}/{manifest.totals.library} 条 · 最近核对 {latestChecked}
-          </p>
-        </div>
-      </section>
-
-      {/* Band 2: Living Verification Feed (Continuously Updated) */}
-      <section className="landing-updates-band" aria-labelledby="updates-heading">
-        <div className="landing-narrow-container">
-          <LiveUpdatesFeed
-            items={liveUpdates}
-          />
-        </div>
-      </section>
-
-      {/* Band 3: Curated Channels Across AI + Domestic Freelance + Global Remote */}
-      <section className="landing-s1-band" aria-labelledby="s1-heading">
-        <div className="landing-narrow-container">
-          <HeroGateExperience
-            aiItems={aiItems}
-            cnHumanItems={cnHumanItems}
-            globalHumanItems={globalHumanItems}
-            totalAgent={manifest.totals.agent_radar}
-            cnHumanTotal={manifest.counts.library['真人国内']}
-            globalHumanTotal={manifest.counts.library['真人国外']}
-          />
-        </div>
-      </section>
-
-      {/* Band 4: Concise 3-Row Pitfall Contrast */}
-      <section className="landing-pitfall-band" aria-labelledby="pitfall-heading">
-        <div className="landing-narrow-container">
-          <div className="s1-ledger-section">
-            <div className="s1-header-row reveal-on-scroll">
-              <h2 id="pitfall-heading">
-                为什么排除了 <span className="tabular">{truePitfallTotal}</span> 个避坑平台？
-              </h2>
+          <header className="landing-nav">
+            <div className="landing-nav-inner">
+              {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+              <a href="/" className="landing-brand" aria-current="page">
+                机会坐标
+              </a>
+              <HeroGlassNav />
             </div>
+          </header>
 
-            <div className="landing-pitfall-list">
-              {pitfallSpotlight.map((item) => {
-                const { shortName } = splitOpportunityName(item.name);
-                const label =
-                  item.lifecycle_reason === 'sunset_announced' ? '将停服' : item.money_direction === 'spend'
-                    ? '花钱雇人'
-                    : item.lifecycle_reason === 'platform_discontinued'
-                      ? '已停服'
-                      : '需核对风险';
-                const reason = item.lifecycle_reason
-                  ? (lifecycleReasonLabels[item.lifecycle_reason] ?? item.lifecycle_reason)
-                  : item.notes;
-                return (
-                  <a
-                    key={item.id}
-                    href={`/opportunities/${encodeURIComponent(item.id)}`}
-                    data-event="opportunity_open"
-                    data-entry="home"
-                    data-record={item.id}
-                    className="landing-pitfall-row reveal-on-scroll"
-                  >
-                    <span className="landing-pitfall-name">{shortName}</span>
-                    <span className="landing-pitfall-reason">{reason}</span>
-                    <span className="landing-pitfall-status">{label}</span>
-                    <ArrowRight size={16} strokeWidth={1.5} absoluteStrokeWidth aria-hidden="true" />
-                  </a>
-                );
-              })}
+          <div className="landing-hero-content">
+            <div className="hero-title-lockup">
+              <h1 className="hero-title-display">
+                <span className="hero-title-line">在 AI 时代的浪潮里，</span>
+                <span className="hero-title-line">
+                  普通人的<span className="hero-title-accent">赚钱坐标</span>
+                </span>
+              </h1>
             </div>
-
-            <div className="s1-band-foot">
-              <span className="tabular">
-                其余 {watchTotal} 个平台有门槛或观望中 · 另有 {endedTotal} 个已结束赛事按历史存档
-              </span>
-              <a href="/radar?view=agent&agentView=pitfall" className="s1-workbench-link">
-                查看全部 {truePitfallTotal} 个避坑名单
-                <ArrowRight size={16} strokeWidth={1.5} absoluteStrokeWidth aria-hidden="true" />
+            <p className="landing-hero-copy">
+              <span className="hero-copy-phrase">从 AI 变现到远程接单，</span>
+              <span className="hero-copy-phrase">先看准入门槛、收款规则和风险。</span>
+            </p>
+            <div className="landing-hero-cta-wrap">
+              <a href="#picks" className="landing-primary-cta btn-press">
+                浏览本期精选
+                <span className="icon-box" aria-hidden="true">
+                  <ArrowRight size={18} strokeWidth={1.5} absoluteStrokeWidth />
+                </span>
               </a>
             </div>
+            <nav className="intent-links" aria-label="按需求查找">
+              <a href="/radar?view=agent&agentView=top">产品收款</a>
+              <a href="/radar?view=human&category=human-cn">技能接单</a>
+              <a href="/radar?view=all&type=推荐佣金">推广佣金</a>
+              <a href="#tools">开工工具</a>
+            </nav>
+            <p className="landing-hero-status tabular">
+              <ShieldCheck size={16} strokeWidth={1.5} absoluteStrokeWidth aria-hidden="true" />
+              筛过 {totals.screened} 条 · 入选 {totals.opportunities} 项 · 避坑 {totals.risks} 条
+            </p>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Band 5: Practical Hosting & Payout Toolkit */}
-      <section className="landing-tools-band" aria-labelledby="tools-heading">
-        <div className="landing-narrow-container">
-          <OutboundToolkitBand />
-        </div>
-      </section>
+        <section id="picks" className="landing-s1-band" aria-labelledby="s1-heading">
+          <div className="landing-narrow-container">
+            <HeroGateExperience items={featuredItems} counts={manifest.counts.opportunities}
+              total={totals.opportunities} checked={latestChecked} />
+          </div>
+        </section>
+
+        <section className="landing-pitfall-band" aria-labelledby="pitfall-heading">
+          <div className="landing-narrow-container">
+            <div className="s1-ledger-section">
+              <div className="s1-header-row reveal-on-scroll">
+                <h2 id="pitfall-heading">
+                  开工前先避坑
+                </h2>
+              </div>
+
+              {!pitfallSpotlight.length && <p className="empty-selection">本期没有通过交叉核对的重点提醒，可前往完整档案查看历史记录。</p>}
+              <div className="landing-pitfall-list">
+                {pitfallSpotlight.map((item) => {
+                  const { pitch } = item.field_review!;
+                  const [shortName, reason] = shortAlerts[pitch] ?? [item.name, pitch];
+                  return (
+                    <a
+                      key={item.id}
+                      href={`/opportunities/${encodeURIComponent(item.id)}`}
+                      data-event="opportunity_open"
+                      data-entry="home"
+                      data-record={item.id}
+                      className="landing-pitfall-row reveal-on-scroll"
+                    >
+                      <span className="landing-pitfall-name">{shortName}</span>
+                      <span className="landing-pitfall-reason">{reason}</span>
+                      <ArrowRight size={16} strokeWidth={1.5} absoluteStrokeWidth aria-hidden="true" />
+                    </a>
+                  );
+                })}
+              </div>
+
+              <div className="s1-band-foot">
+                <span className="tabular">
+                  共 {totals.risks} 条避坑记录
+                </span>
+                <a href="/radar?view=risk" className="s1-workbench-link">
+                  查看全部避坑记录
+                  <ArrowRight size={16} strokeWidth={1.5} absoluteStrokeWidth aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="tools" className="landing-tools-band" aria-labelledby="tools-heading">
+          <div className="landing-narrow-container">
+            <OutboundToolkitBand />
+          </div>
+        </section>
+      </main>
 
       {/* Streamlined Closing & Archive Footer */}
       <footer className="landing-footer">
@@ -260,8 +203,8 @@ export default function LandingPage() {
             <div className="landing-footer-brand">
               <strong>机会坐标</strong>
               <p className="landing-footer-summary tabular">
-                AI 自动赚钱 {manifest.totals.agent_radar} · 真人远程接单 {manifest.totals.human} · 待核实{' '}
-                {manifest.totals.watchlist} · 近 30 天已复核 {freshCount}/{manifest.totals.library} 条 · 最近核对 {latestChecked}
+                已筛选 {totals.screened} 条 · 入选 {totals.opportunities} 项
+                <time dateTime={latestChecked}>更新于 {latestChecked}</time>
               </p>
             </div>
             <a href="/radar" className="landing-inline-link">
@@ -272,12 +215,12 @@ export default function LandingPage() {
 
           <div className="landing-footer-bottom">
             <nav className="landing-footer-links" aria-label="页脚导航">
-              <a href={casesPath}>入驻、成交与到账记录</a>
+              <a href={casesPath}>亲历反馈与到账记录</a>
               <a href="/radar">全部机会库</a>
-              <a href="/radar?view=agent&agentView=top">规则精选</a>
-              <a href="/radar?view=agent&agentView=pitfall">避坑名单</a>
-              <a href="/radar?view=human">真人远程接单</a>
-              <a href="/radar?view=watchlist">待核实</a>
+              <a href="/radar?view=agent&agentView=top">AI 渠道</a>
+              <a href="/radar?view=risk">避坑名单</a>
+              <a href="/radar?view=human">远程接单</a>
+              <a href="#picks">本期精选</a>
             </nav>
 
             <FooterUtilityBar />

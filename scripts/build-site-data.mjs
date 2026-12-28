@@ -1,4 +1,6 @@
 import { reviewCases } from './verified-cases.mjs';
+import { resolveReviews } from './field-reviews.mjs';
+import { checkSelection, publicGuides, screenedInput, screenedRecord, selectionTotals } from './screening.mjs';
 import { cleanLiveUpdate, cleanRecord } from './public-record.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -15,15 +17,6 @@ const categorySlugs = {
   '真人国外': 'human-global',
   'Agent 国内': 'agent-cn',
   'Agent 国外': 'agent-global',
-};
-
-const sourceFiles = {
-  humanLegacy: ['human-cn.json', 'human-global.json'],
-  agentLegacy: ['agent-cn.json', 'agent-global.json'],
-  agentNew: ['agent-channels-2026-12.json'],
-  featured: ['audit-featured.json'],
-  index: ['audit-index.json'],
-  watchlist: ['audit-watchlist.json'],
 };
 
 const CN_INDIVIDUAL_RAILS = new Set([
@@ -89,6 +82,7 @@ function joinedText(item) {
 }
 
 export function classifyOpportunityType(item) {
+  if (item.facet_type) return item.facet_type;
   if (item.opportunity_type && /按次|订阅|悬赏|微工具|分发/.test(item.opportunity_type) && item.category?.startsWith('Agent')) {
     return item.opportunity_type;
   }
@@ -134,8 +128,7 @@ export function classifyChinaAccess(item) {
   const requiresCheck = /须逐条核对|listing_or_program_dependent|未验证|未找到|未公开确认|未确认|是否可直接|以签约结果为准|受.{0,12}影响|unknown|not_found|按单项|仅企业|仅限企业|不接受普通个人|法人主体/;
   if (requiresCheck.test(text)) return '需核验';
 
-  if (item.category?.endsWith('国内')) return '可参与';
-  if (/中国|大陆|全球|中文|不限地区|任何人|worldwide|anyone/.test(text)) return '可参与';
+  if (/面向(?:中国|国内|大陆)|(?:国内|大陆)个人(?:可|能)|(?:中国|大陆)(?:可|支持|允许)|接受中国|支持(?:中国|大陆)|中国大陆居民可/.test(text)) return '可参与';
   return '需核验';
 }
 
@@ -144,25 +137,29 @@ export function classifyFeeModel(item) {
     return item.fee_model;
   }
   const text = String(item.fees_payout ?? '').toLocaleLowerCase('zh-CN');
-  if (/免费|不收费|零押金|零抽成|无前置费用|无需[^，。；]*费|no (?:upfront )?fee|free to/.test(text)) return '无前置费用';
-  if (/(?:报名费|押金|前置费用|subscription fee|application fee)/.test(text)) return '可能收费';
+  // A free search, signup, trial or employer account says nothing about the
+  // worker's cost to bid. Look for costs first and scope waivers to applicants.
+  const feeTerms = text.replace(/(?:无需|不收取?|免收|零|无)(?:支付|缴纳)?(?:押金|报名费|前置费用|保证金)/g, '');
+  if (/(?:报名费|押金|保证金|前置费用|会员费|订阅费|付费投标|subscription fee|application fee)/.test(feeTerms)) return '可能收费';
+  if (/无前置费用|(?:求职者|接单者|人才端|申请人|服务商)(?:可|均|全程|官网称)?免费(?:申请|投递|接单|使用)|(?:向求职者|向接单者)收费为零|no upfront fee|free to (?:apply|bid)/.test(text)) return '无前置费用';
   return '未说明';
 }
 
 export function classifyAutomation(item) {
   if (item.automation_level) return item.automation_level;
   const automation = String(item.automation_api ?? '').toLocaleLowerCase('zh-CN');
-  const text = joinedText(item);
-  const negativeApi = /no autonomous|without.{0,20}api|未找到.{0,16}api|无公开.{0,16}api|未核实|不得自动|not_found|未找到|未说明/;
-  if (!negativeApi.test(automation) && /\b(api|mcp|webhook|sdk)\b|automation|自动化/.test(automation)) {
+  const policy = [automation, item.ai_policy, item.notes].filter(Boolean).join(' ').toLowerCase();
+  if (/无参与者自动化|无自动化许可|禁止自动|不适合自动化|不得自动|需本人完成|没有.{0,20}自动做题|不代表允许用来完成真人项目|禁止.{0,30}冒用/.test(automation)) {
+    return '仅真人流程';
+  }
+  const negativeApi = /no autonomous|without.{0,20}api|未(?:发现|找到|核实|核到|确认|完整找到)|无.{0,16}api|not_found|未说明|未明确说明|coming soon|以私测文档为准/;
+  if (!negativeApi.test(automation) && /\b(api|mcp|webhooks?|sdk)\b/.test(automation)) {
     return 'API / MCP 可用';
   }
-  if (/不得自动|禁止自动|严禁自动/.test(automation)) {
-    return 'Agent 可辅助';
-  }
-  if (item.category?.startsWith('Agent') && item.status !== 'closed') return 'Agent 可执行';
-  if (/\bai\b|agent|automation|workflow|n8n|自动化|智能体/.test(text)) return 'Agent 可辅助';
-  if (/面试|工作许可|本人|实名|kyc|interview|application/.test(text)) return '仅真人流程';
+  // A platform using AI, or a job involving AI, says nothing about permission
+  // to use an agent. Automated execution requires an explicit reviewed field.
+  if (/(?:agent|ai)\s*可辅助|允许使用\s*ai\s*辅助/.test(policy)) return 'Agent 可辅助';
+  if (/面试|工作许可|本人|实名|kyc|interview|application|需人工/.test(automation)) return '仅真人流程';
   return '未说明';
 }
 
@@ -190,6 +187,16 @@ function defaultAgentParadigm(item) {
   return 'Agent 任务与悬赏';
 }
 
+export function supportsPriority(item) {
+  return item.official === true && item.china_access === '可参与'
+    && ['open', 'rolling'].includes(item.status) && item.money_direction !== 'spend' && !item.sunset_at
+    && item.confidence === 'A' && item.evidence_level >= 2 && item.freshness === 'fresh'
+    && item.reachable === 'yes' && item.access_result === 'verified_online'
+    && isValidIsoDate(item.policy_checked_at) && item.policy_checked_at === item.last_checked
+    && isValidIsoDate(item.access_checked_at) && item.access_checked_at >= item.policy_checked_at
+    && /^https:\/\//.test(item.policy_url) && item.evidence_urls?.includes(item.policy_url);
+}
+
 export function enrichOpportunity(item, referenceDate, { isAgent = false } = {}) {
   const base = { ...item };
   const chinaAccess = classifyChinaAccess(base);
@@ -199,12 +206,12 @@ export function enrichOpportunity(item, referenceDate, { isAgent = false } = {})
   const facetType = classifyOpportunityType(base);
   const freshnessInfo = freshnessFor(base.last_checked, referenceDate);
   const cleaned = cleanRecord(base);
-  const accessImpaired = ['dead_or_closed', 'sunset_notice', 'redirected'].includes(cleaned.access_result ?? '');
-  const recommendation =
-    (chinaAccess === '不可参与' || accessImpaired) && cleaned.recommendation === 'priority'
-      ? 'watch'
-      : cleaned.recommendation;
-  const reachable = cleaned.access_result === 'dead_or_closed' ? 'no' : cleaned.reachable;
+  // Keep the editorial choice in the source. Re-evaluate its evidence on each build.
+  const recommendation = cleaned.recommendation === 'priority'
+    && !supportsPriority({ ...cleaned, china_access: chinaAccess, ...freshnessInfo })
+    ? 'watch' : cleaned.recommendation;
+  // A missing URL says nothing about whether a different intake route exists.
+  const reachable = ['dead_or_closed', 'link_missing'].includes(cleaned.access_result) ? 'no' : cleaned.reachable;
 
   if (!isAgent) {
     return {
@@ -278,7 +285,7 @@ export function isTop10Eligible(item) {
     && item.is_agent_radar === true
     && item.money_direction === 'income'
     && item.lifecycle_stage === 'S1'
-    && !['dead_or_closed','sunset_notice','redirected'].includes(item.access_result)
+    && (!item.access_result || item.access_result === 'verified_online')
     && item.freshness === 'fresh' && item.last_checked === item.policy_checked_at
     && isValidIsoDate(item.policy_checked_at) && item.evidence_level >= 2
     && item.confidence === 'A' && item.china_access === '可参与'
@@ -366,7 +373,7 @@ function syncDirectoryAtomic(stageDir, destDir) {
   fs.rmSync(stageDir, { recursive: true, force: true });
 }
 
-export function computeContentHash({ agentRadar, library, watchlist, top10, liveUpdates, verifiedCases }) {
+export function computeContentHash({ agentRadar, library, watchlist, top10, liveUpdates, verifiedCases, screening, publishedGuides }) {
   const byId = (items) => [...items].sort((a, b) => String(a?.id ?? '').localeCompare(String(b?.id ?? ''), 'en'));
   return crypto
     .createHash('sha256')
@@ -377,6 +384,8 @@ export function computeContentHash({ agentRadar, library, watchlist, top10, live
       top10,
       liveUpdates,
       verifiedCases,
+      publishedGuides,
+      screening,
     }))
     .digest('hex')
     .slice(0, 16);
@@ -406,25 +415,27 @@ export function buildSiteData() {
       access_result: access_result ?? null,
     };
   };
-  const applyManual = (item) => mergeRecord(item);
-  const applyAgentAll = (item) => mergeRecord(item, agentOverrides[item.id]);
-
-  const humanLegacy = sourceFiles.humanLegacy.flatMap(readJson).map(applyManual).map((item) => enrichOpportunity(item, referenceDate));
-  const featured = sourceFiles.featured.flatMap(readJson).map(applyManual).map((item) => enrichOpportunity(item, referenceDate));
-  const index = sourceFiles.index.flatMap(readJson).map(applyManual).map((item) => enrichOpportunity(item, referenceDate));
-  const watchlist = sourceFiles.watchlist.flatMap(readJson).map(applyManual).map((item) => enrichObservation(item, referenceDate));
-
-  const agentBase = [
-    ...sourceFiles.agentLegacy.flatMap(readJson),
-    ...sourceFiles.agentNew.flatMap(readJson),
-  ].map(applyAgentAll).map((item) => enrichOpportunity(item, referenceDate, { isAgent: true }));
-
+  const intake = screenedInput(readJson);
+  const edition = readJson('screening.json');
+  const guides = readJson('quickstart-guides.json');
+  const notes = readJson('field-reviews.json');
+  const active = checkSelection(intake, edition, notes, guides, referenceDateText);
+  const catalog = intake.filter(row => active.has(row.id)).map(row => {
+    const isAgent = row.category.startsWith('Agent');
+    const original = mergeRecord(row, isAgent ? agentOverrides[row.id] : {});
+    const record = screenedRecord(original, edition.selected[row.id].facts, liveCheckOverrides[row.id]);
+    if (edition.selected[row.id].expires) record.expires = edition.selected[row.id].expires;
+    return enrichOpportunity(record, referenceDate, { isAgent });
+  });
+  const humanRecords = catalog.filter(row => !row.is_agent_radar);
+  const agentBase = catalog.filter(row => row.is_agent_radar);
   const verifiedCases = readJson('verified-cases.json');
-  const catalog = [...humanLegacy, ...featured, ...index, ...agentBase];
   const levels = reviewCases(verifiedCases, catalog, referenceDateText);
   for (const item of catalog) {
     if (levels.has(item.id)) item.evidence_level = levels.get(item.id);
   }
+  const reviews = resolveReviews(catalog, Object.fromEntries(Object.entries(notes).filter(([id]) => active.has(id))), guides, referenceDateText, isTop10Eligible);
+  for (const item of catalog) Object.assign(item, reviews.get(item.id));
   const top10 = buildTop10(agentBase);
   const top10ById = new Map(top10.map((item) => [item.id, item]));
 
@@ -450,14 +461,12 @@ export function buildSiteData() {
       return a.id.localeCompare(b.id, 'en');
     });
 
-  const humanRecords = [...humanLegacy, ...featured, ...index];
   const library = [...humanRecords, ...agentRadar];
-
-  const primary = new Map(library.map(item => [new URL(item.url).href, item.id]));
-  for (const item of watchlist) {
-    const linked = primary.get(new URL(item.url).href);
-    if (linked) item.related_library_id = linked;
-  }
+  const featured = library.filter(item => item.spotlight_order);
+  const index = library.filter(item => !item.spotlight_order && item.recommendation !== 'avoid');
+  // Old static links still return a valid, empty array after the queue is retired.
+  const watchlist = [];
+  const screening = selectionTotals(library, intake.length);
 
   const views = {
     library: splitByCategory(library),
@@ -493,6 +502,10 @@ export function buildSiteData() {
       paradigm: countBy(agentRadar, (item) => item.monetization_paradigm ?? '未说明'),
       lifecycle: lifecycleCounts,
     },
+    opportunities: Object.fromEntries(Object.entries(views.library).map(([cat, recs]) =>
+      [cat, recs.filter(item => item.recommendation !== 'avoid').length])),
+    risks: Object.fromEntries(Object.entries(views.library).map(([cat, recs]) =>
+      [cat, recs.filter(item => item.recommendation === 'avoid').length])),
     library: Object.fromEntries(
       Object.entries(views.library).map(([cat, recs]) => [cat, recs.length]),
     ),
@@ -501,8 +514,9 @@ export function buildSiteData() {
     ),
   };
 
-  const liveUpdates = buildLiveUpdates({referenceDateText, manualUpdates: readOptionalArray('live-updates-manual.json')});
-  const contentHash = computeContentHash({ agentRadar, library, watchlist, top10, liveUpdates, verifiedCases });
+  const liveUpdates = buildLiveUpdates({referenceDateText, manualUpdates: readOptionalArray('live-updates-manual.json').filter(update => active.has(update.target_id) && update.date >= edition.checked_at)});
+  const publishedGuides = publicGuides(library, guides, readJson('outbound-tools.json'));
+  const contentHash = computeContentHash({ agentRadar, library, watchlist, top10, liveUpdates, verifiedCases, screening, publishedGuides });
 
   const manifest = {
     generated_at: `${referenceDateText}T00:00:00+08:00`,
@@ -512,6 +526,7 @@ export function buildSiteData() {
     content_hash: contentHash,
     page_size: 30,
     totals: {
+      ...screening,
       agent_radar: agentRadar.length,
       top10: top10.length,
       human: humanRecords.length,
@@ -547,6 +562,7 @@ export function buildSiteData() {
     writeJsonFile(path.join(stageDir, 'top10.json'), top10);
     writeJsonFile(path.join(stageDir, 'live-updates.json'), liveUpdates);
     writeJsonFile(path.join(stageDir, 'verified-cases.json'), verifiedCases);
+    writeJsonFile(path.join(stageDir, 'quickstart-guides.json'), publishedGuides);
     writeJsonFile(path.join(stageDir, 'manifest.json'), manifest);
     syncDirectoryAtomic(stageDir, publicRoot);
     return { manifest, top10, agentRadar, liveUpdates };

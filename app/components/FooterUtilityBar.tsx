@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Check, Share2 } from 'lucide-react';
 import { SITE_URL } from '../../lib/opportunity-schema';
+import { useActionFeedback } from './ActionFeedback';
 
 function fallbackCopy(text: string) {
   const textarea = document.createElement('textarea');
@@ -12,13 +13,16 @@ function fallbackCopy(text: string) {
   textarea.style.left = '-9999px';
   document.body.appendChild(textarea);
   textarea.select();
-  const ok = document.execCommand('copy');
-  document.body.removeChild(textarea);
-  return ok;
+  try {
+    return document.execCommand('copy');
+  } finally {
+    textarea.remove();
+  }
 }
 
 export default function FooterUtilityBar() {
   const [copied, setCopied] = useState(false);
+  const { show, feedback } = useActionFeedback();
   const timerRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -46,9 +50,13 @@ export default function FooterUtilityBar() {
     }
 
     if (success) {
+      show('本站链接已复制');
       setCopied(true);
       if (timerRef.current !== null) window.clearTimeout(timerRef.current);
       timerRef.current = window.setTimeout(() => setCopied(false), 2000);
+    } else {
+      setCopied(false);
+      show('复制受限，请从地址栏复制链接', true);
     }
   }
 
@@ -88,9 +96,7 @@ export default function FooterUtilityBar() {
         <ArrowUpRight size={16} strokeWidth={1.5} absoluteStrokeWidth aria-hidden="true" />
       </a>
 
-      <span className="sr-only" aria-live="polite">
-        {copied ? '已复制本站链接 https://jihui.fyi/' : ''}
-      </span>
+      {feedback}
     </div>
   );
 }

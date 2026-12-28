@@ -1,6 +1,6 @@
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { MONITORING_EVENTS } from '../lib/monitoring.mjs';
+import { MONITORING_EVENTS, toolCounter } from '../lib/monitoring.mjs';
 
 const GRAPHQL_ENDPOINT = 'https://api.cloudflare.com/client/v4/graphql';
 
@@ -14,7 +14,7 @@ query JihuiAnalyticsReport(
   viewer {
     zones(filter: { zoneTag: $zoneTag }) {
       metrics: httpRequestsAdaptiveGroups(
-        limit: 50
+        limit: 160
         filter: $metricsFilter
         orderBy: [count_DESC]
       ) {
@@ -101,18 +101,28 @@ export function summarizeAnalyticsReport(graphqlPayload) {
   const prodEvents = Object.fromEntries(MONITORING_EVENTS.map((name) => [name, 0]));
   const qaEvents = Object.fromEntries(MONITORING_EVENTS.map((name) => [name, 0]));
   const otherMetricPaths = {};
+  const toolClicks = new Map();
 
   for (const row of metricGroups) {
     const reqPath = String(row?.dimensions?.clientRequestPath ?? '');
     const count = Number(row?.count ?? 0);
     if (!reqPath.startsWith('/metrics/')) continue;
     const rawName = reqPath.slice('/metrics/'.length);
-    if (rawName.startsWith('qa-')) {
-      const base = rawName.slice(3);
-      if (Object.hasOwn(qaEvents, base)) qaEvents[base] += count;
-      else otherMetricPaths[reqPath] = (otherMetricPaths[reqPath] ?? 0) + count;
-    } else if (Object.hasOwn(prodEvents, rawName)) {
-      prodEvents[rawName] += count;
+    const qa = rawName.startsWith('qa-');
+    const name = qa ? rawName.slice(3) : rawName;
+    const target = qa ? qaEvents : prodEvents;
+    const counter = toolCounter(name);
+    if (counter) {
+      target.tool_click += count;
+      if (!qa) {
+        const { tool, entry } = counter;
+        if (!toolClicks.has(tool)) toolClicks.set(tool, { slug: tool, home: 0, pick: 0, detail: 0, total: 0 });
+        const summary = toolClicks.get(tool);
+        summary[entry] += count;
+        summary.total += count;
+      }
+    } else if (Object.hasOwn(target, name)) {
+      target[name] += count;
     } else {
       otherMetricPaths[reqPath] = (otherMetricPaths[reqPath] ?? 0) + count;
     }
@@ -142,6 +152,7 @@ export function summarizeAnalyticsReport(graphqlPayload) {
     qa_events: qaEvents,
     qa_total: Object.values(qaEvents).reduce((sum, n) => sum + n, 0),
     other_metric_paths: otherMetricPaths,
+    direct_tool_clicks: [...toolClicks.values()].sort((a, b) => b.total - a.total || a.slug.localeCompare(b.slug)),
     outbound_tools: tools,
     outbound_total: tools.reduce((sum, item) => sum + item.clicks, 0),
     top_opportunities: topOpportunities,
@@ -174,12 +185,17 @@ function formatHumanReport({ window, summary }) {
       ([event, count]) => `  - ${event.padEnd(18)} prod=${String(count).padStart(6)}   qa=${summary.qa_events[event] ?? 0}`,
     ),
     '',
-    `[2] 出站工具 302 跳转 (/go/* HTTP 302, 合计 ${summary.outbound_total})`,
+    '[2] 直达工具点击（已包含在上方 tool_click，佣金以各平台结算单为准）',
+    ...summary.direct_tool_clicks.map(item =>
+      `  - ${item.slug}   工具区 ${item.home}   精选展开 ${item.pick}   详情 ${item.detail}   总计 ${item.total}`),
+    ...(summary.direct_tool_clicks.length ? [] : ['  - 暂无分项点击记录']),
+    '',
+    `[3] 历史及兼容链接 302 跳转 (/go/* HTTP 302, 合计 ${summary.outbound_total})`,
     ...(summary.outbound_tools.length > 0
       ? summary.outbound_tools.map((item) => `  - ${item.slug.padEnd(20)} ${item.clicks}`)
       : ['  - (暂无命中记录)']),
     '',
-    `[3] 热门渠道详情页 Top ${Math.min(20, summary.top_opportunities.length)} (/opportunities/* HTTP 200)`,
+    `[4] 热门渠道详情页 Top ${Math.min(20, summary.top_opportunities.length)} (/opportunities/* HTTP 200)`,
     ...(summary.top_opportunities.length > 0
       ? summary.top_opportunities.map((item, idx) => `  ${String(idx + 1).padStart(2)}. ${item.id.padEnd(16)} ${item.views}`)
       : ['  - (暂无命中记录)']),

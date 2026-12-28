@@ -1,74 +1,89 @@
 'use client';
 
-import { useMemo, useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
-import {
-  outboundTools,
-  resolveOutboundTarget,
-} from '../../lib/outbound-tools.mjs';
-import { SlidingSegmentedRail } from './MotionPrimitives';
+import { ArrowUpRight, MessageCircle } from 'lucide-react';
+import { useState } from 'react';
+import { outboundTools, type OutboundTool, type OutboundToolCategory } from '../../lib/outbound-tools.mjs';
+import feedback from '../data/tool-feedback.json';
+import { EditorialDialog, SlidingSegmentedRail, useSwappingList } from './MotionPrimitives';
+import ToolLink from './ToolLink';
 
-type OutboundToolCategory = 'payout' | 'infra';
-
-const TOOL_CATEGORY_OPTIONS = [
-  { id: 'infra', label: '建站与云服务' },
-  { id: 'payout', label: '海外收款与结汇' },
+const categories = [
+  { id: 'domestic', label: '国内' },
+  { id: 'overseas', label: '国外' },
 ] as const;
 
-export default function OutboundToolkitBand() {
-  const [category, setCategory] = useState<OutboundToolCategory>('infra');
+type Feedback = {
+  license?: string;
+  source?: string;
+  limit: string;
+  notes: { author: string; date: string; url: string; summary: string }[];
+};
+const byTool: Partial<Record<string, Feedback>> = feedback;
 
-  const visibleTools = useMemo(
-    () => outboundTools.filter((tool) => tool.category === category),
-    [category],
+function ToolFeedback({ details }: { details: Feedback }) {
+  return (
+    <>
+      {details.notes.map(note => (
+        <article key={note.url} className="tool-feedback-note">
+          <header>
+            <strong>{note.author}</strong>
+            <time dateTime={note.date}>{note.date}</time>
+          </header>
+          <p>{note.summary}</p>
+          <a href={note.url} target="_blank" rel="noopener noreferrer">
+            {note.url.startsWith('https://x.com/') ? '查看 X 原帖' : '查看原帖'}
+            <ArrowUpRight size={14} aria-hidden="true" />
+          </a>
+        </article>
+      ))}
+      <div className="tool-feedback-limit">
+        <strong>使用前留意</strong>
+        <p>{details.limit}</p>
+        {details.source && (
+          <a href={details.source} target="_blank" rel="noopener noreferrer">
+            {details.license} 开源许可 <ArrowUpRight size={14} aria-hidden="true" />
+          </a>
+        )}
+      </div>
+    </>
   );
+}
 
-  const hasAnyAffiliate = visibleTools.some((tool) => Boolean(resolveOutboundTarget(tool)?.isAffiliate));
-
+export default function OutboundToolkitBand() {
+  const [category, setCategory, panel] = useSwappingList<OutboundToolCategory>('domestic');
+  const [selected, select] = useState<OutboundTool | null>(null);
+  const details = selected && byTool[selected.slug];
   return (
     <div className="s1-ledger-section">
       <div className="s1-header-row">
-        <h2 id="tools-heading">建站与收款常用工具</h2>
-
-        <SlidingSegmentedRail
-          ariaLabel="按工具用途切换"
-          options={TOOL_CATEGORY_OPTIONS}
-          value={category}
-          onChange={setCategory}
-        />
+        <h2 id="tools-heading">开工工具</h2>
+        <SlidingSegmentedRail ariaLabel="按工具地区切换" options={categories}
+          value={category} onChange={setCategory} />
       </div>
-
-      <p className="tools-ledger-disclosure">
-        {hasAnyAffiliate
-          ? '说明：标有「推广链接」的条目含站长返佣参数，不影响本站资料结论与评分；其余均为官方网站直达。'
-          : '说明：当前全部为官方网站直达入口，无推广返佣关系；按需自助开通并核实个人适用条款。'}
-      </p>
-
-      <div className="tools-ledger-list">
-        {visibleTools.map((tool) => {
-          const resolved = resolveOutboundTarget(tool);
-          if (!resolved) return null;
-          return (
-            <a
-              key={tool.slug}
-              data-event="tool_click" data-entry="home" data-tool={tool.slug} href={`/go/${encodeURIComponent(tool.slug)}`}
-              target="_blank"
-              rel={resolved.rel}
-              className="tools-ledger-row reveal-on-scroll"
-            >
-              <div className="tools-ledger-identity">
-                <span className="tools-ledger-name">{tool.name}</span>
-                <span className="tools-ledger-req">{tool.requirement}</span>
+      <div ref={panel} className="switch-viewport">
+        <div className="tools-ledger-list switch-surface" key={category}>
+          {outboundTools.filter(tool => tool.category === category).map(tool => {
+            const info = byTool[tool.slug];
+            return (
+              <div key={tool.slug} className="tool-entry reveal-on-scroll">
+                <ToolLink tool={tool} placement="home" />
+                {info && (
+                  <button type="button" className="tool-feedback-trigger btn-press"
+                    aria-label={`查看 ${tool.name} 的 ${info.notes.length} 条使用反馈`}
+                    aria-haspopup="dialog" onClick={() => select(tool)}>
+                    <MessageCircle size={14} aria-hidden="true" />
+                    使用反馈
+                  </button>
+                )}
               </div>
-              <p className="tools-ledger-use">{tool.use_case}</p>
-              <span className={`tools-ledger-badge ${resolved.isAffiliate ? 'is-affiliate' : ''}`}>
-                {resolved.isAffiliate ? `推广 · ${resolved.hostname}` : `官网 · ${resolved.hostname}`}
-                <ArrowUpRight size={16} strokeWidth={1.5} absoluteStrokeWidth aria-hidden="true" />
-              </span>
-            </a>
-          );
-        })}
+            );
+          })}
+        </div>
       </div>
+      <EditorialDialog open={!!details} sheet onRequestClose={() => select(null)}
+        title={selected ? `${selected.name} · 使用反馈` : '使用反馈'}>
+        {details && <ToolFeedback details={details} />}
+      </EditorialDialog>
     </div>
   );
 }

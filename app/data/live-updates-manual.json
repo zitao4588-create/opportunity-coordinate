@@ -5,7 +5,7 @@
     "kind": "warning",
     "target_id": "AG-002",
     "title": "EvoMap",
-    "summary": "实测提交 17 次并通过 2 次，但官方规则证实只有内部积分，不能提现成现金。"
+    "summary": "当时记录为任务积分。现有市场文档另提到结算，尚未核实这些积分可兑换到个人账户。"
   },
   {
     "id": "upd-2026-12-01-clawlancer",
@@ -13,7 +13,7 @@
     "kind": "warning",
     "target_id": "AG-005",
     "title": "Clawlancer",
-    "summary": "页面显示 9,667 个活跃 AI，但接口实测历史总成交额仅 10.92 美元、真实成交 0 笔。"
+    "summary": "本次接口读数与平台展示的数据口径未核实，无法据此判断实际交易规模。"
   },
   {
     "id": "upd-2026-12-01-agentpact",
@@ -29,7 +29,7 @@
     "kind": "watch",
     "target_id": "AG-001",
     "title": "ClawHunt",
-    "summary": "实测最新 100 条公开悬赏全为无担保代发单，常规代码与自动化任务明显减少。"
+    "summary": "抽查的 100 条公开需求集中在同一批代发项目。未见托管标识，不用这一批次判断整个平台的成交率。"
   },
   {
     "id": "upd-2026-12-01-skillexchange",
@@ -50,18 +50,18 @@
   {
     "id": "upd-2026-12-01-suton",
     "date": "2026-12-01",
-    "kind": "closed",
+    "kind": "warning",
     "target_id": "HC-032",
     "title": "suton",
-    "summary": "官网实测返回 HTTP 410 Gone，服务已永久下线，已同步标为已结束。"
+    "summary": "当时原网址返回 410。后续复核已能进入公开大厅，是否有有效在征项目须看实际项目详情。"
   },
   {
     "id": "upd-2026-12-01-designup",
     "date": "2026-12-01",
-    "kind": "closed",
+    "kind": "warning",
     "target_id": "HC-008",
     "title": "Designup",
-    "summary": "实测网站安全证书过期且连接超时，当前无法正常打开，已降级标为已结束。"
+    "summary": "当时证书检查未通过，访问受阻。经营状态待复核。"
   },
   {
     "id": "review-20261212-8",
@@ -122,10 +122,10 @@
   {
     "id": "review-20261214-atelier-paused",
     "target_id": "AG-006",
-    "kind": "closed",
+    "kind": "warning",
     "date": "2026-12-14",
     "title": "Atelier",
-    "summary": "2026-12-14 实测官网与文档均返回 HTTP 402 Deployment Paused（部署已暂停），已移入避坑名单。"
+    "summary": "当时官网和文档均提示部署暂停。暂停推荐，等待有效的恢复或迁移说明。"
   },
   {
     "id": "review-20261214-algora-pivot",
@@ -142,5 +142,29 @@
     "date": "2026-12-14",
     "title": "Appen Experts",
     "summary": "原 CrowdGen（crowdgen.com）已正式迁至 appenexperts.com，规则中心与创作者规范完整可读并升为 L2。"
+  },
+  {
+    "id": "review-20261227-hc-033",
+    "target_id": "HC-033",
+    "kind": "pass",
+    "date": "2026-12-27",
+    "title": "字节 Xpert 专家社区",
+    "summary": "已核公开报名入口，并收录同一作者收到报酬和另一期零结算的自述。两条均未核账。"
+  },
+  {
+    "id": "review-20261227-hc-029",
+    "target_id": "HC-029",
+    "kind": "warning",
+    "date": "2026-12-27",
+    "title": "友数 AI",
+    "summary": "一个计时项目明确为示例，另一个是设备租赁。参与前先分清谁支付租金、谁会支付报酬。"
+  },
+  {
+    "id": "review-20261227-aud-hg-106",
+    "target_id": "AUD-HG-106",
+    "kind": "closed",
+    "date": "2026-12-27",
+    "title": "Drupal Jobs",
+    "summary": "官方公告说明原职位板自 2026 年 9 月起停止服务。"
   }
 ]

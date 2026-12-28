@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import fs, { readFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { screenedInput } from '../scripts/screening.mjs';
+import { observationAliases } from '../lib/observation-aliases.mjs';
 import {
   buildTop10,
   buildLiveUpdates,
@@ -93,23 +95,26 @@ test('rankings allow attrition, never pad, deduplicate and cap at ten using isol
 });
 
 test('denials, regional limits, sunset and conservative classification survive generation', () => {
-  for (const id of ['HG-031', 'HG-033']) {
-    assert.equal(globalJobs.find((t) => t.id === id).china_access, '不可参与');
+  const { excluded, selected } = JSON.parse(readFileSync('app/data/screening.json'));
+  for (const id of ['HG-031', 'HG-033', 'AUD-HG-003', 'AG-NEW-002', 'AG-NEW-003', 'agent-cn-021']) {
+    assert.equal([...radar,...globalJobs,...cnJobs].some(t => t.id === id), false, id);
+    assert.ok(excluded.includes(id));
   }
   const lookup = (n) => radar.find((t) => t.id === 'AG-NEW-00' + n);
-  assert.equal(lookup(8).lifecycle_reason, 'sunset_announced');
-  assert.match(lookup(5).fees_payout, /Stripe Connect/);
-  assert.match(lookup(6).fees_payout, /25%.*仅支持 PayPal/);
-  assert.match(lookup(2).china_eligibility, /获批/);
-  for (let n = 2; n <= 8; n++) assert.equal(lookup(n).top10_rank, null);
+  const retiring = selected['AG-NEW-008'];
+  assert.equal(retiring.facts.lifecycle_reason, 'sunset_announced');
+  assert.equal(Boolean(lookup(8)), retiring.expires > read('manifest').reference_date);
+  assert.match(lookup(5).fees_payout, /80%.*50 美元.*PayPal/);
+  assert.match(lookup(6).fees_payout, /25%.*仅用 PayPal/);
+  for (const n of [4,5,6,...(lookup(8) ? [8] : [])]) {
+    assert.equal(lookup(n).top10_rank, null);
+    assert.notEqual(lookup(n).recommendation, 'priority');
+  }
   assert.deepEqual(buildLiveUpdates({ agentRadar: radar, referenceDateText: '2026-12-12' }), []);
 
   // Previously misclassified records must stay conservative rather than over-affirmative.
   assert.equal(cnJobs.find((t) => t.id === 'HC-028')?.china_access, '需核验');
-  assert.equal(radar.find((t) => t.id === 'agent-cn-021')?.automation_level, 'Agent 可辅助');
-  const remoteShoals = globalJobs.find((t) => t.id === 'AUD-HG-003');
-  assert.equal(remoteShoals?.china_access, '不可参与');
-  assert.notEqual(remoteShoals?.recommendation, 'priority');
+  assert.equal(cnJobs.find((t) => t.id === 'HC-028')?.recommendation, 'avoid');
 
   assert.equal(
     classifyChinaAccess({ category: '真人国内', china_eligibility: '个人是否可直接接单未公开确认' }),
@@ -117,7 +122,7 @@ test('denials, regional limits, sunset and conservative classification survive g
   );
   assert.equal(
     classifyAutomation({ category: 'Agent 国内', status: 'rolling', automation_api: '未核实 2026 是否仍有 Reward API；不得自动领取或提交' }),
-    'Agent 可辅助',
+    '仅真人流程',
   );
   const downgraded = enrichOpportunity(
     createEligibleSample({ is_agent_radar: false, china_access: '不可参与', recommendation: 'priority' }),
@@ -159,7 +164,8 @@ test('access is independent from policy, failed reads do not refresh it, and cla
   });
   assert.equal(classification, 'sunset_notice');
   assert.equal(evaluateAutoUpdateDecision({ results: [...results, { id: 'Y', classification }] }).needs_pr_review, true);
-  assert.ok(radar.find((t) => t.id === 'AG-001').access_checked_at >= '2026-12-10');
+  assert.ok(radar.length && radar.every(t => t.access_checked_at >= '2026-12-10'));
+  assert.equal(radar.some(t => t.id === 'AG-001'), false);
 });
 
 test('sole S1 shutdown or expiry routes to PR review instead of blocking CI or silently shipping empty Top 10', () => {
@@ -591,7 +597,11 @@ test('catalog preserves unique IDs, references, public field allowlist and all s
   );
   const manifest = read('manifest');
   assert.equal(new Set(all.map((x) => x.id.toLowerCase())).size, manifest.totals.library + manifest.totals.watchlist);
-  assert.equal(all.find((x) => x.id === 'OBS-168').related_library_id, 'AUD-HG-016');
+  assert.equal(observationAliases.get('OBS-168').id, 'AUD-HG-016');
+  assert.equal(all.some(x => x.id === 'OBS-168'), false);
+  const input = screenedInput(file => JSON.parse(readFileSync('app/data/' + file)));
+  assert.equal(all.some(x => x.id === 'AUD-HG-016'), false);
+  assert.deepEqual(new Set(input.find(x => x.id === 'AUD-HG-016').source_record_ids), new Set(['ARJ-0127','AJB-0061']));
   assert.match(publicText('{"benefit":"USD 100"}'), /USD 100/);
   assert.throws(() => publicText('{"unknown_key":"USD 100"}'));
   for (const row of all) for (const key of publicFields) assert.equal(publicText(row[key]), row[key]);
@@ -627,7 +637,12 @@ test('catalog preserves unique IDs, references, public field allowlist and all s
     fs.cpSync(path.resolve('public/data'), tmpDir, { recursive: true });
     const featPath = path.join(tmpDir, 'featured/human-global.json');
     const feat = JSON.parse(fs.readFileSync(featPath, 'utf8'));
+    if (!feat.length) feat.push({ ...globalJobs[0] });
     feat[0].name = 'TAMPERED-FEATURED';
+    const libraryPath = path.join(tmpDir, 'library/human-global.json');
+    const library = JSON.parse(fs.readFileSync(libraryPath, 'utf8'));
+    library[0].source_record_ids = [{ private: 'probe' }];
+    fs.writeFileSync(libraryPath, JSON.stringify(library));
     fs.writeFileSync(featPath, JSON.stringify(feat, null, 2));
 
     const manifestPath = path.join(tmpDir, 'manifest.json');
@@ -642,6 +657,7 @@ test('catalog preserves unique IDs, references, public field allowlist and all s
 
     const res = validateSiteData({ publicRoot: tmpDir });
     assert.equal(res.valid, false);
+    assert.ok(res.errors.some((e) => e.includes('invalid source_record_ids')));
     assert.ok(res.errors.some((e) => e.includes('featured disagrees with library')));
     assert.ok(res.errors.some((e) => e.includes('manifest totals.lifecycle.S1')));
     assert.ok(res.errors.some((e) => e.includes('unapproved field private_note')));

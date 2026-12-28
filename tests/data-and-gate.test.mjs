@@ -7,6 +7,7 @@ import {
   buildTop10,
   classifyAutomation,
   classifyChinaAccess,
+  classifyFeeModel,
   classifyIncomeModel,
   isTop10Eligible,
 } from '../scripts/build-site-data.mjs';
@@ -70,18 +71,43 @@ test('release gate blocks partial --limit smoke runs and hash mismatch', () => {
   const healthySnapshot = {
     snapshot_at: '2026-12-01T00:00:00Z',
     data_content_hash: 'hash-ok',
+    public_ids: Array.from({length:10}, (_,i) => 'A'+i),
+    population: {unique_total:10},
     review: {
+      scope: 'weekly',
+      mode: 'check',
       data_content_hash: 'hash-ok',
       reviewed_count: 10,
       limited: false,
-      statuses: { reachable: 9, read_error: 1 },
-      items: [{ id: 'A1', review_status: 'reachable', changed_since_previous_check: false }],
+      full_queue_size: 10,
+      statuses: { reachable: 10 },
+      items: Array.from({length:10}, (_,i) => ({ id: 'A'+i, review_status: 'reachable', changed_since_previous_check: false })),
     },
   };
   assert.equal(evaluateReleaseGate(healthySnapshot, null).state, 'candidate');
+  for (const patch of [{scope:'agent'},{scope:'all'},{reviewed_count:1},{full_queue_size:9},{data_content_hash:null},
+    {items: healthySnapshot.review.items.slice(0,-1)}, {items: healthySnapshot.review.items.map(row => ({...row,id:'A1'}))}]) {
+    assert.equal(evaluateReleaseGate({...healthySnapshot, review:{...healthySnapshot.review,...patch}}).state,'blocked');
+  }
+  healthySnapshot.review.items[0].review_status = 'access_restricted';
+  assert.equal(evaluateReleaseGate(healthySnapshot).state, 'blocked');
+  healthySnapshot.review.statuses = { reachable:9, access_restricted:1 };
+  assert.equal(evaluateReleaseGate(healthySnapshot).state, 'needs_review');
+  const resolution = { review_snapshot_at: healthySnapshot.snapshot_at,
+    decisions: [{id:'A0', action:'source_rechecked', note:'复查业务入口与同一机构发布的现行规则。'}] };
+  assert.equal(evaluateReleaseGate(healthySnapshot, resolution).state, 'candidate');
+  assert.equal(evaluateReleaseGate(healthySnapshot, {...resolution,review_snapshot_at:'old'}).state, 'needs_review');
 });
 
 test('regex fallbacks never manufacture China access, bonus income, or autonomous API', () => {
+  assert.equal(classifyChinaAccess({category:'真人国内', china_eligibility:''}), '需核验');
+  assert.equal(classifyChinaAccess({category:'真人国外', china_eligibility:'全球远程，工作许可须确认'}), '需核验');
+  assert.equal(classifyFeeModel({fees_payout:'雇主免费，设计师费用未说明'}), '未说明');
+  assert.equal(classifyFeeModel({fees_payout:'注册免费，服务商有保证金'}), '可能收费');
+  assert.equal(classifyFeeModel({fees_payout:'求职者免费投递'}), '无前置费用');
+  assert.equal(classifyAutomation({category:'Agent 国外',automation_api:'公开资料未明确说明'}), '未说明');
+  assert.equal(classifyAutomation({category:'真人国外',automation_api:'未发现官方 API，页面有第三方广告'}), '未说明');
+  assert.equal(classifyAutomation({automation_api:'无参与者自动化许可'}), '仅真人流程');
   assert.equal(
     classifyChinaAccess({
       category: '真人国外',
@@ -316,20 +342,32 @@ test('validate-site-data rejects forged target_id in live-updates.json', () => {
   }
 });
 
-test('zero-tx shells are reclassified to S5 and ended campaigns stay separate from true pitfalls', () => {
+test('uncertain demand is kept distinct from unpaid tasks, closed events and spending', () => {
   const manifest = JSON.parse(fs.readFileSync(path.resolve('public/data/manifest.json'), 'utf8'));
   const radar = JSON.parse(fs.readFileSync(path.resolve('public/data/agent-radar.json'), 'utf8'));
   const byId = new Map(radar.map((item) => [item.id, item]));
+  const { overrides } = JSON.parse(fs.readFileSync('app/data/agent-lifecycle-overrides.json'));
+  const { excluded } = JSON.parse(fs.readFileSync('app/data/screening.json'));
 
-  for (const id of ['AG-005', 'AG-013', 'AG-014', 'AG-037', 'AG-038']) {
-    const item = byId.get(id);
+  for (const [id, stage, reason] of [
+    ['AG-005', 'S3', 'demand_unproven'], ['AG-014', 'S3', 'demand_unproven'],
+    ['AG-037', 'pending_review', 'private_beta'], ['AG-038', 'pending_review', 'demand_unproven'],
+    ['AG-012', 'S5', 'public_unpaid'], ['AG-013', 'S5', 'no_cash_prize'],
+    ['agent-cn-020', 'S5', 'campaign_ended'],
+  ]) {
+    assert.equal(byId.has(id), false, id);
+    assert.ok(excluded.includes(id), id);
+    const item = overrides[id];
     assert.ok(item, `Missing ${id}`);
-    assert.equal(item.lifecycle_stage, 'S5');
-    assert.equal(item.lifecycle_reason, 'zero_tx_shell');
+    assert.equal(item.lifecycle_stage, stage, id);
+    assert.equal(item.lifecycle_reason, reason, id);
   }
 
-  assert.equal(manifest.totals.lifecycle.ended, 32);
+  assert.equal(manifest.totals.lifecycle.ended, radar.filter(x => x.lifecycle_stage === 'S5' && x.lifecycle_reason === 'campaign_ended').length);
   assert.equal(manifest.totals.lifecycle.pitfall, radar.filter(x => x.money_direction === 'spend' || (x.lifecycle_stage === 'S5' && x.lifecycle_reason !== 'campaign_ended')).length);
-  assert.ok(manifest.totals.lifecycle.watch_all >= 20);
+  assert.equal(manifest.totals.lifecycle.watch_all, radar.filter(x =>
+    x.money_direction !== 'spend' && ['S2','S3','pending_review'].includes(x.lifecycle_stage)).length);
+  assert.ok(radar.every(x => ['S1','S2','S5'].includes(x.lifecycle_stage) ||
+    (x.lifecycle_stage === 'pending_review' && !x.spotlight_order && !x.top10_rank && x.recommendation !== 'priority')));
   assert.ok(typeof manifest.latest_checked === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(manifest.latest_checked));
 });

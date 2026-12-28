@@ -3,24 +3,22 @@ import agentGlobalJson from '../public/data/library/agent-global.json';
 import humanCnJson from '../public/data/library/human-cn.json';
 import humanGlobalJson from '../public/data/library/human-global.json';
 import agentRadarJson from '../public/data/agent-radar.json';
-import liveUpdatesJson from '../public/data/live-updates.json';
 import manifestJson from '../public/data/manifest.json';
-import top10Json from '../public/data/top10.json';
+import { visibleCatalog } from './catalog-window';
+import { withinWindow } from './opportunity-schema';
 import {
   SITE_URL,
   categorySlug,
   opportunityPath,
   sourceUrls,
-  type LiveUpdateItem,
-  type LiveUpdateKind,
   type Opportunity,
   type Manifest,
 } from './opportunity-schema';
 
 export { SITE_URL, categorySlug, opportunityPath, sourceUrls };
-export type { LiveUpdateItem, LiveUpdateKind, Opportunity, Manifest };
+export type { Opportunity, Manifest };
 
-export const opportunities = [
+const library = [
   ...humanCnJson,
   ...humanGlobalJson,
   ...agentCnJson,
@@ -29,12 +27,10 @@ export const opportunities = [
 
 export const manifest = manifestJson as Manifest;
 
-export const top10 = top10Json as Opportunity[];
-
-export const agentRadar = agentRadarJson as Opportunity[];
-
-export const liveUpdates = liveUpdatesJson as LiveUpdateItem[];
+export function currentCatalog() {
+  return visibleCatalog(manifest, library, agentRadarJson as Opportunity[]);
+}
 
 export function findOpportunity(id: string) {
-  return opportunities.find((item) => item.id.toLowerCase() === id.toLowerCase()) ?? null;
+  return currentCatalog().opportunities.find(item => withinWindow(item) && item.id.toLowerCase() === id.toLowerCase()) ?? null;
 }

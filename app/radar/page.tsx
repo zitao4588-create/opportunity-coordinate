@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
 import RadarWorkspace from '../components/RadarWorkspace';
-import { SITE_URL, agentRadar, manifest, opportunities, opportunityPath, top10 } from '../../lib/opportunity-data';
-import { directoryGroup, splitOpportunityName } from '../../lib/opportunity-schema';
+import { SITE_URL, currentCatalog, opportunityPath } from '../../lib/opportunity-data';
+import { splitOpportunityName } from '../../lib/opportunity-schema';
+import { readStateFromSearch } from '../../lib/radar-state';
 
 const RADAR_TITLE = '全部机会库｜机会坐标';
 const RADAR_DESCRIPTION =
-  '按国内个人收款方式、平台当前状态与官网核实程度检索 AI 赚钱渠道、国内外远程接单平台与待核实线索。';
+  '按地区、技能、付款方式查找入选项目。可单独查看避坑记录、规则和亲历反馈。';
 
 export const metadata: Metadata = {
   title: RADAR_TITLE,
@@ -35,20 +36,33 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RadarPage() {
+export const dynamic = 'force-dynamic';
+
+export default async function RadarPage({ searchParams }: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  // Only render public classification state on the server. Searches and saves stay local.
+  const { agentRadar, manifest, opportunities, top10 } = currentCatalog();
+  const params = await searchParams;
+  const categoryQuery = new URLSearchParams();
+  for (const key of ['view', 'agentView', 'category', 'region', 'selected']) {
+    const value = params?.[key];
+    if (typeof value === 'string') categoryQuery.set(key, value);
+  }
+  const riskIds = opportunities.filter(item => item.recommendation === 'avoid').map(item => item.id);
+  const { view, agentSubView, humanCategory, catalogCategory, agentRegion } = readStateFromSearch(categoryQuery.toString(), riskIds);
   const latestChecked = manifest.latest_checked ?? manifest.reference_date;
-  const freshCount = opportunities.filter((item) => item.freshness === 'fresh').length;
+  const freshCount = opportunities.filter((item) => item.evidence_level >= 2 && item.freshness === 'fresh').length;
 
-  const agentActiveItems = opportunities.filter((item) => directoryGroup(item) === 'active');
-  const agentPitfallItems = opportunities.filter((item) => directoryGroup(item) === 'pitfall');
-  const humanCnItems = opportunities.filter((item) => directoryGroup(item) === '真人国内');
-  const humanGlobalItems = opportunities.filter((item) => directoryGroup(item) === '真人国外');
-
+  const humanCn = opportunities.filter(item => item.category === '真人国内');
+  const humanGlobal = opportunities.filter(item => item.category === '真人国外');
+  const combined = view === 'all' || view === 'risk';
   const directoryGroups = [
-    { title: 'AI 自动赚钱 · 规则精选与观望', items: agentActiveItems },
-    { title: 'AI 避坑与停服提醒', items: agentPitfallItems },
-    { title: '真人国内远程与接单（已核规则 / 重点档案）', items: humanCnItems },
-    { title: '真人国外远程与接单（已核规则 / 重点档案）', items: humanGlobalItems },
+    { title: '国内 AI 渠道', items: agentRadar.filter(item => item.category === 'Agent 国内' && item.recommendation !== 'avoid') },
+    { title: '海外 AI 渠道', items: agentRadar.filter(item => item.category === 'Agent 国外' && item.recommendation !== 'avoid') },
+    { title: '国内接单', items: humanCn.filter(item => item.recommendation !== 'avoid') },
+    { title: '海外远程', items: humanGlobal.filter(item => item.recommendation !== 'avoid') },
+    { title: '只作避坑', items: opportunities.filter(item => item.recommendation === 'avoid') },
   ];
 
   const totalIndexed = directoryGroups.reduce((sum, group) => sum + group.items.length, 0);
@@ -81,25 +95,28 @@ export default function RadarPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replaceAll('<', '\\u003c') }}
       />
       <RadarWorkspace
+        initialView={{ view, agentSubView, humanCategory, catalogCategory, agentRegion }}
+        riskIds={riskIds}
         initialManifest={manifest}
         initialTop10={top10}
-        initialAgentItems={agentRadar}
+        initialAgentItems={combined || (view === 'agent' && agentSubView !== 'top') ? agentRadar : undefined}
+        initialCatalog={combined ? { agent: agentRadar, top10, humanCn, humanGlobal } : undefined}
       />
       <section className="radar-directory-index" aria-labelledby="radar-directory-heading">
         <div className="radar-directory-inner">
           <div className="radar-directory-head">
-            <h2 id="radar-directory-heading">部分档案索引</h2>
+            <h2 id="radar-directory-heading">档案索引</h2>
             <p className="tabular">
-              本页索引 {totalIndexed} 个档案 · 全库近 30 天已复核 {freshCount}/{manifest.totals.library} 条 · 最近核对 {latestChecked}
+              已筛选 {manifest.totals.screened} 条 · 入选 {manifest.totals.opportunities} 项 · 避坑 {manifest.totals.risks} 条 · 近 30 天核过规则 {freshCount}/{totalIndexed} · {latestChecked}
             </p>
           </div>
           <div className="radar-directory-grid">
             {directoryGroups.map((group) => (
-              <div key={group.title} className="radar-directory-group">
-                <h3>
+              <details key={group.title} className="radar-directory-group">
+                <summary>
                   {group.title}
                   <span className="tabular"> ({group.items.length})</span>
-                </h3>
+                </summary>
                 <ul className="radar-directory-list">
                   {group.items.map((item) => {
                     const { shortName } = splitOpportunityName(item.name);
@@ -112,9 +129,14 @@ export default function RadarPage() {
                     );
                   })}
                 </ul>
-              </div>
+              </details>
             ))}
           </div>
+          <nav className="archive-footer" aria-label="档案导航">
+            <a href="/radar?view=risk">全部避坑记录</a>
+            <a href="/cases">亲历反馈与到账记录</a>
+            <a href="#top">返回顶部</a>
+          </nav>
         </div>
       </section>
     </>

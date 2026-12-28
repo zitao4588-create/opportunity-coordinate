@@ -447,22 +447,24 @@
     "name": "API易开源插件悬赏",
     "url": "https://help.apiyi.com/apiyi-open-source-plugin-bounty-coze-n8n-comfyui-2026.html",
     "official": true,
-    "reachable": "yes",
-    "status": "unclear",
+    "reachable": "no",
+    "status": "closed",
     "opportunity_type": "open_source_plugin_bounty",
     "china_eligibility": "页面称无身份限制，面向所有 AI 工作流与插件开发者",
     "identity_requirements": "公开 GitHub/GitLab/Gitee 仓库、完整 README 和可运行 Demo；联系开发者计划或客服投稿",
     "fees_payout": "现金标准档 300 至 800 元、精品档 1000 至 3000 元；也可选 API 额度 500 至 5000 元或混合奖励",
     "ai_policy": "征集 Coze、n8n、ComfyUI、Dify、FastGPT 等开源插件；要求 MIT、Apache-2.0 或 GPLv3",
     "automation_api": "插件须对接 API易 API；投稿和验收通过客服/表单完成，无自动领取接口",
-    "current_supply": "文章顶部明确写本次活动已于 2026-05-15 结束，但文末又称奖励长期有效、通道开放，状态互相矛盾",
+    "current_supply": "旧公告明确说明本轮于 2026 年 5 月 15 日结束。原活动页现返回 404，未查到重新开放的公告。",
     "evidence_urls": [
-      "https://help.apiyi.com/apiyi-open-source-plugin-bounty-coze-n8n-comfyui-2026.html"
+      "https://help.apiyi.com/apiyi-open-source-plugin-bounty-coze-n8n-comfyui-2026.html",
+      "https://help.apiyi.com/tag/comfyui",
+      "https://docs.apiyi.com/scenarios/ecosystem/lucknanobananapro-comfyui"
     ],
     "last_checked": "2026-12-14",
     "confidence": "B",
     "recommendation": "watch",
-    "notes": "非大型平台且提交依赖客服；在获得书面确认付款主体、验收、许可证和当前预算前，不应投入新开发。"
+    "notes": "目前可读的插件文档能证明社区作品获收录，不能证明本期继续发放现金奖励。"
   },
   {
     "id": "agent-cn-021",

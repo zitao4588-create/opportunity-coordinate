@@ -1,6 +1,7 @@
-import { type Category, type Observation, type Opportunity, type SortMode, type ViewMode, categorySlugs, slugCategories } from './opportunity-schema.ts';
+import { type Category, type Observation, type Opportunity, type SortMode, type ViewMode, categorySlugs, slugCategories, getStageDisplay, hasOpenEntry, operatingModel } from './opportunity-schema.ts';
+import { observationAliases } from './observation-aliases.mjs';
 
-export type AgentSubView = 'top' | 'watch' | 'pitfall' | 'ended';
+export type AgentSubView = 'all' | 'top' | 'watch' | 'pitfall' | 'ended';
 export type AgentRegionFilter = 'all' | 'Agent 国内' | 'Agent 国外';
 
 export function shortRegionLabel(cat: Category): string {
@@ -12,7 +13,7 @@ export type UrlSnapshot = {
   agentSubView: AgentSubView;
   agentRegion: AgentRegionFilter;
   humanCategory: Category;
-  watchCategory: Category;
+  catalogCategory: Category | 'all';
   q: string;
   sortMode: SortMode;
   page: number;
@@ -29,7 +30,6 @@ export type UrlSnapshot = {
   typeFilter: string;
   incomeFilter: string;
   automationFilter: string;
-  obsStatusFilter: string;
 };
 
 export const FAVORITES_KEY = 'opportunity-coordinate:favorites:v1';
@@ -43,33 +43,53 @@ export function parseCategory(raw: string | null): Category | null {
   return null;
 }
 
-export function readStateFromSearch(search: string): UrlSnapshot {
+export function readStateFromSearch(search: string, riskIds: readonly string[] = []): UrlSnapshot {
   const params = new URLSearchParams(search);
   const rawView = params.get('view');
+  const alias = rawView === 'watchlist' && observationAliases.get(params.get('selected') ?? '');
+  if (alias) {
+    return readStateFromSearch(new URLSearchParams({
+      view: alias.view, category: 'human-global', selected: alias.id,
+    }).toString(), riskIds);
+  }
+  const rawAgent = params.get('agentView');
+  const selected = params.get('selected')?.trim() ?? '';
+  // A bookmarked lead that proved unsafe must not open an unrelated offer.
+  if ((rawView !== 'risk' && rawAgent !== 'pitfall' && selected && riskIds.includes(selected))
+      || (rawAgent === 'ended' && (!rawView || rawView === 'agent'))) {
+    const next = new URLSearchParams({ view: 'risk' });
+    if (selected) next.set('selected', selected);
+    if (params.has('q')) next.set('q', params.get('q')!);
+    return readStateFromSearch(next.toString(), riskIds);
+  }
   const rawCat = parseCategory(params.get('category'));
   const rawRegion = params.get('region');
 
-  let view: ViewMode = 'agent';
-  let agentSubView: AgentSubView = 'top';
+  let view: ViewMode = 'all';
+  let agentSubView: AgentSubView = 'all';
   let agentRegion: AgentRegionFilter = 'all';
-  let humanCategory: Category = '真人国外';
-  let watchCategory: Category = '真人国外';
+  let humanCategory: Category = '真人国内';
+  let catalogCategory: Category | 'all' = 'all';
 
   if (rawView === 'human') {
     view = 'human';
     if (rawCat && HUMAN_CATEGORIES.includes(rawCat)) humanCategory = rawCat;
   } else if (rawView === 'watchlist') {
-    view = 'watchlist';
-    if (rawCat) watchCategory = rawCat;
+    // The review queue is private. Older bookmarks open the assessed records.
+    view = 'human';
+    humanCategory = rawCat && HUMAN_CATEGORIES.includes(rawCat) ? rawCat : '真人国外';
   } else if (rawView === 'library' || rawView === 'featured' || rawView === 'index') {
     if (rawCat && (rawCat === 'Agent 国内' || rawCat === 'Agent 国外')) {
       view = 'agent';
       agentRegion = rawCat;
-      agentSubView = 'top';
+      agentSubView = 'all';
     } else {
       view = 'human';
-      humanCategory = rawCat && HUMAN_CATEGORIES.includes(rawCat) ? rawCat : '真人国外';
+      humanCategory = rawCat && HUMAN_CATEGORIES.includes(rawCat) ? rawCat : '真人国内';
     }
+  } else if (rawView === 'all' || rawView === 'risk' || (!rawView && !params.has('agentView'))) {
+    view = rawView === 'risk' ? 'risk' : 'all';
+    catalogCategory = rawCat ?? 'all';
   } else {
     view = 'agent';
     if (rawRegion === 'agent-cn' || rawRegion === 'Agent 国内') agentRegion = 'Agent 国内';
@@ -83,15 +103,14 @@ export function readStateFromSearch(search: string): UrlSnapshot {
   } else if (rawAgentView === 'positive') {
     agentSubView = 'watch';
   } else if (rawAgentView === 'all') {
-    agentSubView = 'top';
+    agentSubView = 'all';
   }
 
   const rawSort = params.get('sort');
-  let sortMode: SortMode =
+  const sortMode: SortMode =
     rawSort === 'default' || rawSort === 'latest' || rawSort === 'confidence' || rawSort === 'name'
       ? rawSort
       : 'default';
-  if (view === 'watchlist' && sortMode === 'confidence') sortMode = 'default';
 
   const parsedPage = Number.parseInt(params.get('page') ?? '1', 10);
   const page = Number.isFinite(parsedPage) && parsedPage > 0 ? parsedPage : 1;
@@ -101,11 +120,11 @@ export function readStateFromSearch(search: string): UrlSnapshot {
     agentSubView,
     agentRegion,
     humanCategory,
-    watchCategory,
+    catalogCategory,
     q: params.get('q') ?? '',
     sortMode,
     page,
-    selectedId: params.get('selected') ?? '',
+    selectedId: selected,
     onlyFavorites: params.get('fav') === '1',
     onlyCnPay: params.get('cnPay') === '1',
     onlyEvidenceA: params.get('evidenceA') === '1',
@@ -118,7 +137,6 @@ export function readStateFromSearch(search: string): UrlSnapshot {
     typeFilter: params.get('type') ?? '',
     incomeFilter: params.get('income') ?? '',
     automationFilter: params.get('automation') ?? '',
-    obsStatusFilter: params.get('obsStatus') ?? '',
   };
 }
 
@@ -142,8 +160,10 @@ export function buildSearchFromState(state: UrlSnapshot): string {
     if (state.incomeFilter) params.set('income', state.incomeFilter);
     if (state.automationFilter) params.set('automation', state.automationFilter);
   } else {
-    params.set('category', categorySlugs[state.watchCategory]);
-    if (state.obsStatusFilter) params.set('obsStatus', state.obsStatusFilter);
+    if (state.catalogCategory !== 'all') params.set('category', categorySlugs[state.catalogCategory]);
+    if (state.typeFilter) params.set('type', state.typeFilter);
+    if (state.onlyChinaHuman) params.set('onlyChina', '1');
+    if (state.onlyNoFeeHuman) params.set('onlyNoFee', '1');
   }
   if (state.freshnessFilter) params.set('freshness', state.freshnessFilter);
   if (state.q.trim()) params.set('q', state.q.trim());
@@ -162,24 +182,78 @@ export function domainOf(url: string): string {
   }
 }
 
+const noPublicDetails = '公开页面未找到明确说明。';
+const punctuation: Record<string, string> = {
+  '&mdash;': '—', '&#8212;': '—', '&ndash;': '–', '&#8211;': '–', '&middot;': '·',
+  '&rsquo;': '’', '&lsquo;': '‘', '&ldquo;': '“', '&rdquo;': '”', '&nbsp;': ' ',
+  '&amp;': '&', '&quot;': '"', '&#39;': "'",
+};
+
+// Some captured excerpts contain a site stylesheet, a map path or a script
+// alongside the actual prose. Only strip recognizable extraction artefacts
+// in the display copy. Never render HTML or rewrite the underlying evidence.
+const markupStart = /(?:--[\w-]+-font-size\s*:|\.PrimaryNav-\w+|:root\s*\{|\}?\s*@font-face\s*\{|<path\s+d=|["']use strict["'];\(self\.webpack|^var \w+=this\|\|self;|^function\s+\w+\([^)]*\)\{|^-d location=")/;
+
 export function displayText(value?: string): string {
-  if (!value || value === 'not_found') return '公开页面未找到明确说明。';
-  return value;
+  if (!value || value === 'not_found') return noPublicDetails;
+  if (!/[{}<&%]|\bnot_found\b|\bNOT_FOUND\b|globe_location_pin|\\u003[cC]/.test(value) && !markupStart.test(value)) return value;
+  // Some job excerpts are still escaped inside JSON. Remove only the known
+  // formatting delimiters, without interpreting arbitrary HTML or escapes.
+  const plain = /\\u003[cC]/.test(value) ? value
+    .replace(/\\u003c\/?(?:strong|em|b|i)\\u003e/gi, '')
+    .replace(/\\u003c\/?(?:p|li|ul|ol|br)\\u003e/gi, ' ')
+    .replace(/\\u0026/gi, '&')
+    .replace(/(?:\\[rn]|\s)+/g, ' ') : value;
+  const text = plain.split(' | ')
+    .map((part) => part.split(markupStart, 1)[0].trim())
+    .filter(Boolean)
+    .join(' | ')
+    .replace(/&(?:#\d+|[a-z]+);/g, (entity) => punctuation[entity] ?? entity)
+    .replace(/(?:%BUTTON_VIEW_OPENINGS%|\bglobe_location_pin\b)\s*/g, '')
+    .replace(/HTTP 404:\s*NOT_FOUND/g, 'HTTP 404（页面不存在）')
+    .replace(/(?:具体|详细|统一)\s*KYC(?:\s*说明)?\s+not_found\b/g, '未查到明确的身份核验要求')
+    .replace(/\s*\bnot_found\b/g, '暂未查明');
+  return text || '未提取到可读的说明，请核对原始页面。';
+}
+
+// Older imports capped each excerpt at 500 characters before unescaping,
+// and sometimes capped a series of excerpts at 1,000. Quote whole sentences
+// where possible. Never infer the missing end of a word or change the source.
+export function displaySourceText(value?: string): string {
+  if (!value || value.length < 300 || /[\u3400-\u9fff]/.test(value)) return displayText(value);
+  const parts = value.split(' | ');
+  const snippets = parts.map((raw, i) => {
+    const clean = raw.replace(/[\u200e\u200f]+$/, '').trimEnd();
+    if (clean.length < 300 || markupStart.test(clean)) return clean;
+    const text = displayText(clean);
+    if (/[.!?…]["”’)]?$/.test(text)) return text;
+    const capped = raw.length === 500 || (value.length === 1000 && i === parts.length - 1);
+    if (!capped) return text + '…';
+    const sentence = text.match(/^([\s\S]{60,}[.!?])\s+(?=[A-Z]|[a-z]$)/);
+    if (sentence) return sentence[1] + ' …';
+    const end = clean.length === raw.length ? text.replace(/\s+\S+$/, '') : text;
+    return end.replace(/[\s,;:(-]+$/, '') + '…';
+  });
+  return displayText(snippets.join(' | '));
 }
 
 export function joinDistinctAiFields(aiPolicy?: string, automationApi?: string): string {
   const first = displayText(aiPolicy);
   const second = displayText(automationApi);
   if (first === second) return first;
-  if (first === '公开页面未找到明确说明。') return second;
-  if (second === '公开页面未找到明确说明。') return first;
-  return `${first}；${second}`;
+  if (first === noPublicDetails) return second;
+  if (second === noPublicDetails) return first;
+  const stop = /[。！？!?]$/u.test(first) ? '' : '。';
+  return first.replace(/[；;]+$/u, '') + stop + second;
 }
 
 export function matchesSearch(haystackParts: Array<string | undefined | null>, query: string): boolean {
   const normalized = query.trim().toLowerCase();
   if (!normalized) return true;
-  const text = haystackParts.filter(Boolean).join(' ').toLowerCase();
+  // A match should be explained by something a reader can actually see.
+  const text = haystackParts
+    .map((part) => part && part !== 'not_found' ? displayText(part) : '')
+    .join(' ').toLowerCase();
   return normalized.split(/\s+/).every((token) => text.includes(token));
 }
 
@@ -192,15 +266,25 @@ export function opportunitySearchParts(item: Opportunity): Array<string | undefi
     item.monetization_paradigm,
     item.payout_rail_cn,
     item.liquidity_signal,
-    item.agent_automation_role,
-    item.current_supply,
+    operatingModel(item) ?? undefined,
+    item.current_supply && displaySourceText(item.current_supply),
+    item.china_eligibility,
+    getStageDisplay(item).label ?? undefined,
+    item.field_review?.pitch,
+    item.field_review?.gate,
+    item.field_review?.routes?.map(r => [r.name,r.gate,r.work,r.pay].join(' ')).join(' '),
+    item.field_review?.test,
+    item.category,
+    item.income_model,
+    item.field_review?.sources.map(s => [s.by, s.kind, s.summary].join(' ')).join(' '),
+    item.identity_requirements,
     item.fees_payout,
     item.notes,
   ];
 }
 
 export function observationSearchParts(item: Observation): Array<string | undefined> {
-  return [item.id, item.name, item.status_label, item.notes, item.next_step, item.url];
+  return [item.id, item.name, item.status_label, item.notes && displaySourceText(item.notes), item.next_step, item.url];
 }
 
 export function sortOpportunities(items: Opportunity[], mode: SortMode, preferTopRank: boolean): Opportunity[] {
@@ -228,12 +312,18 @@ export function sortOpportunities(items: Opportunity[], mode: SortMode, preferTo
       const rankB = b.top10_rank ?? 999;
       if (rankA !== rankB) return rankA - rankB;
     }
+    const featured = (a.spotlight_order ?? a.alert_order ?? Number.MAX_SAFE_INTEGER)
+      - (b.spotlight_order ?? b.alert_order ?? Number.MAX_SAFE_INTEGER);
+    if (featured) return featured;
     if (a.is_agent_radar && b.is_agent_radar) {
       const stageDiff =
         (stageRank[a.lifecycle_stage ?? 'pending_review'] ?? 9) -
         (stageRank[b.lifecycle_stage ?? 'pending_review'] ?? 9);
       if (stageDiff !== 0) return stageDiff;
     } else {
+      const entryDiff = Number(hasOpenEntry(b)) - Number(hasOpenEntry(a))
+        || Number(a.status === 'closed') - Number(b.status === 'closed');
+      if (entryDiff) return entryDiff;
       const accessDiff = (chinaRank[a.china_access] ?? 9) - (chinaRank[b.china_access] ?? 9);
       if (accessDiff !== 0) return accessDiff;
     }

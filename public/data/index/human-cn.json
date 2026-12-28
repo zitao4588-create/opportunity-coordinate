@@ -1,1 +1,565 @@
-[]
+[
+  {
+    "id": "HC-002",
+    "category": "真人国内",
+    "name": "WUJIEE · 远程项目",
+    "url": "https://wujiee.com/projects",
+    "official": true,
+    "reachable": "yes",
+    "status": "rolling",
+    "opportunity_type": "软件与设计接单",
+    "china_eligibility": "有可展示的同类作品。个人项目与需要整支团队的项目要分开看。",
+    "identity_requirements": "有可展示的同类作品。个人项目与需要整支团队的项目要分开看。",
+    "fees_payout": "金额和日期由双方约定。个人评测示例写按题计价、按周结算，没注明币种。站点介绍接单免费，未承诺统一到账日。",
+    "current_supply": "有开发经验的个人可以对比三个模型的代码改动，说明遗漏了什么。另有地理信息系统外包要整支团队竞标，不能混用两类报价。",
+    "notes": "平台不能替雇主确认结款。先写明付款主体、币种、验收人和首款。示例由项目组承担模型调用费，遇到充值要求就停。",
+    "ai_policy": "本条未将自动代答、代投或处理客户资料视作已获授权。",
+    "automation_api": "申请和身份核验应由本人完成。",
+    "evidence_urls": [
+      "https://wujiee.com/projects",
+      "https://wujiee.com/how-it-works",
+      "https://wujiee.com/topics/freelance-gigs",
+      "https://wujiee.com/services/projects/236a144d-8afd-44b8-8386-d31c79dfb74b",
+      "https://wujiee.com/services/jobs/79671a70-1282-4ec8-ab0d-898d352c878d"
+    ],
+    "last_checked": "2026-12-27",
+    "policy_url": "https://wujiee.com/how-it-works",
+    "policy_checked_at": "2026-12-27",
+    "access_checked_at": "2026-12-27",
+    "access_result": "verified_online",
+    "confidence": "A",
+    "recommendation": "priority",
+    "money_direction": "income",
+    "china_access": "可参与",
+    "fee_model": "无前置费用",
+    "facet_type": "软件与设计接单",
+    "income_model": "项目报酬",
+    "automation_level": "仅真人流程",
+    "evidence_level": 2,
+    "is_agent_radar": false,
+    "monetization_paradigm": "真人参考",
+    "freshness": "fresh",
+    "freshness_label": "新鲜",
+    "age_days": 0,
+    "derived_facets_version": "fresh-2026-12-27",
+    "field_review": {
+      "checked_at": "2026-12-27",
+      "pitch": "按一个小里程碑谈远程项目",
+      "gate": "双方约定付款",
+      "test": "选一条能独立完成的需求，用一个旧案例和一份阶段报价问对方是否接受。",
+      "sources": [
+        {
+          "kind": "核对",
+          "by": "WUJIEE · 项目市场",
+          "url": "https://wujiee.com/projects",
+          "summary": "公开市场有海洋渔业 GIS 项目，交付涉及多源影像接入、海图编辑和分析，预算面议。"
+        },
+        {
+          "kind": "规则",
+          "by": "WUJIEE · 项目市场",
+          "url": "https://wujiee.com/how-it-works",
+          "summary": "双方确认范围和预算、匹配作品、确认关系，再分派和验收。"
+        },
+        {
+          "kind": "核对",
+          "by": "WUJIEE · 项目市场",
+          "url": "https://wujiee.com/topics/freelance-gigs",
+          "summary": "平台介绍个人免费接单，建议按阶段约定交付与结算。"
+        },
+        {
+          "kind": "核对",
+          "by": "WUJIEE · 项目市场",
+          "url": "https://wujiee.com/services/projects/236a144d-8afd-44b8-8386-d31c79dfb74b",
+          "summary": "海洋渔业地理信息项目要看团队案例、模块报价与授权成本，交付代码和文档。预算面议，个人作品不能代替整支团队的经验。"
+        },
+        {
+          "kind": "核对",
+          "by": "WUJIEE · 项目市场",
+          "url": "https://wujiee.com/services/jobs/79671a70-1282-4ec8-ab0d-898d352c878d",
+          "summary": "12 月 4 日的个人代码评测需求要求对比三份实现。发布人标注每题 300 至 1,000、按周结算，调用费由项目组承担。未标币种，未核到独立雇主合同。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "HC-003",
+    "category": "真人国内",
+    "name": "一品威客 · 托管悬赏",
+    "url": "https://task.epwk.com/",
+    "official": true,
+    "reachable": "yes",
+    "status": "rolling",
+    "opportunity_type": "软件与设计接单",
+    "china_eligibility": "按需求选择具备交付能力的个人或工作室账号，逐项看投标资格。",
+    "identity_requirements": "按需求选择具备交付能力的个人或工作室账号，逐项看投标资格。",
+    "fees_payout": "按具体模式和中标结果结算，账户可提现赏金累计满 100 元才可申请提现。",
+    "current_supply": "按雇主要求提交作品或报价。中标后按约定交付并走站内验收。",
+    "notes": "多人比稿可能白忙。店铺会员与雇主选中是两件事，避免先为曝光付费。",
+    "ai_policy": "本条未将自动代答、代投或处理客户资料视作已获授权。",
+    "automation_api": "申请和身份核验应由本人完成。",
+    "evidence_urls": [
+      "https://task.epwk.com/",
+      "https://www.epwk.com/gonggao/article-i-597-art_id-323722.html",
+      "https://www.epwk.com/"
+    ],
+    "last_checked": "2026-12-27",
+    "policy_url": "https://www.epwk.com/gonggao/article-i-597-art_id-323722.html",
+    "policy_checked_at": "2026-12-27",
+    "access_checked_at": "2026-12-27",
+    "access_result": "verified_online",
+    "confidence": "A",
+    "recommendation": "priority",
+    "money_direction": "income",
+    "china_access": "可参与",
+    "fee_model": "可能收费",
+    "facet_type": "软件与设计接单",
+    "income_model": "项目报酬",
+    "automation_level": "仅真人流程",
+    "evidence_level": 2,
+    "is_agent_radar": false,
+    "monetization_paradigm": "真人参考",
+    "freshness": "fresh",
+    "freshness_label": "新鲜",
+    "age_days": 0,
+    "derived_facets_version": "fresh-2026-12-27",
+    "field_review": {
+      "checked_at": "2026-12-27",
+      "pitch": "从已托管的设计与开发悬赏里选单",
+      "gate": "赏金满 100 元可提",
+      "test": "在任务大厅选已托管、期限内的工作，先看中标人数和能到手的赏金。",
+      "sources": [
+        {
+          "kind": "核对",
+          "by": "task.epwk.com",
+          "url": "https://task.epwk.com/",
+          "summary": "可按项目类型、投稿期限与是否托管筛选。招标预算和悬赏奖金的口径不同。"
+        },
+        {
+          "kind": "规则",
+          "by": "一品威客",
+          "url": "https://www.epwk.com/gonggao/article-i-597-art_id-323722.html",
+          "summary": "2026 年 8 月 19 日公告把可提现赏金累计门槛调至 100 元。"
+        },
+        {
+          "kind": "核对",
+          "by": "一品威客",
+          "url": "https://www.epwk.com/",
+          "summary": "站内提供项目大厅和服务商工作台，也销售额外店铺服务。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "HC-006",
+    "category": "真人国内",
+    "name": "猿急送 · 项目外包",
+    "url": "https://www.yuanjisong.com/",
+    "official": true,
+    "reachable": "yes",
+    "status": "rolling",
+    "opportunity_type": "软件与设计接单",
+    "china_eligibility": "有能说明本人贡献的技术、产品或设计作品，接受项目匹配。",
+    "identity_requirements": "有能说明本人贡献的技术、产品或设计作品，接受项目匹配。",
+    "fees_payout": "需求方先托管费用，验收确认完工后向工程师放款。个人净额和银行入账日未统一公开。",
+    "current_supply": "与企业商定工期、范围、演示版本和交付日期，按里程碑展示成果。",
+    "notes": "演示后还可能返修。看不到托管或对方不肯限定修改范围，就不要接整包。",
+    "ai_policy": "本条未将自动代答、代投或处理客户资料视作已获授权。",
+    "automation_api": "申请和身份核验应由本人完成。",
+    "evidence_urls": [
+      "https://www.yuanjisong.com/",
+      "https://www.yuanjisong.com/home/Service/employerNotice"
+    ],
+    "last_checked": "2026-12-27",
+    "policy_url": "https://www.yuanjisong.com/home/Service/employerNotice",
+    "policy_checked_at": "2026-12-27",
+    "access_checked_at": "2026-12-27",
+    "access_result": "verified_online",
+    "confidence": "A",
+    "recommendation": "priority",
+    "money_direction": "income",
+    "china_access": "可参与",
+    "fee_model": "未说明",
+    "facet_type": "软件与设计接单",
+    "income_model": "项目报酬",
+    "automation_level": "仅真人流程",
+    "evidence_level": 2,
+    "is_agent_radar": false,
+    "monetization_paradigm": "真人参考",
+    "freshness": "fresh",
+    "freshness_label": "新鲜",
+    "age_days": 0,
+    "derived_facets_version": "fresh-2026-12-27",
+    "field_review": {
+      "checked_at": "2026-12-27",
+      "pitch": "按阶段演示，等企业确认后结款",
+      "gate": "先托管再开发",
+      "test": "写一页最小可交付版本的工期和报价，标出超出范围要追加的费用。",
+      "sources": [
+        {
+          "kind": "核对",
+          "by": "yuanjisong.com",
+          "url": "https://www.yuanjisong.com/",
+          "summary": "平台按工作方式匹配开发者，需求方先把薪酬付给平台。"
+        },
+        {
+          "kind": "规则",
+          "by": "yuanjisong.com",
+          "url": "https://www.yuanjisong.com/home/Service/employerNotice",
+          "summary": "合作问答要求约定交期、费用和验收标准，填写记录并按里程碑演示，确认完工后收款。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "HC-011",
+    "category": "真人国内",
+    "name": "有单 iBrief · 品牌设计",
+    "url": "https://ibrief.cn/",
+    "official": true,
+    "reachable": "yes",
+    "status": "open",
+    "opportunity_type": "软件与设计接单",
+    "china_eligibility": "只选明示个人可报的需求。珠宝视觉样本要求五年时尚经验，还要会做电商视觉与剪辑。",
+    "identity_requirements": "只选明示个人可报的需求。珠宝视觉样本要求五年时尚经验，还要会做电商视觉与剪辑。",
+    "fees_payout": "珠宝岗位标示每月 4,000 至 10,000 元，实际以品牌方书面报价和结付日为准。",
+    "current_supply": "为品牌做主图、活动页、海报等素材，签约前逐项约定尺寸、频次和版权。",
+    "notes": "样本报名截至 2027 年 1 月 1 日 18 时。认证审核费一经缴纳不因失败退回，付费置顶也不能保证签约。",
+    "ai_policy": "本条未将自动代答、代投或处理客户资料视作已获授权。",
+    "automation_api": "申请和身份核验应由本人完成。",
+    "evidence_urls": [
+      "https://ibrief.cn/",
+      "https://ibrief.cn/regis_record/user_protocol",
+      "https://ibrief.cn/bidding/3314",
+      "https://ibrief.cn/bidding/3313",
+      "https://ibrief.cn/bidding/3312"
+    ],
+    "last_checked": "2026-12-27",
+    "policy_url": "https://ibrief.cn/regis_record/user_protocol",
+    "policy_checked_at": "2026-12-27",
+    "access_checked_at": "2026-12-27",
+    "access_result": "verified_online",
+    "confidence": "A",
+    "recommendation": "priority",
+    "money_direction": "income",
+    "china_access": "可参与",
+    "fee_model": "可能收费",
+    "facet_type": "软件与设计接单",
+    "income_model": "项目报酬",
+    "automation_level": "仅真人流程",
+    "evidence_level": 2,
+    "expires": "2027-01-01",
+    "is_agent_radar": false,
+    "monetization_paradigm": "真人参考",
+    "freshness": "fresh",
+    "freshness_label": "新鲜",
+    "age_days": 0,
+    "derived_facets_version": "fresh-2026-12-27",
+    "field_review": {
+      "checked_at": "2026-12-27",
+      "pitch": "从品牌简报里找到个人能接的视觉工作",
+      "gate": "部分认证收费",
+      "test": "先筛个人可报、无需坐班和有效期，发已有作品，拒绝无偿交付整套试稿。",
+      "sources": [
+        {
+          "kind": "核对",
+          "by": "ibrief.cn",
+          "url": "https://ibrief.cn/bidding/3314",
+          "summary": "深圳珠宝商招远程电商视觉兼职，标价 4K 至 10K 每月，要求 5 年时尚行业经验，列明 2027 年 1 月 1 日 18 点截止。"
+        },
+        {
+          "kind": "规则",
+          "by": "ibrief.cn",
+          "url": "https://ibrief.cn/regis_record/user_protocol",
+          "summary": "认证服务费缴后不因审核结果退回，置顶和建联也不等于成交。"
+        },
+        {
+          "kind": "核对",
+          "by": "ibrief.cn",
+          "url": "https://ibrief.cn/bidding/3313",
+          "summary": "另一写手需求明确短期无项目，仅作人才储备。"
+        },
+        {
+          "kind": "核对",
+          "by": "ibrief.cn",
+          "url": "https://ibrief.cn/bidding/3312",
+          "summary": "另一视频供应商需求设有企业资质门槛。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "HC-014",
+    "category": "真人国内",
+    "name": "设计 DNA · 插画委托",
+    "url": "https://www.shejidna.com/task",
+    "official": true,
+    "reachable": "yes",
+    "status": "rolling",
+    "opportunity_type": "软件与设计接单",
+    "china_eligibility": "设计师需先通过资质审核并取得邀请码。",
+    "identity_requirements": "设计师需先通过资质审核并取得邀请码。",
+    "fees_payout": "平台收取税前金额的 5% 作为技术服务费。雇主当月 20 日前结账才能计入当月，之后顺延。",
+    "current_supply": "按雇主简报制作插画、包装或宣传品，须完成终审且无版权争议。",
+    "notes": "任务中心曾列出税前 5 元的插画延展，且当天要初稿。修一次稿就可能不划算。",
+    "ai_policy": "本条未将自动代答、代投或处理客户资料视作已获授权。",
+    "automation_api": "申请和身份核验应由本人完成。",
+    "evidence_urls": [
+      "https://www.shejidna.com/task",
+      "https://www.shejidna.com/help/settlement",
+      "https://www.shejidna.com/help/qa"
+    ],
+    "last_checked": "2026-12-27",
+    "policy_url": "https://www.shejidna.com/help/settlement",
+    "policy_checked_at": "2026-12-27",
+    "access_checked_at": "2026-12-27",
+    "access_result": "verified_online",
+    "confidence": "A",
+    "recommendation": "priority",
+    "money_direction": "income",
+    "china_access": "可参与",
+    "fee_model": "未说明",
+    "facet_type": "软件与设计接单",
+    "income_model": "项目报酬",
+    "automation_level": "仅真人流程",
+    "evidence_level": 2,
+    "is_agent_radar": false,
+    "monetization_paradigm": "真人参考",
+    "freshness": "fresh",
+    "freshness_label": "新鲜",
+    "age_days": 0,
+    "derived_facets_version": "fresh-2026-12-27",
+    "field_review": {
+      "checked_at": "2026-12-27",
+      "pitch": "用已有画稿申请插画与设计任务",
+      "gate": "邀请入驻",
+      "test": "先按含返修的总用时计算一个能接受的最低报价，再拿旧作品申请邀请。",
+      "sources": [
+        {
+          "kind": "核对",
+          "by": "shejidna.com",
+          "url": "https://www.shejidna.com/help/qa",
+          "summary": "当前邀请入驻，客服人工审核资质，不能靠普通注册直接接单。"
+        },
+        {
+          "kind": "核对",
+          "by": "shejidna.com",
+          "url": "https://www.shejidna.com/task",
+          "summary": "12 月 25 日任务页可见 5 元税前的插画延展，并列出了当日初稿期限。这是历史样本。"
+        },
+        {
+          "kind": "规则",
+          "by": "shejidna.com",
+          "url": "https://www.shejidna.com/help/settlement",
+          "summary": "只结算无版权争议、雇主终审通过的订单。按税前金额收取 5% 技术服务费，雇主当月 20 日前结账才进入当月计算。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "HC-021",
+    "category": "真人国内",
+    "name": "Brix 企业客户引荐",
+    "url": "https://joinbrix.com/en/referral",
+    "official": true,
+    "reachable": "yes",
+    "status": "rolling",
+    "opportunity_type": "推荐佣金",
+    "china_eligibility": "适合接触跨境招聘决策人的顾问。须获渠道伙伴批准并有符合协议的收款方式，未见覆盖所有大陆个人的承诺。",
+    "identity_requirements": "适合接触跨境招聘决策人的顾问。须获渠道伙伴批准并有符合协议的收款方式，未见覆盖所有大陆个人的承诺。",
+    "fees_payout": "招聘服务第一档为成功留任 90 天的 1 人，名义雇主服务第一档为在岗 3 至 5 人。基础奖励示例为 1,200 美元，另受毛利上限和扣回条款约束。",
+    "current_supply": "在客户同意后引荐有跨境招聘需求的新企业。客户签约付款后，还要满足对应服务的人数或留任条件。",
+    "notes": "不把客户代付工资算作可分成收入。没有获准的协议、客户同意和可用收款渠道就停。",
+    "ai_policy": "本条未将自动代答、代投或处理客户资料视作已获授权。",
+    "automation_api": "申请和身份核验应由本人完成。",
+    "evidence_urls": [
+      "https://joinbrix.com/en/referral",
+      "https://joinbrix.com/en/referral/how-it-works",
+      "https://joinbrix.com/en/referral/invite"
+    ],
+    "last_checked": "2026-12-27",
+    "policy_url": "https://joinbrix.com/en/referral/how-it-works",
+    "policy_checked_at": "2026-12-27",
+    "access_checked_at": "2026-12-27",
+    "access_result": "verified_online",
+    "confidence": "A",
+    "recommendation": "watch",
+    "money_direction": "income",
+    "china_access": "需核验",
+    "fee_model": "未说明",
+    "facet_type": "推荐佣金",
+    "income_model": "佣金分成",
+    "automation_level": "仅真人流程",
+    "evidence_level": 2,
+    "is_agent_radar": false,
+    "monetization_paradigm": "真人参考",
+    "freshness": "fresh",
+    "freshness_label": "新鲜",
+    "age_days": 0,
+    "derived_facets_version": "fresh-2026-12-27",
+    "field_review": {
+      "checked_at": "2026-12-27",
+      "pitch": "向跨境招聘团队引荐新企业客户",
+      "gate": "须有企业客源",
+      "test": "只用假设客户试算第一档，先读留任期限和扣回条件，不填写真实联系人。",
+      "sources": [
+        {
+          "kind": "核对",
+          "by": "joinbrix.com",
+          "url": "https://joinbrix.com/en/referral",
+          "summary": "须引荐新客户。客户签约并付款是必要环节，营销页平均奖金不能视作承诺。"
+        },
+        {
+          "kind": "规则",
+          "by": "joinbrix.com",
+          "url": "https://joinbrix.com/en/referral/how-it-works",
+          "summary": "招聘服务按成功留任 90 天的人次分档，名义雇主服务按在岗人数分档。奖励有毛利上限和追回调整。"
+        },
+        {
+          "kind": "核对",
+          "by": "joinbrix.com",
+          "url": "https://joinbrix.com/en/referral/invite",
+          "summary": "官方提供渠道伙伴申请渠道，必须先确认适用地区和具体签约方。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "HC-030",
+    "category": "真人国内",
+    "name": "数加加 · 数据标注",
+    "url": "https://shujiajia.com/support-center/zh/Introduction/Learn-about-Shujiajia.html",
+    "official": true,
+    "reachable": "yes",
+    "status": "rolling",
+    "opportunity_type": "专业评测与标注",
+    "china_eligibility": "采集用手机，标注用电脑。先分清能以个人报名还是需要公会分配。",
+    "identity_requirements": "采集用手机，标注用电脑。先分清能以个人报名还是需要公会分配。",
+    "fees_payout": "帮助中心说明验收后计佣并可提现至银行卡。公会模式下会长确认结算、申请提现与成员领钱分开进行。",
+    "current_supply": "依标注样例完成一小批，按质检要求返修。公会任务须另确认成员计算规则。",
+    "notes": "公会流程中的 5 至 7 个工作日是审核时间，不能用作成员到账承诺。不向陌生中间人交费。",
+    "ai_policy": "本条未将自动代答、代投或处理客户资料视作已获授权。",
+    "automation_api": "申请和身份核验应由本人完成。",
+    "evidence_urls": [
+      "https://shujiajia.com/support-center/zh/Introduction/Learn-about-Shujiajia.html",
+      "https://shujiajia.com/support-center/zh/job/How-to-apply-jobs.html",
+      "https://shujiajia.com/support-center/zh/finance/Team-leader-confirm-the-online-settlements.html",
+      "https://shujiajia.com/support-center/zh/finance/Team-leader-initiate-the-withdrawal.html",
+      "https://apps.apple.com/cn/app/shujiajia/id1461753422",
+      "https://shujiajia.com/support-center/zh/job/How-do-the-annotators-proceed-with-the-annotation-jobs.html"
+    ],
+    "last_checked": "2026-12-27",
+    "policy_url": "https://shujiajia.com/support-center/zh/job/How-to-apply-jobs.html",
+    "policy_checked_at": "2026-12-27",
+    "access_checked_at": "2026-12-27",
+    "access_result": "verified_online",
+    "confidence": "A",
+    "recommendation": "priority",
+    "money_direction": "income",
+    "china_access": "可参与",
+    "fee_model": "未说明",
+    "facet_type": "专业评测与标注",
+    "income_model": "项目报酬",
+    "automation_level": "仅真人流程",
+    "evidence_level": 2,
+    "is_agent_radar": false,
+    "monetization_paradigm": "真人参考",
+    "freshness": "fresh",
+    "freshness_label": "新鲜",
+    "age_days": 0,
+    "derived_facets_version": "fresh-2026-12-27",
+    "field_review": {
+      "checked_at": "2026-12-27",
+      "pitch": "从小批量标注开始，先辨清发薪方",
+      "gate": "分清个人和公会",
+      "test": "对照任务说明留一份单价、退回标准和发薪方记录。先完成能独立结算的一小批。",
+      "sources": [
+        {
+          "kind": "规则",
+          "by": "数加加 · 网页版申领条件",
+          "url": "https://shujiajia.com/support-center/zh/job/How-to-apply-jobs.html",
+          "summary": "帮助中心区分公会长申领和成员领取。报名或注册本身不能证明个人有任务。"
+        },
+        {
+          "kind": "核对",
+          "by": "数加加 · 结算单确认流程",
+          "url": "https://shujiajia.com/support-center/zh/finance/Team-leader-confirm-the-online-settlements.html",
+          "summary": "公会长核对结算单，金额有异议可以拒绝并说明。签字后预计审核 5 至 7 个工作日。"
+        },
+        {
+          "kind": "规则",
+          "by": "数加加 · 公会提现流程",
+          "url": "https://shujiajia.com/support-center/zh/finance/Team-leader-initiate-the-withdrawal.html",
+          "summary": "提交提现申请后通常还需 3 至 5 个工作日反馈。企业公会要交发票资料，个人公会由会长签名。"
+        },
+        {
+          "kind": "核对",
+          "by": "七八七八七八 · 中国区 App Store 评论",
+          "url": "https://apps.apple.com/cn/app/shujiajia/id1461753422",
+          "summary": "这位用户称经第三方领到任务，做完后联系不上对方，也没收到报酬。公开评论不能确定责任在平台还是中间方。",
+          "disclosure": "页面仅显示月日，年份未确认。用户单方反馈，未获独立裁定。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "HC-045",
+    "category": "真人国内",
+    "name": "百度智能云 · 云推广大使",
+    "url": "https://cloud.baidu.com/campaign/ambassador/index.html",
+    "official": true,
+    "reachable": "yes",
+    "status": "rolling",
+    "opportunity_type": "推荐佣金",
+    "china_eligibility": "仅按两份规则都覆盖的实名个人列出。代理、内部员工及相关合作方等不适用。活动页和文档对企业资格说法不同。",
+    "identity_requirements": "仅按两份规则都覆盖的实名个人列出。代理、内部员工及相关合作方等不适用。活动页和文档对企业资格说法不同。",
+    "fees_payout": "通过商业信息认证后，符合条件的返利按 20%、20%、20%、40% 分四个月发至银行卡。这是返利的发放进度，不能当作商品佣金率。",
+    "current_supply": "在指定活动页向真实新客户说明方案和推广关系。客户在关联后 30 天内实际支付符合条件的首单，才有返佣依据。",
+    "notes": "非指定页、续费和超期订单可能都不算。锁定期退款、降配或同人关联可能失去返利。企业主体先取得适用规则再投入。",
+    "ai_policy": "本条未将自动代答、代投或处理客户资料视作已获授权。",
+    "automation_api": "申请和身份核验应由本人完成。",
+    "evidence_urls": [
+      "https://cloud.baidu.com/campaign/ambassador/index.html",
+      "https://cloud.baidu.com/doc/Yundashi/s/2ltqy0ovp"
+    ],
+    "last_checked": "2026-12-27",
+    "policy_url": "https://cloud.baidu.com/doc/Yundashi/s/2ltqy0ovp",
+    "policy_checked_at": "2026-12-27",
+    "access_checked_at": "2026-12-27",
+    "access_result": "verified_online",
+    "confidence": "A",
+    "recommendation": "priority",
+    "money_direction": "income",
+    "china_access": "可参与",
+    "fee_model": "未说明",
+    "facet_type": "推荐佣金",
+    "income_model": "佣金分成",
+    "automation_level": "仅真人流程",
+    "evidence_level": 2,
+    "is_agent_radar": false,
+    "monetization_paradigm": "真人参考",
+    "freshness": "fresh",
+    "freshness_label": "新鲜",
+    "age_days": 0,
+    "derived_facets_version": "fresh-2026-12-27",
+    "field_review": {
+      "checked_at": "2026-12-27",
+      "pitch": "给确实需要云资源的新客户做选型，分期收返利",
+      "gate": "实名个人，分四个月发放",
+      "test": "选一款客户确有需求的产品，把原价、活动总价、续费价和关联期限列在一张表里。先看订单在活动页是否有返佣标识。",
+      "sources": [
+        {
+          "kind": "核对",
+          "by": "百度智能云 · 活动页",
+          "url": "https://cloud.baidu.com/campaign/ambassador/index.html",
+          "summary": "页面面向实名个人，列出保护期、退款限制、订单查询和银行卡分期安排。"
+        },
+        {
+          "kind": "规则",
+          "by": "百度智能云 · 邀新规则",
+          "url": "https://cloud.baidu.com/doc/Yundashi/s/2ltqy0ovp",
+          "summary": "文档提到实名个人和企业，范围比活动页宽。两处均写明 30 天关联及返利分四个月发放。"
+        }
+      ]
+    }
+  }
+]

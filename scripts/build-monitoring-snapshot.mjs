@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { latestCheck } from './review-history.mjs';
 
 const siteRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const publicRoot = path.join(siteRoot, 'public/data');
@@ -24,23 +25,12 @@ function countBy(records, field) {
   }, {});
 }
 
-function latestCheckedReport() {
-  if (!fs.existsSync(weeklyReportRoot)) return null;
-  const candidates = fs.readdirSync(weeklyReportRoot)
-    .filter((name) => name.endsWith('-check.json'))
-    .sort()
-    .reverse();
-  return candidates.length
-    ? { name: candidates[0], report: readJson(path.join(weeklyReportRoot, candidates[0])) }
-    : null;
-}
-
 const manifest = readJson(path.join(publicRoot, 'manifest.json'));
 const library = readView('library');
 const watchlist = readView('watchlist');
 const agentRadar = readJson(path.join(publicRoot, 'agent-radar.json'));
 const population = [...library, ...watchlist];
-const latestReview = latestCheckedReport();
+const latestReview = latestCheck(weeklyReportRoot);
 const review = latestReview?.report ?? null;
 const reviewStatuses = review?.summary?.statuses ?? {};
 const fullQueueSize = review?.full_queue_size ?? 0;
@@ -58,7 +48,12 @@ const snapshot = {
   data_version: manifest.data_version,
   data_content_hash: manifestHash,
   status: review ? 'ready' : 'partial',
+  public_ids: population.map(item => item.id).sort(),
   population: {
+    screened: manifest.totals.screened,
+    opportunities: manifest.totals.opportunities,
+    risks: manifest.totals.risks,
+    featured: manifest.totals.featured,
     agent_radar: agentRadar.length,
     formal: library.length,
     watchlist: watchlist.length,

@@ -2,10 +2,10 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { historyDirectory, latestCheck } from './review-history.mjs';
 
 const siteRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const publicRoot = path.join(siteRoot, 'public/data');
-const reportRoot = path.join(siteRoot, 'reports/weekly-review');
 const categorySlugs = ['human-cn', 'human-global', 'agent-cn', 'agent-global'];
 
 const MAX_RESPONSE_BYTES = 524288;
@@ -17,12 +17,13 @@ const scopeArgument = process.argv.find((argument) => argument.startsWith('--sco
 const outputArgument = process.argv.find((argument) => argument.startsWith('--output='));
 const requestedLimit = limitArgument ? Number(limitArgument.split('=')[1]) : Number.POSITIVE_INFINITY;
 const scope = scopeArgument ? scopeArgument.split('=')[1] : 'agent';
+const reportRoot = path.join(siteRoot, 'reports', historyDirectory(scope));
 const now = new Date();
 const dateText = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Shanghai' }).format(now);
 const isoWeekBucket = bucketArgument ? Number(bucketArgument.split('=')[1]) : getIsoWeek(now) % 4;
 
-if (!['agent', 'all'].includes(scope)) {
-  throw new Error('--scope 必须是 agent 或 all');
+if (!['agent', 'weekly', 'all', 'full', 'references'].includes(scope)) {
+  throw new Error('--scope 必须是 agent、weekly、all、full 或 references');
 }
 if (!Number.isInteger(isoWeekBucket) || isoWeekBucket < 0 || isoWeekBucket > 3) {
   throw new Error('--bucket 必须是 0、1、2 或 3');
@@ -50,18 +51,36 @@ function stableBucket(id) {
   return digest.readUInt32BE(0) % 4;
 }
 
-function latestCheckedReport() {
-  if (!fs.existsSync(reportRoot)) return null;
-  const candidates = fs.readdirSync(reportRoot)
-    .filter((name) => name.endsWith('-check.json'))
-    .sort()
-    .reverse();
-  return candidates.length ? readJson(path.join(reportRoot, candidates[0])) : null;
-}
-
 function buildQueue() {
   const agentRadar = readJson(path.join(publicRoot, 'agent-radar.json'));
   const queue = new Map();
+
+  // Cover every record backed by terms as well as the pages cited in field notes.
+  // Public X posts are reviewed via the read-only connector, outside this job.
+  if (scope === 'references') {
+    const records = readView('library').filter(row => row.evidence_level >= 2 || row.field_review || row.alert_order || row.spotlight_order);
+    const posts = new Set();
+    for (const row of records) {
+      const sources = [row.url, ...row.evidence_urls, ...(row.field_review?.sources ?? []).map(s => s.url)];
+      for (const link of sources) {
+        const url = new URL(link);
+        url.hash = '';
+        if (['x.com', 'twitter.com'].includes(url.hostname)) {
+          posts.add(url.href);
+          continue;
+        }
+        if (url.protocol !== 'https:' || url.username || url.password) throw new Error('Unexpected reference on ' + row.id);
+        const key = url.href;
+        if (!queue.has(key)) queue.set(key, {
+          id: 'link-' + crypto.createHash('sha256').update(key).digest('hex').slice(0, 16),
+          url: key, collection: 'references', channels: [],
+        });
+        const { channels } = queue.get(key);
+        if (!channels.includes(row.id)) channels.push(row.id);
+      }
+    }
+    return {population: {records: records.length, unique_total: queue.size, external_x_posts: posts.size}, items: [...queue.values()]};
+  }
 
   function add(item, collection, reason) {
     const existing = queue.get(item.id);
@@ -84,7 +103,14 @@ function buildQueue() {
     });
   }
 
-  if (scope === 'agent') {
+  if (scope === 'agent' || scope === 'weekly') {
+    const highlighted = scope === 'weekly'
+      ? readView('library') : [];
+    for (const item of highlighted) {
+      const risk = item.recommendation === 'avoid';
+      add(item, risk ? 'risk' : item.is_agent_radar ? 'agent-hot' : 'human-hot',
+        risk ? '公开避坑记录每周全量复核' : '在列机会每周全量复核');
+    }
     for (const item of agentRadar) {
       if (item.lifecycle_stage === 'S1') {
         add(item, 'agent-hot', 'S1 实战渠道每周固定核验');
@@ -101,10 +127,10 @@ function buildQueue() {
     return {
       population: {
         agent_radar: agentRadar.length,
-        unique_total: agentRadar.length,
+        unique_total: agentRadar.length + highlighted.filter(item => !item.is_agent_radar).length,
       },
       items: [...queue.values()].sort((a, b) => {
-        const order = { 'agent-hot': 0, 'agent-warm': 1, 'agent-pitfall': 2 };
+        const order = { 'agent-hot': 0, 'human-hot': 1, risk: 2, 'agent-warm': 3, 'agent-pitfall': 4 };
         const diff = (order[a.collection] ?? 9) - (order[b.collection] ?? 9);
         return diff || a.name.localeCompare(b.name, 'zh-CN');
       }),
@@ -118,13 +144,13 @@ function buildQueue() {
   }
   for (const item of library) {
     if (item.category.startsWith('Agent')) continue;
-    if (item.freshness !== 'fresh' || stableBucket(item.id) === isoWeekBucket) {
-      add(item, 'human-archive', `真人底库四周轮换第 ${isoWeekBucket + 1} 组`);
+    if (scope === 'full' || item.spotlight_order || item.alert_order || item.freshness !== 'fresh' || stableBucket(item.id) === isoWeekBucket) {
+      add(item, 'human-archive', scope === 'full' ? '全库复核：真人' : `真人底库四周轮换第 ${isoWeekBucket + 1} 组`);
     }
   }
   for (const item of watchlist) {
-    if (item.freshness !== 'fresh' || stableBucket(item.id) === isoWeekBucket) {
-      add(item, 'watchlist', `观察区四周轮换第 ${isoWeekBucket + 1} 组`);
+    if (scope === 'full' || item.freshness !== 'fresh' || stableBucket(item.id) === isoWeekBucket) {
+      add(item, 'watchlist', scope === 'full' ? '全库复核：线索' : `观察区四周轮换第 ${isoWeekBucket + 1} 组`);
     }
   }
 
@@ -192,7 +218,8 @@ async function checkUrl(item, previousById) {
       ...item,
       review_status: classifyHttpStatus(response.status),
       http_status: response.status,
-      final_url: response.url,
+      final_url: response.url.split(/[?#]/, 1)[0],
+      title: body.toString('utf8').match(/<title[^>]*>([\s\S]{1,400}?)<\/title>/i)?.[1].replace(/\s+/g,' ').trim().slice(0,140) ?? null,
       content_type: response.headers.get('content-type'),
       content_sha256: contentSha256,
       changed_since_previous_check: previous?.content_sha256 ? previous.content_sha256 !== contentSha256 : null,
@@ -209,7 +236,7 @@ async function checkUrl(item, previousById) {
       content_sha256: null,
       changed_since_previous_check: null,
       checked_at: new Date().toISOString(),
-      error: error instanceof Error ? error.message : String(error),
+      error: error instanceof Error ? [error.message, error.cause?.code].filter(Boolean).join(' · ') : String(error),
     };
   } finally {
     clearTimeout(timeout);
@@ -244,7 +271,7 @@ function summarize(results) {
 const manifest = readJson(path.join(publicRoot, 'manifest.json'));
 const queue = buildQueue();
 const selectedItems = queue.items.slice(0, requestedLimit);
-const previous = latestCheckedReport();
+const previous = latestCheck(reportRoot, scope, { baseline: true })?.report;
 const previousById = new Map((previous?.items ?? []).map((item) => [item.id, item]));
 const results = dryRun
   ? selectedItems.map((item) => ({ ...item, review_status: 'queued', note: 'dry-run 未发起网络请求' }))
@@ -266,7 +293,7 @@ const report = {
     deployment: false,
     rule: '读取失败仅记为 read_error，不自动修改机会开放状态。',
   },
-  rotation: { strategy: 'four-week-stable-hash', bucket: isoWeekBucket, bucket_label: `${isoWeekBucket + 1}/4` },
+  rotation: ['weekly','full','references'].includes(scope) ? { strategy: scope, bucket: null, bucket_label: '全部' } : { strategy: 'four-week-stable-hash', bucket: isoWeekBucket, bucket_label: `${isoWeekBucket + 1}/4` },
   population: queue.population,
   full_queue_size: queue.items.length,
   limited_to: Number.isFinite(requestedLimit) ? requestedLimit : null,
@@ -289,3 +316,6 @@ console.log(JSON.stringify({
   executed_items: report.items.length,
   summary: report.summary,
 }, null, 2));
+// No further network work is pending. Some third-party keep-alive sockets
+// outlive the response and otherwise leave this stand-alone CLI idle for minutes.
+process.stdout.write('', () => process.exit(0));

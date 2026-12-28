@@ -1,8 +1,11 @@
 import type { Metadata } from 'next';
-import { ArrowLeft, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, FileSearch } from 'lucide-react';
+import ArchiveNav from '../components/ArchiveNav';
+import EvidenceLevels from '../components/EvidenceLevels';
+import MeasureText from '../components/MeasureText';
 import records from '../../public/data/verified-cases.json';
-import { evidenceLabels, opportunityPath } from '../../lib/opportunity-schema';
-import { findOpportunity, manifest } from '../../lib/opportunity-data';
+import { evidenceLabels, opportunityPath, primaryAccount } from '../../lib/opportunity-schema';
+import { findOpportunity, currentCatalog } from '../../lib/opportunity-data';
 
 type CaseFile = {
   id: string;
@@ -17,47 +20,39 @@ type CaseFile = {
 const caseRows = records as CaseFile[];
 
 export const metadata: Metadata = {
-  title: '入驻、成交与到账记录｜机会坐标',
-  description: '公开展示通过复核的脱敏入驻、成交与到账凭证，以及 L0–L5 证据分级标准。',
+  title: '亲历反馈与到账记录｜机会坐标',
+  description: '查阅公开的参与者经历与受阻反馈，了解脱敏的入驻、成交、到账凭证及 L0–L5 证据分级。',
   alternates: { canonical: '/cases' },
   ...(caseRows.length === 0 ? { robots: { index: false, follow: true } } : {}),
 };
 
+export const dynamic = 'force-dynamic';
+
 export default function CasesPage() {
+  const { manifest, opportunities } = currentCatalog();
   const cases = caseRows;
+  const accounts = opportunities.flatMap(item => {
+    const account = primaryAccount(item.field_review);
+    return account ? [{ item, account }] : [];
+  }).sort((a, b) => (a.item.spotlight_order ?? Infinity) - (b.item.spotlight_order ?? Infinity));
+  const feedbackCount = accounts.reduce((sum, { item }) =>
+    sum + item.field_review!.sources.filter(s => ['亲历', '受阻', '访谈'].includes(s.kind)).length, 0);
   const payouts = cases.filter((row) => row.steps.length === 3).length;
   const latestChecked = manifest.latest_checked ?? manifest.reference_date;
 
   return (
-    <main className="archive-page casebook">
+    <main className="archive-page casebook" id="top">
       <div className="archive-container">
-        <nav className="archive-nav" aria-label="返回导航">
-          <div className="archive-nav-links">
-            {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-            <a href="/" className="archive-brand">
-              机会坐标
-            </a>
-            <a href="/radar" className="archive-back-link">
-              <span className="icon-box" aria-hidden="true">
-                <ArrowLeft size={16} strokeWidth={1.5} absoluteStrokeWidth />
-              </span>
-              返回机会库
-            </a>
-          </div>
-          <span className="tabular archive-checked-meta">
-            最近核对 {latestChecked} · 复核案例 {cases.length} 例
-          </span>
-        </nav>
-
+        <ArchiveNav meta={`最近核对 ${latestChecked}`} />
         <header className="archive-masthead">
           <div className="archive-masthead-intro">
-            <div className="archive-meta-line tabular">
-              <span>实证账本</span>
-              <span>证据等级说明</span>
-            </div>
-            <h1>入驻、成交与到账记录</h1>
+            <h1>亲历反馈与到账记录</h1>
             <p className="archive-lead tabular">
-              已收录 {cases.length} 个案例，其中 {payouts} 个有到账凭证。我们严格区分「读到公开规则」与「实际完成入驻、成交、收款」。
+              {cases.length
+                ? `已收录 ${cases.length} 个案例，其中 ${payouts} 个有到账凭证。`
+                : `收录 ${accounts.length} 个项目的 ${feedbackCount} 条参与者反馈。公开自述未计入到账凭证。`}
+              <a href="#proofs">查交易凭证</a>
+              <a href="#levels">查看证据等级</a>
             </p>
           </div>
           <div className="archive-cta-row">
@@ -80,14 +75,36 @@ export default function CasesPage() {
           </div>
         </header>
 
-        <section className="archive-section">
+        {accounts.length > 0 && (
+          <section id="accounts" className="archive-section">
+            <h2>公开经历与反馈 · {accounts.length} 项</h2>
+            <p className="field-intro">每项先列一条。打开档案可以看其他人的经历、原文和平台规则。</p>
+            <ul className="case-notes">
+              {accounts.map(({item, account}) => {
+                return (
+                  <li key={item.id}>
+                    <a href={opportunityPath(item.id) + '#feedback'}>
+                      <strong>{item.name}{item.recommendation === 'avoid' && ' · 仅作避坑'}</strong>
+                      <span><MeasureText value={account.summary} /></span>
+                      <small>{account.kind} · {account.by}{account.date && ' · ' + account.date}　查看原文与限制 →</small>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        )}
+        <section className="archive-section" id="proofs">
           <h2>真实交易与到账档案</h2>
           {!cases.length ? (
             <div className="casebook-status-card" role="status">
-              <p>暂无通过复核的案例。能申请、能收款和实际收到款项是三件事。</p>
-              <p className="casebook-status-sub">
-                在没有亲手完成或核验真实脱敏入驻/成交/收款记录前，全库渠道最高只标到 L2（已核对公开规则），绝不编造成功案例。
-              </p>
+              <FileSearch size={26} strokeWidth={1.5} absoluteStrokeWidth aria-hidden="true" />
+              <div>
+                <p>目前没有通过复核的交易凭证</p>
+                <p className="casebook-status-sub">
+                  目前最高核实到 L2，仅代表已核对公开规则。入驻、成交和到账各自需要可核验的脱敏凭证。
+                </p>
+              </div>
             </div>
           ) : (
             <div className="casebook-list">
@@ -125,18 +142,11 @@ export default function CasesPage() {
         <section id="levels" className="archive-section" style={{ borderBottom: 0 }}>
           <h2>如何读懂证据等级</h2>
           <p className="archive-summary-text">
-            每个渠道按实际核验深度分为 L0–L5 六级，避免把「网站能打开」混同为「能赚到钱」。
+            每个渠道按核验深度分为六级。选择任一级，查看它能说明什么。
           </p>
-          <ul className="casebook-levels-list tabular">
-            {evidenceLabels.map((label, index) => (
-              <li key={label} className="casebook-level-item">
-                <strong className="casebook-level-code">L{index}</strong>
-                <span>{label}</span>
-              </li>
-            ))}
-          </ul>
-          <p className="dossier-fact-note" style={{ marginTop: 16 }}>
-            历史案例只代表该次经历。规则可能变化，请另查渠道档案中的日期与地区限制。到账金额没有扣除全部投入，不能直接当作利润。
+          <EvidenceLevels />
+          <p className="dossier-fact-note">
+            历史案例只代表当次经历。规则可能变化，请留意渠道档案中的核对日期与地区限制。
           </p>
         </section>
 
@@ -145,6 +155,7 @@ export default function CasesPage() {
           <a href="/">机会坐标</a>
           <a href="/radar">全部机会库</a>
           <span className="tabular">资料更新 {latestChecked}</span>
+          <a href="#top">返回顶部</a>
         </footer>
       </div>
     </main>

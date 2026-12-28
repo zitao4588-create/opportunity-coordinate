@@ -1,10 +1,12 @@
+import { checkSelection, publicGuides, screenedInput, selectionTotals } from './screening.mjs';
 import { reviewCases } from './verified-cases.mjs';
 import { isDeepStrictEqual } from 'node:util';
 import { ALLOWED_LIVE_UPDATE_KEYS, ALLOWED_PUBLIC_RECORD_KEYS, publicFields } from './public-record.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildTop10, computeContentHash, isTop10Eligible, isValidIsoDate } from './build-site-data.mjs';
+import { resolveReviews } from './field-reviews.mjs';
+import { buildTop10, computeContentHash, isTop10Eligible, isValidIsoDate, supportsPriority } from './build-site-data.mjs';
 
 const siteRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const defaultPublicRoot = path.join(siteRoot, 'public/data');
@@ -30,6 +32,8 @@ export function validateSiteData({
 } = {}) {
   const errors = [];
   const manifest = readJson(path.join(publicRoot, 'manifest.json'));
+  let screening;
+  let publishedGuides;
   const referenceDate = manifest.reference_date || String(manifest.generated_at ?? '').slice(0, 10);
 
   if (!isValidIsoDate(referenceDate)) {
@@ -87,8 +91,11 @@ export function validateSiteData({
     if (!item.facet_type || !item.income_model || !item.china_access || !item.fee_model || !item.automation_level) {
       errors.push(`${item.id}: missing decision facet`);
     }
-    if (item.china_access === '不可参与' && item.recommendation === 'priority') {
-      errors.push(`${item.id}: china_access=不可参与 cannot keep recommendation=priority`);
+    if (item.recommendation === 'priority' && !supportsPriority(item)) {
+      errors.push(`${item.id}: insufficient eligibility, access or rules evidence for priority`);
+    }
+    if (['dead_or_closed', 'link_missing'].includes(item.access_result) && item.reachable !== 'no') {
+      errors.push(`${item.id}: an unavailable entry cannot be marked reachable`);
     }
   }
 
@@ -143,6 +150,54 @@ export function validateSiteData({
     }
   } catch (err) {
     errors.push('Case verification failed ' + err.message);
+  }
+
+  try {
+    const readSource = file => readJson(path.join(siteRoot, 'app/data', file));
+    const intake = screenedInput(readSource);
+    const edition = readSource('screening.json');
+    const guides = readSource('quickstart-guides.json');
+    const notes = readSource('field-reviews.json');
+    const active = checkSelection(intake, edition, notes, guides, referenceDate);
+    const library = viewRecords.library;
+    publishedGuides = readJson(path.join(publicRoot,'quickstart-guides.json'));
+    if (!isDeepStrictEqual(publishedGuides,publicGuides(library,guides,readSource('outbound-tools.json')))) {
+      errors.push('Guides must match the current public opportunities');
+    }
+    if (viewRecords.watchlist.length || library.length !== active.size || library.some(item => !active.has(item.id))) {
+      errors.push('Unscreened, missing or retired record in public data');
+    }
+    screening = selectionTotals(library, intake.length);
+    for (const [field, expected] of Object.entries(screening)) {
+      if (manifest.totals?.[field] !== expected) errors.push('screening count mismatch: ' + field);
+    }
+    for (const field of ['opportunities', 'risks']) {
+      for (const cat of Object.keys(categories)) {
+        const count = library.filter(item => item.category === cat && (item.recommendation === 'avoid') === (field === 'risks')).length;
+        if (manifest.counts?.[field]?.[cat] !== count) errors.push('category count mismatch: ' + field + '/' + cat);
+      }
+    }
+    for (const item of library) {
+      const row = edition.selected[item.id];
+      if (!row || row.expires !== item.expires || (row.placement === 'risk') !== (item.recommendation === 'avoid') ||
+          ['url','name','policy_url','evidence_urls','current_supply','identity_requirements','fees_payout','notes'].some(
+            key => !isDeepStrictEqual(row.facts[key], item[key]))) errors.push(item.id + ': editorial decision mismatch');
+    }
+    for (const [key, expected] of [['featured', library.filter(i => i.spotlight_order)],
+      ['index', library.filter(i => !i.spotlight_order && i.recommendation !== 'avoid')]]) {
+      if (!isDeepStrictEqual(viewRecords[key].map(i => i.id).sort(), expected.map(i => i.id).sort())) {
+        errors.push('invalid ' + key + ' selection');
+      }
+    }
+    const reviews = resolveReviews(library, Object.fromEntries(Object.entries(notes).filter(([id]) => active.has(id))), guides, referenceDate, isTop10Eligible);
+    for (const item of [...Object.values(viewRecords).flat(), ...agentRadar, ...top10]) {
+      const expected = reviews.get(item.id);
+      for (const key of ['field_review', 'spotlight_order', 'alert_order']) {
+        if (!isDeepStrictEqual(item[key], expected?.[key])) errors.push(item.id + ': unexpected editorial field ' + key);
+      }
+    }
+  } catch (err) {
+    errors.push('Field review validation failed: ' + err.message);
   }
 
   // Validate agent-radar contract
@@ -316,6 +371,8 @@ export function validateSiteData({
       top10,
       liveUpdates,
       verifiedCases,
+      publishedGuides,
+      screening,
     });
     if (manifest.content_hash !== expectedHash) {
       errors.push(`manifest content_hash mismatch: expected ${expectedHash}, got ${manifest.content_hash}`);
@@ -337,7 +394,8 @@ export function validateSiteData({
   } else {
     const ids = reviewDecisions.decisions.map((d) => d.id);
     if (new Set(ids).size !== ids.length) errors.push('monitoring decisions: duplicate ids');
-    if (reviewDecisions.decisions.some((d) => d.action !== 'source_updated')) {
+    if (reviewDecisions.decisions.some((d) => !['source_updated', 'source_rechecked'].includes(d.action) ||
+        typeof d.note !== 'string' || !d.note.trim())) {
       errors.push('monitoring decisions: unsupported action');
     }
   }

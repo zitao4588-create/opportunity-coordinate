@@ -1,6 +1,5 @@
 import LinkEvents from './components/LinkEvents';
 import type { Metadata } from 'next';
-import { Geist, Instrument_Serif, Noto_Serif_SC } from 'next/font/google';
 import {
   CloudflareWebAnalyticsScript,
   SearchConsoleVerification,
@@ -8,7 +7,12 @@ import {
 } from '../lib/monitoring-components.mjs';
 import { resolveMonitoringConfig } from '../lib/monitoring-config.mjs';
 import { SITE_URL } from '../lib/opportunity-schema';
+import { themeInit } from './theme';
+import './fonts/display.css';
 import './globals.css';
+import './surfaces.css';
+import './field-notes.css';
+import './motion.css';
 
 const monitoringConfig = resolveMonitoringConfig({
   NEXT_PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN:
@@ -16,24 +20,6 @@ const monitoringConfig = resolveMonitoringConfig({
   NEXT_PUBLIC_UMAMI_SCRIPT_URL: process.env.NEXT_PUBLIC_UMAMI_SCRIPT_URL,
   NEXT_PUBLIC_UMAMI_WEBSITE_ID: process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID,
   GOOGLE_SITE_VERIFICATION: process.env.GOOGLE_SITE_VERIFICATION,
-});
-
-const geistSans = Geist({
-  variable: '--font-geist-sans',
-  subsets: ['latin'],
-});
-
-const instrumentSerif = Instrument_Serif({
-  variable: '--font-instrument-serif',
-  subsets: ['latin'],
-  weight: '400',
-  style: ['normal', 'italic'],
-});
-
-const notoSerifSc = Noto_Serif_SC({
-  variable: '--font-noto-serif-sc',
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
 });
 
 export const metadata: Metadata = {
@@ -70,12 +56,21 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="zh-CN" data-event-counter={monitoringConfig.umami ? undefined : 'edge'} data-theme="light" className={`${geistSans.variable} ${instrumentSerif.variable} ${notoSerifSc.variable}`}>
+    <html lang="zh-CN" data-event-counter={monitoringConfig.umami ? undefined : 'edge'} data-theme="light" suppressHydrationWarning>
       <head>
-        <meta name="color-scheme" content="light" />
+        <meta name="color-scheme" content="light dark" />
+        <script dangerouslySetInnerHTML={{ __html: themeInit }} />
         <SearchConsoleVerification token={monitoringConfig.googleVerification} />
       </head>
       <body className="antialiased">
+        <svg className="motion-filters" width="0" height="0" aria-hidden="true" focusable="false">
+          <defs>
+            <filter id="liquid-join" colorInterpolationFilters="sRGB" x="-15%" y="-50%" width="130%" height="200%">
+              <feGaussianBlur in="SourceGraphic" stdDeviation="3.2" result="soft" />
+              <feColorMatrix in="soft" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -8" />
+            </filter>
+          </defs>
+        </svg>
         <LinkEvents />
         {children}
         <CloudflareWebAnalyticsScript cloudflare={monitoringConfig.cloudflare} />

@@ -3,9 +3,26 @@
   "description": "Immutable replayable manual corrections that must survive sync:audit and data:refresh.",
   "overrides": {
     "AUD-HG-001": {
-      "automation_api": "affiliate link and approved template attribution; no autonomous earning API found",
+      "automation_api": "可用工作流做演示，推广链接用于归因，模板使用次数不能直接换成收入。",
       "automation_level": "Agent 可辅助",
-      "notes": "要求 PayPal；月结且余额至少 EUR 100；禁止付费广告。Agent 可辅助内容/模板制作，但账户与收款由真人控制。"
+      "notes": "只有带来符合条款的订阅才可能产生佣金。推广计划不允许付费广告，违规会被移出。",
+      "name": "n8n 模板与推荐佣金",
+      "opportunity_type": "分享工作流教程，将有订阅需求的读者推荐给 n8n Cloud",
+      "current_supply": "作者可以提交工作流模板。模板上架与加入推广计划需要分别完成，下载模板本身不产生佣金。",
+      "identity_requirements": "先申请推广计划并通过审核。模板需符合发布规范，推广款需要有效 PayPal 收款账户。",
+      "china_eligibility": "允许提出申请。中国大陆个人账户能否通过审核和完成收款，仍需按本人资料核实。",
+      "china_access": "需核验",
+      "fees_payout": "首年按推荐订阅净收入的 30% 计算。按月结算，余额至少 100 欧元才付款，收款使用 PayPal。",
+      "ai_policy": "分享工作流前检查示例数据、作者许可和用户隐私。",
+      "recommendation": "watch",
+      "last_checked": "2026-12-27",
+      "policy_checked_at": "2026-12-27",
+      "policy_url": "https://n8n.io/affiliates/",
+      "evidence_urls": [
+        "https://n8n.io/affiliates/",
+        "https://support.n8n.io/article/becoming-an-n8n-template-creator-and-getting-help",
+        "https://n8n.io/creators/"
+      ]
     },
     "AUD-HG-005": {
       "status": "closed",
@@ -48,6 +65,96 @@
     "AUD-HG-056": {
       "approved_redirect_domain": "groupon.com",
       "last_checked": "2026-12-14"
+    },
+    "AUD-HG-103": {
+      "url": "https://www.deeplearningjobs.com/",
+      "reachable": "yes",
+      "status": "unclear",
+      "confidence": "C",
+      "recommendation": "watch",
+      "current_supply": "岗位列表的日期仍指向 2022 年 10 月。抽查三条远程职位，虽然 HTTP 响应为 200，正文均为错误页。",
+      "notes": "仅留作历史索引。先去雇主官网查是否仍有对应岗位和有效的申请入口。",
+      "last_checked": "2026-12-27",
+      "china_access": "需核验",
+      "evidence_urls": [
+        "https://www.deeplearningjobs.com/",
+        "https://www.deeplearningjobs.com/remote"
+      ]
+    },
+    "AUD-HG-084": {
+      "current_supply": "本次复查原入口仍返回 404。未确认有可用的替代页面。",
+      "notes": "这里记录的是原链接失效，无法据此判断整个服务是否停运。取得新官方入口和现行规则前暂停投入。",
+      "fees_payout": "当前费用及付款路径未确认。"
+    },
+    "OBS-166": {
+      "notes": "本次打开职位板提示当前不可用。尚无证据说明企业或团队已经停止运营。",
+      "next_step": "核实是否有新职位板和具体雇主申请页。"
+    },
+    "AUD-HG-106": {
+      "status": "closed",
+      "reachable": "no",
+      "recommendation": "avoid",
+      "china_access": "不可参与",
+      "current_supply": "Drupal 协会已公告，原 Drupal Jobs 职位板自 2026 年 9 月起停止提供服务。原域名已跳转至关停说明。",
+      "notes": "该公告仅涉及此职位板，不涉及 Drupal 软件项目或所有相关雇主。旧版申请说明已不适用。",
+      "evidence_urls": [
+        "https://www.drupal.org/association/jobs.drupal.org"
+      ],
+      "policy_url": "https://www.drupal.org/association/jobs.drupal.org",
+      "policy_checked_at": "2026-12-27",
+      "last_checked": "2026-12-27",
+      "fees_payout": "原职位板已经关闭，无可核实的当前薪资和申请渠道。",
+      "identity_requirements": "旧职位板不再受理申请。",
+      "china_eligibility": "原渠道已停止提供服务。"
+    },
+    "AUD-HG-004": {
+      "china_eligibility": "仅在中国大陆居住且没有美国工作资格的申请人不满足要求。项目不提供工作签证担保。",
+      "identity_requirements": "申请时须有美国工作资格并居住在俄克拉荷马州外。还要满足迁居期限、实际居住及持续工作要求。",
+      "fees_payout": "官方介绍的 1 万美元属于附条件的迁居补贴，发放安排与持续符合条件有关。",
+      "current_supply": "Tulsa Remote 提供迁居支持。申请人须已有合格的远程工作，项目本身不提供就业岗位。",
+      "evidence_urls": [
+        "https://www.tulsaremote.com/program-details",
+        "https://apply.tulsaremote.com/applicant/application",
+        "https://www.tulsaremote.com/program-terms-and-conditions",
+        "https://www.tulsaremote.com/faq"
+      ],
+      "last_checked": "2026-12-27",
+      "notes": "先核本人工作许可、现有雇主是否允许搬迁及申请时的住址要求。提前在当地租房或购房也可能影响资格。",
+      "policy_url": "https://www.tulsaremote.com/faq",
+      "policy_checked_at": "2026-12-27",
+      "china_access": "不可参与"
+    },
+    "AUD-HG-017": {
+      "current_supply": "官网可见瑞士软件职位和远程筛选，也有明确要求在苏黎世或洛桑工作的岗位。未核到可从中国大陆直接入职的统一安排。",
+      "china_access": "需核验",
+      "china_eligibility": "按岗位核对长期工作地点、雇佣资格和语言要求，远程标签不能代替工作许可。",
+      "last_checked": "2026-12-27",
+      "notes": "先打开招聘方的原始说明，再核对可远程的国家、到岗频率和签约地点。",
+      "recommendation": "watch"
+    },
+    "OBS-003": {
+      "notes": "当前公开读取只得到嵌入页，未能核实具体在招职位。请以校方招聘原页和截止日期为准。",
+      "last_checked": "2026-12-27"
+    },
+    "OBS-175": {
+      "notes": "复核时一个公开入口跳转到 JobCopilot 注册页，另一路只返回脚本加载提示，未确认当前仍能直接浏览职位。",
+      "last_checked": "2026-12-27"
+    },
+    "OBS-238": {
+      "notes": "现有页面可见作品和联系方式，未找到明确的在招岗位和应聘路径。",
+      "last_checked": "2026-12-27"
+    },
+    "OBS-245": {
+      "notes": "可看到工作室服务、项目和社区入口，未确认招聘岗位或付款方式。",
+      "last_checked": "2026-12-27"
+    },
+    "OBS-010": {
+      "notes": "保留职位聚合网址。先确认雇主原始岗位说明、发布日期和申请入口。",
+      "last_checked": "2026-12-27"
+    },
+    "OBS-172": {
+      "notes": "保留职位聚合网址。先确认雇主原始岗位说明、发布日期和申请入口。",
+      "last_checked": "2026-12-27"
     }
   }
 }

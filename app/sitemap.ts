@@ -1,8 +1,11 @@
 import type { MetadataRoute } from 'next';
-import { SITE_URL, manifest, opportunities, opportunityPath } from '../lib/opportunity-data';
+import { SITE_URL, currentCatalog, opportunityPath } from '../lib/opportunity-data';
 import { directoryGroup } from '../lib/opportunity-schema';
 
+export const dynamic = 'force-dynamic';
+
 export default function sitemap(): MetadataRoute.Sitemap {
+  const { manifest, opportunities } = currentCatalog();
   const latestDate = manifest.latest_checked ?? manifest.reference_date;
   const publishedAt = latestDate
     ? new Date(`${latestDate}T00:00:00+08:00`)

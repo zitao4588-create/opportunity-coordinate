@@ -1,6 +1,6 @@
 # 机会坐标外部统计与 SEO 规范
 
-更新日期：`2026-12-13`
+更新日期 `2026-12-27`
 
 ## 产品边界
 
@@ -9,7 +9,7 @@
 ## 边缘行为计数（Cloudflare GraphQL + `/metrics/*` + `/go/*`）
 
 - 站内交互事件（`opportunity_open`、`search_used`、`filter_apply`、`source_click`、`save_toggle`、`tab_switch`、`tool_click`、`correction_click`）以同源空 body `POST /metrics/<event>` 发出，返回 `204`；带 `#verify-events` 锚点的回归测试发送至 `/metrics/qa-<event>`，天然与生产数据隔离。
-- 配套工具跳转统一经 `/go/<slug>` 返回 `302`（带 `Referrer-Policy: strict-origin-when-cross-origin` 与 `noindex, nofollow`）。
+- 工具直达商家。已知工具点击沿用一个空请求 `/metrics/tool_click--<工具>--<入口>`，入口限定 home（工具区）、pick（精选展开）和 detail（详情）。未知组合只记总数。旧版 `/go/<slug>` 的 302 数据单列。
 - Cloudflare Free 套餐的 `httpRequestsAdaptiveGroups` 支持最长 31 天保留期；无需新增付费 binding，即可按需拉取近 N 天统计：
 
 ```bash
@@ -20,10 +20,13 @@ npm run analytics:report -- --dry-run
 CLOUDFLARE_API_TOKEN="<token>" CLOUDFLARE_ZONE_ID="<zone_id>" npm run analytics:report -- --days=7
 ```
 
-统计输出分为三部分：
+统计输出按以下口径读取。
 1. `/metrics/*`（HTTP 204）：8 个生产事件计数与 `qa-*` 质检计数分离展示；
-2. `/go/*`（HTTP 302）：按工具 `slug` 聚合点击量与返佣/官方跳转分布；
-3. `/opportunities/*`（HTTP 200）：访问量前 20 的具体渠道档案。
+2. `direct_tool_clicks` 将正式工具点击按商家和入口拆开。它已计入第 1 项的 tool_click，不能重复加总。测试点击仅进入 QA。
+3. `/go/*`（HTTP 302）仅为历史和兼容跳转。它可能与历史工具点击重合，单独看。
+4. `/opportunities/*`（HTTP 200）列出访问量前 20 的具体渠道档案。
+
+点击、平台成功归属订单、过退款期、佣金可提和银行入账分别核对。站内没有商家订单或用户级匹配数据。
 
 ## 外部页面访问统计（Cloudflare Web Analytics，可选）
 
@@ -46,3 +49,10 @@ npm run test:monitoring
 ```
 
 巡检原始输出写入被 `.gitignore` 忽略的 `reports/weekly-review/` 与 `reports/monitoring/`，不打包进入客户端或部署对外接口。
+
+### 机会入口与公开反馈
+
+- `npm run review:dry-run` 预览本周队列。周检逐条覆盖当期全部展示档案，含普通机会和避坑。用 `npm run monitoring:weekly` 生成本次周检报告。
+- `npm run review:full` 检查当前公开库的每个入口，和周检使用不同的历史目录。`npm run review:references` 按网址去重检查所有达到 L2 或附有补充资料的档案、条款与引文。X 公开帖另用只读通道核对。两份报告各自留在本机。抽样、轮换、全量辅助检查与链接去重报告均不能代替指定范围的周检。
+- 遇到官网可读但任务入口失效时，分别记录两个网址的返回结果。检查是否有官方迁移说明和仍能使用的交易路径。拒绝访问、限流和超时都不会直接证明停运。
+- 核对时先检查报告与清单的版本哈希、编号、数量和逐项状态。正文变动与受限地址都需要复读原文或替代证据，并分别记录判断。若修订了展示数据，须重新跑周检。按最后一轮快照逐项写入 `config/monitoring-review-decisions.json`。运行 `npm run data:validate` 和 `npm run monitoring:report -- --strict` 复验。已更新资料用 `source_updated`，复读后维持结论用 `source_rechecked`，并写明具体依据。更换数据或周检快照后，旧处置自动失效。候选状态仍需另行授权才能部署。

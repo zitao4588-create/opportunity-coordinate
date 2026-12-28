@@ -177,10 +177,25 @@ test('event route accepts only same-origin allowlisted empty counts', async () =
     assert.equal(await status('qa-'+event),204);
   }
   assert.equal(await status('bad'),400);
+  const { outboundTools } = await import('../lib/outbound-tools.mjs');
+  const paths = outboundTools.flatMap(({slug}) => ['home','pick','detail'].map(entry => slug+'--'+entry));
+  for (const suffix of paths) {
+    assert.equal(await status('tool_click--' + suffix),204);
+    assert.equal(await status('qa-tool_click--' + suffix),204);
+  }
+  for (const suffix of ['wise--home','pingpong--detail','payoneer--pick','unknown--home','fiverr--private','fiverr--home--1','aliyun--pick%20']) {
+    assert.equal(await status('tool_click--' + suffix),400);
+  }
   assert.equal(await status('tool_click',{origin:'https://example.org'}),400);
   assert.equal(await status('tool_click',{'content-length':'4'}),400);
   assert.equal(await status('tool_click',{},'?q=secret'),400);
   assert.equal(await status('tool_click',{'sec-gpc':'1'}),400);
+  const event = 'tool_click--aliyun--home';
+  const withBody = new Request(origin+'/metrics/'+event, {
+    method: 'POST', headers: { origin, 'x-jihui-event': '1' }, body: 'data',
+  });
+  assert.equal(withBody.headers.has('content-length'), false);
+  assert.equal((await POST(withBody, { params: Promise.resolve({ event }) })).status, 400);
 });
 
 import { buildAnalyticsQueries, resolveWindow, summarizeAnalyticsReport } from '../scripts/query-analytics.mjs';
@@ -234,5 +249,32 @@ test('Cloudflare GraphQL analytics builder separates QA vs production events and
   assert.deepEqual(summary.top_opportunities.map((o) => [o.id, o.views]), [
     ['AG-NEW-001', 31],
     ['AUD-HG-001', 19],
+  ]);
+});
+
+test('one delivery per click, limited to known tools and placements, with no production credit for tests', () => {
+  const calls = [];
+  for (const [tool, entry, qa] of [
+    ['tencent-cloud', 'home', false], ['tencent-cloud', 'pick', false],
+    ['fiverr', 'detail', false], ['fiverr', 'detail', true], ['unexpected', 'home', false],
+  ]) {
+    assert.ok(trackMonitoringEvent('tool_click', { tool, entry, url: 'sensitive' },
+      counterTarget(calls, qa ? '#verify-events' : '')));
+  }
+  assert.deepEqual(calls.map(c => c.path), [
+    '/metrics/tool_click--tencent-cloud--home', '/metrics/tool_click--tencent-cloud--pick',
+    '/metrics/tool_click--fiverr--detail', '/metrics/qa-tool_click--fiverr--detail', '/metrics/tool_click',
+  ]);
+  assert.ok(!JSON.stringify(calls).includes('sensitive'));
+  assert.ok(calls.every(({ options }) => !options.body && options.credentials === 'omit'));
+  const metrics = calls.map(c => ({ count: 1, dimensions: {clientRequestPath: c.path} }));
+  const summary = summarizeAnalyticsReport({ data: { viewer: { zones: [{ metrics }] } } });
+  assert.equal(summary.production_total, 4);
+  assert.equal(summary.production_events.tool_click, 4);
+  assert.equal(summary.qa_events.tool_click, 1);
+  assert.equal(summary.outbound_total, 0);
+  assert.deepEqual(summary.direct_tool_clicks, [
+    { slug: 'tencent-cloud', home: 1, pick: 1, detail: 0, total: 2 },
+    { slug: 'fiverr', home: 0, pick: 0, detail: 1, total: 1 },
   ]);
 });

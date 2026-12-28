@@ -1,39 +1,46 @@
 import { casesPath, directoryGroup } from '../../../lib/opportunity-schema';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Compass } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronDown, Compass, ShieldCheck } from 'lucide-react';
+import ArchiveNav from '../../components/ArchiveNav';
+import FieldNotes from '../../components/FieldNotes';
+import { sharedAccounts } from '../../../lib/shared-accounts';
+import MeasureText from '../../components/MeasureText';
+import SourceExcerpt from '../../components/SourceExcerpt';
 import {
   SITE_URL,
   categorySlug,
   findOpportunity,
   manifest,
-  opportunities,
+  currentCatalog,
   opportunityPath,
   sourceUrls,
 } from '../../../lib/opportunity-data';
-import { getToolsForOpportunity, resolveOutboundTarget } from '../../../lib/outbound-tools.mjs';
+import ToolLink from '../../components/ToolLink';
+import { getToolsForOpportunity } from '../../../lib/outbound-tools.mjs';
 import { getQuickstartGuide } from '../../../lib/quickstart-guides.mjs';
+import { displayText, joinDistinctAiFields } from '../../../lib/radar-state';
 import {
   categoryDisplayLabels,
   getStageDisplay,
+  hasPersonalAccount,
   isCampaignEnded,
   isTruePitfall,
   isUnreachableSite,
-  lifecycleReasonLabels,
-  liquidityDisplayLabels,
+  stageExplanation,
+  liquidityDescription,
+  operatingModel,
   paradigmDisplayLabels,
   payoutDisplayLabels,
-  recommendationLabels,
   evidenceLabels,
-  statusLabels,
+  entryLabel,
+  accessNote,
+  splitOpportunityName,
 } from '../../../lib/opportunity-schema';
 
-type PageProps = { params: Promise<{ id: string }> };
+export const dynamic = 'force-dynamic';
 
-function displayText(value: string | undefined) {
-  if (!value || value === 'not_found') return '公开页面未找到明确说明。';
-  return value;
-}
+type PageProps = { params: Promise<{ id: string }> };
 
 function descriptionFor(item: NonNullable<ReturnType<typeof findOpportunity>>) {
   return `${item.name}：${item.opportunity_type}。${displayText(item.current_supply)}`.slice(0, 150);
@@ -87,14 +94,15 @@ export default async function OpportunityPage({ params }: PageProps) {
   const item = findOpportunity(id);
   if (!item) notFound();
 
+  const { shortName, detailTag } = splitOpportunityName(item.name);
   const sources = sourceUrls(item);
   const ended = isCampaignEnded(item);
-  const pitfall = isTruePitfall(item);
+  const pitfall = isTruePitfall(item) || (!item.is_agent_radar && item.recommendation === 'avoid');
   const unreachable = isUnreachableSite(item);
   const stage = getStageDisplay(item);
-  const stageReason = item.lifecycle_reason
-    ? (lifecycleReasonLabels[item.lifecycle_reason] ?? item.lifecycle_reason)
-    : null;
+  const stageReason = stageExplanation(item);
+  const showIncomeDetails = item.is_agent_radar && !pitfall && !ended;
+  const model = operatingModel(item);
 
   const agentView = pitfall
     ? 'pitfall'
@@ -103,31 +111,31 @@ export default async function OpportunityPage({ params }: PageProps) {
       : item.lifecycle_stage === 'S1'
         ? 'top'
         : 'watch';
-  const workspaceUrl = item.is_agent_radar
+  const workspaceUrl = pitfall ? '/radar?view=risk&selected=' + encodeURIComponent(item.id) : item.is_agent_radar
     ? `/radar?view=agent&agentView=${agentView}&selected=${encodeURIComponent(item.id)}`
     : `/radar?view=human&category=${categorySlug(item.category)}&selected=${encodeURIComponent(item.id)}`;
   const fallbackPeersUrl = item.is_agent_radar
-    ? '/radar?view=agent&agentView=top'
+    ? '/radar?view=agent&agentView=all'
     : `/radar?view=human&category=${categorySlug(item.category)}`;
 
-  const quickstart = item.top10_rank ? getQuickstartGuide(item.id) : null;
-  const accessAlert = unreachable || item.access_result === 'sunset_notice';
+  const quickstart = pitfall || ended ? null : getQuickstartGuide(item.id);
+  const accessAlert = unreachable || accessNote(item);
   const contextTools = pitfall || ended || accessAlert ? [] : getToolsForOpportunity(item);
-  const hasAffiliateTool = contextTools.some((tool) => Boolean(resolveOutboundTarget(tool)?.isAffiliate));
   const externalAllowed = !unreachable && /^https?:\/\//i.test(item.url);
 
+  const { opportunities } = currentCatalog();
+  const shared = sharedAccounts(opportunities).get(item.id);
   const relatedOpportunities = opportunities
     .filter((cand) => {
-      if (cand.id === item.id) return false;
+      if (pitfall || ended || cand.id === item.id || cand.recommendation === 'avoid') return false;
       if (item.is_agent_radar) {
         if (!cand.is_agent_radar) return false;
-        if (ended) return isCampaignEnded(cand);
-        if (pitfall) return isTruePitfall(cand);
         return cand.lifecycle_stage === item.lifecycle_stage;
       }
       return cand.category === item.category && cand.recommendation === item.recommendation;
     })
-    .sort((a, b) => b.evidence_level - a.evidence_level || (b.decision_score ?? 0) - (a.decision_score ?? 0))
+    .sort((a, b) => (a.spotlight_order ?? a.alert_order ?? 999) - (b.spotlight_order ?? b.alert_order ?? 999)
+      || b.evidence_level - a.evidence_level || (b.decision_score ?? 0) - (a.decision_score ?? 0))
     .slice(0, 3);
 
   const structuredData = {
@@ -158,37 +166,24 @@ export default async function OpportunityPage({ params }: PageProps) {
     ],
   };
 
+  const plainEvidenceLabel =
+    item.evidence_level >= 2 ? '已核规则' : item.evidence_level === 1 ? '已核网址' : '待核实';
+
+  const aiCombined = joinDistinctAiFields(item.ai_policy, item.automation_api);
+
   return (
-    <main className="archive-page">
+    <main className="archive-page" id="top">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replaceAll('<', '\\u003c') }}
       />
 
       <div className="archive-container">
-        <nav className="archive-nav" aria-label="返回导航">
-          <div className="archive-nav-links">
-            {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-            <a href="/" className="archive-brand">
-              机会坐标
-            </a>
-            <a href="/radar" className="archive-back-link">
-              <span className="icon-box" aria-hidden="true">
-                <ArrowLeft size={16} strokeWidth={1.5} absoluteStrokeWidth />
-              </span>
-              机会库
-            </a>
-          </div>
-          <span className="tabular archive-checked-meta">
-            资料日期 {item.last_checked} · {item.freshness_label}
-          </span>
-        </nav>
+        <ArchiveNav meta={`资料日期 ${item.last_checked} · ${item.freshness_label}`} fallback={workspaceUrl} />
 
         {pitfall ? (
           <div className="archive-pitfall-banner" role="note">
-            {item.money_direction === 'spend'
-              ? '非赚钱平台提示：这里是花钱请人干活的地方，不是自己赚钱的渠道。'
-              : `避坑提醒：${stageReason ?? '风险尚未排除，投入前请核实。'}`}
+            {item.field_review?.pitch ?? stageReason ?? '风险尚未排除，投入前请核实。'}
           </div>
         ) : ended ? (
           <div className="archive-ended-banner" role="note">
@@ -196,71 +191,36 @@ export default async function OpportunityPage({ params }: PageProps) {
           </div>
         ) : accessAlert ? (
           <div className="archive-pitfall-banner" role="note">
-            {item.access_result === 'sunset_notice'
-              ? '停服公告预警：自动巡检检测到疑似停服公告，已暂停推荐与配套工具，等待人工复核。'
-              : '访问异常提醒：自动巡检检测到该官网不可达或已下线，暂不建议直接投入，等待人工复核。'}
+            {accessNote(item) ?? '原入口访问异常，运营状态还需进一步确认。'}
           </div>
         ) : null}
 
         <header className="archive-masthead">
           <div className="archive-masthead-intro">
             <div className="archive-meta-line tabular">
-              <span>{categoryDisplayLabels[item.category]}</span>
-              <span>{item.id}</span>
-              {stage.label ? (
-                <span className={`stage-tag stage-${stage.cssStage}`}>
-                  {stage.label}
+              <span className="archive-meta-group">
+                <span>{categoryDisplayLabels[item.category]}</span>
+                <span>{item.id}</span>
+              </span>
+              <span className="archive-meta-group">
+                {stage.label && <span className={`stage-tag stage-${stage.cssStage}`}>{stage.label}</span>}
+                {!ended && <span>{entryLabel(item)}</span>}
+                <span className="grade-text" title={`L${item.evidence_level} · ${evidenceLabels[item.evidence_level]}`}>
+                  {plainEvidenceLabel}
                 </span>
-              ) : null}
-              <span>{statusLabels[item.status]}</span>
-              <span className="grade-text">L{item.evidence_level} · {evidenceLabels[item.evidence_level]}</span>
+              </span>
             </div>
 
             <h1>
-              {ended
-                ? `已结束存档：${item.name}`
-                : item.lifecycle_stage === 'S5'
-                  ? `避坑：${item.name}`
-                  : item.name}
+              {ended ? '已结束存档 · ' : pitfall ? '避坑 · ' : ''}{shortName}
+              {detailTag && <span className="archive-subtitle">{detailTag}</span>}
             </h1>
-            <p className="archive-lead">{item.opportunity_type}</p>
+            <p className="archive-lead">{!pitfall && item.field_review ? item.field_review.pitch : item.opportunity_type}
+              {item.field_review && <a className="field-anchor" href="#feedback">
+                {hasPersonalAccount(item.field_review) ? '看真人反馈' : pitfall ? '看风险依据' : '看规则原文'} ↓
+              </a>}
+            </p>
           </div>
-
-          {item.top10_rank || item.evidence_level >= 2 ? (
-            <div className="archive-score-stamp" aria-label="证据等级">
-              <div className="archive-score-top">
-                <span className="tabular">证据等级</span>
-                <strong className="tabular">L{item.evidence_level}</strong>
-                <small className="tabular">/ L5</small>
-              </div>
-              <details className="archive-score-breakdown">
-                <summary>查看 L0–L5 核验明细</summary>
-                <div className="evidence-ladder-list tabular">
-                  <div className="evidence-ladder-row">
-                    <span>公开规则</span>
-                    <b>{item.policy_url && item.policy_checked_at ? '已核对' : '待核对'}</b>
-                  </div>
-                  <div className="evidence-ladder-row">
-                    <span>费用说明</span>
-                    <b>{item.fee_model && item.fee_model !== '未说明' ? item.fee_model : '待补充'}</b>
-                  </div>
-                  <div className="evidence-ladder-row">
-                    <span>入驻凭证</span>
-                    <b>{item.evidence_level >= 3 ? '已核验' : '待实测'}</b>
-                  </div>
-                  <div className="evidence-ladder-row">
-                    <span>成交凭证</span>
-                    <b>{item.evidence_level >= 4 ? '已核验' : '待实测'}</b>
-                  </div>
-                  <div className="evidence-ladder-row">
-                    <span>到账凭证</span>
-                    <b>{item.evidence_level >= 5 ? '已核验' : '待实测'}</b>
-                  </div>
-                </div>
-                <a href="/cases#levels" className="archive-score-levels-link">了解 L0–L5 分级标准</a>
-              </details>
-            </div>
-          ) : null}
 
           <div className="archive-cta-row">
             {pitfall || ended || accessAlert ? (
@@ -284,7 +244,7 @@ export default async function OpportunityPage({ params }: PageProps) {
                     target="_blank"
                     rel="nofollow noreferrer"
                   >
-                    官网核对（仅作存证）
+                    查阅原文（仅作存证）
                     <ArrowUpRight size={14} strokeWidth={1.5} absoluteStrokeWidth aria-hidden="true" />
                   </a>
                 ) : null}
@@ -310,31 +270,29 @@ export default async function OpportunityPage({ params }: PageProps) {
 
         <section className="archive-section">
           <h2>资料与参与条件</h2>
-          <p><strong>L{item.evidence_level} · {evidenceLabels[item.evidence_level]}</strong></p>
-          <a href={casesPath}>查看证据等级和案例记录</a>
-          <p>网址检查 {item.access_checked_at ?? '无记录'} · 规则核对 {item.policy_checked_at ?? '未确认'}</p>
-          {item.access_result && item.access_result !== 'verified_online' && <p role="note">网址或停服信息有变化，需人工复核。</p>}
-          <p className="archive-summary-text">{displayText(item.current_supply)}</p>
+          <SourceExcerpt archive value={item.current_supply} />
           <dl className="archive-spec-grid">
             <div className="archive-spec-cell">
-              <dt>国内能不能做</dt>
-              <dd>{displayText(item.china_eligibility)}</dd>
+              <dt>{pitfall ? '适用对象' : '地区与参与条件'}</dt>
+              <dd><MeasureText value={displayText(item.china_eligibility)} /></dd>
             </div>
-            {item.is_agent_radar ? (
+            {showIncomeDetails ? (
               <div className="archive-spec-cell">
                 <dt>怎么收钱</dt>
                 <dd>{displayText(item.payout_rail_cn ? (payoutDisplayLabels[item.payout_rail_cn] ?? item.payout_rail_cn) : undefined)}</dd>
               </div>
             ) : null}
             <div className="archive-spec-cell">
-              <dt>费用与提现规则</dt>
-              <dd>{displayText(item.fees_payout)}</dd>
+              <dt>{item.money_direction === 'spend' ? '预算与支付责任' : '费用与提现规则'}</dt>
+              <dd><MeasureText value={displayText(item.fees_payout)} /></dd>
             </div>
-            <div className="archive-spec-cell">
-              <dt>身份与执照要求</dt>
-              <dd>{displayText(item.identity_requirements)}</dd>
-            </div>
-            {item.is_agent_radar ? (
+            {item.identity_requirements && item.identity_requirements !== item.china_eligibility && (
+              <div className="archive-spec-cell">
+                <dt>身份与执照要求</dt>
+                <dd><MeasureText value={displayText(item.identity_requirements)} /></dd>
+              </div>
+            )}
+            {showIncomeDetails ? (
               <>
                 <div className="archive-spec-cell">
                   <dt>赚钱方式</dt>
@@ -342,34 +300,68 @@ export default async function OpportunityPage({ params }: PageProps) {
                 </div>
                 <div className="archive-spec-cell">
                   <dt>单量与活跃度</dt>
-                  <dd>{displayText(item.liquidity_signal ? (liquidityDisplayLabels[item.liquidity_signal] ?? item.liquidity_signal) : undefined)}</dd>
+                  <dd>{displayText(liquidityDescription(item))}</dd>
                 </div>
-                <div className="archive-spec-cell">
-                  <dt>适合怎么运作</dt>
-                  <dd>{displayText(item.agent_automation_role)}</dd>
-                </div>
+                {model && (
+                  <div className="archive-spec-cell">
+                    <dt>参与方式</dt>
+                    <dd>{model}</dd>
+                  </div>
+                )}
               </>
             ) : null}
             <div className="archive-spec-cell">
-              <dt>AI 使用政策</dt>
-              <dd>{displayText(item.ai_policy)}</dd>
-            </div>
-            <div className="archive-spec-cell">
-              <dt>接口与自动化</dt>
-              <dd>{displayText(item.automation_api)}</dd>
+              <dt>AI 与自动化支持</dt>
+              <dd>{aiCombined}</dd>
             </div>
           </dl>
+          <div className="archive-audit-strip tabular" id="evidence">
+            <div className="archive-audit-row">
+              <span>
+                <ShieldCheck size={18} strokeWidth={1.5} absoluteStrokeWidth aria-hidden="true" />
+                <strong>L{item.evidence_level} · {evidenceLabels[item.evidence_level]}</strong> · 最近核对 {item.last_checked}
+                {item.access_result && item.access_result !== 'verified_online' ? ' · 网址状态待复核' : ''}
+              </span>
+              <a href={casesPath}>查看证据等级和案例记录</a>
+            </div>
+            <details className="archive-score-breakdown">
+              <summary>查看核验明细<ChevronDown className="dossier-audit-chevron" size={16} strokeWidth={1.5} absoluteStrokeWidth aria-hidden="true" /></summary>
+              <div className="evidence-ladder-list tabular">
+                <div className="evidence-ladder-row">
+                  <span>网址检查</span>
+                  <b>{item.access_checked_at ?? '无记录'}</b>
+                </div>
+                <div className="evidence-ladder-row">
+                  <span>规则核对</span>
+                  <b>{item.policy_checked_at ?? '待确认'}</b>
+                </div>
+                <div className="evidence-ladder-row">
+                  <span>入驻凭证</span>
+                  <b>{item.evidence_level >= 3 ? '已核验' : '无核验凭证'}</b>
+                </div>
+                <div className="evidence-ladder-row">
+                  <span>成交凭证</span>
+                  <b>{item.evidence_level >= 4 ? '已核验' : '无核验凭证'}</b>
+                </div>
+                <div className="evidence-ladder-row">
+                  <span>到账凭证</span>
+                  <b>{item.evidence_level >= 5 ? '已核验' : '无核验凭证'}</b>
+                </div>
+              </div>
+            </details>
+          </div>
         </section>
 
+        {item.field_review && <FieldNotes id={item.id} review={item.field_review} shared={shared} />}
+
         <section className="archive-section">
-          <h2>{stage.label ? `${stage.label} · ${recommendationLabels[item.recommendation]}` : recommendationLabels[item.recommendation]}</h2>
-          {stageReason ? <p className="archive-summary-text">记录依据：{stageReason}</p> : null}
-          {item.top10_reason ? <p className="archive-summary-text">推荐理由：{item.top10_reason}</p> : null}
+          <h2>{pitfall ? '避坑与风险说明' : ended ? '活动结束与存档依据' : '注意事项与核对依据'}</h2>
+          {stageReason ? <p className="archive-summary-text">核对依据：{stageReason}</p> : null}
           <div className={pitfall ? 'dossier-risk-callout' : ended ? 'archive-ended-callout' : 'dossier-tip-callout'}>
             <strong className="callout-title">
-              {pitfall ? '踩坑与限制提醒' : ended ? '停期与存档说明' : '资料备注'}
+              {pitfall ? '踩坑与限制提醒' : ended ? '历史记录' : '资料备注'}
             </strong>
-            <p className="dossier-fact-body">{displayText(item.notes)}</p>
+            <p className="dossier-fact-body"><MeasureText value={displayText(item.notes)} /></p>
           </div>
         </section>
 
@@ -386,15 +378,17 @@ export default async function OpportunityPage({ params }: PageProps) {
               ))}
             </ol>
             <p className="dossier-fact-note" style={{ marginTop: 12 }}>
-              核对提示：动手前仍建议点上方「访问官网原页」复核最新费率与结算条款，切勿在未核实前充值或交出私钥。
+              {item.is_agent_radar
+                ? '开通收款前，再核对平台费率、退款责任和实际可用的支付方式。'
+                : '第一次尝试先记下投入的时间和成本。对照验收结果、可提余额和实际到账，再决定是否追加投入。'}
             </p>
           </section>
         ) : pitfall ? (
           <section className="archive-section">
             <h2>为什么暂不建议投入</h2>
             <ol className="archive-checklist">
-              <li>{stageReason ? `已核实结论：${stageReason}。` : '缺少可验证的到账依据。'}</li>
-              <li>{displayText(item.fees_payout)}</li>
+              <li>{item.field_review?.pitch ?? stageReason ?? displayText(item.current_supply)}</li>
+              <li>{item.field_review?.test ?? displayText(item.fees_payout)}</li>
               <li>若需寻找替代方案，可点上方「查看其他渠道」浏览其他有公开规则的平台。</li>
             </ol>
           </section>
@@ -402,56 +396,34 @@ export default async function OpportunityPage({ params }: PageProps) {
           <section className="archive-section">
             <h2>存档说明</h2>
             <ol className="archive-checklist">
-              <li>官方活动或平台周期已结束，不再开放新参与或持续结算。</li>
+              <li>本期活动或比赛报名已结束。后续场次请以主办方公告为准。</li>
               <li>保留本档案仅用于历史条款比对与同赛道规则参考。</li>
               <li>可点上方「查看其他渠道」查看当前仍在开放的赛道。</li>
             </ol>
           </section>
+        ) : item.status === 'closed' ? (
+          <section className="archive-section">
+            <h2>历史记录</h2>
+            <p className="archive-summary-text">原入口已关闭。请以主办方后续公布的新一轮招募和申请条款为准。</p>
+          </section>
         ) : (
           <section className="archive-section">
-            <h2>动手前顺手核对三件事</h2>
+            <h2>开始前核对三件事</h2>
             <ol className="archive-checklist">
-              <li>点上方「访问官网原页」，核对最新费用比例、收款方式与本站记录是否一致。</li>
-              <li>确认国内个人是否支持直接提现，还是需要公司营业执照或海外账号。</li>
-              <li>任何要求提前充值、缴保证金或上传私有密钥的操作，先小额或测试账号验证。</li>
+              <li>{accessAlert ? '先找到仍由原主体维护的有效入口，确认在招项目和申请日期。' : '核对最新资格要求，特别是居住地、个人或公司身份以及工作许可。'}</li>
+              <li>{item.is_agent_radar
+                ? '确认谁会购买你的服务，平台允许怎样使用接口，以及交付和退款如何处理。'
+                : '用一份样例问清交付物、验收人、修改上限和未通过时的处理方式。'}</li>
+              <li>写清由谁付款、何时能提、会扣哪些费用。有人要求先交押金或垫资时，先暂停并向官方核对。</li>
             </ol>
           </section>
         )}
 
-        {contextTools.length > 0 ? (
+        {contextTools.length > 0 && item.status !== 'closed' ? (
           <section className="archive-section">
-            <h2>常用配套工具</h2>
-            <p className="tools-ledger-disclosure">
-              {hasAffiliateTool
-                ? '利益披露：标有「推广」的链接含站长推荐参数，通过其注册可能会为我们带来佣金收入；平台资料评分与收录标准完全独立。'
-                : '利益披露：以下均为官方网站直达入口，无推广返佣关系；按需自助开通并遵守官方实名与合规规则。'}
-            </p>
+            <h2>开工工具</h2>
             <div className="archive-tools-list">
-              {contextTools.map((tool) => {
-                const resolved = resolveOutboundTarget(tool);
-                if (!resolved) return null;
-                return (
-                  <a
-                    key={tool.slug}
-                    data-event="tool_click" data-entry="detail" data-tool={tool.slug} href={`/go/${encodeURIComponent(tool.slug)}`}
-                    target="_blank"
-                    rel={resolved.rel}
-                    className="archive-tool-row"
-                  >
-                    <div className="archive-tool-info">
-                      <strong>{tool.name}</strong>
-                      <span>{tool.use_case}</span>
-                      {resolved.isAffiliate && resolved.disclosure ? (
-                        <small className="archive-tool-disclosure">{resolved.disclosure}</small>
-                      ) : null}
-                    </div>
-                    <span className={`tools-ledger-badge ${resolved.isAffiliate ? 'is-affiliate' : ''}`}>
-                      {resolved.isAffiliate ? `推广 · ${resolved.hostname}` : `官网 · ${resolved.hostname}`}
-                      <ArrowUpRight size={14} strokeWidth={1.5} absoluteStrokeWidth aria-hidden="true" />
-                    </span>
-                  </a>
-                );
-              })}
+              {contextTools.map(tool => <ToolLink key={tool.slug} tool={tool} placement="detail" />)}
             </div>
           </section>
         ) : null}
@@ -462,6 +434,7 @@ export default async function OpportunityPage({ params }: PageProps) {
             <div className="archive-related-list">
               {relatedOpportunities.map((peer) => {
                 const peerStage = getStageDisplay(peer);
+
                 return (
                   <a key={peer.id} href={opportunityPath(peer.id)} className="archive-related-row">
                     <div className="archive-related-main">
@@ -472,7 +445,7 @@ export default async function OpportunityPage({ params }: PageProps) {
                       {peerStage.shortLabel ? (
                         <span className={`stage-tag stage-${peerStage.cssStage}`}>{peerStage.shortLabel}</span>
                       ) : null}
-                      <span>L{peer.evidence_level}</span>
+                      <span>{peer.evidence_level >= 2 ? '已核规则' : peer.evidence_level === 1 ? '已核网址' : '待核实'}</span>
                       <ArrowRight size={15} strokeWidth={1.5} absoluteStrokeWidth aria-hidden="true" />
                     </div>
                   </a>
@@ -482,12 +455,12 @@ export default async function OpportunityPage({ params }: PageProps) {
           </section>
         ) : null}
 
-        <section className="archive-section" style={{ borderBottom: 0 }}>
+        <section className="archive-section" id="sources" style={{ borderBottom: 0 }}>
           <h2>官网参考链接</h2>
           <ol className="archive-sources">
             {sources.map((url) => (
               <li key={url}>
-                <a data-event="source_click" data-entry="detail" data-record={item.id} data-source="evidence" href={url} target="_blank" rel="noreferrer">{url}</a>
+                <a data-event="source_click" data-entry="detail" data-record={item.id} data-source="evidence" href={url} target="_blank" rel="noreferrer"><span>{url}</span><ArrowUpRight size={16} strokeWidth={1.5} absoluteStrokeWidth aria-hidden="true" /></a>
               </li>
             ))}
           </ol>
@@ -501,6 +474,7 @@ export default async function OpportunityPage({ params }: PageProps) {
           <a href="/">机会坐标</a>
           <a href="/radar">全部机会库</a>
           <span className="tabular">资料更新 {manifest.latest_checked ?? manifest.generated_at}</span>
+          <a href="#top">返回顶部</a>
         </footer>
       </div>
     </main>
