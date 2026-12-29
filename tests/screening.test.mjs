@@ -311,6 +311,9 @@ test('personal creator paths stay separate from developer programs and unpublish
     ['HC-048', /抖音.*图文投稿/, /银行卡/],
     ['HC-049', /小红书.*曙光计划/, /钱包/],
     ['HC-050', /视频号.*创作分成/, /微信零钱/],
+    ['HC-051', /哔哩哔哩.*创作激励/, /贝壳/],
+    ['HC-052', /今日头条.*文章创作收益/, /周四/],
+    ['HC-053', /快手.*创作者激励/, /微信或支付宝/],
   ]) {
     const row = byId.get(id);
     assert.match(row.name, name);
@@ -322,8 +325,8 @@ test('personal creator paths stay separate from developer programs and unpublish
     assert.ok(edition.excluded.includes(id), id);
     assert.ok(!byId.has(id), id);
   }
-  const pending = input.filter(row => /^(HC-05[1-6]|HG-0(5[89]|6[0-6]))$/.test(row.id));
-  assert.equal(pending.length, 15);
+  const pending = input.filter(row => /^(HC-05[4-6]|HG-0(5[89]|6[0-6]))$/.test(row.id));
+  assert.equal(pending.length, 12);
   for (const row of pending) {
     assert.ok(row.name && row.evidence_urls.includes(row.url), row.id);
     assert.ok(edition.excluded.includes(row.id), row.id);

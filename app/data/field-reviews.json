@@ -2848,5 +2848,94 @@
       "demand": "market",
       "scope": "domestic"
     }
+  },
+  "HC-051": {
+    "checked_at": "2026-12-29",
+    "pitch": "个人原创视频达权益 3 级可开，拿基础激励与框下广告分成",
+    "gate": "权益等级 ≥ 3 且信用分 ≥ 80",
+    "test": "在 B站创作中心收益管理查看当前权益等级与信用分，先按规则发 3 条原创非转载视频观察完播与互动，再决定是否主攻。",
+    "sources": [
+      {
+        "kind": "规则",
+        "by": "哔哩哔哩客服 · 视频创作激励篇",
+        "date": "2026-05-05",
+        "url": "https://www.bilibili.com/opus/1198858284376784900",
+        "summary": "明确个人 UP 主权益等级 ≥ 3、信用分 ≥ 80 可申请，收益由基础激励（月收低于 5,000 元账号、上限 2,000 元）和无上限广告分成组成，每月 2 日自动结算。"
+      },
+      {
+        "kind": "公告",
+        "by": "哔哩哔哩 · 贝壳提现系统更新说明",
+        "url": "https://www.bilibili.com/blackboard/activity-buBLKxnmS1.html",
+        "summary": "说明 2025 年 10 月起升级新贝壳提现系统，支持个人与个人工作室提现，合并按连续劳务报酬累计预扣法代扣个税。"
+      },
+      {
+        "kind": "核对",
+        "by": "哔哩哔哩 · 广告分成产品指南",
+        "url": "https://www.bilibili.com/blackboard/activity-QAnWGocB6o.html",
+        "summary": "介绍在移动端播放页框下展示广告并获取原创扶持金的开通路径。"
+      }
+    ],
+    "feature": {
+      "entry": "screen",
+      "settlement": "dated",
+      "cost": "low",
+      "demand": "self",
+      "scope": "domestic"
+    }
+  },
+  "HC-052": {
+    "checked_at": "2026-12-29",
+    "pitch": "个人实名发文开广告分成，手机端每周四可提现",
+    "gate": "实名个人号加入创作者计划",
+    "test": "用今日头条正式版 App 实名并加入创作者计划，发 3 篇自己熟悉的实用经验文章并开启广告投放，观察真实有效阅读与单篇收益。",
+    "sources": [
+      {
+        "kind": "规则",
+        "by": "头条创作者帮助中心 · 文章创作收益",
+        "url": "https://baike.toutiao.com/detail/192/198/0?enter_from=left_navigation",
+        "summary": "说明投放广告赚收益的机制及已发文章补开广告的路径，明确开启广告后不支持改为关闭。"
+      },
+      {
+        "kind": "核对",
+        "by": "头条创作者帮助中心 · 收益提现常见问题",
+        "date": "2026-12-01",
+        "url": "https://baike.toutiao.com/detail/195/196/283?enter_from=left_navigation",
+        "summary": "明确个人账号可每周四手机端提现（非高峰实时到账，当日最多 3 次）或每月 2–4 日电脑端提现（15 个工作日内打款），按自然月劳务报酬合并代扣个税。"
+      }
+    ],
+    "feature": {
+      "entry": "open",
+      "settlement": "dated",
+      "cost": "low",
+      "demand": "self",
+      "scope": "domestic"
+    }
+  },
+  "HC-053": {
+    "checked_at": "2026-12-29",
+    "pitch": "作品播放页挂平台广告拿分成，注意快接单提现限安卓端",
+    "gate": "实名达标后加入创作者激励计划",
+    "test": "在快手创作者中心核对当期激励计划开通条件，先用已有原创视频测自然播放，确认身边有安卓设备可完成提现后再长期投入。",
+    "sources": [
+      {
+        "kind": "规则",
+        "by": "快手帮助中心 · 创作者激励计划说明",
+        "url": "https://www.kuaishou.com/help/feedback/2784?categoryId=2780",
+        "summary": "说明创作者激励计划（原广告共享计划）在个人作品播放页展示广告并按效果分成，不要求单独拍广告，不影响自然播放和上热门。"
+      },
+      {
+        "kind": "核对",
+        "by": "快手帮助中心 · 快接单收益提现说明",
+        "url": "https://www.kuaishou.com/help/feedback/2786?categoryId=2795&subCategoryId=2781",
+        "summary": "说明收益可提现至微信或支付宝且预计 10 分钟内到账，同时明确 iOS 设备暂不支持提现快接单收益，激励计划提现不扣快接单 5% 代缴税。"
+      }
+    ],
+    "feature": {
+      "entry": "screen",
+      "settlement": "defined",
+      "cost": "low",
+      "demand": "self",
+      "scope": "domestic"
+    }
   }
 }

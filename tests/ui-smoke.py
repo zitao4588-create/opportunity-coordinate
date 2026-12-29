@@ -90,7 +90,8 @@ try:
                 assert hours.count() >= 1
                 assert hours.first.evaluate("node => node.getClientRects().length === 1")
             visit('/')
-            assert page.locator('.intent-links a').count() == 5
+            assert page.locator('.intent-links a').count() == 6
+            assert page.locator('.intent-links a').first.inner_text() == '小白入门'
             assert page.locator('.intent-links a').last.get_attribute('href') == '#tools'
             assert page.locator('.landing-footer-summary time').evaluate('''el => {
               const range = document.createRange();
@@ -107,6 +108,7 @@ try:
                     assert label not in area.inner_text()
                 assert area.locator('[data-tool]').evaluate_all('links => links.map(l=>l.dataset.tool)') == names
                 assert area.locator('[rel~=sponsored]').evaluate_all('links => links.map(l=>l.dataset.tool)') == promoted
+                assert area.locator('[data-tool]:has(.tool-disclosure)').evaluate_all('links => links.map(l=>l.dataset.tool)') == promoted
                 assert area.locator('[data-tool]').evaluate_all('''links => links.every(link => {
                     const rect = s => link.querySelector(s).getBoundingClientRect();
                     const name = rect('.tools-ledger-name'), action = rect('.tools-ledger-badge'), use = rect('.tools-ledger-use');
@@ -175,12 +177,12 @@ try:
             for kind in ['tool_click','correction_click']:
                 page.locator('a[data-event="'+kind+'"]').first.click()
                 assert emitted(kind), kind
-            for index, path in enumerate(['/radar?view=agent&agentView=top', '/radar?view=human&category=human-cn', '/radar?view=all&audience=' + quote('内容创作者'), '/radar?view=all&type=' + quote('推荐佣金')]):
+            for index, path in enumerate(['/radar?view=all&audience=' + quote('小白友好'), '/radar?view=all&audience=' + quote('内容创作者'), '/radar?view=agent&agentView=top', '/radar?view=human&category=human-cn', '/radar?view=all&type=' + quote('推荐佣金')]):
                 page.locator('.intent-links a').nth(index).click()
                 page.wait_for_url(base + path)
-                if index == 0 and not has_top:
+                if index == 2 and not has_top:
                     page.get_by_text('当前分类下没有匹配条目').wait_for()
-                elif index == 3:
+                elif index == 4:
                     page.locator('.ledger-row', has_text='阿里云').first.wait_for()
                     page.locator('.ledger-row', has_text='腾讯云').first.wait_for()
                     page.locator('.ledger-row', has_text='Fiverr').first.wait_for()

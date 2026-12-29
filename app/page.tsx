@@ -28,7 +28,6 @@ const shortAlerts: Record<string, [string, string]> = {
   '一毛钱卖资料，真正影响收入的是有效拉新数': ['任推邦 · 网盘拉新', '按有效新客计酬，订单数不能当收入'],
   '月费 29.90 美元，至少 60 次合格下载才抵月费': ['GenFootage', '每月要有 60 次有效下载才够抵月费'],
   '“可领取”的 3,000 元其实是设备押金': ['友数 AI', '3000 元是你要交的设备押金'],
-  '旧分成截图无法证明今天的 X 账号能领钱': ['X 创作者分成', '旧计划已结束，新名单未列中国大陆'],
   '文心智能体独立平台将于 12 月 31 日零点停服': ['文心智能体独立平台', '12 月 31 日停服，余额需另行提现'],
   '招普通话评估员，实际签约平台却限制地区': ['Gridnaut · 音乐评估', '签约平台不接受中国大陆居民'],
   '腾讯元器已停服，2027 年 1 月 9 日起不再受理导出': ['腾讯元器', '2027 年 1 月 9 日起无法导出'],
@@ -125,9 +124,10 @@ export default function LandingPage() {
               </a>
             </div>
             <nav className="intent-links" aria-label="按需求查找">
+              <a href="/radar?view=all&audience=小白友好">小白入门</a>
+              <a href="/radar?view=all&audience=内容创作者">内容创作</a>
               <a href="/radar?view=agent&agentView=top">产品收款</a>
               <a href="/radar?view=human&category=human-cn">技能接单</a>
-              <a href="/radar?view=all&audience=内容创作者">内容创作</a>
               <a href="/radar?view=all&type=推荐佣金">推广佣金</a>
               <a href="#tools">开工工具</a>
             </nav>

@@ -11,6 +11,7 @@ import FieldRoutes, { SharedAccountLink } from './FieldRoutes';
 import type { SharedAccount } from '../../lib/shared-accounts';
 import MeasureText from './MeasureText';
 import { OpportunitySummary, ReadingFilters } from './OpportunityMarks';
+import { trackMonitoringEvent } from '../../lib/monitoring.mjs';
 
 export type ShowcaseChannelItem = Pick<FieldReview, 'test' | 'routes'> & {
   tool: OutboundTool | null;
@@ -97,7 +98,16 @@ function PickRow({ item, index }: { item: ShowcaseChannelItem; index: number }) 
   const [open, setOpen] = useState<boolean | null>(null);
   const panelId = 's1-panel-' + item.id;
   function toggle(trigger: HTMLButtonElement) {
-    setOpen(!open);
+    const nextOpen = !open;
+    setOpen(nextOpen);
+    if (nextOpen) {
+      trackMonitoringEvent('opportunity_open', {
+        opportunity_id: item.id,
+        category: item.category,
+        evidence_layer: 'home_pick',
+        entry: 'home',
+      });
+    }
     if (open) return;
     const rect = trigger.getBoundingClientRect();
     const pinned = trigger.closest('.pick-ledger')?.querySelector('.pick-controls')?.clientHeight ?? 0;
@@ -165,8 +175,17 @@ export default function HeroGateExperience({ items, counts, total, checked }: {
         <SlidingSegmentedRail ariaLabel="按赚钱场景切换" options={scenarios} value={scenario} onChange={next => { if (scenario !== next) { showFirstMatch(); select(next); } }} />
         <div className="pick-actions">
           <ReadingFilters audience={audience} feedback={voicesOnly}
-            onAudience={value => { showFirstMatch(); setAudience(value); }}
-            onToggle={() => { showFirstMatch(); setVoicesOnly(value => !value); }} />
+            onAudience={value => {
+              showFirstMatch();
+              setAudience(value);
+              trackMonitoringEvent('filter_apply', { filter: 'audience', value: value || 'all', result_count: rows.length });
+            }}
+            onToggle={() => {
+              showFirstMatch();
+              const next = !voicesOnly;
+              setVoicesOnly(next);
+              trackMonitoringEvent('filter_apply', { filter: 'feedback', value: next, result_count: rows.length });
+            }} />
           <span className="pick-count tabular" role="status">{rows.length} 项</span>
         </div>
       </div>

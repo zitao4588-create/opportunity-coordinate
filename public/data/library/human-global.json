@@ -281,7 +281,7 @@
         }
       ]
     },
-    "spotlight_order": 37
+    "spotlight_order": 39
   },
   {
     "id": "HG-022",
@@ -1018,7 +1018,7 @@
         }
       ]
     },
-    "spotlight_order": 34
+    "spotlight_order": 38
   },
   {
     "id": "OBS-038",
@@ -1150,7 +1150,7 @@
         }
       ]
     },
-    "spotlight_order": 40
+    "spotlight_order": 43
   },
   {
     "id": "OBS-044",
@@ -1351,7 +1351,7 @@
         }
       ]
     },
-    "spotlight_order": 41
+    "spotlight_order": 44
   },
   {
     "id": "OBS-132",
@@ -1437,7 +1437,7 @@
         }
       ]
     },
-    "spotlight_order": 33
+    "spotlight_order": 37
   },
   {
     "id": "OBS-256",
@@ -1654,7 +1654,7 @@
       ],
       "affiliation": true
     },
-    "spotlight_order": 26
+    "spotlight_order": 27
   },
   {
     "id": "HG-044",
@@ -1869,7 +1869,7 @@
         }
       ]
     },
-    "spotlight_order": 20
+    "spotlight_order": 29
   },
   {
     "id": "HG-047",
@@ -2074,7 +2074,7 @@
         }
       ]
     },
-    "spotlight_order": 23
+    "spotlight_order": 30
   },
   {
     "id": "HG-051",
@@ -2169,7 +2169,7 @@
         }
       ]
     },
-    "spotlight_order": 35
+    "spotlight_order": 40
   },
   {
     "id": "HG-053",
@@ -2345,7 +2345,7 @@
         }
       ]
     },
-    "spotlight_order": 36
+    "spotlight_order": 34
   },
   {
     "id": "HG-055",
@@ -2450,7 +2450,7 @@
         }
       ]
     },
-    "spotlight_order": 30
+    "spotlight_order": 28
   },
   {
     "id": "HG-056",
@@ -2618,6 +2618,6 @@
         }
       ]
     },
-    "spotlight_order": 14
+    "spotlight_order": 25
   }
 ]

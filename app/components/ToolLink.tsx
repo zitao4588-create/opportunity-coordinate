@@ -31,7 +31,10 @@ export default function ToolLink({ tool, placement }: { tool: OutboundTool; plac
       className={inline ? 'pick-tool' : placement === 'home' ? 'tools-ledger-row' : 'archive-tool-row'}
     >
       {placement === 'home' && <span className="tool-symbol" aria-hidden="true"><Icon size={20} strokeWidth={1.65} /></span>}
-      <strong className="tools-ledger-name">{tool.name}</strong>
+      <strong className="tools-ledger-name">
+        <span>{tool.name}</span>
+        {target.isAffiliate && <span className="tool-disclosure">含推广</span>}
+      </strong>
       {!inline && <span className="tools-ledger-use">{tool.use_case}</span>}
       <span className="tools-ledger-badge">
         <span>{tool.action}</span>

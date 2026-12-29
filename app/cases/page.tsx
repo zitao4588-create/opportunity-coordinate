@@ -59,14 +59,27 @@ export default function CasesPage() {
             <a
               data-event="correction_click"
               data-entry="cases"
-              href="https://github.com/zitao4588-create/opportunity-coordinate/issues/new"
+              href="https://x.com/QZTTT3"
               target="_blank"
               rel="noopener noreferrer"
               className="cta-primary btn-press"
             >
-              提交真实脱敏凭证 / 纠错
+              给作者留言提交经历 / 纠错
               <span className="icon-box" aria-hidden="true">
                 <ArrowUpRight size={17} strokeWidth={1.5} absoluteStrokeWidth />
+              </span>
+            </a>
+            <a
+              data-event="correction_click"
+              data-entry="cases"
+              href="https://github.com/zitao4588-create/opportunity-coordinate/issues/new"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="cta-secondary btn-press"
+            >
+              开发者 GitHub 纠错
+              <span className="icon-box" aria-hidden="true">
+                <ArrowUpRight size={15} strokeWidth={1.5} absoluteStrokeWidth />
               </span>
             </a>
             <a href="/radar" className="cta-secondary btn-press">

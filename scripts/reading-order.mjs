@@ -14,10 +14,12 @@ export function readingOrder(rows) {
     const compare = (a,b) => b.tier - a.tier || b.score - a.score ||
       b.checked.localeCompare(a.checked) || a.id.localeCompare(b.id);
     const best = [...remaining].sort(compare)[0];
-    const starter = ordered.length === 5 && !ordered.some(x => x.tags?.includes('小白友好'))
-      ? options.filter(x => x.tags?.includes('小白友好')) : [];
+    const starter = ordered.length === 0
+      ? options.filter(x => x.tags?.includes('小白友好') && x.tier >= 3)
+      : ordered.length === 5 && !ordered.some(x => x.tags?.includes('小白友好'))
+        ? options.filter(x => x.tags?.includes('小白友好')) : [];
     const next = (starter.length ? starter : options).sort(compare)[0];
-    next.reason = next === best ? '受众范围、参与条件与核对日期' : starter.length ? '补充入门路径' : '分散同一人群、收入方式或品牌';
+    next.reason = next === best ? '受众范围、参与条件与核对日期' : starter.length ? '优先展示低门槛入门路径' : '分散同一人群、收入方式或品牌';
     next.compared = best.id;
     ordered.push(next);
     remaining.splice(remaining.indexOf(next), 1);
