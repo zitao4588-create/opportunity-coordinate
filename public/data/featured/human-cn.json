@@ -40,7 +40,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -118,7 +118,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -152,7 +152,7 @@
         }
       ]
     },
-    "spotlight_order": 28
+    "spotlight_order": 25
   },
   {
     "id": "HC-010",
@@ -195,7 +195,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -229,7 +229,7 @@
         }
       ]
     },
-    "spotlight_order": 34
+    "spotlight_order": 7
   },
   {
     "id": "HC-033",
@@ -273,7 +273,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -352,7 +352,7 @@
         }
       ]
     },
-    "spotlight_order": 13
+    "spotlight_order": 19
   },
   {
     "id": "HC-034",
@@ -393,7 +393,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -426,89 +426,7 @@
         }
       ]
     },
-    "spotlight_order": 5
-  },
-  {
-    "id": "HC-035",
-    "category": "真人国内",
-    "name": "Bencher AI · 保险专家",
-    "url": "https://bencherai.com/jobs?job=110",
-    "official": true,
-    "reachable": "yes",
-    "status": "open",
-    "opportunity_type": "专业评测与标注",
-    "china_eligibility": "本科及以上，拥有中国大陆或美国保险市场实际经验，并完整参与过至少一项业务。指定院校为优先条件。",
-    "identity_requirements": "本科及以上，拥有中国大陆或美国保险市场实际经验，并完整参与过至少一项业务。指定院校为优先条件。",
-    "fees_payout": "保险岗位标注每题 400 至 1,000 元，质检后每周统一结算。另列每小时 100 至 300 元的估算，不能把两项相加或视作保底。",
-    "current_supply": "用自己参与过的保险业务出一道评测题，准备脱敏场景、问题和评分依据，按项目要求接受质检。",
-    "notes": "协议允许退改、拒收及不支付未通过验收的成果。没有公开最低派单量或保证时薪，禁止直接使用客户保单和隐私资料。",
-    "ai_policy": "本条未将自动代答、代投或处理客户资料视作已获授权。",
-    "automation_api": "申请和身份核验应由本人完成。",
-    "evidence_urls": [
-      "https://bencherai.com/jobs?job=110",
-      "https://bencherai.com/terms.html",
-      "https://x.com/pamelaaaaa1218/status/2122151965207777790",
-      "https://bencherai.com/jobs"
-    ],
-    "last_checked": "2026-12-27",
-    "policy_url": "https://bencherai.com/terms.html",
-    "policy_checked_at": "2026-12-27",
-    "access_checked_at": "2026-12-27",
-    "access_result": "verified_online",
-    "confidence": "A",
-    "recommendation": "priority",
-    "money_direction": "income",
-    "china_access": "可参与",
-    "fee_model": "未说明",
-    "facet_type": "专业评测与标注",
-    "income_model": "项目报酬",
-    "automation_level": "仅真人流程",
-    "evidence_level": 2,
-    "is_agent_radar": false,
-    "monetization_paradigm": "真人参考",
-    "freshness": "fresh",
-    "freshness_label": "新鲜",
-    "age_days": 0,
-    "derived_facets_version": "fresh-2026-12-27",
-    "field_review": {
-      "checked_at": "2026-12-27",
-      "pitch": "用保险实务出题，质检通过后按题周结",
-      "gate": "本科及以上，需保险经验",
-      "test": "先把一件保险实务改写成不含真实客户资料的提纲。问清试题费用、质检标准和退改次数，再写完整答案。",
-      "sources": [
-        {
-          "kind": "规则",
-          "by": "Bencher AI 服务协议",
-          "date": "2026-07-16",
-          "url": "https://bencherai.com/terms.html",
-          "summary": "协议允许按约定退回、不接收或不支付未验收的成果。付款时点取决于书面规则。"
-        },
-        {
-          "kind": "核对",
-          "by": "Bencher AI 职位页",
-          "url": "https://bencherai.com/jobs?job=110",
-          "summary": "公开职位 110 要求保险业务经历。岗位展示按题结算的报价和估计时薪，另说明质检后周结。具体以双方约定为准。"
-        },
-        {
-          "kind": "核对",
-          "by": "PamelaAI·H · X",
-          "url": "https://x.com/pamelaaaaa1218/status/2122151965207777790",
-          "date": "2026-11-16",
-          "summary": "文章把 Bencher AI 列为另一条专家渠道。当前能打开的是第 110 号保险专家职位，不能从作者的众测回款推断保险题报酬。",
-          "disclosure": "同篇文章提及的渠道，未据此认定作者已结算。原文含推广入口。"
-        }
-      ],
-      "routes": [
-        {
-          "name": "保险场景评测题",
-          "gate": "本科及以上，有保险市场实务",
-          "work": "选一段本人参与的保险业务，先脱敏。需要完整业务经历，熟悉保险术语还不够。",
-          "pay": "公开职位按题标价，另标折算时薪。质检通过才按周结算，退回或不验收可能不计费。",
-          "source": "https://bencherai.com/jobs?job=110"
-        }
-      ]
-    },
-    "spotlight_order": 15
+    "spotlight_order": 12
   },
   {
     "id": "HC-036",
@@ -549,7 +467,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -582,7 +500,7 @@
         }
       ]
     },
-    "spotlight_order": 3
+    "spotlight_order": 32
   },
   {
     "id": "HC-037",
@@ -625,7 +543,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -686,7 +604,7 @@
         }
       ]
     },
-    "spotlight_order": 35
+    "spotlight_order": 31
   },
   {
     "id": "HC-038",
@@ -726,7 +644,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -750,7 +668,7 @@
         }
       ]
     },
-    "spotlight_order": 8
+    "spotlight_order": 38
   },
   {
     "id": "HC-039",
@@ -794,7 +712,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -840,7 +758,7 @@
         }
       ]
     },
-    "spotlight_order": 6
+    "spotlight_order": 2
   },
   {
     "id": "HC-040",
@@ -883,7 +801,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -914,7 +832,7 @@
         }
       ]
     },
-    "spotlight_order": 4
+    "spotlight_order": 10
   },
   {
     "id": "HC-041",
@@ -959,7 +877,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -998,7 +916,7 @@
         }
       ]
     },
-    "spotlight_order": 19
+    "spotlight_order": 22
   },
   {
     "id": "HC-042",
@@ -1043,7 +961,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -1100,7 +1018,7 @@
       ],
       "affiliation": true
     },
-    "spotlight_order": 10
+    "spotlight_order": 4
   },
   {
     "id": "HC-043",
@@ -1142,7 +1060,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -1179,7 +1097,7 @@
       ],
       "affiliation": true
     },
-    "spotlight_order": 11
+    "spotlight_order": 18
   },
   {
     "id": "HC-044",
@@ -1221,7 +1139,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -1254,6 +1172,142 @@
         }
       ]
     },
-    "spotlight_order": 17
+    "spotlight_order": 5
+  },
+  {
+    "id": "HC-050",
+    "category": "真人国内",
+    "name": "微信视频号 · 创作分成",
+    "url": "https://training.tencentads.com/uploads/202406/lUKWuerT_DtCfUk.pdf",
+    "official": true,
+    "reachable": "yes",
+    "status": "rolling",
+    "opportunity_type": "创作与会员",
+    "china_eligibility": "个人视频号有效关注达到 100 人、符合内容规范并获优质原创作者资格后，有机会在创作者中心申请。达到人数不保证开通。",
+    "identity_requirements": "个人视频号有效关注达到 100 人、符合内容规范并获优质原创作者资格后，有机会在创作者中心申请。达到人数不保证开通。",
+    "fees_payout": "腾讯广告课件列明每月分两次结算，个人可提到微信零钱，申请后预计 7 至 15 个工作日到账。课件较早，未核实当前最低金额、扣费和实际时限。",
+    "current_supply": "加入计划后，给本人制作的视频开启原创声明并允许展示广告。平台根据评论区实际广告表现核算收益，播放量没有固定单价。",
+    "notes": "无法证明原创、没有开通权限或作品不适合放广告时，先停止投入。预估收益可能调整。",
+    "ai_policy": "需具备发布及商业使用权，按平台规定声明生成内容。",
+    "automation_api": "申请和身份核验应由本人完成。",
+    "evidence_urls": [
+      "https://training.tencentads.com/uploads/202406/lUKWuerT_DtCfUk.pdf",
+      "https://www.ithome.com/0/684/908.htm"
+    ],
+    "last_checked": "2026-12-29",
+    "policy_url": "https://training.tencentads.com/uploads/202406/lUKWuerT_DtCfUk.pdf",
+    "policy_checked_at": "2026-12-29",
+    "access_checked_at": "2026-12-29",
+    "access_result": "verified_online",
+    "confidence": "A",
+    "recommendation": "priority",
+    "money_direction": "income",
+    "china_access": "可参与",
+    "fee_model": "未说明",
+    "facet_type": "创作与会员",
+    "income_model": "佣金分成",
+    "automation_level": "仅真人流程",
+    "evidence_level": 2,
+    "is_agent_radar": false,
+    "monetization_paradigm": "真人参考",
+    "freshness": "fresh",
+    "freshness_label": "新鲜",
+    "age_days": 0,
+    "derived_facets_version": "fresh-2026-12-29",
+    "field_review": {
+      "checked_at": "2026-12-29",
+      "pitch": "原创视频评论区展示广告，作者拿分成",
+      "gate": "有效关注至少 100 人，需原创资格",
+      "test": "查看创作者中心里的创作分成计划。已有权限的作者可用一条自制视频核对原创声明、广告设置与收益明细。",
+      "sources": [
+        {
+          "kind": "规则",
+          "by": "腾讯广告 · 视频号创作分成课件",
+          "url": "https://training.tencentads.com/uploads/202406/lUKWuerT_DtCfUk.pdf",
+          "summary": "第 6 至 8 页列出准入和原创声明流程，第 12 至 14 页区分预估收益、结算与微信零钱提现。"
+        },
+        {
+          "kind": "核对",
+          "by": "IT之家 · 微信公开课说明",
+          "url": "https://www.ithome.com/0/684/908.htm",
+          "summary": "列出申请路径、原创声明开关及分成收益的查看和提现步骤。",
+          "date": "2023-04-07",
+          "disclosure": "转述微信公开课上线说明，未核验个人到账。"
+        }
+      ]
+    },
+    "spotlight_order": 11
+  },
+  {
+    "id": "HC-048",
+    "category": "真人国内",
+    "name": "抖音 · 星图图文投稿",
+    "url": "https://www.xingtu.cn/help-center/author/128622",
+    "official": true,
+    "reachable": "yes",
+    "status": "rolling",
+    "opportunity_type": "创作与会员",
+    "china_eligibility": "个人可入驻星图，开通抖音图文投稿任务另需粉丝至少 1000 人、有效粉丝至少 500 人，账号内容合规。结算需本人实名和同名银行卡。",
+    "identity_requirements": "个人可入驻星图，开通抖音图文投稿任务另需粉丝至少 1000 人、有效粉丝至少 500 人，账号内容合规。结算需本人实名和同名银行卡。",
+    "fees_payout": "品牌出资，星图按任务结果向个体达人绑定的银行卡自动打款。一般公示 3 天，无异议后按任务页排期结算，常见为周四。最低金额和税后实收未核实。",
+    "current_supply": "按任务要求制作图文并通过内容、安全和相关性审核，按自然播放或激活等规则计算奖励，任务周期内须保留作品。",
+    "notes": "预算可能提前耗尽。开拍前看剩余奖金和统计截止日，预算见底或必须高价购样时先停。签约机构的结算方式不同。",
+    "ai_policy": "需具备发布及商业使用权，按平台规定声明生成内容。",
+    "automation_api": "申请和身份核验应由本人完成。",
+    "evidence_urls": [
+      "https://www.xingtu.cn/help-center/author/128622",
+      "https://www.xingtu.cn/help-center/author/109194",
+      "https://www.xingtu.cn/help-center/author/109200"
+    ],
+    "last_checked": "2026-12-29",
+    "policy_url": "https://www.xingtu.cn/help-center/author/128622",
+    "policy_checked_at": "2026-12-29",
+    "access_checked_at": "2026-12-29",
+    "access_result": "verified_online",
+    "confidence": "A",
+    "recommendation": "priority",
+    "money_direction": "income",
+    "china_access": "可参与",
+    "fee_model": "未说明",
+    "facet_type": "创作与会员",
+    "income_model": "奖金与资助",
+    "automation_level": "仅真人流程",
+    "evidence_level": 2,
+    "is_agent_radar": false,
+    "monetization_paradigm": "真人参考",
+    "freshness": "fresh",
+    "freshness_label": "新鲜",
+    "age_days": 0,
+    "derived_facets_version": "fresh-2026-12-29",
+    "field_review": {
+      "checked_at": "2026-12-29",
+      "pitch": "给品牌做图文，按自然播放或转化拿奖励",
+      "gate": "粉丝至少 1000，有效粉丝至少 500",
+      "test": "从抖音创作者中心进入星图商单，选择图文投稿，先比较两项任务的剩余预算、计价条件和需要制作的内容。",
+      "sources": [
+        {
+          "kind": "规则",
+          "by": "巨量星图 · 图文投稿任务",
+          "url": "https://www.xingtu.cn/help-center/author/128622",
+          "summary": "列出自然播放和激活等计价方式、审核条件、公示和奖励发放时间。预算耗尽时可提前结束。",
+          "date": "2026-11-17"
+        },
+        {
+          "kind": "核对",
+          "by": "巨量星图 · 达人入驻手册",
+          "url": "https://www.xingtu.cn/help-center/author/109194",
+          "summary": "入驻与任务开通分开，图文投稿要求至少 1000 粉丝和 500 有效粉丝。",
+          "date": "2026-12-07"
+        },
+        {
+          "kind": "核对",
+          "by": "巨量星图 · 个体达人结算",
+          "url": "https://www.xingtu.cn/help-center/author/109200",
+          "summary": "2026 年 9 月 20 日起，个体达人本人实名绑定银行卡后，任务结算时自动打款。",
+          "date": "2026-09-15"
+        }
+      ]
+    },
+    "spotlight_order": 8
   }
 ]

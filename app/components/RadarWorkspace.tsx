@@ -1,5 +1,6 @@
 'use client';
 
+import { profile } from '../../lib/participation';
 import { currentRows } from '../../lib/catalog-window';
 import { type FormEvent, memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -7,7 +8,6 @@ import {
   ArrowRight,
   ArrowUpRight,
   Bookmark,
-  Check,
   ChevronDown,
   ChevronRight,
   Coins,
@@ -22,9 +22,10 @@ import {
   X,
 } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
+import { AudienceTags, OpportunitySummary, ReadingFilters } from './OpportunityMarks';
 import { dissolve, useActionFeedback } from './ActionFeedback';
 import QuickstartStack from './QuickstartStack';
-import FieldNotes from './FieldNotes';
+import FieldNotes, { FieldActions } from './FieldNotes';
 import MeasureText from './MeasureText';
 import SourceExcerpt from './SourceExcerpt';
 import { getQuickstartGuide } from '../../lib/quickstart-guides.mjs';
@@ -46,14 +47,13 @@ import {
   isCampaignEnded,
   hasDomesticAgentPayout,
   operatingModel,
-  hasPersonalAccount,
   evidenceLabels,
   isTruePitfall,
   isUnreachableSite,
   stageExplanation,
-  liquidityDescription,
   liquidityDisplayLabels,
   paradigmDisplayLabels,
+  primaryAccount,
   payoutDisplayLabels,
   plainDetailTag,
   splitOpportunityName,
@@ -77,6 +77,8 @@ import {
   displayText,
   joinDistinctAiFields,
   matchesSearch,
+  matchesParticipation,
+  matchingRouteIndex,
   opportunitySearchParts,
   sortOpportunities,
 } from '../../lib/radar-state';
@@ -133,6 +135,8 @@ export default function RadarWorkspace({
   const [sortMode, setSortMode] = useState<SortMode>('default');
   const [page, setPage] = useState(1);
   const [selectedId, setSelectedId] = useState('');
+  const [audience, setAudience] = useState('');
+  const [onlyFeedback, setOnlyFeedback] = useState(false);
   const [onlyFavorites, setOnlyFavorites] = useState(false);
   const [favorites, setFavorites] = useState<Set<string>>(() => new Set());
 
@@ -203,6 +207,8 @@ export default function RadarWorkspace({
     setSortMode(snap.sortMode);
     setPage(snap.page);
     setSelectedId(snap.selectedId);
+    setAudience(snap.audience);
+    setOnlyFeedback(snap.onlyFeedback);
     setOnlyFavorites(snap.onlyFavorites);
     setOnlyCnPay(snap.onlyCnPay);
     setOnlyEvidenceA(snap.onlyEvidenceA);
@@ -470,10 +476,11 @@ export default function RadarWorkspace({
       if (liquidityFilter && item.liquidity_signal !== liquidityFilter) return false;
       if (freshnessFilter && item.freshness !== freshnessFilter) return false;
       if (onlyFavorites && !favorites.has(item.id)) return false;
-      return matchesSearch(opportunitySearchParts(item), searchQuery);
+      return matchesParticipation(item, audience, onlyFeedback)
+        && matchesSearch(opportunitySearchParts(item), searchQuery);
     });
 
-    return sortOpportunities(filtered, sortMode, agentSubView === 'top');
+    return sortOpportunities(filtered, sortMode, agentSubView === 'top', searchQuery);
   }, [
     agentItems,
     top10Items,
@@ -483,7 +490,7 @@ export default function RadarWorkspace({
     onlyEvidenceA,
     paradigmFilter,
     liquidityFilter,
-    freshnessFilter,
+    audience, onlyFeedback, freshnessFilter,
     onlyFavorites,
     favorites,
     searchQuery,
@@ -501,9 +508,10 @@ export default function RadarWorkspace({
       if (automationFilter && item.automation_level !== automationFilter) return false;
       if (freshnessFilter && item.freshness !== freshnessFilter) return false;
       if (onlyFavorites && !favorites.has(item.id)) return false;
-      return matchesSearch(opportunitySearchParts(item), searchQuery);
+      return matchesParticipation(item, audience, onlyFeedback)
+        && matchesSearch(opportunitySearchParts(item), searchQuery);
     });
-    return sortOpportunities(filtered, sortMode, false);
+    return sortOpportunities(filtered, sortMode, false, searchQuery);
   }, [
     humanItems,
     onlyChinaHuman,
@@ -513,7 +521,7 @@ export default function RadarWorkspace({
     typeFilter,
     incomeFilter,
     automationFilter,
-    freshnessFilter,
+    audience, onlyFeedback, freshnessFilter,
     onlyFavorites,
     favorites,
     searchQuery,
@@ -530,11 +538,12 @@ export default function RadarWorkspace({
       if (view === 'all' && onlyNoFeeHuman && (item.fee_model !== '无前置费用' || !hasOpenEntry(item))) return false;
       if (freshnessFilter && item.freshness !== freshnessFilter) return false;
       if (onlyFavorites && !favorites.has(item.id)) return false;
-      return matchesSearch(opportunitySearchParts(item), searchQuery);
+      return matchesParticipation(item, audience, onlyFeedback)
+        && matchesSearch(opportunitySearchParts(item), searchQuery);
     });
-    return sortOpportunities(filtered, sortMode, false);
+    return sortOpportunities(filtered, sortMode, false, searchQuery);
   }, [combined, catalogRows, catalogCategory, view, typeFilter, onlyChinaHuman, onlyNoFeeHuman,
-    freshnessFilter, searchQuery, sortMode, onlyFavorites, favorites]);
+    audience, onlyFeedback, freshnessFilter, searchQuery, sortMode, onlyFavorites, favorites]);
   const loadError = manifestError || (combined && catalogFailed && !globalCatalog ? 'catalog'
     : !sliceReady && sliceError?.key === activeSlice ? sliceError.message : '');
   const loading = !loadError && (!manifest || !sliceReady);
@@ -611,13 +620,14 @@ export default function RadarWorkspace({
     const q = searchQuery.trim();
     if (!globalCatalog || (!q && !onlyFavorites)) return [];
     const jumps: CrossTabJump[] = [];
-    const defaults = { ...readStateFromSearch(''), q, onlyFavorites };
+    const defaults = { ...readStateFromSearch(''), q, audience, onlyFeedback, onlyFavorites };
     const add = (label: string, count: number, destination: Partial<UrlSnapshot>) => {
       if (!count) return;
       const target = { ...defaults, ...destination };
       jumps.push({ key: label, label, count, target });
     };
-    const matches = (item: Opportunity) => (!onlyFavorites || favorites.has(item.id))
+    const matches = (item: Opportunity, role = audience) => (!onlyFavorites || favorites.has(item.id))
+      && matchesParticipation(item, role, onlyFeedback)
       && matchesSearch(opportunitySearchParts(item), q);
     if (view !== 'all' || catalogCategory !== 'all') {
       if (view !== 'agent' && !(view === 'all' && catalogCategory.startsWith('Agent'))) {
@@ -633,16 +643,16 @@ export default function RadarWorkspace({
         if ((view === 'human' && category === humanCategory) || (view === 'all' && category === catalogCategory)) continue;
         const domestic = category === '真人国内';
         const rows = domestic ? globalCatalog.humanCn : globalCatalog.humanGlobal;
-        add(domestic ? '国内接单' : '海外远程', rows.filter(item => item.recommendation !== 'avoid' && matches(item)).length,
+        add(domestic ? '国内机会' : '海外机会', rows.filter(item => item.recommendation !== 'avoid' && matches(item)).length,
           { view: 'human', humanCategory: category });
       }
     }
     if (view !== 'risk' || catalogCategory !== 'all') {
-      const risks = catalogRows.filter(item => item.recommendation === 'avoid' && matches(item));
-      add('避坑记录', risks.length, { view: 'risk', catalogCategory: 'all' });
+      const risks = catalogRows.filter(item => item.recommendation === 'avoid' && matches(item, ''));
+      add('避坑记录', risks.length, { view: 'risk', catalogCategory: 'all', audience: '' });
     }
     return jumps;
-  }, [searchQuery, globalCatalog, onlyFavorites, favorites, view, agentSubView, humanCategory,
+  }, [searchQuery, globalCatalog, audience, onlyFeedback, onlyFavorites, favorites, view, agentSubView, humanCategory,
     catalogCategory, catalogRows, agentRegion, filteredAgent]);
 
   // Sync clean URL parameters after data finishes loading
@@ -663,7 +673,7 @@ export default function RadarWorkspace({
       onlyEvidenceA,
       paradigmFilter,
       liquidityFilter,
-      freshnessFilter,
+      audience, onlyFeedback, freshnessFilter,
       onlyChinaHuman,
       onlyOpenHuman,
       onlyNoFeeHuman,
@@ -693,7 +703,7 @@ export default function RadarWorkspace({
     onlyEvidenceA,
     paradigmFilter,
     liquidityFilter,
-    freshnessFilter,
+    audience, onlyFeedback, freshnessFilter,
     onlyChinaHuman,
     onlyOpenHuman,
     onlyNoFeeHuman,
@@ -710,6 +720,8 @@ export default function RadarWorkspace({
   function clearFilters() {
     setSearchInput('');
     setSearchQuery('');
+    setAudience('');
+    setOnlyFeedback(false);
     setOnlyFavorites(false);
     setFreshnessFilter('');
     setSortMode('default');
@@ -748,7 +760,7 @@ export default function RadarWorkspace({
       onlyEvidenceA,
       paradigmFilter,
       liquidityFilter,
-      freshnessFilter,
+      audience, onlyFeedback, freshnessFilter,
       onlyChinaHuman,
       onlyOpenHuman,
       onlyNoFeeHuman,
@@ -769,7 +781,8 @@ export default function RadarWorkspace({
   function switchView(nextView: ViewMode) {
     if (nextView === view) return;
     revealResults();
-    const next = { ...readStateFromSearch(''), view: nextView, sortMode, q: searchInput.trim(), onlyFavorites };
+    const next = { ...readStateFromSearch(''), view: nextView, sortMode, q: searchInput.trim(),
+      audience: nextView === 'risk' ? '' : audience, onlyFeedback, onlyFavorites };
     pushViewHistory(next);
     applySnapshot(next);
     trackMonitoringEvent('tab_switch', { view: nextView });
@@ -777,7 +790,9 @@ export default function RadarWorkspace({
 
   function switchAgentSubView(nextSub: AgentSubView) {
     if (nextSub === agentSubView) return;
-    pushViewHistory(currentSnapshot({ agentSubView: nextSub }));
+    const nextAudience = nextSub === 'pitfall' ? '' : audience;
+    pushViewHistory(currentSnapshot({ agentSubView: nextSub, audience: nextAudience }));
+    setAudience(nextAudience);
     setAgentSubView(nextSub);
     resetPosition();
   }
@@ -898,6 +913,7 @@ export default function RadarWorkspace({
           Number(Boolean(incomeFilter)) +
           Number(Boolean(automationFilter))
         : Number(Boolean(typeFilter)) + Number(onlyChinaHuman) + Number(onlyNoFeeHuman)) +
+    Number(Boolean(audience)) + Number(onlyFeedback) +
     Number(Boolean(freshnessFilter)) +
     Number(Boolean(searchQuery.trim())) +
     Number(onlyFavorites) +
@@ -923,7 +939,6 @@ export default function RadarWorkspace({
   const totalAgentCount = manifest ? manifest.counts.opportunities['Agent 国内'] + manifest.counts.opportunities['Agent 国外'] : '--';
   const totalHumanCount = manifest ? manifest.counts.opportunities['真人国内'] + manifest.counts.opportunities['真人国外'] : '--';
   const categoryCounts = view === 'risk' ? manifest?.counts.risks : manifest?.counts.opportunities;
-  const latestCheckedDate = manifest?.latest_checked ?? manifest?.reference_date ?? '--';
   const suggestDomesticPayout = view === 'agent' && onlyCnPay && agentSubView !== 'top'
     && !onlyFavorites && !searchQuery.trim() && top10Items.some(hasDomesticAgentPayout);
 
@@ -941,7 +956,7 @@ export default function RadarWorkspace({
 
   const currentHeading = view === 'agent'
     ? 'AI 渠道 · ' + ({all:'全部', top:'个人收款', watch:'附加条件', ended:'已结束存档', pitfall:'避坑记录'})[agentSubView]
-    : view === 'human' ? '真人接单 · ' + shortRegionLabel(humanCategory)
+    : view === 'human' ? '个人机会 · ' + shortRegionLabel(humanCategory)
       : (view === 'risk' ? '避坑记录' : '全部机会') + (catalogCategory === 'all' ? '' : ' · ' + categoryDisplayLabels[catalogCategory]);
 
   const renderFilterFields = (inSheet: boolean) => (
@@ -1150,7 +1165,7 @@ export default function RadarWorkspace({
             {([
               ['all', '全部', manifest?.totals.opportunities],
               ['agent', 'AI 渠道', totalAgentCount],
-              ['human', '真人接单', totalHumanCount],
+              ['human', '个人机会', totalHumanCount],
               ['risk', '避坑', manifest?.totals.risks],
             ] as const).map(([key, label, count]) => (
               <button key={key} type="button" className="tab-btn btn-press" aria-pressed={view === key} onClick={() => switchView(key)}>
@@ -1255,7 +1270,7 @@ export default function RadarWorkspace({
             </SlidingTabList>
           ) : view === 'human' ? (
             <SlidingTabList
-              ariaLabel="真人远程接单地区"
+              ariaLabel="个人机会地区"
               activeKey={humanCategory}
               className="subview-tabs"
             >
@@ -1283,7 +1298,7 @@ export default function RadarWorkspace({
                   className="tab-btn btn-press" aria-selected={catalogCategory === cat}
                   tabIndex={catalogCategory === cat ? 0 : -1}
                   onClick={() => switchCatalogCategory(cat)}>
-                  {cat === 'all' ? '不限' : ({ 'Agent 国内': '国内 AI', 'Agent 国外': '海外 AI', '真人国内': '国内接单', '真人国外': '海外远程' })[cat]}
+                  {cat === 'all' ? '不限' : ({ 'Agent 国内': '国内 AI', 'Agent 国外': '海外 AI', '真人国内': '国内机会', '真人国外': '海外机会' })[cat]}
                   {cat !== 'all' && <span className="tab-count tabular">{categoryCounts?.[cat] ?? '--'}</span>}
                 </button>
               ))}
@@ -1375,6 +1390,12 @@ export default function RadarWorkspace({
           role="tabpanel" aria-label={currentHeading} aria-busy={loading}
           data-picked={hasSelection}
         >
+          <div className="reading-controls">
+            <ReadingFilters audience={audience} feedback={onlyFeedback}
+              onAudience={view === 'risk' || (view === 'agent' && agentSubView === 'pitfall')
+                ? undefined : value => { setAudience(value); resetPosition(); }}
+              onToggle={() => { setOnlyFeedback(value => !value); resetPosition(); }} />
+          </div>
           {!loading && !loadError && selectedId && !selectedOpportunity && (
             <div role="status" className="catalog-status">
               <span>原链接的项目未入选本期，或不在当前筛选范围。</span>
@@ -1440,9 +1461,7 @@ export default function RadarWorkspace({
               key={`${activeSlice}:${agentSubView}:${sortMode}:${safePage}`}
               items={pageOpportunities}
               selectedId={selectedOpportunity?.id}
-              isAgentView={view === 'agent'}
-              isTopSubView={view === 'agent' && agentSubView === 'top'}
-              latestChecked={latestCheckedDate}
+              offset={pageStart}
               onSelect={selectRecord}
             />
           )}
@@ -1491,6 +1510,7 @@ export default function RadarWorkspace({
           {!loading && !loadError && selectedOpportunity ? (
             <OpportunityDossier
               item={selectedOpportunity}
+              query={searchQuery}
               saved={favorites.has(selectedOpportunity.id)}
               onFavorite={() => toggleFavorite(selectedOpportunity.id)}
               onSourceClick={(sourceType) =>
@@ -1516,7 +1536,7 @@ export default function RadarWorkspace({
           <div>
             <h3>先选你打算做的事</h3>
             <p className="tabular">
-              全部机会按本期精选顺序显示。可以切到「AI 渠道」或「真人接单」查看门槛，也可以从「避坑」查找不建议投入的项目。
+              全部机会按本期精选顺序显示。可以切到「AI 渠道」或「个人机会」查看门槛，也可以从「避坑」查找不建议投入的项目。
             </p>
           </div>
         </div>
@@ -1556,6 +1576,7 @@ export default function RadarWorkspace({
         {selectedOpportunity ? (
           <OpportunityDossier
             item={selectedOpportunity}
+            query={searchQuery}
             saved={favorites.has(selectedOpportunity.id)}
             compact
             onFavorite={() => toggleFavorite(selectedOpportunity.id)}
@@ -1602,115 +1623,32 @@ function SelectControl({
 }
 
 const OpportunityList = memo(function OpportunityList({
-  items,
-  selectedId,
-  isAgentView,
-  isTopSubView,
-  latestChecked,
-  onSelect,
+  items, selectedId, offset, onSelect,
 }: {
   items: Opportunity[];
   selectedId?: string;
-  isAgentView: boolean;
-  isTopSubView: boolean;
-  latestChecked: string;
+  offset: number;
   onSelect: (id: string) => void;
 }) {
   return (
     <div className="ledger-body">
-      <div className={`ledger-head ${isTopSubView ? 'top-compact' : ''}`} aria-hidden="true">
-        <span>平台与方向</span>
-        {!isTopSubView ? <span>{isAgentView ? '当前状态' : '开放状态'}</span> : null}
-        <span>{isAgentView ? '收支与结算' : '国内可参与'}</span>
-        {isTopSubView ? (
-          <span className="ledger-head-summary tabular">最近记录 {latestChecked}</span>
-        ) : (
-          <>
-            <span>核实程度</span>
-            <span>资料日期</span>
-          </>
-        )}
-        <span />
-      </div>
-      {items.map((item) => {
-        const { shortLabel: stageShort, cssStage: stageKey } = getStageDisplay(item);
-        const spending = item.money_direction === 'spend';
-        const cnPayOk = isAgentView ? hasDomesticAgentPayout(item) : hasDomesticEntry(item);
-        const cnPayNo = spending || (isAgentView ? item.payout_rail_cn === '不可提现' : item.china_access === '不可参与');
-        const payoutText = item.recommendation === 'avoid' ? '仅作避坑' : spending ? '由你付款' : isCampaignEnded(item) ? '历史记录' : isAgentView
-          ? (payoutDisplayLabels[item.payout_rail_cn ?? ''] ?? item.payout_rail_cn ?? item.china_access)
-          : cnPayOk || cnPayNo ? item.china_access : '有附加条件';
-        const { shortName, detailTag } = splitOpportunityName(item.name);
-        const cleanTag = item.field_review?.gate ?? (isAgentView ? plainDetailTag(item.id, detailTag) : detailTag);
-        const paradigmText = spending ? item.opportunity_type : item.monetization_paradigm
-          ? (paradigmDisplayLabels[item.monetization_paradigm] ?? item.monetization_paradigm)
-          : item.facet_type;
-        const liquidityText = liquidityDescription(item) ?? item.income_model;
-
+      {items.map((item, index) => {
+        const risk = item.recommendation === 'avoid';
+        const pitch = item.field_review?.pitch || item.opportunity_type;
         return (
-          <button
-            type="button"
-            key={item.id}
-            data-row-id={item.id}
-            className={`ledger-row ${isTopSubView ? 'top-compact' : ''} ${selectedId === item.id ? 'selected' : ''}`}
+          <button type="button" key={item.id} data-row-id={item.id}
+            className={`ledger-row reading-row ${risk ? 'reading-risk' : 'opportunity-line'} ${selectedId === item.id ? 'selected' : ''}`}
             aria-current={selectedId === item.id ? 'true' : undefined}
-            onClick={() => onSelect(item.id)}
-          >
-            <span className="col-main">
-              <span className="row-title-line">
-                {isTopSubView && item.top10_rank ? <span className="row-rank-serif tabular">#{item.top10_rank}</span> : null}
-                <span className="row-name-text">{shortName}</span>
-                {cleanTag ? <span className="row-detail-pill">{cleanTag}</span> : null}
-              </span>
-              <span className="row-sub-line">
-                {item.field_review ? <>
-                  {hasPersonalAccount(item.field_review) && <strong className="field-mark">真人反馈 · </strong>}
-                  {item.field_review.pitch}
-                </> : isCampaignEnded(item) ? item.opportunity_type : isAgentView ? `${paradigmText} · ${liquidityText}` : (
-                  <>
-                    {item.facet_type}
-                    {item.income_model && item.income_model !== '未说明' && ` · ${item.income_model}`}
-                  </>
-                )}
-              </span>
-            </span>
-
-            {!isTopSubView ? (
-              isAgentView ? (
-                <span className="col-status-cell">
-                  <span className={`stage-tag stage-${stageKey}`}>{stageShort}</span>
-                </span>
-              ) : (
-                <span className="human-status col-status-cell">
-                  <span className={`status-inline status-${['rolling', 'open'].includes(item.status) && !hasOpenEntry(item) ? 'unclear' : item.status}`}>
-                    <span className="status-dot" aria-hidden="true" />
-                    {entryLabel(item)}
-                  </span>
-                  <span className="mobile-access">{item.recommendation === 'avoid' ? '' : cnPayOk ? '国内可参与' : cnPayNo ? '国内不可参与' : '有附加条件'}</span>
-                </span>
-              )
-            ) : null}
-
-            <span className={`col-payout ${cnPayOk ? 'payout-ok' : cnPayNo ? 'payout-no' : ''}`}>
-              {cnPayOk ? <Check size={14} strokeWidth={1.5} absoluteStrokeWidth aria-hidden="true" /> : null}
-              <span>{payoutText}</span>
-            </span>
-
-            {!isTopSubView ? (
+            onClick={() => onSelect(item.id)}>
+            {risk ? (
               <>
-                <span className="col-grade grade-text tabular" title={`L${item.evidence_level} · ${evidenceLabels[item.evidence_level]}`}>
-                  {item.evidence_level >= 2 ? '已核规则' : item.evidence_level === 1 ? '已核网址' : '待核实'}
-                </span>
-
-                <span className="col-date tabular">
-                  <span className={`fresh-text fresh-${item.freshness}`}>{item.freshness_label}</span>
-                  <span>{item.last_checked}</span>
-                </span>
+                <span className="col-main"><strong className="reading-title">{item.name}</strong></span>
+                <span className="reading-brief">{pitch}</span>
               </>
             ) : (
-              <span className="col-grade grade-text grade-A tabular">精选 #{item.top10_rank}</span>
+              <OpportunitySummary rank={offset + index + 1} id={item.id} name={item.name}
+                voice={primaryAccount(item.field_review)} fallback={pitch} />
             )}
-
             <span className="col-caret" aria-hidden="true">
               <ChevronRight size={18} strokeWidth={1.5} absoluteStrokeWidth />
             </span>
@@ -1721,15 +1659,16 @@ const OpportunityList = memo(function OpportunityList({
   );
 });
 
-// Let a narrow badge wrap between phrases without abbreviating the reviewer's wording.
 function OpportunityDossier({
   item,
+  query,
   saved,
   compact = false,
   onFavorite,
   onSourceClick,
 }: {
   item: Opportunity;
+  query: string;
   saved: boolean;
   compact?: boolean;
   onFavorite: () => void;
@@ -1867,11 +1806,14 @@ function OpportunityDossier({
         <div className="dossier-fact-item">
           <div className="dossier-fact-label">
             <span className="icon-box" aria-hidden="true"><User size={18} strokeWidth={1.5} absoluteStrokeWidth /></span>
-            <span>{item.money_direction === 'spend' ? '用途与付费方' : item.is_agent_radar && !pitfall && !ended ? '能做什么、怎么收钱' : '概况与参与条件'}</span>
+            <span>{item.money_direction === 'spend' ? '用途与付费方' : pitfall || ended ? '适用对象' : '个人参与条件'}</span>
+            {!pitfall && !ended && <AudienceTags tags={profile(item.id).tags} />}
           </div>
-          <SourceExcerpt value={item.current_supply} />
+          {item.field_review && <p className="dossier-fact-body">
+            {item.field_review.gate}
+          </p>}
           <p className="dossier-fact-note"><MeasureText value={displayText(item.china_eligibility)} /></p>
-          {item.lifecycle_stage === 'S2' && item.identity_requirements !== item.china_eligibility && item.identity_requirements && item.identity_requirements !== 'not_found' && (
+          {item.identity_requirements !== item.china_eligibility && item.identity_requirements && item.identity_requirements !== 'not_found' && (
             <p className="dossier-fact-note"><MeasureText value={displayText(item.identity_requirements)} /></p>
           )}
           {item.is_agent_radar && !pitfall && !ended ? (
@@ -1890,7 +1832,10 @@ function OpportunityDossier({
           <p className="dossier-fact-body"><MeasureText value={displayText(item.fees_payout)} /></p>
         </div>
 
+        {item.field_review && <FieldActions id={item.id} review={item.field_review} caution={pitfall || ended}
+          initialIndex={matchingRouteIndex(item, query)} />}
         {item.field_review && <FieldNotes id={item.id} review={item.field_review} compact />}
+        <SourceExcerpt value={item.current_supply} />
 
         <div className="dossier-fact-item">
           <div className="dossier-fact-label">

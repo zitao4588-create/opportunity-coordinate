@@ -36,8 +36,8 @@ const isoDay = d => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d)
 
 export function checkSelection(input, edition, reviews, guides, today) {
   const fail = msg => { throw new Error('screening: ' + msg); };
-  const { selected, excluded, identity, checked_at: checked } = edition;
-  if (!isoDay(checked) || checked > today) fail('invalid review date');
+  const { selected, excluded, identity, checked_at: editionDay } = edition;
+  if (!isoDay(editionDay) || editionDay > today) fail('invalid review date');
   const known = new Set(input.map(row => row.id));
   const all = [...Object.keys(selected), ...excluded];
   if (new Set(all.map(id => id.toLowerCase())).size !== all.length
@@ -52,7 +52,9 @@ export function checkSelection(input, edition, reviews, guides, today) {
   for (const [id, record] of Object.entries(selected)) {
     const { placement, facts, expires } = record;
     const review = reviews[id];
-    if (!['home', 'list', 'risk'].includes(placement) || !review || review.checked_at !== checked ||
+    // Updating one path must not refresh unrelated evidence.
+    const checked = review?.checked_at;
+    if (!['home', 'list', 'risk'].includes(placement) || !isoDay(checked) || checked > editionDay ||
         Boolean(review.feature) !== (placement === 'home') ||
         Boolean(review.alert_order) && placement !== 'risk') fail('inconsistent review ' + id);
     if (Object.keys(facts).some(k => !factualFields.has(k))) fail('unsupported field ' + id);
@@ -73,11 +75,20 @@ export function checkSelection(input, edition, reviews, guides, today) {
     if (new Set(facts.evidence_urls.map(link => link.split('#')[0])).size < 2 ||
         !Array.isArray(review.sources) || review.sources.length < 2 ||
         !review.sources.some(s => ['规则', '公告'].includes(s.kind))) fail('missing corroboration ' + id);
+    // Only explicitly reviewed overseas entries may be featured outside mainland China.
+    if (record.region_limited === true && (placement === 'risk' || facts.china_access !== '不可参与'
+        || !facts.china_eligibility.startsWith('中国大陆未列入')
+        || !input.some(row => row.id === id && row.category === '真人国外'))) fail('invalid regional decision ' + id);
     if ((placement === 'risk') !== (facts.recommendation === 'avoid') ||
         (placement !== 'risk' && (facts.money_direction !== 'income' || !['open','rolling'].includes(facts.status)
-          || !['可参与', '需核验'].includes(facts.china_access) || facts.access_result !== 'verified_online'
+          || !['可参与', '需核验', '不可参与'].includes(facts.china_access)
+          || (facts.china_access === '不可参与' && record.region_limited !== true)
+          || facts.access_result !== 'verified_online'
           || !isoDay(facts.access_checked_at) || facts.access_checked_at !== checked || facts.reachable !== 'yes'
-          || facts.official !== true || facts.china_access === '需核验' && facts.recommendation !== 'watch'))) fail('not an actionable opportunity ' + id);
+          || facts.official !== true || facts.china_access !== '可参与' && facts.recommendation !== 'watch'))) fail('not an actionable opportunity ' + id);
+    if ((review.feature?.scope === 'regional') !== (record.region_limited === true && placement === 'home')) {
+      fail('inconsistent regional feature ' + id);
+    }
     // Daily snapshots retire at the start of the cutoff day (Asia/Shanghai).
     if (expires && (!isoDay(expires) || expires <= checked)) fail('invalid deadline ' + id);
     if (!expires || expires > today) active.add(id);

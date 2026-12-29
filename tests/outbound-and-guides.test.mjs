@@ -53,9 +53,12 @@ test('every S1 cashable channel has a verified 3-step quickstart guide', () => {
 
 test('outbound tools use HTTPS, regional order and correct merchant parameters', () => {
   const groups = name => outboundTools.filter(t => t.category === name).map(t => t.slug);
-  assert.deepEqual(groups('domestic'), ['tencent-cloud', 'aliyun', 'workbuddy', 'qoder', 'trae', 'cloudbase', 'cherry-studio', 'astrbot']);
+  assert.deepEqual(groups('domestic'), ['aliyun', 'tencent-cloud', 'qoder', 'workbuddy', 'trae', 'cloudbase', 'cherry-studio', 'astrbot']);
   assert.deepEqual(groups('overseas'), ['fiverr', 'google-cloud', 't3-code', 'orca', 'pi', 'hermes-agent', 'supabase', 'vercel', 'cloudflare']);
   assert.equal(outboundTools.length, groups('domestic').length + groups('overseas').length);
+  assert.deepEqual(outboundTools.slice(0, 4).map(t => t.slug), ['aliyun','tencent-cloud','qoder','fiverr']);
+  assert.ok(outboundTools.slice(0, 4).every(t => resolveOutboundTarget(t).isAffiliate));
+  assert.match(findOutboundTool('aliyun').name, /云小站/);
   const slugs = new Set();
   const bySlug = new Map();
   for (const tool of outboundTools) {

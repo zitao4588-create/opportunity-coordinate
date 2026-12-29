@@ -1,3 +1,4 @@
+import { profiles } from '../lib/participation-data.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -31,7 +32,7 @@ const activeReviews = Object.fromEntries(Object.entries(reviews).filter(([id]) =
 
 test('a shared account links its exact mentions without turning a mention into an endorsement', () => {
   const author = 'PamelaAI·H';
-  const ids = ['HC-033','HC-034','HC-035','HC-036','HC-037'];
+  const ids = ['HC-033','HC-034','HC-036','HC-037'];
   const group = sharedAccounts(rows);
   const examples = ids.filter(id => byId.has(id) && byId.get(id).recommendation !== 'avoid');
   if (examples.length > 1 && examples.includes('HC-033')) {
@@ -82,7 +83,7 @@ test('missing, duplicate, unsourced, misleading or unsafe decisions fail closed'
     e => { e.selected['HC-033'].facts.evidence_urls = []; },
     e => e.selected['HC-033'].facts.evidence_urls.push('https://example.net/?referral_code=abc'),
     e => e.selected['HC-033'].facts.evidence_urls.push('https://auth@example.net/'),
-    e => { e.selected['HC-033'].expires = e.checked_at; },
+    e => { e.selected['HC-033'].expires = e.selected['HC-033'].facts.policy_checked_at; },
     e => { e.selected['HC-033'].placement = 'risk'; },
     e => { e.selected['HC-029'].facts.recommendation = 'priority'; },
     e => { e.selected['HG-044'].facts.china_access = '不可参与'; },
@@ -117,11 +118,18 @@ test('every income item has a guide and every warning is excluded from applicati
   }
 });
 
-test('no brand gets a reserved slot and a first-hand account changes the score at most once', () => {
+test('reading order is deterministic and a first-hand account changes the score at most once', () => {
   const rescore = list => resolveReviews(list,activeReviews,guides,today,isTop10Eligible);
   const reversed = rescore([...rows].reverse());
-  const scores = ranked.map(item => editorialScore(reviews[item.id]));
-  assert.deepEqual(scores,[...scores].sort((a,b) => b-a));
+  const first = ranked.slice(0,6).map(row => profiles.get(row.id));
+  if (first.length === 6 && today === edition.checked_at) {
+    assert.equal(new Set(first.map(p => p.brand)).size, 6);
+    for (const key of ['role','mode']) {
+      assert.ok(new Set(first.map(p => p[key])).size >= 3);
+      assert.ok(first.every(p => first.filter(other => other[key] === p[key]).length <= 2));
+    }
+    assert.ok(first.some(p => p.tags.includes('小白友好')));
+  }
   ranked.forEach((row,i) => {
     assert.equal(reversed.get(row.id).spotlight_order, i+1);
     assert.ok(!('feature' in row.field_review));
@@ -135,13 +143,13 @@ test('no brand gets a reserved slot and a first-hand account changes the score a
   assert.throws(() => resolveReviews([byId.get('HC-033')],{'HC-033':invalid},guides,today),/uncited/);
 });
 
-test('all five platforms and Xpert routes are covered once without converting testimony to proof', () => {
+test('active platforms and Xpert routes are covered once without converting testimony to proof', () => {
   if (Date.parse(today) - Date.parse(edition.checked_at) > 30 * 86400000) {
     assert.equal(ranked.length,0);
     return;
   }
   assert.ok(Object.values(reviews).filter(r => r.feature).length > 6);
-  for (const id of ['HC-033','HC-034','HC-035','HC-036','HC-037']) {
+  for (const id of ['HC-033','HC-034','HC-036','HC-037']) {
     const item = byId.get(id);
     assert.equal(edition.selected[id].placement,'home');
     assert.equal(ranked.filter(row => row.id === id).length,Number(canSpotlight(item,reviews[id],today,isTop10Eligible)),id);
@@ -150,7 +158,9 @@ test('all five platforms and Xpert routes are covered once without converting te
   }
   assert.equal(byId.get('HC-033').field_review.routes.length,3);
   assert.ok(byId.get('HC-033').field_review.sources.some(s => s.kind === '受阻'));
-  assert.match(byId.get('HC-035').fees_payout,/每题.*每小时/);
+  // Bencher job 110 no longer exists, even though the public site still loads.
+  assert.ok(edition.excluded.includes('HC-035') && !byId.has('HC-035'));
+  assert.match(byId.get('AG-NEW-005').notes,/PayPal.*人工审核/);
   assert.deepEqual(rows.filter(r => r.field_review.affiliation).map(r => r.id).sort(), ['HC-042','HC-043','HG-043']);
   assert.ok(!byId.get('HG-044').field_review.affiliation);
   assert.ok(!byId.get('HG-044').spotlight_order);
@@ -167,7 +177,7 @@ test('deadlines and later closures can only reduce visibility', () => {
   const updated = screenedRecord({...row, access_checked_at:'2031-01-01', access_result:'dead_or_closed',
     status:'closed', notes:'raw', evidence_level:5, private_note:'secret'}, edition.selected[row.id].facts);
   assert.equal(updated.reachable, 'no');
-  assert.equal(updated.policy_checked_at, edition.checked_at);
+  assert.equal(updated.policy_checked_at, reviews[row.id].checked_at);
   assert.equal(updated.evidence_level,2);
   assert.ok(!('private_note' in updated));
   assert.notEqual(updated.notes,'raw');
@@ -241,4 +251,96 @@ test('runtime expiry uses Shanghai midnight and updates counters between static 
   assert.equal(stale.spotlight.length,0);
   assert.equal(stale.top10.length,0);
   assert.ok(!stale.opportunities.some(row => row.recommendation === 'priority'));
+});
+
+test('individual evidence dates survive a new edition and must match the review', () => {
+  const id = 'HC-033';
+  const earlier = reviews[id].checked_at;
+  assert.ok(earlier < edition.checked_at);
+  assert.equal(byId.get(id).policy_checked_at, earlier);
+  for (const checked_at of [edition.checked_at, '2099-01-01', 'invalid']) {
+    const changed = { ...reviews, [id]: { ...reviews[id], checked_at } };
+    assert.throws(() => checkSelection(input,edition,changed,guides,today), /screening:/);
+  }
+});
+
+test('regional creators use the regular overseas ranking without implying mainland eligibility', () => {
+  for (const id of ['HG-049','HG-057']) {
+    const row = byId.get(id);
+    assert.equal(row.recommendation, 'watch');
+    assert.equal(row.china_access, '不可参与');
+    assert.match(row.china_eligibility, /中国大陆未列入/);
+    assert.equal(hasDomesticEntry(row), false);
+    assert.equal(row.category, '真人国外');
+    assert.equal(edition.selected[id].placement, 'home');
+    assert.equal(reviews[id].feature.scope, 'regional');
+    const {facts} = edition.selected[id];
+    const source = {id, category:row.category};
+    const base = screenedRecord(source, facts);
+    const eligible = patch => canSpotlight({...base, freshness:'fresh', ...patch},reviews[id],reviews[id].checked_at);
+    assert.equal(eligible({}), true);
+    for (const patch of [{china_access:'可参与'}, {category:'真人国内'}, {recommendation:'priority'},
+      {china_eligibility:''}, {confidence:'B'}, {access_result:'access_restricted'}, {freshness:'stale'}]) {
+      assert.equal(eligible(patch),false,JSON.stringify(patch));
+    }
+    // A newer availability check is distinct from a new editorial review.
+    const later = days => new Date(Date.parse(reviews[id].checked_at) + days * 86400000).toISOString().slice(0,10);
+    for (const [result, expected] of [['verified_online',true],['access_restricted',false]]) {
+      const last_attempt = {day:later(3), result, policy:'verified_online', url:facts.url, policy_url:facts.policy_url};
+      const item = {...screenedRecord(source, facts, {last_attempt}), freshness:'fresh'};
+      assert.equal(canSpotlight(item, reviews[id], later(3)), expected);
+      assert.equal(canSpotlight(item, reviews[id], later(31)), false);
+    }
+    assert.equal(ranked.filter(r => r.id === id).length, canSpotlight(row,reviews[id],today) ? 1 : 0);
+    assert.equal(row.field_review.alert_order, undefined);
+    const changed = structuredClone(edition);
+    delete changed.selected[id].region_limited;
+    assert.throws(() => checkSelection(input,changed,reviews,guides,today), /not an actionable opportunity/);
+    const changedReviews = structuredClone(reviews);
+    changedReviews[id].feature.scope = 'limited';
+    assert.throws(() => checkSelection(input,edition,changedReviews,guides,today), /inconsistent regional feature/);
+  }
+  assert.match(byId.get('HG-049').fees_payout, /30 美元/);
+  assert.equal(byId.get('HG-049').fee_model, '可能收费');
+  assert.match(byId.get('HG-057').fees_payout, /55%.*45%/);
+});
+
+test('personal creator paths stay separate from developer programs and unpublished candidates', () => {
+  assert.ok(input.length >= 712);
+  for (const [id, name, payment] of [
+    ['HC-048', /抖音.*图文投稿/, /银行卡/],
+    ['HC-049', /小红书.*曙光计划/, /钱包/],
+    ['HC-050', /视频号.*创作分成/, /微信零钱/],
+  ]) {
+    const row = byId.get(id);
+    assert.match(row.name, name);
+    assert.match(row.fees_payout, payment);
+    assert.equal(row.category, '真人国内');
+    assert.equal(row.evidence_level, 2);
+  }
+  for (const id of ['AG-019','AG-NEW-009','AG-NEW-019','HG-052','AUD-HG-133','AUD-HG-164','HC-024','HG-001','HG-029']) {
+    assert.ok(edition.excluded.includes(id), id);
+    assert.ok(!byId.has(id), id);
+  }
+  const pending = input.filter(row => /^(HC-05[1-6]|HG-0(5[89]|6[0-6]))$/.test(row.id));
+  assert.equal(pending.length, 15);
+  for (const row of pending) {
+    assert.ok(row.name && row.evidence_urls.includes(row.url), row.id);
+    assert.ok(edition.excluded.includes(row.id), row.id);
+  }
+});
+
+test('each selected opportunity has one audience profile and excluded records are not bundled', () => {
+  const validIds = Object.keys(edition.selected).filter(id => edition.selected[id].placement !== 'risk');
+  assert.deepEqual([...profiles.keys()].sort(), validIds.sort());
+  for (const p of profiles.values()) {
+    assert.ok(p.brief && p.role && p.role !== '小白友好' && p.tags.length <= 2 && p.mode && p.brand);
+  }
+});
+
+test('a later edition retires an expired entry even if only unrelated reviews change', () => {
+  const next = structuredClone(edition);
+  const id = 'AG-NEW-008';
+  next.checked_at = next.selected[id].expires;
+  assert.ok(!checkSelection(input,next,reviews,guides,next.checked_at).has(id));
 });

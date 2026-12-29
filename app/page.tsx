@@ -14,9 +14,9 @@ import { primaryAccount } from '../lib/opportunity-schema';
 import { sharedAccounts } from '../lib/shared-accounts';
 
 export const metadata: Metadata = {
-  title: '机会坐标｜AI 赚钱渠道与国内外远程接单规则导航',
+  title: '机会坐标｜国内外个人赚钱机会与 AI 变现指南',
   description:
-    '按准入条件、收款规则和证据查询 AI 变现与远程机会。',
+    '从内容创作、技能接单到 AI 变现，查个人准入、结算规则和真实经历。',
   alternates: { canonical: '/' },
 };
 
@@ -45,9 +45,8 @@ export default function LandingPage() {
     const review = item.field_review!;
     return {
       id: item.id, name: item.name, category: item.category,
-      pitch: review.pitch, gate: review.gate, work: item.current_supply,
+      test: review.test, work: item.current_supply,
       eligibility: item.china_eligibility, pay: item.fees_payout, caution: item.notes,
-      limited: item.china_access !== '可参与',
       voice: primaryAccount(review), policy: item.policy_url!,
       shared: shared.get(item.id),
       routes: review.routes, tool: projectTool(item),
@@ -65,7 +64,7 @@ export default function LandingPage() {
         url: SITE_URL,
         inLanguage: 'zh-CN',
         description:
-          '按准入条件、收款规则和证据查询 AI 变现与远程机会。',
+          '从内容创作、技能接单到 AI 变现，查个人准入、结算规则和真实经历。',
       },
       {
         '@type': 'ItemList',
@@ -114,8 +113,8 @@ export default function LandingPage() {
               </h1>
             </div>
             <p className="landing-hero-copy">
-              <span className="hero-copy-phrase">从 AI 变现到远程接单，</span>
-              <span className="hero-copy-phrase">先看准入门槛、收款规则和风险。</span>
+              <span className="hero-copy-phrase">先看靠什么赚钱，</span>
+              <span className="hero-copy-phrase">再看你能不能做、钱怎么收。</span>
             </p>
             <div className="landing-hero-cta-wrap">
               <a href="#picks" className="landing-primary-cta btn-press">
@@ -128,6 +127,7 @@ export default function LandingPage() {
             <nav className="intent-links" aria-label="按需求查找">
               <a href="/radar?view=agent&agentView=top">产品收款</a>
               <a href="/radar?view=human&category=human-cn">技能接单</a>
+              <a href="/radar?view=all&audience=内容创作者">内容创作</a>
               <a href="/radar?view=all&type=推荐佣金">推广佣金</a>
               <a href="#tools">开工工具</a>
             </nav>
@@ -219,7 +219,7 @@ export default function LandingPage() {
               <a href="/radar">全部机会库</a>
               <a href="/radar?view=agent&agentView=top">AI 渠道</a>
               <a href="/radar?view=risk">避坑名单</a>
-              <a href="/radar?view=human">远程接单</a>
+              <a href="/radar?view=human">个人机会</a>
               <a href="#picks">本期精选</a>
             </nav>
 

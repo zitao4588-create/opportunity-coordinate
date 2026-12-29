@@ -1,5 +1,6 @@
-import { type Category, type Observation, type Opportunity, type SortMode, type ViewMode, categorySlugs, slugCategories, getStageDisplay, hasOpenEntry, operatingModel } from './opportunity-schema.ts';
+import { type Category, type Observation, type Opportunity, type SortMode, type ViewMode, categorySlugs, slugCategories, getStageDisplay, hasOpenEntry, hasPersonalAccount, operatingModel } from './opportunity-schema.ts';
 import { observationAliases } from './observation-aliases.mjs';
+import { audiences, profile } from './participation.ts';
 
 export type AgentSubView = 'all' | 'top' | 'watch' | 'pitfall' | 'ended';
 export type AgentRegionFilter = 'all' | 'Agent 国内' | 'Agent 国外';
@@ -15,6 +16,8 @@ export type UrlSnapshot = {
   humanCategory: Category;
   catalogCategory: Category | 'all';
   q: string;
+  audience: string;
+  onlyFeedback: boolean;
   sortMode: SortMode;
   page: number;
   selectedId: string;
@@ -54,6 +57,11 @@ export function readStateFromSearch(search: string, riskIds: readonly string[] =
   }
   const rawAgent = params.get('agentView');
   const selected = params.get('selected')?.trim() ?? '';
+  // These bookmarks used to open in the risk library. Their restrictions
+  // belong in the individual entry, and the old filters cannot match it.
+  if (rawView === 'risk' && ['HG-049', 'HG-057'].includes(selected) && !riskIds.includes(selected)) {
+    return readStateFromSearch('view=human&category=human-global&selected=' + selected, riskIds);
+  }
   // A bookmarked lead that proved unsafe must not open an unrelated offer.
   if ((rawView !== 'risk' && rawAgent !== 'pitfall' && selected && riskIds.includes(selected))
       || (rawAgent === 'ended' && (!rawView || rawView === 'agent'))) {
@@ -122,6 +130,9 @@ export function readStateFromSearch(search: string, riskIds: readonly string[] =
     humanCategory,
     catalogCategory,
     q: params.get('q') ?? '',
+    audience: view === 'risk' || (view === 'agent' && agentSubView === 'pitfall')
+      ? '' : audiences.find(tag => tag === params.get('audience')) ?? '',
+    onlyFeedback: params.get('feedback') === '1',
     sortMode,
     page,
     selectedId: selected,
@@ -166,6 +177,8 @@ export function buildSearchFromState(state: UrlSnapshot): string {
     if (state.onlyNoFeeHuman) params.set('onlyNoFee', '1');
   }
   if (state.freshnessFilter) params.set('freshness', state.freshnessFilter);
+  if (state.audience) params.set('audience', state.audience);
+  if (state.onlyFeedback) params.set('feedback', '1');
   if (state.q.trim()) params.set('q', state.q.trim());
   if (state.sortMode !== 'default') params.set('sort', state.sortMode);
   if (state.page > 1) params.set('page', String(state.page));
@@ -257,8 +270,31 @@ export function matchesSearch(haystackParts: Array<string | undefined | null>, q
   return normalized.split(/\s+/).every((token) => text.includes(token));
 }
 
+const searchAliases = new Map([
+  ['HG-049', ['X', 'Twitter', '推特']],
+  ['HG-057', ['YouTube', '油管']],
+]);
+
+export function matchesParticipation(item: Opportunity, audience: string, onlyFeedback: boolean) {
+  return (!onlyFeedback || hasPersonalAccount(item.field_review))
+    && (!audience || profile(item.id).tags.includes(audience));
+}
+
+export function matchingRouteIndex(item: Opportunity, query: string): number {
+  const routes = item.field_review?.routes;
+  if (!routes || routes.length < 2 || !query.trim()) return 0;
+  const terms = query.trim().toLowerCase().split(/\s+/);
+  const named = routes.findIndex(route => terms.some(term => route.name.toLowerCase().includes(term)));
+  if (named !== -1) return named;
+  const found = routes.findIndex(route =>
+    terms.some(term => matchesSearch([route.gate, route.work, route.pay], term)));
+  return Math.max(0, found);
+}
+
 export function opportunitySearchParts(item: Opportunity): Array<string | undefined> {
+  const { tags, brief } = profile(item.id);
   return [
+    ...tags, brief, ...(searchAliases.get(item.id) ?? []),
     item.id,
     item.route_id,
     item.name,
@@ -287,13 +323,23 @@ export function observationSearchParts(item: Observation): Array<string | undefi
   return [item.id, item.name, item.status_label, item.notes && displaySourceText(item.notes), item.next_step, item.url];
 }
 
-export function sortOpportunities(items: Opportunity[], mode: SortMode, preferTopRank: boolean): Opportunity[] {
+export function sortOpportunities(items: Opportunity[], mode: SortMode, preferTopRank: boolean, query = ''): Opportunity[] {
   const copy = [...items];
   const confidenceRank: Record<Opportunity['confidence'], number> = { A: 0, B: 1, C: 2 };
   const stageRank: Record<string, number> = { S1: 0, S2: 1, S3: 2, pending_review: 3, S5: 4 };
   const chinaRank: Record<Opportunity['china_access'], number> = { '可参与': 0, '需核验': 1, '不可参与': 2 };
 
+  const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const directMatch = (item: Opportunity) => {
+    const names = [item.name, ...(searchAliases.get(item.id) ?? [])];
+    return terms.some(term => names.some(name => term.length === 1
+      ? name.toLowerCase() === term : name.toLowerCase().includes(term)));
+  };
   copy.sort((a, b) => {
+    if (mode === 'default' && terms.length) {
+      const priority = Number(directMatch(b)) - Number(directMatch(a));
+      if (priority) return priority;
+    }
     if (mode === 'latest') {
       return b.last_checked.localeCompare(a.last_checked) || (a.age_days ?? 0) - (b.age_days ?? 0);
     }

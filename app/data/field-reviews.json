@@ -124,61 +124,6 @@
       }
     ]
   },
-  "AG-019": {
-    "checked_at": "2026-12-27",
-    "pitch": "中国企业可发布，买方市场还要另查",
-    "gate": "企业发布与税务审核",
-    "test": "先选一个已在使用的企业客户场景，核对其购买地区与可交易方案。再验证订阅激活、停用和计量能否闭环。",
-    "sources": [
-      {
-        "kind": "规则",
-        "by": "微软 · 发布者地区",
-        "url": "https://learn.microsoft.com/en-us/partner-center/marketplace-offers/supported-countries-regions",
-        "summary": "发布者法定居住地支持清单包含 China。"
-      },
-      {
-        "kind": "核对",
-        "by": "微软 · 订阅履约",
-        "url": "https://learn.microsoft.com/en-us/partner-center/marketplace-offers/artificial-intelligence-app-agent-publish-release",
-        "summary": "SaaS 型 Azure 智能体在客户购买后须激活订阅并提供生命周期通知接口。"
-      },
-      {
-        "kind": "核对",
-        "by": "微软 · 付款地区表",
-        "url": "https://learn.microsoft.com/en-us/partner-center/marketplace-offers/payment-thresholds-methods-timeframes",
-        "summary": "付款地区表的中国一行支持 Microsoft Marketplace，最低支付额 50 美元。"
-      },
-      {
-        "kind": "核对",
-        "by": "微软 · 商店费率",
-        "url": "https://learn.microsoft.com/en-us/partner-center/marketplace-offers/payout-faq",
-        "summary": "标准商店服务费 3%，未达 50 美元不能付款。"
-      },
-      {
-        "kind": "受阻",
-        "by": "QTom · Stack Overflow",
-        "date": "2025-05-15",
-        "url": "https://stackoverflow.com/questions/79623414/azure-marketplace-saas-fulfillment-api-operations-always-returning-empty",
-        "summary": "作者正在接入 Azure 市场的 SaaS 订阅。客户改变许可数量后，服务能收到变更通知，但他查询对应操作时总得到空列表，无法按预期核对订单。",
-        "disclosure": "开发阶段的公开求助，只涉及通用 SaaS 订阅履约。没有证据表明该产品属于智能体或已经收到货款。"
-      },
-      {
-        "kind": "受阻",
-        "by": "Tovs · Stack Overflow",
-        "date": "2022-12-19",
-        "url": "https://stackoverflow.com/questions/74855166/azure-marketplace-saas-fulfilment-api-resolving-subscription-php",
-        "summary": "作者在调试工具里能读取 Azure 市场订阅，在自己的网站里却一直报错。次日他补充，调整请求方式和参数处理后，订阅查询才成功。",
-        "disclosure": "这是历史集成案例，未报告客户付款、发布审核或到账情况。"
-      }
-    ],
-    "feature": {
-      "entry": "screen",
-      "settlement": "dated",
-      "cost": "variable",
-      "demand": "market",
-      "scope": "limited"
-    }
-  },
   "AG-022": {
     "checked_at": "2026-12-27",
     "pitch": "卖家页明确暂停接收新商品",
@@ -312,7 +257,7 @@
     }
   },
   "AG-NEW-005": {
-    "checked_at": "2026-12-27",
+    "checked_at": "2026-12-29",
     "pitch": "有 PayPal 备选路径，先看能否实际启用",
     "gate": "收款选项因地区而异",
     "test": "先在免费额度内验证一项可重复的功能。对照本人可选收款渠道和起付额，没看到可用方式前不买托管套餐。",
@@ -333,7 +278,7 @@
         "kind": "核对",
         "by": "MCPize · 服务协议",
         "url": "https://mcpize.com/terms",
-        "summary": "第 7 节列常规平台费 20%，部分创始成员有特例。付款条款列 Stripe Connect、身份和税务要求。"
+        "summary": "第 7 节列常规平台费 20%，部分早期服务有例外。收款可选 Stripe Connect 或 PayPal，后者由平台人工审核发款，可能另收费。"
       },
       {
         "kind": "受阻",
@@ -454,46 +399,6 @@
       }
     ],
     "alert_order": 5
-  },
-  "AG-NEW-009": {
-    "checked_at": "2026-12-27",
-    "pitch": "企业卖数据接口，先算三万元保证金和月结周期",
-    "gate": "仅企业，三万元保证金",
-    "test": "先按数据产品清单比对执照、服务经历、数据授权和客服排班。用现成样例测一次实际调用成本，再评估保证金占用。",
-    "sources": [
-      {
-        "kind": "规则",
-        "by": "阿里云 · 数据产品准入",
-        "url": "https://help.aliyun.com/zh/marketplace/cloud-market-category-qualification",
-        "summary": "数据产品类列出营业年限、注册资金、服务经验、售后时间和接口开发能力。"
-      },
-      {
-        "kind": "核对",
-        "by": "阿里云 · 保证金",
-        "url": "https://help.aliyun.com/zh/marketplace/deposit-rules-and-payment-methods",
-        "summary": "审核后缴保证金 3 万元，未缴不能发布商品。合作期间无违规的，终止合作后可退。"
-      },
-      {
-        "kind": "核对",
-        "by": "阿里云 · 平台费率",
-        "url": "https://help.aliyun.com/zh/marketplace/service-fee-rules-for-alibaba-cloud-marketplace-platform",
-        "summary": "按当月应结算订单实收现金计费，数据产品类 5%。"
-      },
-      {
-        "kind": "核对",
-        "by": "阿里云 · 结算规则",
-        "url": "https://help.aliyun.com/zh/marketplace/billing-rules",
-        "summary": "结算按渠道分别进入企业支付宝与银行账户，最后一日的订单可顺延至隔月。"
-      },
-      {
-        "kind": "访谈",
-        "by": "吴翔 · 青莲网络创始人，新浪新闻刊载",
-        "date": "2023-06-01",
-        "url": "https://news.sina.com.cn/sx/2023-06-01/detail-imyvuthc2556996.shtml",
-        "summary": "吴翔介绍，自家 IT 管理产品已在阿里云市场开店。团队又提出让客户在同一家店购买其他厂商的产品，并由自己负责落地，随后与平台沟通上架和结算流程。",
-        "disclosure": "阿里云峰会合作伙伴访谈，有商业推广背景。案例是企业软件店铺，不代表数据 API 的费率、资质或到账时间。"
-      }
-    ]
   },
   "AG-NEW-015": {
     "checked_at": "2026-12-27",
@@ -647,39 +552,6 @@
       "scope": "domestic"
     }
   },
-  "AG-NEW-019": {
-    "checked_at": "2026-12-27",
-    "pitch": "拿已获准上线的小游戏接广告，逐期对账",
-    "gate": "限已完成对公验证的主体",
-    "test": "先核对主体、对公验证、游戏资质和开票能力。把同一账期的现金收入、投放花费、广告金分三栏记。",
-    "sources": [
-      {
-        "kind": "核对",
-        "by": "抖音开放平台 · 上线与广告",
-        "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/guide/minigame/release",
-        "summary": "流量主入口要求先完成主体资质认证和对公验证。内购另有资质与支付要求。"
-      },
-      {
-        "kind": "规则",
-        "by": "抖音开放平台 · 广告收入",
-        "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/guide/business-guide/revenue/sharingclause/mini-game",
-        "summary": "平台写明出单周期、10 个工作日的异议期，以及企业开票和收款时点。"
-      },
-      {
-        "kind": "核对",
-        "by": "抖音开放平台 · 对账示例",
-        "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/guide/business-guide/revenue/introduction/mini-game-reconciliation-guide",
-        "summary": "对账说明将广告金、任务金排除在现金收入账单之外。广告收入以结算单为准。"
-      }
-    ],
-    "feature": {
-      "entry": "screen",
-      "settlement": "dated",
-      "cost": "variable",
-      "demand": "self",
-      "scope": "limited"
-    }
-  },
   "AG-NEW-020": {
     "checked_at": "2026-12-27",
     "pitch": "把一个反复用得上的小功能做成付费工具",
@@ -784,47 +656,6 @@
         "summary": "雇主在 Dover 的说明按符合要求的任务结算，耗时随个人经验而变。培训与审核对应的工时均为预估。"
       }
     ]
-  },
-  "AUD-HG-133": {
-    "checked_at": "2026-12-27",
-    "pitch": "“地点灵活”一行后面还有国籍和居住要求",
-    "gate": "有资格限制",
-    "test": "查看申请说明前的地区条款，无适用资格就不要花时间准备作品。",
-    "sources": [
-      {
-        "kind": "规则",
-        "by": "torproject.org",
-        "url": "https://www.torproject.org/about/jobs/ux-lead/",
-        "summary": "除居住国工作权外还设国籍和居住地限制，含中国。申请全程禁止 AI，截止 2027 年 1 月 8 日 21 时 UTC。"
-      },
-      {
-        "kind": "核对",
-        "by": "opensourcedesign.net",
-        "url": "https://opensourcedesign.net/jobs/",
-        "summary": "职位板列有 Tor 的带薪 UX 主管岗位与 1 月 8 日截止日期，完整的工作权、国籍和居住条件见雇主原文。"
-      }
-    ]
-  },
-  "AUD-HG-164": {
-    "checked_at": "2026-12-27",
-    "pitch": "招普通话评估员，实际签约平台却限制地区",
-    "gate": "先查签约方",
-    "test": "沿着申请入口找到真正签约方，先查限制地区，条件不符就跳过。",
-    "sources": [
-      {
-        "kind": "核对",
-        "by": "gridnaut.site",
-        "url": "https://gridnaut.site/jobs/music-production-expert-mandarin-chinese/",
-        "summary": "任务需普通话、英文说明阅读和歌曲质量评估，按钮指向 t.mercor.com。"
-      },
-      {
-        "kind": "规则",
-        "by": "talent.docs.mercor.com",
-        "url": "https://talent.docs.mercor.com/how-to/create-account",
-        "summary": "Mercor 的地区限制列中国、香港及澳门，涉及注册、接收聘约和开始合同。"
-      }
-    ],
-    "alert_order": 6
   },
   "HC-001": {
     "checked_at": "2026-12-27",
@@ -1113,32 +944,6 @@
       }
     ]
   },
-  "HC-024": {
-    "checked_at": "2026-12-27",
-    "pitch": "写着“中国可申请”，原岗却限制工作地",
-    "gate": "看雇主所在地条款",
-    "test": "在原招聘页查找 based in，核对工作地、用工主体和出差要求，拿不到地点例外就跳过。",
-    "sources": [
-      {
-        "kind": "核对",
-        "by": "fintegrity.cn",
-        "url": "https://fintegrity.cn/global-search/39818bb0-621d-4dde-b47a-86e587adc95a",
-        "summary": "傅通自业把 Resend 数据工程师列为全球远程、中国可申请，卡片英文却同时写了美洲或欧洲时区。"
-      },
-      {
-        "kind": "规则",
-        "by": "resend.com",
-        "url": "https://resend.com/careers/36f64558-3043-40b0-b589-8a6a2d38f85e",
-        "summary": "Resend 原招聘说明要求人在美洲或欧洲时区，且需偶尔出行。"
-      },
-      {
-        "kind": "核对",
-        "by": "fintegrity.cn",
-        "url": "https://fintegrity.cn/global-search/5af2a721-fdf3-4cfd-9cd6-72ccba46b18c",
-        "summary": "另一条韩国岗位也带中国可申请标签，仍须按原雇主的所在地和岗位条件判断。"
-      }
-    ]
-  },
   "HC-027": {
     "checked_at": "2026-12-27",
     "pitch": "礼券能折算，不等于人人能提到银行卡",
@@ -1366,51 +1171,6 @@
     "feature": {
       "entry": "screen",
       "settlement": "defined",
-      "cost": "low",
-      "demand": "supplied",
-      "scope": "domestic"
-    }
-  },
-  "HC-035": {
-    "checked_at": "2026-12-27",
-    "pitch": "用保险实务出题，质检通过后按题周结",
-    "gate": "本科及以上，需保险经验",
-    "test": "先把一件保险实务改写成不含真实客户资料的提纲。问清试题费用、质检标准和退改次数，再写完整答案。",
-    "sources": [
-      {
-        "kind": "规则",
-        "by": "Bencher AI 服务协议",
-        "date": "2026-07-16",
-        "url": "https://bencherai.com/terms.html",
-        "summary": "协议允许按约定退回、不接收或不支付未验收的成果。付款时点取决于书面规则。"
-      },
-      {
-        "kind": "核对",
-        "by": "Bencher AI 职位页",
-        "url": "https://bencherai.com/jobs?job=110",
-        "summary": "公开职位 110 要求保险业务经历。岗位展示按题结算的报价和估计时薪，另说明质检后周结。具体以双方约定为准。"
-      },
-      {
-        "kind": "核对",
-        "by": "PamelaAI·H · X",
-        "url": "https://x.com/pamelaaaaa1218/status/2122151965207777790",
-        "date": "2026-11-16",
-        "summary": "文章把 Bencher AI 列为另一条专家渠道。当前能打开的是第 110 号保险专家职位，不能从作者的众测回款推断保险题报酬。",
-        "disclosure": "同篇文章提及的渠道，未据此认定作者已结算。原文含推广入口。"
-      }
-    ],
-    "routes": [
-      {
-        "name": "保险场景评测题",
-        "gate": "本科及以上，有保险市场实务",
-        "work": "选一段本人参与的保险业务，先脱敏。需要完整业务经历，熟悉保险术语还不够。",
-        "pay": "公开职位按题标价，另标折算时薪。质检通过才按周结算，退回或不验收可能不计费。",
-        "source": "https://bencherai.com/jobs?job=110"
-      }
-    ],
-    "feature": {
-      "entry": "screen",
-      "settlement": "dated",
       "cost": "low",
       "demand": "supplied",
       "scope": "domestic"
@@ -1872,26 +1632,6 @@
     ],
     "alert_order": 1
   },
-  "HG-001": {
-    "checked_at": "2026-12-27",
-    "pitch": "要有中国经验，工作时却必须住在目标地区之外",
-    "gate": "居住地有限制",
-    "test": "先读工作地点原文，实际居住地不符就跳过，不为此题准备材料。",
-    "sources": [
-      {
-        "kind": "规则",
-        "by": "We Work Remotely",
-        "url": "https://weworkremotely.com/remote-jobs/volga-partners-chinese-language-labor-payroll-hr-compliance-specialist-sme-ai-evaluator",
-        "summary": "亚洲合同岗要求相关教育或工作经历，标注 2027 年 1 月 16 日前申请。中文组要求中国大陆相关经验，工作地点和居住地均须在目标地之外。"
-      },
-      {
-        "kind": "核对",
-        "by": "Volga Partners · 招聘页",
-        "url": "https://apply.workable.com/volga-partners/j/7445A89B84/",
-        "summary": "Volga 在 Workable 的中俄合规评估招募中也写明，申请者必须住在中国大陆与俄罗斯以外，且在两地之外完成全部项目工作。"
-      }
-    ]
-  },
   "HG-003": {
     "checked_at": "2026-12-27",
     "pitch": "在北京教球队使用运动分析软件",
@@ -2127,26 +1867,6 @@
       "demand": "supplied",
       "scope": "domestic"
     }
-  },
-  "HG-029": {
-    "checked_at": "2026-12-27",
-    "pitch": "中文任务页面能打开，居住地仍可能不适用",
-    "gate": "限制中国所在地",
-    "test": "先读现行限制地区清单，不符合条件就不要做测试或发送证件。",
-    "sources": [
-      {
-        "kind": "规则",
-        "by": "mindrift.ai",
-        "url": "https://mindrift.ai/legal/eligibility-and-geographic-restrictions",
-        "summary": "Toloka 平台限制清单列出 China。"
-      },
-      {
-        "kind": "核对",
-        "by": "toloka.ai",
-        "url": "https://toloka.ai/legal/eligibility-and-geographic-restrictions",
-        "summary": "2026 年 12 月 18 日更新的准入条款把中国列入限制范围，涉及注册、账户维持和使用。"
-      }
-    ]
   },
   "HG-036": {
     "checked_at": "2026-12-27",
@@ -2442,25 +2162,31 @@
     "alert_order": 8
   },
   "HG-049": {
-    "checked_at": "2026-12-27",
-    "pitch": "旧分成截图无法证明今天的 X 账号能领钱",
-    "gate": "旧版已结束，新计划限地区",
-    "test": "先按实际居住地看新版支持地区，再看近 90 天符合口径的展示数。地区不符就不要为了分成购买订阅。",
+    "checked_at": "2026-12-29",
+    "pitch": "原创帖获得合格展示后，按平台规则领取奖励",
+    "gate": "限支持地区，需付费订阅",
+    "test": "在创作者工作室打开 Original Content Rewards，先查居住地、认证关注者和近 90 天主页展示。用总浏览数估算容易把回复和重复展示算进去。",
     "sources": [
       {
-        "kind": "核对",
-        "by": "X · 旧计划说明",
-        "url": "https://help.x.com/en/using-x/creator-revenue-sharing",
-        "summary": "原有分成计划的历史门槛与截图已经不适合拿来预估新计划的收入。"
+        "kind": "规则",
+        "by": "X · 原创奖励规则",
+        "url": "https://help.x.com/en/using-x/original-content-rewards",
+        "summary": "列出地区、套餐、关注者和展示门槛，并说明合格展示、自动发布限制、起付金额与身份核验。"
       },
       {
-        "kind": "规则",
-        "by": "X · 原创内容奖励",
-        "url": "https://help.x.com/en/using-x/original-content-rewards",
-        "summary": "新政策列出旧计划停止日、年龄、订阅、认证关注者和展示门槛，并另列支持地区与收款验证方式。"
+        "kind": "核对",
+        "by": "X · 旧分成公告",
+        "url": "https://help.x.com/en/using-x/creator-revenue-sharing",
+        "summary": "旧计划已停止，原有参与者需要到创作者工作室申请新的原创内容奖励。"
       }
     ],
-    "alert_order": 4
+    "feature": {
+      "entry": "screen",
+      "settlement": "dated",
+      "cost": "upfront",
+      "demand": "self",
+      "scope": "regional"
+    }
   },
   "HG-050": {
     "checked_at": "2026-12-27",
@@ -2555,48 +2281,6 @@
       "demand": "market",
       "scope": "limited"
     }
-  },
-  "HG-052": {
-    "checked_at": "2026-12-27",
-    "pitch": "把网页游戏分发到合作网站赚广告分成",
-    "gate": "限公司或其他法律实体",
-    "test": "先把合同中签约主体、净收入扣除项和起付额列到一张表。若只有自然人身份，先停在资格核对，不花钱找人接入。",
-    "sources": [
-      {
-        "kind": "受阻",
-        "by": "Frozennnn · HTML5 Game Devs",
-        "date": "2018-10-16",
-        "url": "https://www.html5gamedevs.com/topic/35325-anyone-using-gamedistributioncom-as-a-publisher/#comment-231852",
-        "summary": "Frozennnn 在开发者论坛自述此前拿过款，随后有数月款项延迟，未看到足以核实最终到账的凭证。",
-        "disclosure": "历史个案，无法据此判断今天的延付比例。"
-      },
-      {
-        "kind": "核对",
-        "by": "GameDistribution · Momo Games 案例",
-        "date": "2026-01-12",
-        "url": "https://blog.gamedistribution.com/momo-games-reaches-1-1-million-plays-with-watermelon-suika-game-on-gamedistribution/",
-        "summary": "平台介绍 Anul Agarwal 所在的 Momo Games 发行合成西瓜游戏，2023 年 11 月至 2025 年 9 月累计约 110 万次游玩。",
-        "disclosure": "日期为平台更新日，案例带推广性质，游玩数无法证明实际分账。"
-      },
-      {
-        "kind": "规则",
-        "by": "开发者协议",
-        "url": "https://static.gamedistribution.com/terms/developer.html",
-        "summary": "协议限定公司或其他法律实体，非独占全球分发。开发方获净收入 33%，累计 100 欧元起付，按月报可用日起 60 日内支付，通常提前 30 天通知终止。"
-      },
-      {
-        "kind": "规则",
-        "by": "平台付款问答",
-        "url": "https://gamedistribution.com/developers/faq/general-questions/when-will-i-get-paid/",
-        "summary": "付款问答分别列出 PayPal 50 欧元与银行 100 欧元，示例中 5 月收入在 6 月开票、7 月底支付。"
-      },
-      {
-        "kind": "规则",
-        "by": "合作申请要求",
-        "url": "https://gamedistribution.com/developers/partnership/",
-        "summary": "合作表允许选择未注册公司，仍要求团队名及所在地。平台检查作品原创性、推广素材和广告统计组件，质量审核最长约三周。"
-      }
-    ]
   },
   "HG-053": {
     "checked_at": "2026-12-27",
@@ -2793,33 +2477,52 @@
     "alert_order": 2
   },
   "HG-057": {
-    "checked_at": "2026-12-27",
-    "pitch": "做中文视频能吸引观众，开广告还要符合地区要求",
-    "gate": "先看实际居住地",
-    "test": "先对照本人居住地，再在 YouTube 工作室查看广告对应的有效观看数据。不要靠虚构资料或租借身份申请。",
+    "checked_at": "2026-12-29",
+    "pitch": "长视频靠观看页广告分成，Shorts 按分配额分成",
+    "gate": "限合作计划地区，需 1000 位订阅者",
+    "test": "先查合作计划支持地区，在 YouTube 工作室的创收页读取两项进度，按现有作品选择更接近的达标方式。",
     "sources": [
       {
-        "kind": "核对",
-        "by": "YouTube · 各项获利条件",
-        "url": "https://support.google.com/youtube/answer/94522?hl=zh-Hans",
-        "summary": "广告分成和会员等功能门槛不同。长视频与 Shorts 也采用不同的有效观看周期。"
-      },
-      {
         "kind": "规则",
-        "by": "YouTube · 可加入地区",
-        "url": "https://support.google.com/youtube/answer/7101720?hl=zh-Hans",
-        "summary": "按真实的居住地判断是否在开放范围内。面向海外观众播出不会自动改变本人地区。"
+        "by": "YouTube · 合作伙伴计划",
+        "url": "https://support.google.com/youtube/answer/72851?hl=zh-Hans",
+        "summary": "列出申请要求、工作室操作和有效观看数据的计算范围。"
       },
       {
         "kind": "核对",
-        "by": "YouTube · 获利政策",
-        "url": "https://support.google.com/youtube/answer/1311392?hl=zh-Hans",
-        "summary": "批量生产和重复性内容也可能无法获利，账号达到数字门槛后仍要接受政策审查。"
+        "by": "YouTube · 支持地区",
+        "url": "https://support.google.com/youtube/answer/7101720?hl=zh-Hans",
+        "summary": "地区列表中有香港和台湾，未列中国大陆。"
+      },
+      {
+        "kind": "核对",
+        "by": "YouTube · 广告收入",
+        "url": "https://support.google.com/youtube/answer/72902?hl=zh-Hans",
+        "summary": "观看页和 Shorts 的分成比例及计算基数不同。"
+      },
+      {
+        "kind": "核对",
+        "by": "AdSense · 起付金额",
+        "url": "https://support.google.com/adsense/answer/1709871?hl=zh-Hans",
+        "summary": "美元账户的起付金额是 100 美元，其他币种有单独门槛。"
+      },
+      {
+        "kind": "核对",
+        "by": "AdSense · 发款时间",
+        "url": "https://support.google.com/adsense/answer/7164703?hl=zh-Hans",
+        "summary": "上个月的 YouTube 最终收入通常在本月 7 至 12 日记入余额，发款和银行入账是两个时间点。"
       }
-    ]
+    ],
+    "feature": {
+      "entry": "screen",
+      "settlement": "dated",
+      "cost": "low",
+      "demand": "self",
+      "scope": "regional"
+    }
   },
   "OBS-024": {
-    "checked_at": "2026-12-27",
+    "checked_at": "2026-12-29",
     "pitch": "用真实上线经历申请全球远程工程岗",
     "gate": "有生产开发经验",
     "test": "先读申请页关于工程判断的开放题，用一次真实上线经历写下选择、取舍和结果，无须先做新项目。",
@@ -3057,5 +2760,93 @@
         "summary": "三个月海洋数据创业孵化项目提供免参与费、无股权要求的资助，没有承诺把该金额付给个人。"
       }
     ]
+  },
+  "HC-049": {
+    "checked_at": "2026-12-29",
+    "pitch": "按品牌要求发笔记，获奖后领活动奖金",
+    "gate": "粉丝不超过 5 万且有可投活动",
+    "test": "在创作者中心的经营变现里打开内容投稿，先读一张活动卡的指定话题、奖项数量、截止日和授权范围，再估算拍摄成本。",
+    "sources": [
+      {
+        "kind": "规则",
+        "by": "小红书蒲公英 · 曙光计划",
+        "url": "https://pgy.xiaohongshu.com/help/detail?id=ab5a571f163940ef712f2db2cc270126&userType=4",
+        "summary": "说明品牌内测范围、作者粉丝上限、投稿入口、评奖方式和个人钱包发放时限。",
+        "date": "2026-12-21",
+        "disclosure": "依据官方帮助页的搜索索引正文，直接打开为动态页面。未登录核对当期活动。"
+      },
+      {
+        "kind": "核对",
+        "by": "电商热点雷达 · 活动说明",
+        "url": "https://dianshanghot.com/news/ecommerce/items/hf32qp5m5sb2gfarfwsyfp48t",
+        "summary": "转载蒲公英的图文和视频投稿规则，获奖明细与全部投稿分开统计。",
+        "disclosure": "与官方帮助页同源，不能证明个人已经收款。"
+      }
+    ]
+  },
+  "HC-050": {
+    "checked_at": "2026-12-29",
+    "pitch": "原创视频评论区展示广告，作者拿分成",
+    "gate": "有效关注至少 100 人，需原创资格",
+    "test": "查看创作者中心里的创作分成计划。已有权限的作者可用一条自制视频核对原创声明、广告设置与收益明细。",
+    "sources": [
+      {
+        "kind": "规则",
+        "by": "腾讯广告 · 视频号创作分成课件",
+        "url": "https://training.tencentads.com/uploads/202406/lUKWuerT_DtCfUk.pdf",
+        "summary": "第 6 至 8 页列出准入和原创声明流程，第 12 至 14 页区分预估收益、结算与微信零钱提现。"
+      },
+      {
+        "kind": "核对",
+        "by": "IT之家 · 微信公开课说明",
+        "url": "https://www.ithome.com/0/684/908.htm",
+        "summary": "列出申请路径、原创声明开关及分成收益的查看和提现步骤。",
+        "date": "2023-04-07",
+        "disclosure": "转述微信公开课上线说明，未核验个人到账。"
+      }
+    ],
+    "feature": {
+      "entry": "screen",
+      "settlement": "defined",
+      "cost": "low",
+      "demand": "self",
+      "scope": "domestic"
+    }
+  },
+  "HC-048": {
+    "checked_at": "2026-12-29",
+    "pitch": "给品牌做图文，按自然播放或转化拿奖励",
+    "gate": "粉丝至少 1000，有效粉丝至少 500",
+    "test": "从抖音创作者中心进入星图商单，选择图文投稿，先比较两项任务的剩余预算、计价条件和需要制作的内容。",
+    "sources": [
+      {
+        "kind": "规则",
+        "by": "巨量星图 · 图文投稿任务",
+        "url": "https://www.xingtu.cn/help-center/author/128622",
+        "summary": "列出自然播放和激活等计价方式、审核条件、公示和奖励发放时间。预算耗尽时可提前结束。",
+        "date": "2026-11-17"
+      },
+      {
+        "kind": "核对",
+        "by": "巨量星图 · 达人入驻手册",
+        "url": "https://www.xingtu.cn/help-center/author/109194",
+        "summary": "入驻与任务开通分开，图文投稿要求至少 1000 粉丝和 500 有效粉丝。",
+        "date": "2026-12-07"
+      },
+      {
+        "kind": "核对",
+        "by": "巨量星图 · 个体达人结算",
+        "url": "https://www.xingtu.cn/help-center/author/109200",
+        "summary": "2026 年 9 月 20 日起，个体达人本人实名绑定银行卡后，任务结算时自动打款。",
+        "date": "2026-09-15"
+      }
+    ],
+    "feature": {
+      "entry": "screen",
+      "settlement": "defined",
+      "cost": "low",
+      "demand": "market",
+      "scope": "domestic"
+    }
   }
 }

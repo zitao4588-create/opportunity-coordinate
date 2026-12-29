@@ -40,7 +40,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -120,7 +120,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -187,7 +187,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -252,7 +252,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -326,7 +326,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -394,7 +394,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -465,7 +465,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -539,7 +539,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -558,6 +558,70 @@
           "by": "百度智能云 · 邀新规则",
           "url": "https://cloud.baidu.com/doc/Yundashi/s/2ltqy0ovp",
           "summary": "文档提到实名个人和企业，范围比活动页宽。两处均写明 30 天关联及返利分四个月发放。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "HC-049",
+    "category": "真人国内",
+    "name": "小红书 · 曙光计划投稿",
+    "url": "https://pgy.xiaohongshu.com/help/detail?id=ab5a571f163940ef712f2db2cc270126&userType=4",
+    "official": true,
+    "reachable": "yes",
+    "status": "rolling",
+    "opportunity_type": "创作与会员",
+    "china_eligibility": "粉丝不超过 5 万的个人作者可查看活动卡片。品牌端仅部分行业开放内测，能否投稿取决于当期活动与账号资格。机构签约作者另走机构结算。",
+    "identity_requirements": "粉丝不超过 5 万的个人作者可查看活动卡片。品牌端仅部分行业开放内测，能否投稿取决于当期活动与账号资格。机构签约作者另走机构结算。",
+    "fees_payout": "品牌设置奖金池。个人作者收到获奖通知后，平台在 1 个工作日内发至钱包。钱包入账后提到银行卡的门槛、费用和周期未核实。",
+    "current_supply": "在指定赛道发布符合要求的图文或视频笔记，带齐规定话题。各活动按阅读、互动等指标或评优结果分配奖金。",
+    "notes": "活动有截止日，投稿未必获奖。看不到符合条件的活动就先停。不要为参赛大量购样，广告投放授权范围另查。",
+    "ai_policy": "需具备发布及商业使用权，按平台规定声明生成内容。",
+    "automation_api": "申请和身份核验应由本人完成。",
+    "evidence_urls": [
+      "https://pgy.xiaohongshu.com/help/detail?id=ab5a571f163940ef712f2db2cc270126&userType=4",
+      "https://dianshanghot.com/news/ecommerce/items/hf32qp5m5sb2gfarfwsyfp48t"
+    ],
+    "last_checked": "2026-12-29",
+    "policy_url": "https://pgy.xiaohongshu.com/help/detail?id=ab5a571f163940ef712f2db2cc270126&userType=4",
+    "policy_checked_at": "2026-12-29",
+    "access_checked_at": "2026-12-29",
+    "access_result": "verified_online",
+    "confidence": "B",
+    "recommendation": "watch",
+    "money_direction": "income",
+    "china_access": "可参与",
+    "fee_model": "未说明",
+    "facet_type": "创作与会员",
+    "income_model": "奖金与资助",
+    "automation_level": "仅真人流程",
+    "evidence_level": 2,
+    "is_agent_radar": false,
+    "monetization_paradigm": "真人参考",
+    "freshness": "fresh",
+    "freshness_label": "新鲜",
+    "age_days": 0,
+    "derived_facets_version": "fresh-2026-12-29",
+    "field_review": {
+      "checked_at": "2026-12-29",
+      "pitch": "按品牌要求发笔记，获奖后领活动奖金",
+      "gate": "粉丝不超过 5 万且有可投活动",
+      "test": "在创作者中心的经营变现里打开内容投稿，先读一张活动卡的指定话题、奖项数量、截止日和授权范围，再估算拍摄成本。",
+      "sources": [
+        {
+          "kind": "规则",
+          "by": "小红书蒲公英 · 曙光计划",
+          "url": "https://pgy.xiaohongshu.com/help/detail?id=ab5a571f163940ef712f2db2cc270126&userType=4",
+          "summary": "说明品牌内测范围、作者粉丝上限、投稿入口、评奖方式和个人钱包发放时限。",
+          "date": "2026-12-21",
+          "disclosure": "依据官方帮助页的搜索索引正文，直接打开为动态页面。未登录核对当期活动。"
+        },
+        {
+          "kind": "核对",
+          "by": "电商热点雷达 · 活动说明",
+          "url": "https://dianshanghot.com/news/ecommerce/items/hf32qp5m5sb2gfarfwsyfp48t",
+          "summary": "转载蒲公英的图文和视频投稿规则，获奖明细与全部投稿分开统计。",
+          "disclosure": "与官方帮助页同源，不能证明个人已经收款。"
         }
       ]
     }

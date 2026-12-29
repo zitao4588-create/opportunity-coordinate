@@ -1,20 +1,47 @@
 [
   {
-    "id": "review-20261227-hc-029",
-    "target_id": "HC-029",
-    "kind": "warning",
-    "date": "2026-12-27",
-    "title": "友数 AI",
-    "summary": "一个计时项目明确为示例，另一个是设备租赁。参与前先分清谁支付租金、谁会支付报酬。",
+    "id": "review-20261229-hc-048",
+    "target_id": "HC-048",
+    "kind": "watch",
+    "date": "2026-12-29",
+    "title": "抖音 · 星图图文投稿",
+    "summary": "图文投稿需至少 1000 名粉丝，其中有效粉丝至少 500 名。个人任务奖励结算时打至实名银行卡。",
     "source": "manual"
   },
   {
-    "id": "review-20261227-hc-033",
-    "target_id": "HC-033",
-    "kind": "pass",
-    "date": "2026-12-27",
-    "title": "字节 Xpert 专家社区",
-    "summary": "已核公开报名入口，并收录同一作者收到报酬和另一期零结算的自述。两条均未核账。",
+    "id": "review-20261229-hc-049",
+    "target_id": "HC-049",
+    "kind": "watch",
+    "date": "2026-12-29",
+    "title": "小红书 · 曙光计划投稿",
+    "summary": "部分行业内测。符合活动条件的个人作者获奖后，奖励发到平台钱包。",
+    "source": "manual"
+  },
+  {
+    "id": "review-20261229-hc-050",
+    "target_id": "HC-050",
+    "kind": "watch",
+    "date": "2026-12-29",
+    "title": "微信视频号 · 创作分成",
+    "summary": "单列原创视频评论区广告，区分预估收益、结算和微信零钱提现。",
+    "source": "manual"
+  },
+  {
+    "id": "review-20261229-hg-049",
+    "target_id": "HG-049",
+    "kind": "watch",
+    "date": "2026-12-29",
+    "title": "X · 原创内容奖励",
+    "summary": "旧分成已结束。现行奖励按原创内容的合格展示核算，支持地区未列中国大陆。",
+    "source": "manual"
+  },
+  {
+    "id": "review-20261229-hg-057",
+    "target_id": "HG-057",
+    "kind": "watch",
+    "date": "2026-12-29",
+    "title": "YouTube · 视频广告分成",
+    "summary": "按观看页和 Shorts 分别列出广告分成规则，合作伙伴计划支持地区未列中国大陆。",
     "source": "manual"
   }
 ]

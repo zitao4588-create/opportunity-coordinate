@@ -24,7 +24,7 @@ const edition = read('app/data/screening.json');
 const lead = {...lookup('HC-033'), ...edition.selected['HC-033'].facts, freshness:'fresh'};
 const activeNotes = Object.fromEntries(Object.entries(notes).filter(([id]) => lookup(id)));
 const review = notes[lead.id];
-const today = review.checked_at;
+const today = edition.checked_at;
 
 test('merged observations retain original audit sources and working deep links', () => {
   const input = read('app/data/audit-watchlist.json');

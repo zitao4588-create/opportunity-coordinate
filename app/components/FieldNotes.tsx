@@ -24,7 +24,6 @@ export default function FieldNotes({ review, id, compact = false, shared }: {
         <p><MeasureText value={lead.summary} /></p>
         <small>{lead.by}{lead.date && ' · ' + lead.date}{accounts && ' · 未核账'}</small>
         {lead.disclosure && <small>{lead.disclosure}</small>}
-        <p className="field-try"><strong>下一步</strong>{' '}<MeasureText value={review.test} /></p>
       </div>
     );
   }
@@ -35,7 +34,6 @@ export default function FieldNotes({ review, id, compact = false, shared }: {
         <h2 id="field-heading">{heading}</h2>
         <span className="tabular">资料核对 {review.checked_at}</span>
       </div>
-      <FieldRoutes id={id} items={review.routes} entry="detail" />
       {accounts && (
         <p className="field-intro">亲历和访谈来自公开原文，未核对个人流水。平台报价和个人收入分别列出。</p>
       )}
@@ -57,7 +55,20 @@ export default function FieldNotes({ review, id, compact = false, shared }: {
         ))}
       </ol>
       <SharedAccountLink group={shared} />
-      <p className="field-try"><strong>下一步</strong>{' '}<MeasureText value={review.test} /></p>
     </section>
+  );
+}
+
+export function FieldActions({ id, review, caution, initialIndex = 0 }: {
+  id: string; review: FieldReview; caution: boolean; initialIndex?: number;
+}) {
+  return (
+    <div className="field-section">
+      <FieldRoutes key={id + ':' + initialIndex} id={id} items={review.routes} initialIndex={initialIndex} entry="detail" />
+      <p className="field-try">
+        <strong>{caution ? '注意事项' : '第一步与投入限制'}</strong>{' '}
+        <MeasureText value={review.test} />
+      </p>
+    </div>
   );
 }

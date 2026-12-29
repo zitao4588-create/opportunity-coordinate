@@ -1,3 +1,4 @@
+import { readingOrder } from './reading-order.mjs';
 // A public account is editorial context. Only verified-cases.mjs may award L3–L5.
 const types = new Set(['亲历', '受阻', '访谈', '公告', '规则', '核对']);
 const reviewKeys = new Set(['checked_at', 'pitch', 'gate', 'test', 'sources', 'feature', 'alert_order', 'routes', 'affiliation']);
@@ -7,7 +8,7 @@ const criteria = {
   settlement: { dated: 4, defined: 2, negotiated: 0 },
   cost: { low: 3, variable: 1, upfront: 0 },
   demand: { supplied: 3, market: 2, self: 0 },
-  scope: { domestic: 3, limited: 0 },
+  scope: { domestic: 3, limited: 0, regional: 0 },
 };
 const dimensions = new Set(Object.keys(criteria));
 const accountKinds = ['亲历', '受阻', '访谈'];
@@ -51,7 +52,10 @@ export function canSpotlight(item, review, today, eligibleAgent) {
     && item.recommendation === 'watch' && item.china_eligibility?.length >= 12
     && (!item.is_agent_radar || (item.lifecycle_stage === 'S2'
       && !['待核验', '不可提现'].includes(item.payout_rail_cn)));
-  return Boolean((domestic || limited) && item.official === true
+  const regional = review?.feature?.scope === 'regional' && item.category === '真人国外'
+    && !item.is_agent_radar && item.china_access === '不可参与' && item.recommendation === 'watch'
+    && item.china_eligibility?.startsWith('中国大陆未列入');
+  return Boolean((domestic || limited || regional) && item.official === true
     && ['rolling', 'open'].includes(item.status) && item.reachable === 'yes'
     && item.access_result === 'verified_online' && day(item.access_checked_at)
     && item.access_checked_at >= review.checked_at && item.access_checked_at <= today
@@ -112,7 +116,7 @@ export function resolveReviews(catalog, reviews, guides, today, eligibleAgent) {
         || (!accounts.length && !review.sources.some(s => s.kind === '核对'))
         || urls.size < 2) fail('missing independent experience or practical evidence');
       const score = editorialScore(review);
-      if (canSpotlight(item, review, today, eligibleAgent)) ranked.push({ id, score, category: item.category });
+      if (canSpotlight(item, review, today, eligibleAgent)) ranked.push({ id, score, category: item.category, checked: review.checked_at });
     }
     const { alert_order, ...note } = review;
     delete note.feature;
@@ -133,14 +137,8 @@ export function resolveReviews(catalog, reviews, guides, today, eligibleAgent) {
     }
     result.set(id, publicReview);
   }
-  // Spread equally supported choices across use cases before repeating one.
-  ranked.sort((a, b) => b.score - a.score || a.id.localeCompare(b.id, 'en'));
-  let previous = '';
-  for (let slot = 1; ranked.length; slot++) {
-    const different = ranked.findIndex(candidate => candidate.score === ranked[0].score && candidate.category !== previous);
-    const [pick] = ranked.splice(Math.max(0, different), 1);
-    result.get(pick.id).spotlight_order = slot;
-    previous = pick.category;
-  }
+  readingOrder(ranked).forEach(({ id }, index) => {
+    result.get(id).spotlight_order = index + 1;
+  });
   return result;
 }

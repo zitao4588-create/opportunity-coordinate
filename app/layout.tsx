@@ -12,6 +12,7 @@ import './fonts/display.css';
 import './globals.css';
 import './surfaces.css';
 import './field-notes.css';
+import './opportunity-marks.css';
 import './motion.css';
 
 const monitoringConfig = resolveMonitoringConfig({
@@ -24,8 +25,8 @@ const monitoringConfig = resolveMonitoringConfig({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: '机会坐标｜AI 赚钱渠道与国内外远程接单规则导航',
-  description: '按准入条件、收款规则和证据查询 AI 变现与远程机会。',
+  title: '机会坐标｜国内外个人赚钱机会与 AI 变现指南',
+  description: '从内容创作、技能接单到 AI 变现，查个人准入、结算规则和真实经历。',
   alternates: { canonical: '/' },
   icons: [{ url: '/favicon.png', type: 'image/png' }],
   openGraph: {
@@ -33,8 +34,8 @@ export const metadata: Metadata = {
     locale: 'zh_CN',
     url: '/',
     siteName: '机会坐标',
-    title: '机会坐标｜AI 赚钱渠道与国内外远程接单规则导航',
-    description: '按准入条件、收款规则和证据查询 AI 变现与远程机会。',
+    title: '机会坐标｜国内外个人赚钱机会与 AI 变现指南',
+    description: '从内容创作、技能接单到 AI 变现，查个人准入、结算规则和真实经历。',
     images: [{
       url: '/og.png?v=20261204',
       width: 1200,
@@ -44,8 +45,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: '机会坐标｜AI 赚钱渠道与国内外远程接单规则导航',
-    description: '按准入条件、收款规则和证据查询 AI 变现与远程机会。',
+    title: '机会坐标｜国内外个人赚钱机会与 AI 变现指南',
+    description: '从内容创作、技能接单到 AI 变现，查个人准入、结算规则和真实经历。',
     images: ['/og.png?v=20261204'],
   },
 };

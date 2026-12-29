@@ -214,5 +214,183 @@
     "name": "币安钱包",
     "url": "https://web3.binance.com/en/about",
     "category": "真人国外"
+  },
+  {
+    "id": "HC-049",
+    "name": "小红书 · 曙光计划投稿",
+    "url": "https://pgy.xiaohongshu.com/help/detail?id=ab5a571f163940ef712f2db2cc270126&userType=4",
+    "category": "真人国内"
+  },
+  {
+    "id": "HC-050",
+    "name": "微信视频号 · 创作分成",
+    "url": "https://training.tencentads.com/uploads/202406/lUKWuerT_DtCfUk.pdf",
+    "category": "真人国内"
+  },
+  {
+    "id": "HC-048",
+    "name": "抖音 · 星图图文投稿",
+    "url": "https://www.xingtu.cn/help-center/author/128622",
+    "category": "真人国内"
+  },
+  {
+    "id": "HC-051",
+    "name": "哔哩哔哩 B站 · UP 主创作激励",
+    "url": "https://www.bilibili.com/opus/1198858284376784900",
+    "category": "真人国内",
+    "evidence_urls": [
+      "https://www.bilibili.com/opus/1198858284376784900",
+      "https://www.bilibili.com/blackboard/activity-buBLKxnmS1.html",
+      "https://www.bilibili.com/blackboard/activity-QAnWGocB6o.html"
+    ]
+  },
+  {
+    "id": "HC-052",
+    "name": "今日头条 · 文章创作收益",
+    "url": "https://baike.toutiao.com/detail/192/198/0?enter_from=left_navigation",
+    "category": "真人国内",
+    "evidence_urls": [
+      "https://baike.toutiao.com/detail/192/198/0?enter_from=left_navigation",
+      "https://baike.toutiao.com/detail/195/196/283?enter_from=left_navigation"
+    ]
+  },
+  {
+    "id": "HC-053",
+    "name": "快手 · 创作者激励与快接单",
+    "url": "https://www.kuaishou.com/help/feedback/2784?categoryId=2780",
+    "category": "真人国内",
+    "evidence_urls": [
+      "https://www.kuaishou.com/help/feedback/2784?categoryId=2780",
+      "https://www.kuaishou.com/help/feedback/2786?categoryId=2795&subCategoryId=2781"
+    ]
+  },
+  {
+    "id": "HC-054",
+    "name": "番茄小说 · 长篇签约写作",
+    "url": "https://fanqienovel.com/writer/zone/article/7503776248095588377",
+    "category": "真人国内",
+    "evidence_urls": [
+      "https://fanqienovel.com/writer/zone/article/7503776248095588377",
+      "https://fanqienovel.com/writer/zone/help/article?rank1=10235&rank2=10238&rank3=0"
+    ]
+  },
+  {
+    "id": "HG-058",
+    "name": "TikTok · 创作者奖励计划",
+    "url": "https://newsroom.tiktok.com/programa-recompensas-creadores-tiktok-mexico?lang=es-419",
+    "category": "真人国外",
+    "evidence_urls": [
+      "https://newsroom.tiktok.com/programa-recompensas-creadores-tiktok-mexico?lang=es-419",
+      "https://newsroom.tiktok.com/introducing-the-new-creator-rewards-program/?lang=en"
+    ]
+  },
+  {
+    "id": "HG-059",
+    "name": "Google AdSense · 网站广告",
+    "url": "https://support.google.com/adsense/answer/1714397?hl=zh-Hans",
+    "category": "真人国外",
+    "evidence_urls": [
+      "https://support.google.com/adsense/answer/1714397?hl=zh-Hans",
+      "https://support.google.com/adsense/answer/9724?hl=zh-Hans",
+      "https://support.google.com/adsense/answer/13402307?hl=zh-Hans"
+    ]
+  },
+  {
+    "id": "HG-060",
+    "name": "Amazon KDP · 自出版电子书",
+    "url": "https://kdp.amazon.com/en_US/help/topic/G200644210?channel=null",
+    "category": "真人国外",
+    "evidence_urls": [
+      "https://kdp.amazon.com/en_US/help/topic/G200644210?channel=null",
+      "https://kdp.amazon.com/en_US/help/topic/GJD7DFFX6X88AK46",
+      "https://kdp.amazon.com/en_US/help/topic/G200644210"
+    ]
+  },
+  {
+    "id": "HG-061",
+    "name": "Medium · 付费阅读分成",
+    "url": "https://help.medium.com/hc/en-us/articles/360036691193-Medium-Partner-Program-earnings-calculation",
+    "category": "真人国外",
+    "evidence_urls": [
+      "https://help.medium.com/hc/en-us/articles/360036691193-Medium-Partner-Program-earnings-calculation",
+      "https://help.medium.com/hc/en-us/articles/25267297935895-Medium-Partner-Program-payouts",
+      "https://help.medium.com/hc/en-us/articles/39121627791639-Medium-Partner-Program-eligibility"
+    ]
+  },
+  {
+    "id": "HG-062",
+    "name": "Shutterstock · 图片和视频授权",
+    "url": "https://submit.shutterstock.com/help/en/articles/10594604-how-much-will-i-be-paid-as-a-contributor-to-shutterstock",
+    "category": "真人国外",
+    "evidence_urls": [
+      "https://submit.shutterstock.com/help/en/articles/10594604-how-much-will-i-be-paid-as-a-contributor-to-shutterstock",
+      "https://submit.shutterstock.com/help/en/articles/10594632-how-do-i-change-my-payment-settings"
+    ]
+  },
+  {
+    "id": "HC-055",
+    "name": "闲鱼 · 个人闲置转售",
+    "url": "https://terms.alicdn.com/legal-agreement/terms/platform_service/20220929192826912/20220929192826912.html",
+    "category": "真人国内",
+    "evidence_urls": [
+      "https://terms.alicdn.com/legal-agreement/terms/platform_service/20220929192826912/20220929192826912.html",
+      "https://terms.alicdn.com/legal-agreement/terms/suit_bu1_taobao/suit_bu1_taobao202103021554_43790_3_0_2451.html",
+      "https://terms.alicdn.com/legal-agreement/terms/suit_bu1_other/suit_bu1_other201708081618_51146.html"
+    ]
+  },
+  {
+    "id": "HC-056",
+    "name": "淘宝联盟 · 淘宝客推广",
+    "url": "https://terms.alicdn.com/legal-agreement/terms/suit_bu1_ali_mama_division/suit_bu1_ali_mama_division202203311740_17317.html",
+    "category": "真人国内",
+    "evidence_urls": [
+      "https://terms.alicdn.com/legal-agreement/terms/suit_bu1_ali_mama_division/suit_bu1_ali_mama_division202203311740_17317.html",
+      "https://terms.alicdn.com/legal-agreement/terms/TD/TD201608241350_69155.html",
+      "https://terms.alicdn.com/legal-agreement/terms/privacy_description_of_sharing/20230628205824133/20230628205824133.html",
+      "https://pub.alimama.com/app.htm"
+    ]
+  },
+  {
+    "id": "HG-063",
+    "name": "Twitch · 直播订阅与广告",
+    "url": "https://help.twitch.tv/s/article/joining-the-affiliate-program?language=en_US",
+    "category": "真人国外",
+    "evidence_urls": [
+      "https://help.twitch.tv/s/article/joining-the-affiliate-program?language=en_US",
+      "https://blog.twitch.tv/en/2026/05/13/monetization-for-all/",
+      "https://help.twitch.tv/s/article/when-am-i-getting-paid?language=en_US&langue=en_US",
+      "https://help.twitch.tv/s/article/payout-details-faq?language=en_US"
+    ]
+  },
+  {
+    "id": "HG-064",
+    "name": "Facebook · 内容变现计划",
+    "url": "https://about.fb.com/news/2026/03/creator-fast-track-grow-your-audience-earn-money-on-facebook/",
+    "category": "真人国外",
+    "evidence_urls": [
+      "https://about.fb.com/news/2026/03/creator-fast-track-grow-your-audience-earn-money-on-facebook/",
+      "https://en-gb.facebook.com/business/learn/lessons/set-up-manage-payouts"
+    ]
+  },
+  {
+    "id": "HG-065",
+    "name": "Instagram · 品牌合作",
+    "url": "https://about.fb.com/news/2024/02/creator-marketplace-for-brands-and-creators-to-collaborate-on-instagram/",
+    "category": "真人国外",
+    "evidence_urls": [
+      "https://about.fb.com/news/2024/02/creator-marketplace-for-brands-and-creators-to-collaborate-on-instagram/",
+      "https://about.fb.com/fr/news/2023/02/comment-meta-accompagne-les-createurs-de-contenus-et-les-acteurs-de-linfluence-en-ligne/"
+    ]
+  },
+  {
+    "id": "HG-066",
+    "name": "Amazon Associates · 亚马逊联盟",
+    "url": "https://affiliate-program.amazon.com/help/node/topic/G7MJTPEP9NC3YKMG",
+    "category": "真人国外",
+    "evidence_urls": [
+      "https://affiliate-program.amazon.com/help/node/topic/G7MJTPEP9NC3YKMG",
+      "https://affiliate-program.amazon.com/help/node/topic/G63DR893K4DH55XZ",
+      "https://affiliate-program.amazon.com/help/node/topic/GYJB2LE2AB473W2L"
+    ]
   }
 ]

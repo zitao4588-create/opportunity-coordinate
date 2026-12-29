@@ -1,28 +1,28 @@
 {
-  "generated_at": "2026-12-27T00:00:00+08:00",
-  "reference_date": "2026-12-27",
-  "latest_checked": "2026-12-27",
-  "data_version": "2026-12-27-4a33568a",
-  "content_hash": "4a33568a427f955d",
+  "generated_at": "2026-12-29T00:00:00+08:00",
+  "reference_date": "2026-12-29",
+  "latest_checked": "2026-12-29",
+  "data_version": "2026-12-29-e10d3606",
+  "content_hash": "e10d360648c05778",
   "page_size": 30,
   "totals": {
-    "screened": 694,
+    "screened": 712,
     "opportunities": 60,
-    "risks": 27,
-    "featured": 40,
-    "agent_radar": 20,
+    "risks": 20,
+    "featured": 41,
+    "agent_radar": 17,
     "top10": 4,
-    "human": 67,
-    "library": 87,
+    "human": 63,
+    "library": 80,
     "watchlist": 0,
     "lifecycle": {
       "S1": 4,
-      "S2": 8,
+      "S2": 5,
       "S3": 0,
       "S5": 8,
       "ended": 0,
       "pitfall": 8,
-      "watch_all": 8,
+      "watch_all": 5,
       "spend": 1,
       "pending_review": 0
     }
@@ -31,43 +31,43 @@
     "verified_cases": 0,
     "agent_radar": {
       "region": {
-        "Agent 国内": 9,
-        "Agent 国外": 11
+        "Agent 国内": 7,
+        "Agent 国外": 10
       },
       "paradigm": {
-        "Skill / MCP / API 按次与订阅": 10,
-        "自动化内容与微应用": 7,
+        "Skill / MCP / API 按次与订阅": 8,
+        "自动化内容与微应用": 6,
         "Agent 任务与悬赏": 3
       },
       "lifecycle": {
         "S1": 4,
-        "S2": 8,
+        "S2": 5,
         "S3": 0,
         "S5": 8,
         "ended": 0,
         "pitfall": 8,
-        "watch_all": 8,
+        "watch_all": 5,
         "spend": 1,
         "pending_review": 0
       }
     },
     "opportunities": {
-      "真人国内": 23,
-      "真人国外": 25,
-      "Agent 国内": 7,
-      "Agent 国外": 5
+      "真人国内": 25,
+      "真人国外": 26,
+      "Agent 国内": 5,
+      "Agent 国外": 4
     },
     "risks": {
-      "真人国内": 5,
-      "真人国外": 14,
+      "真人国内": 4,
+      "真人国外": 8,
       "Agent 国内": 2,
       "Agent 国外": 6
     },
     "library": {
-      "真人国内": 28,
-      "真人国外": 39,
-      "Agent 国内": 9,
-      "Agent 国外": 11
+      "真人国内": 29,
+      "真人国外": 34,
+      "Agent 国内": 7,
+      "Agent 国外": 10
     },
     "watchlist": {
       "真人国内": 0,
@@ -92,7 +92,6 @@
       "须开通 Stripe Connect",
       "须通过跨境收款审核",
       "须自行开通 PayPal",
-      "需企业/个体户主体",
       "暂停接收新商品",
       "支付宝实时直达"
     ],

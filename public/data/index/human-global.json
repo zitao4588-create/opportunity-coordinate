@@ -38,7 +38,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -103,7 +103,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -188,7 +188,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -281,7 +281,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -363,7 +363,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -444,7 +444,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -511,7 +511,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -572,7 +572,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -634,7 +634,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -659,93 +659,6 @@
           "by": "EvoMap · 合作政策",
           "url": "https://files.evomap.ai/f88df506756eca07",
           "summary": "英文政策也要求合规及必要批准，最终资格和付款以书面核准及当地法规为准。"
-        }
-      ]
-    }
-  },
-  {
-    "id": "HG-052",
-    "category": "真人国外",
-    "name": "GameDistribution 网页游戏分发",
-    "url": "https://gamedistribution.com/developers/faq/general-questions/when-will-i-get-paid/",
-    "official": true,
-    "reachable": "yes",
-    "status": "rolling",
-    "opportunity_type": "应用与游戏发行",
-    "china_eligibility": "协议将开发方限定为公司或其他法律实体。申请表要求填写所在地，无法证实中国大陆自然人可直接签约。",
-    "identity_requirements": "协议将开发方限定为公司或其他法律实体。申请表要求填写所在地，无法证实中国大陆自然人可直接签约。",
-    "fees_payout": "协议规定开发方拿净收入的 33%，先扣广告服务、托管等约定成本，并剔除无效流量。按累计 100 欧元起付估算，税务资料齐备后按月报可用之日起 60 日内付款。",
-    "current_supply": "向分发平台提供有权授权的独特游戏、宣传图和介绍，接入指定广告和统计组件，质量审核最长约三周。游戏可按非独占方式向全球分发。",
-    "notes": "付款问答写 PayPal 满 50 欧元，协议写 100 欧元。另有历史延付反馈。未确认签约主体、扣费和付款条件前不投入接入成本。协议无固定截止日，通常提前 30 天通知解约。",
-    "ai_policy": "本条未将自动代答、代投或处理客户资料视作已获授权。",
-    "automation_api": "申请和身份核验应由本人完成。",
-    "evidence_urls": [
-      "https://gamedistribution.com/developers/faq/general-questions/when-will-i-get-paid/",
-      "https://gamedistribution.com/developers/partnership/",
-      "https://www.html5gamedevs.com/topic/35325-anyone-using-gamedistributioncom-as-a-publisher/#comment-231852",
-      "https://blog.gamedistribution.com/momo-games-reaches-1-1-million-plays-with-watermelon-suika-game-on-gamedistribution/",
-      "https://static.gamedistribution.com/terms/developer.html",
-      "https://x.com/itsyhy/status/2121480917684535507"
-    ],
-    "last_checked": "2026-12-27",
-    "policy_url": "https://gamedistribution.com/developers/partnership/",
-    "policy_checked_at": "2026-12-27",
-    "access_checked_at": "2026-12-27",
-    "access_result": "verified_online",
-    "confidence": "A",
-    "recommendation": "watch",
-    "money_direction": "income",
-    "china_access": "需核验",
-    "fee_model": "未说明",
-    "facet_type": "应用与游戏发行",
-    "income_model": "佣金分成",
-    "automation_level": "仅真人流程",
-    "evidence_level": 2,
-    "is_agent_radar": false,
-    "monetization_paradigm": "真人参考",
-    "freshness": "fresh",
-    "freshness_label": "新鲜",
-    "age_days": 0,
-    "derived_facets_version": "fresh-2026-12-27",
-    "field_review": {
-      "checked_at": "2026-12-27",
-      "pitch": "把网页游戏分发到合作网站赚广告分成",
-      "gate": "限公司或其他法律实体",
-      "test": "先把合同中签约主体、净收入扣除项和起付额列到一张表。若只有自然人身份，先停在资格核对，不花钱找人接入。",
-      "sources": [
-        {
-          "kind": "受阻",
-          "by": "Frozennnn · HTML5 Game Devs",
-          "date": "2018-10-16",
-          "url": "https://www.html5gamedevs.com/topic/35325-anyone-using-gamedistributioncom-as-a-publisher/#comment-231852",
-          "summary": "Frozennnn 在开发者论坛自述此前拿过款，随后有数月款项延迟，未看到足以核实最终到账的凭证。",
-          "disclosure": "历史个案，无法据此判断今天的延付比例。"
-        },
-        {
-          "kind": "核对",
-          "by": "GameDistribution · Momo Games 案例",
-          "date": "2026-01-12",
-          "url": "https://blog.gamedistribution.com/momo-games-reaches-1-1-million-plays-with-watermelon-suika-game-on-gamedistribution/",
-          "summary": "平台介绍 Anul Agarwal 所在的 Momo Games 发行合成西瓜游戏，2023 年 11 月至 2025 年 9 月累计约 110 万次游玩。",
-          "disclosure": "日期为平台更新日，案例带推广性质，游玩数无法证明实际分账。"
-        },
-        {
-          "kind": "规则",
-          "by": "开发者协议",
-          "url": "https://static.gamedistribution.com/terms/developer.html",
-          "summary": "协议限定公司或其他法律实体，非独占全球分发。开发方获净收入 33%，累计 100 欧元起付，按月报可用日起 60 日内支付，通常提前 30 天通知终止。"
-        },
-        {
-          "kind": "规则",
-          "by": "平台付款问答",
-          "url": "https://gamedistribution.com/developers/faq/general-questions/when-will-i-get-paid/",
-          "summary": "付款问答分别列出 PayPal 50 欧元与银行 100 欧元，示例中 5 月收入在 6 月开票、7 月底支付。"
-        },
-        {
-          "kind": "规则",
-          "by": "合作申请要求",
-          "url": "https://gamedistribution.com/developers/partnership/",
-          "summary": "合作表允许选择未注册公司，仍要求团队名及所在地。平台检查作品原创性、推广素材和广告统计组件，质量审核最长约三周。"
         }
       ]
     }

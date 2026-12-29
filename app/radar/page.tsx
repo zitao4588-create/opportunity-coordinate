@@ -1,3 +1,4 @@
+import './reading.css';
 import type { Metadata } from 'next';
 import RadarWorkspace from '../components/RadarWorkspace';
 import { SITE_URL, currentCatalog, opportunityPath } from '../../lib/opportunity-data';
@@ -6,7 +7,7 @@ import { readStateFromSearch } from '../../lib/radar-state';
 
 const RADAR_TITLE = '全部机会库｜机会坐标';
 const RADAR_DESCRIPTION =
-  '按地区、技能、付款方式查找入选项目。可单独查看避坑记录、规则和亲历反馈。';
+  '按适合人群、技能、付款方式查找入选项目。可单独查看避坑记录、规则和亲历反馈。';
 
 export const metadata: Metadata = {
   title: RADAR_TITLE,
@@ -60,8 +61,8 @@ export default async function RadarPage({ searchParams }: {
   const directoryGroups = [
     { title: '国内 AI 渠道', items: agentRadar.filter(item => item.category === 'Agent 国内' && item.recommendation !== 'avoid') },
     { title: '海外 AI 渠道', items: agentRadar.filter(item => item.category === 'Agent 国外' && item.recommendation !== 'avoid') },
-    { title: '国内接单', items: humanCn.filter(item => item.recommendation !== 'avoid') },
-    { title: '海外远程', items: humanGlobal.filter(item => item.recommendation !== 'avoid') },
+    { title: '国内机会', items: humanCn.filter(item => item.recommendation !== 'avoid') },
+    { title: '海外机会', items: humanGlobal.filter(item => item.recommendation !== 'avoid') },
     { title: '只作避坑', items: opportunities.filter(item => item.recommendation === 'avoid') },
   ];
 

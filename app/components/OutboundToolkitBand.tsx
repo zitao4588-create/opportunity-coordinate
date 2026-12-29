@@ -8,6 +8,7 @@ import { EditorialDialog, SlidingSegmentedRail, useSwappingList } from './Motion
 import ToolLink from './ToolLink';
 
 const categories = [
+  { id: 'all', label: '全部' },
   { id: 'domestic', label: '国内' },
   { id: 'overseas', label: '国外' },
 ] as const;
@@ -50,7 +51,7 @@ function ToolFeedback({ details }: { details: Feedback }) {
 }
 
 export default function OutboundToolkitBand() {
-  const [category, setCategory, panel] = useSwappingList<OutboundToolCategory>('domestic');
+  const [category, setCategory, panel] = useSwappingList<OutboundToolCategory | 'all'>('all');
   const [selected, select] = useState<OutboundTool | null>(null);
   const details = selected && byTool[selected.slug];
   return (
@@ -62,7 +63,7 @@ export default function OutboundToolkitBand() {
       </div>
       <div ref={panel} className="switch-viewport">
         <div className="tools-ledger-list switch-surface" key={category}>
-          {outboundTools.filter(tool => tool.category === category).map(tool => {
+          {outboundTools.filter(tool => category === 'all' || tool.category === category).map(tool => {
             const info = byTool[tool.slug];
             return (
               <div key={tool.slug} className="tool-entry reveal-on-scroll">

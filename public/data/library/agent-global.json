@@ -48,7 +48,7 @@
     "is_agent_radar": true,
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -90,111 +90,7 @@
         }
       ]
     },
-    "spotlight_order": 26,
-    "top10_rank": null
-  },
-  {
-    "id": "AG-019",
-    "category": "Agent 国外",
-    "name": "Microsoft Marketplace · 软件订阅",
-    "url": "https://learn.microsoft.com/en-us/partner-center/marketplace-offers/artificial-intelligence-apps-agents-publish",
-    "official": true,
-    "reachable": "yes",
-    "status": "rolling",
-    "opportunity_type": "工具与接口销售",
-    "china_eligibility": "以有组织工作账号、企业主体和税务收款资料的团队为限，需通过 Partner Center 审核。中国发布者资格不能推导出境内购买权限。",
-    "identity_requirements": "以有组织工作账号、企业主体和税务收款资料的团队为限，需通过 Partner Center 审核。中国发布者资格不能推导出境内购买权限。",
-    "fees_payout": "标准商店费 3%，达到 50 美元起付，按月处理。客户类型、计费周期和实际收款影响付款月份，地区表列中国可收款。",
-    "current_supply": "客户购买后，服务商须激活订阅并提供生命周期通知接口，通过发布验证并持续提供服务。",
-    "notes": "客户未付款、退款和税款都会影响实收。发布者资格与具体买方市场要分别判断。",
-    "ai_policy": "须有权使用代码、数据和素材。收费、审核及售后由发布者负责。",
-    "automation_api": "工具可辅助开发与测试。发布、签约与收款须由本人或授权主体完成。",
-    "evidence_urls": [
-      "https://learn.microsoft.com/en-us/partner-center/marketplace-offers/artificial-intelligence-apps-agents-publish",
-      "https://learn.microsoft.com/en-us/partner-center/marketplace-offers/supported-countries-regions",
-      "https://learn.microsoft.com/en-us/partner-center/marketplace-offers/artificial-intelligence-app-agent-publish-release",
-      "https://learn.microsoft.com/en-us/partner-center/marketplace-offers/payment-thresholds-methods-timeframes",
-      "https://learn.microsoft.com/en-us/partner-center/marketplace-offers/payout-faq",
-      "https://stackoverflow.com/questions/79623414/azure-marketplace-saas-fulfillment-api-operations-always-returning-empty",
-      "https://stackoverflow.com/questions/74855166/azure-marketplace-saas-fulfilment-api-resolving-subscription-php",
-      "https://learn.microsoft.com/azure/marketplace/create-account",
-      "https://learn.microsoft.com/en-us/partner-center/marketplace-offers/payout-policy-details"
-    ],
-    "last_checked": "2026-12-27",
-    "policy_url": "https://learn.microsoft.com/en-us/partner-center/marketplace-offers/artificial-intelligence-apps-agents-publish",
-    "policy_checked_at": "2026-12-27",
-    "access_checked_at": "2026-12-27",
-    "access_result": "verified_online",
-    "confidence": "A",
-    "recommendation": "watch",
-    "money_direction": "income",
-    "china_access": "需核验",
-    "fee_model": "未说明",
-    "facet_type": "工具与接口销售",
-    "income_model": "产品与订阅",
-    "automation_level": "开发与测试辅助",
-    "lifecycle_stage": "S2",
-    "lifecycle_reason": "business_eligibility",
-    "monetization_paradigm": "Skill / MCP / API 按次与订阅",
-    "payout_rail_cn": "需企业/个体户主体",
-    "liquidity_signal": "可上架，销量无保证",
-    "agent_automation_role": "Agent开发维护+平台结算",
-    "evidence_level": 2,
-    "route_id": "microsoft-marketplace-agents",
-    "is_agent_radar": true,
-    "freshness": "fresh",
-    "freshness_label": "新鲜",
-    "age_days": 0,
-    "derived_facets_version": "fresh-2026-12-27",
-    "field_review": {
-      "checked_at": "2026-12-27",
-      "pitch": "中国企业可发布，买方市场还要另查",
-      "gate": "企业发布与税务审核",
-      "test": "先选一个已在使用的企业客户场景，核对其购买地区与可交易方案。再验证订阅激活、停用和计量能否闭环。",
-      "sources": [
-        {
-          "kind": "规则",
-          "by": "微软 · 发布者地区",
-          "url": "https://learn.microsoft.com/en-us/partner-center/marketplace-offers/supported-countries-regions",
-          "summary": "发布者法定居住地支持清单包含 China。"
-        },
-        {
-          "kind": "核对",
-          "by": "微软 · 订阅履约",
-          "url": "https://learn.microsoft.com/en-us/partner-center/marketplace-offers/artificial-intelligence-app-agent-publish-release",
-          "summary": "SaaS 型 Azure 智能体在客户购买后须激活订阅并提供生命周期通知接口。"
-        },
-        {
-          "kind": "核对",
-          "by": "微软 · 付款地区表",
-          "url": "https://learn.microsoft.com/en-us/partner-center/marketplace-offers/payment-thresholds-methods-timeframes",
-          "summary": "付款地区表的中国一行支持 Microsoft Marketplace，最低支付额 50 美元。"
-        },
-        {
-          "kind": "核对",
-          "by": "微软 · 商店费率",
-          "url": "https://learn.microsoft.com/en-us/partner-center/marketplace-offers/payout-faq",
-          "summary": "标准商店服务费 3%，未达 50 美元不能付款。"
-        },
-        {
-          "kind": "受阻",
-          "by": "QTom · Stack Overflow",
-          "date": "2025-05-15",
-          "url": "https://stackoverflow.com/questions/79623414/azure-marketplace-saas-fulfillment-api-operations-always-returning-empty",
-          "summary": "作者正在接入 Azure 市场的 SaaS 订阅。客户改变许可数量后，服务能收到变更通知，但他查询对应操作时总得到空列表，无法按预期核对订单。",
-          "disclosure": "开发阶段的公开求助，只涉及通用 SaaS 订阅履约。没有证据表明该产品属于智能体或已经收到货款。"
-        },
-        {
-          "kind": "受阻",
-          "by": "Tovs · Stack Overflow",
-          "date": "2022-12-19",
-          "url": "https://stackoverflow.com/questions/74855166/azure-marketplace-saas-fulfilment-api-resolving-subscription-php",
-          "summary": "作者在调试工具里能读取 Azure 市场订阅，在自己的网站里却一直报错。次日他补充，调整请求方式和参数处理后，订阅查询才成功。",
-          "disclosure": "这是历史集成案例，未报告客户付款、发布审核或到账情况。"
-        }
-      ]
-    },
-    "spotlight_order": 18,
+    "spotlight_order": 39,
     "top10_rank": null
   },
   {
@@ -247,7 +143,7 @@
     "is_agent_radar": true,
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -291,7 +187,7 @@
         }
       ]
     },
-    "spotlight_order": 20,
+    "spotlight_order": 13,
     "top10_rank": null
   },
   {
@@ -307,7 +203,7 @@
     "identity_requirements": "需发布可用的 MCP 服务、完成收款身份及税务资料。银行转账地区为美国、加拿大、英国、瑞士、挪威和欧盟，未列大陆。",
     "fees_payout": "常规保留不含税订阅价的 80%，订阅最低每月 5 美元，教程列 50 美元起付。问答给其他地区列有 PayPal 选择。",
     "current_supply": "开发者提供稳定调用服务并设订阅价，用户实际付费后才分成。托管套餐有计算量限制。",
-    "notes": "协议写 Stripe Connect，PayPal 具体账户资格和周期缺少同等合同保证。若选择大陆美元电汇，平台放款后还有另一层门槛。",
+    "notes": "协议允许通过 Stripe Connect 或 PayPal 收款。PayPal 由平台人工审核并发放，可能另收手续费。大陆个人账户能否收款、提现及对应费用需单独确认。",
     "ai_policy": "须有权使用代码、数据和素材。收费、审核及售后由发布者负责。",
     "automation_api": "工具可辅助开发与测试。发布、签约与收款须由本人或授权主体完成。",
     "evidence_urls": [
@@ -321,10 +217,10 @@
       "https://api-c.paypal.com/c2/cshelp/article/%E5%A6%82%E4%BD%95%E4%BB%8E%E6%88%91%E7%9A%84paypal%E8%B4%A6%E6%88%B7%E6%8F%90%E5%8F%96%E8%B5%84%E9%87%91%EF%BC%9F-help394",
       "https://www.paypal.com/c2/digital-wallet/paypal-consumer-fees"
     ],
-    "last_checked": "2026-12-27",
+    "last_checked": "2026-12-29",
     "policy_url": "https://mcpize.com/faq",
-    "policy_checked_at": "2026-12-27",
-    "access_checked_at": "2026-12-27",
+    "policy_checked_at": "2026-12-29",
+    "access_checked_at": "2026-12-29",
     "access_result": "verified_online",
     "confidence": "A",
     "recommendation": "watch",
@@ -346,9 +242,9 @@
     "freshness": "fresh",
     "freshness_label": "新鲜",
     "age_days": 0,
-    "derived_facets_version": "fresh-2026-12-27",
+    "derived_facets_version": "fresh-2026-12-29",
     "field_review": {
-      "checked_at": "2026-12-27",
+      "checked_at": "2026-12-29",
       "pitch": "有 PayPal 备选路径，先看能否实际启用",
       "gate": "收款选项因地区而异",
       "test": "先在免费额度内验证一项可重复的功能。对照本人可选收款渠道和起付额，没看到可用方式前不买托管套餐。",
@@ -369,7 +265,7 @@
           "kind": "核对",
           "by": "MCPize · 服务协议",
           "url": "https://mcpize.com/terms",
-          "summary": "第 7 节列常规平台费 20%，部分创始成员有特例。付款条款列 Stripe Connect、身份和税务要求。"
+          "summary": "第 7 节列常规平台费 20%，部分早期服务有例外。收款可选 Stripe Connect 或 PayPal，后者由平台人工审核发款，可能另收费。"
         },
         {
           "kind": "受阻",
@@ -441,7 +337,7 @@
     "is_agent_radar": true,
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -479,7 +375,7 @@
         }
       ]
     },
-    "spotlight_order": 22,
+    "spotlight_order": 16,
     "top10_rank": null
   },
   {
@@ -529,7 +425,7 @@
     "is_agent_radar": true,
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -610,7 +506,7 @@
     "is_agent_radar": true,
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -680,7 +576,7 @@
     "is_agent_radar": true,
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -754,7 +650,7 @@
     "is_agent_radar": true,
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -822,7 +718,7 @@
     "is_agent_radar": true,
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -890,7 +786,7 @@
     "is_agent_radar": true,
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",

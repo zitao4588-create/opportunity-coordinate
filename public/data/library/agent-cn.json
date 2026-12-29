@@ -46,7 +46,7 @@
     "is_agent_radar": true,
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -84,7 +84,7 @@
         }
       ]
     },
-    "spotlight_order": 7,
+    "spotlight_order": 3,
     "decision_score": 25,
     "score_breakdown": {
       "evidence": 25,
@@ -144,7 +144,7 @@
     "is_agent_radar": true,
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -176,7 +176,7 @@
         }
       ]
     },
-    "spotlight_order": 16,
+    "spotlight_order": 21,
     "decision_score": 25,
     "score_breakdown": {
       "evidence": 25,
@@ -241,7 +241,7 @@
     "is_agent_radar": true,
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -298,7 +298,7 @@
         }
       ]
     },
-    "spotlight_order": 27,
+    "spotlight_order": 29,
     "decision_score": 25,
     "score_breakdown": {
       "evidence": 25,
@@ -357,7 +357,7 @@
     "is_agent_radar": true,
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -401,7 +401,7 @@
         }
       ]
     },
-    "spotlight_order": 29,
+    "spotlight_order": 27,
     "decision_score": 25,
     "score_breakdown": {
       "evidence": 25,
@@ -412,176 +412,6 @@
     },
     "top10_reason": "证据完整度 · 仅按有记录的项目计分，不预测收益",
     "top10_rank": 4
-  },
-  {
-    "id": "AG-NEW-009",
-    "category": "Agent 国内",
-    "name": "阿里云云市场 · 数据接口",
-    "url": "https://market.aliyun.com/",
-    "official": true,
-    "reachable": "yes",
-    "status": "rolling",
-    "opportunity_type": "工具与接口销售",
-    "china_eligibility": "数据产品类要求企业实名，营业执照满一年，注册资金至少 100 万元，有一年以上服务经验及每周五天、每天八小时的技术支持。",
-    "identity_requirements": "数据产品类要求企业实名，营业执照满一年，注册资金至少 100 万元，有一年以上服务经验及每周五天、每天八小时的技术支持。",
-    "fees_payout": "购买方付款，数据产品常规费率 5%。按月结算，一般次月中下旬汇至企业支付宝或银行账户，月末订单可能顺延一月。",
-    "current_supply": "企业按订单提供可用的数据接口，配合开票和售后，按确认收货及对应商品退款期进入结算。",
-    "notes": "审核后须缴 3 万元保证金。信控买家未还款可能导致回款延迟，保证金与注册资金须分开核算。",
-    "ai_policy": "须有权使用代码、数据和素材。收费、审核及售后由发布者负责。",
-    "automation_api": "工具可辅助开发与测试。发布、签约与收款须由本人或授权主体完成。",
-    "evidence_urls": [
-      "https://market.aliyun.com/",
-      "https://help.aliyun.com/zh/marketplace/cloud-market-category-qualification",
-      "https://help.aliyun.com/zh/marketplace/deposit-rules-and-payment-methods",
-      "https://help.aliyun.com/zh/marketplace/service-fee-rules-for-alibaba-cloud-marketplace-platform",
-      "https://help.aliyun.com/zh/marketplace/billing-rules",
-      "https://news.sina.com.cn/sx/2023-06-01/detail-imyvuthc2556996.shtml",
-      "https://help.aliyun.com/zh/marketplace/tech-partner-onboarding-process",
-      "https://help.aliyun.com/zh/marketplace/cloud-market-service-provider-entry-agreement"
-    ],
-    "last_checked": "2026-12-27",
-    "policy_url": "https://help.aliyun.com/zh/marketplace/cloud-market-category-qualification",
-    "policy_checked_at": "2026-12-27",
-    "access_checked_at": "2026-12-27",
-    "access_result": "verified_online",
-    "confidence": "A",
-    "recommendation": "watch",
-    "money_direction": "income",
-    "china_access": "需核验",
-    "fee_model": "可能收费",
-    "facet_type": "工具与接口销售",
-    "income_model": "产品与订阅",
-    "automation_level": "开发与测试辅助",
-    "lifecycle_stage": "S2",
-    "lifecycle_reason": "business_eligibility",
-    "monetization_paradigm": "Skill / MCP / API 按次与订阅",
-    "payout_rail_cn": "需企业/个体户主体",
-    "liquidity_signal": "可上架，销量无保证",
-    "agent_automation_role": "Agent开发维护+平台结算",
-    "evidence_level": 2,
-    "route_id": "aliyun-marketplace-bailian-api",
-    "is_agent_radar": true,
-    "freshness": "fresh",
-    "freshness_label": "新鲜",
-    "age_days": 0,
-    "derived_facets_version": "fresh-2026-12-27",
-    "field_review": {
-      "checked_at": "2026-12-27",
-      "pitch": "企业卖数据接口，先算三万元保证金和月结周期",
-      "gate": "仅企业，三万元保证金",
-      "test": "先按数据产品清单比对执照、服务经历、数据授权和客服排班。用现成样例测一次实际调用成本，再评估保证金占用。",
-      "sources": [
-        {
-          "kind": "规则",
-          "by": "阿里云 · 数据产品准入",
-          "url": "https://help.aliyun.com/zh/marketplace/cloud-market-category-qualification",
-          "summary": "数据产品类列出营业年限、注册资金、服务经验、售后时间和接口开发能力。"
-        },
-        {
-          "kind": "核对",
-          "by": "阿里云 · 保证金",
-          "url": "https://help.aliyun.com/zh/marketplace/deposit-rules-and-payment-methods",
-          "summary": "审核后缴保证金 3 万元，未缴不能发布商品。合作期间无违规的，终止合作后可退。"
-        },
-        {
-          "kind": "核对",
-          "by": "阿里云 · 平台费率",
-          "url": "https://help.aliyun.com/zh/marketplace/service-fee-rules-for-alibaba-cloud-marketplace-platform",
-          "summary": "按当月应结算订单实收现金计费，数据产品类 5%。"
-        },
-        {
-          "kind": "核对",
-          "by": "阿里云 · 结算规则",
-          "url": "https://help.aliyun.com/zh/marketplace/billing-rules",
-          "summary": "结算按渠道分别进入企业支付宝与银行账户，最后一日的订单可顺延至隔月。"
-        },
-        {
-          "kind": "访谈",
-          "by": "吴翔 · 青莲网络创始人，新浪新闻刊载",
-          "date": "2023-06-01",
-          "url": "https://news.sina.com.cn/sx/2023-06-01/detail-imyvuthc2556996.shtml",
-          "summary": "吴翔介绍，自家 IT 管理产品已在阿里云市场开店。团队又提出让客户在同一家店购买其他厂商的产品，并由自己负责落地，随后与平台沟通上架和结算流程。",
-          "disclosure": "阿里云峰会合作伙伴访谈，有商业推广背景。案例是企业软件店铺，不代表数据 API 的费率、资质或到账时间。"
-        }
-      ]
-    },
-    "top10_rank": null
-  },
-  {
-    "id": "AG-NEW-019",
-    "category": "Agent 国内",
-    "name": "抖音小游戏广告分成",
-    "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/guide/minigame/release",
-    "official": true,
-    "reachable": "yes",
-    "status": "rolling",
-    "opportunity_type": "小程序与广告",
-    "china_eligibility": "已取得所需游戏资质，并能完成主体认证、对公验证及广告准入。只覆盖已经符合条件的开发者。",
-    "identity_requirements": "已取得所需游戏资质，并能完成主体认证、对公验证及广告准入。只覆盖已经符合条件的开发者。",
-    "fees_payout": "通常半月出明细。已开通日结权益的开发者可在两天后收到明细。企业须按规定交合格发票，再按约定收银行转账。出单日和到账日不同。",
-    "current_supply": "为游戏申请流量主，接入平台允许的广告组件。广告分成与道具内购是两笔业务，分开对账。",
-    "notes": "数据有异议应在 10 个工作日内提出。广告金和任务金不列入现金收入结算单。没有内购资质时不能照搬内购分成比例。",
-    "ai_policy": "须有权使用代码、数据和素材。收费、审核及售后由发布者负责。",
-    "automation_api": "工具可辅助开发与测试。发布、签约与收款须由本人或授权主体完成。",
-    "evidence_urls": [
-      "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/guide/minigame/release",
-      "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/guide/business-guide/revenue/sharingclause/mini-game",
-      "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/guide/business-guide/revenue/introduction/mini-game-reconciliation-guide"
-    ],
-    "last_checked": "2026-12-27",
-    "policy_url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/guide/business-guide/revenue/sharingclause/mini-game",
-    "policy_checked_at": "2026-12-27",
-    "access_checked_at": "2026-12-27",
-    "access_result": "verified_online",
-    "confidence": "A",
-    "recommendation": "watch",
-    "money_direction": "income",
-    "china_access": "需核验",
-    "fee_model": "未说明",
-    "facet_type": "小程序与广告",
-    "income_model": "佣金分成",
-    "automation_level": "开发与测试辅助",
-    "lifecycle_stage": "S2",
-    "lifecycle_reason": "business_eligibility",
-    "monetization_paradigm": "自动化内容与微应用",
-    "payout_rail_cn": "需企业/个体户主体",
-    "liquidity_signal": "用户自行获取",
-    "agent_automation_role": "Agent开发维护+平台结算",
-    "evidence_level": 2,
-    "route_id": "ag-new-019",
-    "is_agent_radar": true,
-    "freshness": "fresh",
-    "freshness_label": "新鲜",
-    "age_days": 0,
-    "derived_facets_version": "fresh-2026-12-27",
-    "field_review": {
-      "checked_at": "2026-12-27",
-      "pitch": "拿已获准上线的小游戏接广告，逐期对账",
-      "gate": "限已完成对公验证的主体",
-      "test": "先核对主体、对公验证、游戏资质和开票能力。把同一账期的现金收入、投放花费、广告金分三栏记。",
-      "sources": [
-        {
-          "kind": "核对",
-          "by": "抖音开放平台 · 上线与广告",
-          "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/guide/minigame/release",
-          "summary": "流量主入口要求先完成主体资质认证和对公验证。内购另有资质与支付要求。"
-        },
-        {
-          "kind": "规则",
-          "by": "抖音开放平台 · 广告收入",
-          "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/guide/business-guide/revenue/sharingclause/mini-game",
-          "summary": "平台写明出单周期、10 个工作日的异议期，以及企业开票和收款时点。"
-        },
-        {
-          "kind": "核对",
-          "by": "抖音开放平台 · 对账示例",
-          "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/guide/business-guide/revenue/introduction/mini-game-reconciliation-guide",
-          "summary": "对账说明将广告金、任务金排除在现金收入账单之外。广告收入以结算单为准。"
-        }
-      ]
-    },
-    "spotlight_order": 40,
-    "top10_rank": null
   },
   {
     "id": "AG-NEW-020",
@@ -630,7 +460,7 @@
     "is_agent_radar": true,
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -676,7 +506,7 @@
         }
       ]
     },
-    "spotlight_order": 31,
+    "spotlight_order": 28,
     "top10_rank": null
   },
   {
@@ -725,7 +555,7 @@
     "is_agent_radar": true,
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -796,7 +626,7 @@
     "is_agent_radar": true,
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",

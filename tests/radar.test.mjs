@@ -1,7 +1,48 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { directoryGroup, entryLabel, getStageDisplay, hasDomesticAgentPayout, liquidityDescription, stageExplanation } from '../lib/opportunity-schema.ts';
-import { buildSearchFromState, displaySourceText, displayText, joinDistinctAiFields, readStateFromSearch, matchesSearch, opportunitySearchParts, sortOpportunities } from '../lib/radar-state.ts';
+import { buildSearchFromState, displaySourceText, displayText, joinDistinctAiFields, readStateFromSearch, matchingRouteIndex, matchesParticipation, matchesSearch, opportunitySearchParts, sortOpportunities } from '../lib/radar-state.ts';
+
+test('search opens the relevant route within an opportunity', () => {
+  const item = { field_review: { routes: [
+    { name: '模型众测', work: '评测模型' },
+    { name: '专业出题', work: '提供领域题目' },
+  ] } };
+  assert.equal(matchingRouteIndex(item, '字节 专业出题'), 1);
+  assert.equal(matchingRouteIndex(item, '领域题目'), 1);
+  assert.equal(matchingRouteIndex(item, ''), 0);
+});
+
+test('audience and first-hand accounts survive sharing, pagination, selection and favorites', () => {
+  for (const scope of ['view=all', 'view=agent&agentView=top', 'view=human&category=human-cn']) {
+    const state = readStateFromSearch('?' + scope + '&audience=程序员&feedback=1&fav=1&page=2&selected=HC-001&q=项目');
+    assert.equal(state.audience, '程序员');
+    assert.equal(state.onlyFeedback, true);
+    assert.deepEqual(readStateFromSearch(buildSearchFromState(state)), state);
+  }
+  assert.equal(readStateFromSearch('?audience=unknown').audience, '');
+  assert.equal(readStateFromSearch('?view=risk&audience=程序员').audience, '');
+});
+
+test('participation matches secondary tags and requires real accounts when requested', () => {
+  const row = { id: 'HC-039', field_review: { sources: [{ kind: '规则' }] } };
+  assert.equal(matchesParticipation(row, '小白友好', false), true);
+  assert.equal(matchesParticipation(row, '小白友好', true), false);
+  row.field_review.sources.push({ kind: '受阻' });
+  assert.equal(matchesParticipation(row, '内容创作者', true), true);
+  assert.equal(matchesParticipation(row, '程序员', true), false);
+  assert.ok(matchesSearch(opportunitySearchParts(row), '小白友好 稿酬'));
+});
+
+test('platform aliases favor the relevant earning path over incidental references', () => {
+  for (const [id, name, query] of [['HG-049', 'X', '推特'], ['HG-049', 'X', 'Twitter'], ['HG-057', 'YouTube', '油管']]) {
+    const direct = { id, name, spotlight_order: 9 };
+    const other = { id: 'other', name: '示例', notes: query, spotlight_order: 1 };
+    const matches = [other, direct].filter(item => matchesSearch(opportunitySearchParts(item), query));
+    assert.equal(matches.length, 2);
+    assert.equal(sortOpportunities(matches, 'default', false, query)[0].id, id);
+  }
+});
 
 test('readable missing information retains the known terms and does not imply free access', () => {
   assert.equal(displayText('not_found'), '公开页面未找到明确说明。');
@@ -99,4 +140,14 @@ test('search can find a disclosed setback alongside an actual eligibility condit
   const parts = opportunitySearchParts({ lifecycle_stage: 'S2', lifecycle_reason: 'residence_required',
     china_eligibility: '要求五年本地居住经历', field_review: { sources: [{ by: '李老师', kind: '受阻', summary: '用时与结算单不符' }] } });
   assert.ok(matchesSearch(parts, '居住地 五年 李老师 受阻 结算单'));
+});
+
+test('old risk bookmarks still open the original overseas opportunity', () => {
+  for (const id of ['HG-049','HG-057']) {
+    const snap = readStateFromSearch('?view=risk&selected=' + id);
+    assert.equal(snap.view, 'human');
+    assert.equal(snap.humanCategory, '真人国外');
+    assert.equal(snap.selectedId, id);
+    assert.equal(readStateFromSearch('?view=risk&selected=' + id, [id]).view, 'risk');
+  }
 });

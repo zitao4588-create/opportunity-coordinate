@@ -1,3 +1,6 @@
+'use client';
+
+import { useState } from 'react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import type { SharedAccount } from '../../lib/shared-accounts';
 import type { FieldRoute } from '../../lib/opportunity-schema';
@@ -12,16 +15,23 @@ export function SharedAccountLink({ group }: { group?: SharedAccount }) {
   ) : null;
 }
 
-export default function FieldRoutes({ id, items, entry }: {
+export default function FieldRoutes({ id, items, entry, initialIndex = 0 }: {
   id: string;
   items?: FieldRoute[];
+  initialIndex?: number;
   entry: 'detail' | 'home';
 }) {
+  const [active, choose] = useState(items?.[initialIndex] ? initialIndex : 0);
   if (!items?.length) return null;
   return (
-    <ol className="field-routes" aria-label="具体做法与计酬">
-      {items.map((route) => (
-        <li key={route.name}>
+    <div className="earning-routes">
+    {items.length > 1 && <div role="group" aria-label="选择赚钱方式">
+      {items.map((route, index) => <button type="button" key={route.name} aria-pressed={index === active}
+        onClick={() => choose(index)}>{route.name}</button>)}
+    </div>}
+    <ol aria-live="polite" className="field-routes" aria-label="具体做法与计酬">
+      {items.map((route, index) => (
+        <li hidden={index !== active} key={route.name}>
           <a href={route.source} data-event="source_click" data-source="evidence" data-entry={entry}
             data-record={id} target="_blank" rel="noopener noreferrer nofollow">
             {route.name}<ArrowUpRight size={15} aria-hidden="true" />
@@ -32,5 +42,6 @@ export default function FieldRoutes({ id, items, entry }: {
         </li>
       ))}
     </ol>
+    </div>
   );
 }

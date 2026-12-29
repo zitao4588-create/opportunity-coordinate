@@ -323,8 +323,8 @@ export const lifecycleReasonLabels: Record<string, string> = {
 };
 
 export const categoryDisplayLabels: Record<Category, string> = {
-  '真人国内': '国内接单与兼职',
-  '真人国外': '海外远程与接单',
+  '真人国内': '国内机会',
+  '真人国外': '海外机会',
   'Agent 国内': '国内 AI 渠道',
   'Agent 国外': '海外 AI 渠道',
 };

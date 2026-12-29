@@ -41,7 +41,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -75,7 +75,7 @@
         }
       ]
     },
-    "spotlight_order": 36
+    "spotlight_order": 37
   },
   {
     "id": "HG-027",
@@ -122,7 +122,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -171,7 +171,7 @@
         }
       ]
     },
-    "spotlight_order": 2
+    "spotlight_order": 9
   },
   {
     "id": "HG-028",
@@ -215,7 +215,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -243,7 +243,7 @@
         }
       ]
     },
-    "spotlight_order": 12
+    "spotlight_order": 15
   },
   {
     "id": "HG-041",
@@ -287,7 +287,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -329,7 +329,7 @@
         }
       ]
     },
-    "spotlight_order": 21
+    "spotlight_order": 6
   },
   {
     "id": "OBS-024",
@@ -340,8 +340,8 @@
     "reachable": "yes",
     "status": "open",
     "opportunity_type": "职位与合同",
-    "china_eligibility": "全球远程，需多种语言或框架的生产经验，愿深入 PHP 和 JavaScript。未单列大陆签约主体。",
-    "identity_requirements": "全球远程，需多种语言或框架的生产经验，愿深入 PHP 和 JavaScript。未单列大陆签约主体。",
+    "china_eligibility": "全球远程，需多种语言或框架的生产经验，愿深入 PHP 和 JavaScript，每年需能出行 3 至 4 周。未单列大陆签约主体。",
+    "identity_requirements": "全球远程，需多种语言或框架的生产经验，愿深入 PHP 和 JavaScript，每年需能出行 3 至 4 周。未单列大陆签约主体。",
     "fees_payout": "录用后由 Automattic 支薪，全球岗位标示 7 万至 17 万美元，以当地货币支付。发薪周期以合同为准。",
     "current_supply": "为 Automattic 产品开发上线功能，通过书面筛选、面试及可能的代码测试或试做，团队会评估解决问题和沟通能力。",
     "notes": "部分岗位试做可达 20 小时，未核实该岗是否付试做费。先问清所在地签约和试做报酬，条件不符就停。",
@@ -356,10 +356,10 @@
       "https://automattic.com/work-with-us/jobs/",
       "https://automattic.com/global-hiring-guidelines/"
     ],
-    "last_checked": "2026-12-27",
+    "last_checked": "2026-12-29",
     "policy_url": "https://automattic.com/work-with-us/job/experienced-software-engineer/",
-    "policy_checked_at": "2026-12-27",
-    "access_checked_at": "2026-12-27",
+    "policy_checked_at": "2026-12-29",
+    "access_checked_at": "2026-12-29",
     "access_result": "verified_online",
     "confidence": "A",
     "recommendation": "watch",
@@ -379,9 +379,9 @@
     "freshness": "fresh",
     "freshness_label": "新鲜",
     "age_days": 0,
-    "derived_facets_version": "fresh-2026-12-27",
+    "derived_facets_version": "fresh-2026-12-29",
     "field_review": {
-      "checked_at": "2026-12-27",
+      "checked_at": "2026-12-29",
       "pitch": "用真实上线经历申请全球远程工程岗",
       "gate": "有生产开发经验",
       "test": "先读申请页关于工程判断的开放题，用一次真实上线经历写下选择、取舍和结果，无须先做新项目。",
@@ -415,7 +415,7 @@
         }
       ]
     },
-    "spotlight_order": 30
+    "spotlight_order": 34
   },
   {
     "id": "OBS-041",
@@ -460,7 +460,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -482,7 +482,7 @@
         }
       ]
     },
-    "spotlight_order": 33
+    "spotlight_order": 40
   },
   {
     "id": "OBS-084",
@@ -527,7 +527,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -549,7 +549,7 @@
         }
       ]
     },
-    "spotlight_order": 39
+    "spotlight_order": 41
   },
   {
     "id": "OBS-132",
@@ -596,7 +596,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -635,7 +635,7 @@
         }
       ]
     },
-    "spotlight_order": 14
+    "spotlight_order": 33
   },
   {
     "id": "HG-043",
@@ -678,7 +678,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -722,7 +722,7 @@
       ],
       "affiliation": true
     },
-    "spotlight_order": 32
+    "spotlight_order": 26
   },
   {
     "id": "HG-046",
@@ -765,7 +765,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -808,7 +808,69 @@
         }
       ]
     },
-    "spotlight_order": 9
+    "spotlight_order": 20
+  },
+  {
+    "id": "HG-049",
+    "category": "真人国外",
+    "name": "X · 原创内容奖励",
+    "url": "https://help.x.com/en/using-x/original-content-rewards",
+    "official": true,
+    "reachable": "yes",
+    "status": "rolling",
+    "opportunity_type": "创作与会员",
+    "china_eligibility": "中国大陆未列入支持地区。居住在开放地区、年满 18 岁的个人需有合规账号、符合要求的付费订阅、至少 500 名认证关注者，近 90 天获认证用户主页时间线展示至少 50 万次，回复不算。达标仍需审核。",
+    "identity_requirements": "中国大陆未列入支持地区。居住在开放地区、年满 18 岁的个人需有合规账号、符合要求的付费订阅、至少 500 名认证关注者，近 90 天获认证用户主页时间线展示至少 50 万次，回复不算。达标仍需审核。",
+    "fees_payout": "X 每两周处理一次付款，满 30 美元起付。美国用户用 X Money，其他支持地区需连接 Stripe 并核验身份。订阅费按套餐另付，没有固定千次展示报价。",
+    "current_supply": "持续发布自己的文章、图片或视频。付费用户在主页时间线看到至少一半帖文才可能计入奖励，同一用户反复看同一帖只计一次，推广展示不计。",
+    "notes": "旧分成已于 2026 年 9 月 7 日结束。居住地不符或无法本人收款时，不要为奖励购买订阅。自动生成或自动发布的内容不计。",
+    "ai_policy": "自动生成或自动发布的内容不符合奖励条件。",
+    "automation_api": "申请和身份核验应由本人完成。",
+    "evidence_urls": [
+      "https://help.x.com/en/using-x/original-content-rewards",
+      "https://help.x.com/en/using-x/creator-revenue-sharing"
+    ],
+    "last_checked": "2026-12-29",
+    "policy_url": "https://help.x.com/en/using-x/original-content-rewards",
+    "policy_checked_at": "2026-12-29",
+    "access_checked_at": "2026-12-29",
+    "access_result": "verified_online",
+    "confidence": "A",
+    "recommendation": "watch",
+    "money_direction": "income",
+    "china_access": "不可参与",
+    "fee_model": "可能收费",
+    "facet_type": "创作与会员",
+    "income_model": "奖金与资助",
+    "automation_level": "仅真人流程",
+    "evidence_level": 2,
+    "is_agent_radar": false,
+    "monetization_paradigm": "真人参考",
+    "freshness": "fresh",
+    "freshness_label": "新鲜",
+    "age_days": 0,
+    "derived_facets_version": "fresh-2026-12-29",
+    "field_review": {
+      "checked_at": "2026-12-29",
+      "pitch": "原创帖获得合格展示后，按平台规则领取奖励",
+      "gate": "限支持地区，需付费订阅",
+      "test": "在创作者工作室打开 Original Content Rewards，先查居住地、认证关注者和近 90 天主页展示。用总浏览数估算容易把回复和重复展示算进去。",
+      "sources": [
+        {
+          "kind": "规则",
+          "by": "X · 原创奖励规则",
+          "url": "https://help.x.com/en/using-x/original-content-rewards",
+          "summary": "列出地区、套餐、关注者和展示门槛，并说明合格展示、自动发布限制、起付金额与身份核验。"
+        },
+        {
+          "kind": "核对",
+          "by": "X · 旧分成公告",
+          "url": "https://help.x.com/en/using-x/creator-revenue-sharing",
+          "summary": "旧计划已停止，原有参与者需要到创作者工作室申请新的原创内容奖励。"
+        }
+      ]
+    },
+    "spotlight_order": 17
   },
   {
     "id": "HG-050",
@@ -853,7 +915,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -936,7 +998,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -984,7 +1046,7 @@
         }
       ]
     },
-    "spotlight_order": 37
+    "spotlight_order": 35
   },
   {
     "id": "HG-053",
@@ -1030,7 +1092,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -1118,7 +1180,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -1160,7 +1222,7 @@
         }
       ]
     },
-    "spotlight_order": 38
+    "spotlight_order": 36
   },
   {
     "id": "HG-055",
@@ -1211,7 +1273,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -1265,6 +1327,89 @@
         }
       ]
     },
-    "spotlight_order": 25
+    "spotlight_order": 30
+  },
+  {
+    "id": "HG-057",
+    "category": "真人国外",
+    "name": "YouTube · 视频广告分成",
+    "url": "https://support.google.com/youtube/answer/72851?hl=zh-Hans",
+    "official": true,
+    "reachable": "yes",
+    "status": "rolling",
+    "opportunity_type": "创作与会员",
+    "china_eligibility": "中国大陆未列入合作伙伴计划。居住在开放地区的频道需 1000 位订阅者，并达到近 12 个月 4000 小时有效公开长视频观看，或近 90 天 1000 万次有效公开 Shorts 观看。还需通过频道审核并关联 AdSense。",
+    "identity_requirements": "中国大陆未列入合作伙伴计划。居住在开放地区的频道需 1000 位订阅者，并达到近 12 个月 4000 小时有效公开长视频观看，或近 90 天 1000 万次有效公开 Shorts 观看。还需通过频道审核并关联 AdSense。",
+    "fees_payout": "观看页广告按净收入的 55% 分成，Shorts 按分配给创作者的金额取 45%。Google 经 AdSense 按月支付，美元账户满 100 美元且未被暂停付款时，通常于当月 21 至 26 日发款，银行入账另需时间。",
+    "current_supply": "通过审核后接受对应的创收模块，给符合广告要求的视频开启创收。长视频观看页和 Shorts 动态广告分别计费。",
+    "notes": "订阅会员功能的较低门槛不适用于广告。Shorts 动态观看时长不计入 4000 小时。居住地不符或无法完成收款验证时，不为冲门槛买量。",
+    "ai_policy": "需具备发布及商业使用权，按平台规定声明生成内容。",
+    "automation_api": "申请和身份核验应由本人完成。",
+    "evidence_urls": [
+      "https://support.google.com/youtube/answer/72851?hl=zh-Hans",
+      "https://support.google.com/youtube/answer/7101720?hl=zh-Hans",
+      "https://support.google.com/youtube/answer/72902?hl=zh-Hans",
+      "https://support.google.com/adsense/answer/1709871?hl=zh-Hans",
+      "https://support.google.com/adsense/answer/7164703?hl=zh-Hans"
+    ],
+    "last_checked": "2026-12-29",
+    "policy_url": "https://support.google.com/youtube/answer/72851?hl=zh-Hans",
+    "policy_checked_at": "2026-12-29",
+    "access_checked_at": "2026-12-29",
+    "access_result": "verified_online",
+    "confidence": "A",
+    "recommendation": "watch",
+    "money_direction": "income",
+    "china_access": "不可参与",
+    "fee_model": "未说明",
+    "facet_type": "创作与会员",
+    "income_model": "佣金分成",
+    "automation_level": "仅真人流程",
+    "evidence_level": 2,
+    "is_agent_radar": false,
+    "monetization_paradigm": "真人参考",
+    "freshness": "fresh",
+    "freshness_label": "新鲜",
+    "age_days": 0,
+    "derived_facets_version": "fresh-2026-12-29",
+    "field_review": {
+      "checked_at": "2026-12-29",
+      "pitch": "长视频靠观看页广告分成，Shorts 按分配额分成",
+      "gate": "限合作计划地区，需 1000 位订阅者",
+      "test": "先查合作计划支持地区，在 YouTube 工作室的创收页读取两项进度，按现有作品选择更接近的达标方式。",
+      "sources": [
+        {
+          "kind": "规则",
+          "by": "YouTube · 合作伙伴计划",
+          "url": "https://support.google.com/youtube/answer/72851?hl=zh-Hans",
+          "summary": "列出申请要求、工作室操作和有效观看数据的计算范围。"
+        },
+        {
+          "kind": "核对",
+          "by": "YouTube · 支持地区",
+          "url": "https://support.google.com/youtube/answer/7101720?hl=zh-Hans",
+          "summary": "地区列表中有香港和台湾，未列中国大陆。"
+        },
+        {
+          "kind": "核对",
+          "by": "YouTube · 广告收入",
+          "url": "https://support.google.com/youtube/answer/72902?hl=zh-Hans",
+          "summary": "观看页和 Shorts 的分成比例及计算基数不同。"
+        },
+        {
+          "kind": "核对",
+          "by": "AdSense · 起付金额",
+          "url": "https://support.google.com/adsense/answer/1709871?hl=zh-Hans",
+          "summary": "美元账户的起付金额是 100 美元，其他币种有单独门槛。"
+        },
+        {
+          "kind": "核对",
+          "by": "AdSense · 发款时间",
+          "url": "https://support.google.com/adsense/answer/7164703?hl=zh-Hans",
+          "summary": "上个月的 YouTube 最终收入通常在本月 7 至 12 日记入余额，发款和银行入账是两个时间点。"
+        }
+      ]
+    },
+    "spotlight_order": 14
   }
 ]

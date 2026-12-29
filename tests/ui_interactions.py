@@ -1,8 +1,40 @@
 """Run via ui-smoke.py against the local production build only."""
 import re
+import json
+from pathlib import Path
 from urllib.parse import parse_qs, urljoin, urlsplit
 
 from playwright.sync_api import expect
+
+
+def check_opportunity_lines(page):
+    """Both lists show the full audience and source, even when the summary moves down."""
+    rows = page.locator('.opportunity-line')
+    rows.first.wait_for()
+    broken = rows.evaluate_all("""rows => rows.flatMap(row => {
+        const get = sel => row.querySelector(sel)
+        const box = sel => get(sel).getBoundingClientRect()
+        const title = box('.reading-title'), tags = box('.audience-tags')
+        const brief = box('.reading-brief'), mark = box('.evidence-mark')
+        const arrow = box('.s1-chevron, .col-caret')
+        const labels = [...row.querySelectorAll('.audience-tag')]
+        const visible = el => el.getBoundingClientRect().width > 1 &&
+          el.scrollWidth <= el.clientWidth + 1 && el.scrollHeight <= el.clientHeight + 1
+        const fullLabels = labels.length && labels.every(el => visible(el) &&
+          el.innerText === el.dataset.audience && !el.querySelector('svg') &&
+          getComputedStyle(el).backgroundColor !== 'rgba(0, 0, 0, 0)')
+        const sideBySide = tags.left >= title.right && tags.top < title.bottom &&
+          tags.bottom > title.top && tags.right <= arrow.left + 1
+        const inline = brief.left >= tags.right && mark.right <= arrow.left + 1
+        const stacked = Math.min(brief.top, mark.top) >= Math.max(title.bottom, tags.bottom) - 1
+        const ok = fullLabels && sideBySide && visible(get('.evidence-label')) &&
+          visible(get('.reading-title')) && visible(get('.reading-brief')) &&
+          brief.right <= mark.left + 1 && mark.right <= innerWidth && arrow.right <= innerWidth &&
+          (inline || stacked) && row.scrollWidth <= row.clientWidth + 1
+        return ok ? [] : [{name:get('.reading-title').innerText, fullLabels, sideBySide, inline,
+          stacked, title, tags, brief, mark, arrow}]
+    })""")
+    assert not broken, (page.viewport_size, broken[:2])
 
 
 def check_navigation(page, visit, width):
@@ -17,9 +49,9 @@ def check_navigation(page, visit, width):
     page.on('request', track_archive)
     visit('/radar?view=agent&agentView=top')
     assert not requests, requests
-    # The featured list must expose the payment rail at phone, tablet and
+    # The featured list must expose the earning mechanism at phone, tablet and
     # two-column widths, even before someone opens the details.
-    featured = page.locator('.ledger-row.top-compact .col-payout').first
+    featured = page.locator('.ledger-row .reading-brief').first
     if featured.count():
         expect(featured).to_be_visible()
         if width == 1280:
@@ -65,7 +97,9 @@ def check_navigation(page, visit, width):
     expect(rows).to_have_count(0)
     page.get_by_role('button', name='查看国内收款渠道').click()
     expect(rows.filter(has_text='SkillPay').first).to_be_visible()
-    expect(rows.first.locator('.payout-ok')).to_be_visible()
+    domestic = {r['id'] for r in json.loads(Path('public/data/agent-radar.json').read_text())
+                if r['lifecycle_stage'] == 'S1' and r['recommendation'] == 'priority' and r['money_direction'] == 'income'}
+    assert set(rows.evaluate_all('els => els.map(el => el.dataset.rowId)')) <= domestic
     assert 'cnPay=1' in page.url
 
     visit('/radar?view=agent&agentView=watch')
@@ -122,7 +156,7 @@ def check_navigation(page, visit, width):
     page.keyboard.press('Control+k')
     expect(search).to_be_focused()
     search.fill('Adobe')
-    page.locator('.cross-tab-jumps button', has_text='海外远程').first.click()
+    page.locator('.cross-tab-jumps button', has_text='海外机会').first.click()
     expect(search).to_have_value('Adobe')
     rows.filter(has_text='Adobe').first.wait_for()
     clear = page.get_by_role('button', name='清空搜索')
@@ -143,7 +177,7 @@ def check_navigation(page, visit, width):
     visit('/radar?view=agent&agentView=top')
     route_pattern = '**/data/library/human-cn.json*'
     page.route(route_pattern, offline)
-    page.locator('.primary-tabs button',has_text='真人接单').click()
+    page.locator('.primary-tabs button',has_text='个人机会').click()
     page.get_by_role('alert').wait_for()
     assert rows.count() == 0
     page.unroute(route_pattern, offline)
@@ -174,17 +208,7 @@ def check_navigation(page, visit, width):
     if width < 1120:
         check_saved_sheets(page, visit)
         visit('/radar?view=agent&agentView=watch')
-        badges = page.locator('.ledger-row .stage-tag')
-        badges.first.wait_for()
-        # Each Chinese phrase must fit on one line, even when the badge wraps.
-        broken = badges.evaluate_all("""badges => badges.filter(badge =>
-            [...badge.children].some(part => {
-                const range = document.createRange();
-                range.selectNodeContents(part);
-                return new Set([...range.getClientRects()].map(r => Math.round(r.bottom))).size > 1;
-            }) || badge.scrollWidth > badge.clientWidth + 1
-        ).map(badge => badge.textContent)""")
-        assert not broken, broken
+        check_opportunity_lines(page)
     check_excerpts(page, visit)
     print('PASS', width, 'filters, history, cross-tab search, retry, pagination, index, 404 recovery', flush=True)
 
@@ -309,7 +333,7 @@ def check_motion(browser, base):
     rail = page.locator('.landing-s1-band .segmented-rail')
     rail.locator('button').first.press('ArrowRight')
     expect(rail.locator('button').nth(1)).to_have_attribute('aria-pressed', 'true')
-    page.wait_for_function("effects.includes('liquid-tail:transform') && effects.includes('segmented-thumb:transform')")
+    page.wait_for_function("effects.includes('segmented-thumb:transform')")
     rail.locator('button').nth(1).press('Home')
     expect(rail.locator('button').first).to_be_focused()
     for theme in ('dark', 'light'):
@@ -341,5 +365,5 @@ def check_motion(browser, base):
     page.wait_for_function("effects.includes('dissolve') && effects.includes('island-out')")
     page.wait_for_function("!document.querySelector('.dissolve-origin, .feedback-pill, .feedback-island:popover-open')")
     assert not errors, errors
-    print('PASS photo fade, rapid theme changes, liquid, no lens, edge, keyboard, stack, island, bookmark, particle cleanup', flush=True)
+    print('PASS photo fade, rapid theme changes, sliding underline, no lens, edge, keyboard, stack, island, bookmark, particle cleanup', flush=True)
     page.close()

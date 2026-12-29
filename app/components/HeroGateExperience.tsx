@@ -2,15 +2,17 @@
 
 import type { OutboundTool } from '../../lib/outbound-tools.mjs';
 import ToolLink from './ToolLink';
+import { profile } from '../../lib/participation';
 import { useState } from 'react';
-import { ArrowRight, ArrowUpRight, ChevronDown, MessageCircle, SlidersHorizontal } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronDown, SlidersHorizontal } from 'lucide-react';
 import { categorySlugs, opportunityPath, type Category, type FieldReview, type FieldSource } from '../../lib/opportunity-schema';
 import { SlidingSegmentedRail, useSwappingList } from './MotionPrimitives';
 import FieldRoutes, { SharedAccountLink } from './FieldRoutes';
 import type { SharedAccount } from '../../lib/shared-accounts';
 import MeasureText from './MeasureText';
+import { OpportunitySummary, ReadingFilters } from './OpportunityMarks';
 
-export type ShowcaseChannelItem = Pick<FieldReview, 'gate' | 'pitch' | 'routes'> & {
+export type ShowcaseChannelItem = Pick<FieldReview, 'test' | 'routes'> & {
   tool: OutboundTool | null;
   id: string;
   name: string;
@@ -19,7 +21,6 @@ export type ShowcaseChannelItem = Pick<FieldReview, 'gate' | 'pitch' | 'routes'>
   work: string;
   pay: string;
   policy: string;
-  limited: boolean;
   voice?: FieldSource;
   shared?: SharedAccount;
   caution: string;
@@ -30,8 +31,8 @@ type Scenario = 'all' | Category;
 
 const scenarios = [
   { id: 'all', label: '全部精选' },
-  { id: '真人国内', label: '国内接单' },
-  { id: '真人国外', label: '海外远程' },
+  { id: '真人国内', label: '国内机会' },
+  { id: '真人国外', label: '海外机会' },
   { id: 'Agent 国内', label: '国内 AI' },
   { id: 'Agent 国外', label: '海外 AI' },
 ] as const;
@@ -48,9 +49,11 @@ function RowBody({ item }: { item: ShowcaseChannelItem }) {
     <div className="s1-expanded-box">
       <div className="s1-expanded-main">
         <dl className="pick-facts">
-          <div><dt>谁能做</dt><dd><MeasureText value={item.eligibility} /></dd></div>
-          <div><dt>交付什么</dt><dd><MeasureText value={item.work} /></dd></div>
-          <div><dt>怎么结算</dt><dd><MeasureText value={item.pay} /></dd></div>
+          <div><dt>我能做吗</dt><dd><MeasureText value={item.eligibility} /></dd></div>
+          <div><dt>钱怎么到手</dt><dd><MeasureText value={item.pay} /></dd></div>
+          <div><dt>先做哪一步</dt><dd><MeasureText value={item.test} /></dd></div>
+          <div><dt>先别投入</dt><dd><MeasureText value={item.caution} /></dd></div>
+          <div><dt>具体做什么</dt><dd><MeasureText value={item.work} /></dd></div>
         </dl>
         <FieldRoutes id={id} items={item.routes} entry="home" />
         {voice && (
@@ -65,7 +68,6 @@ function RowBody({ item }: { item: ShowcaseChannelItem }) {
             <small>{voice.disclosure}</small>
           </div>
         )}
-        <p className="voice-caution"><strong>容易忽略</strong><MeasureText value={item.caution} /></p>
         {quickstart && (
           <div className="s1-quickstart">
             <div className="s1-quickstart-prereq"><strong>开始前　</strong>{quickstart.prerequisite}</div>
@@ -108,22 +110,11 @@ function PickRow({ item, index }: { item: ShowcaseChannelItem; index: number }) 
       }
     });
   }
-  const { voice } = item;
-  const badge = voice?.badge ?? (voice?.kind === '受阻' ? '受阻记录' : voice?.kind === '访谈' ? '公开访谈' : '作者亲历');
   return (
     <div className={'s1-row-item' + (open ? ' is-expanded' : '')} data-pick={item.id}>
-      <button type="button" className="s1-row-trigger" aria-expanded={Boolean(open)}
+      <button type="button" className="s1-row-trigger opportunity-line" aria-expanded={Boolean(open)}
         aria-controls={panelId} onClick={event => toggle(event.currentTarget)}>
-        <span className="s1-row-rank tabular">{String(index + 1).padStart(2, '0')}</span>
-        <span className="s1-row-identity">
-          <span className="s1-row-short">{item.name}</span>
-          <span className="s1-row-tag">{item.pitch}</span>
-        </span>
-        <span className="s1-row-rail">{item.limited && <span className="limited-key">有条件</span>}{item.gate}</span>
-        <span className="s1-row-pill-meta" data-voice={voice?.kind ?? '规则'}>
-          {voice && <MessageCircle size={13} strokeWidth={1.6} aria-hidden="true" />}
-          {voice ? badge : '规则与流程'}
-        </span>
+        <OpportunitySummary rank={index + 1} id={item.id} name={item.name} voice={item.voice} />
         <span className={'s1-chevron' + (open ? ' rotated' : '')} aria-hidden="true">
           <ChevronDown size={16} strokeWidth={1.5} />
         </span>
@@ -143,7 +134,13 @@ export default function HeroGateExperience({ items, counts, total, checked }: {
 }) {
   const [scenario, select, panel] = useSwappingList<Scenario>('all');
   const [voicesOnly, setVoicesOnly] = useState(false);
-  const list = scenario === 'all' ? items : items.filter(item => item.category === scenario);
+  const [audience, setAudience] = useState('');
+  const list = items.filter(item => (scenario === 'all' || item.category === scenario)
+    && (!audience || profile(item.id).tags.includes(audience)));
+  const [path, query] = browse(scenario).split('?');
+  const params = new URLSearchParams(query);
+  if (audience) params.set('audience', audience);
+  if (voicesOnly) params.set('feedback', '1');
   const withVoices = list.filter(item => item.voice);
   const rows = voicesOnly ? withVoices : list;
   const available = scenario === 'all' ? total : counts[scenario];
@@ -156,35 +153,33 @@ export default function HeroGateExperience({ items, counts, total, checked }: {
   return (
     <div className="s1-ledger-section pick-ledger">
       <div className="s1-header-row">
-        <h2 id="s1-heading">本期精选 <span className="pick-total tabular">{items.length}</span></h2>
+        <h2 id="s1-heading">本期精选</h2>
         <details className="pick-method">
-          <summary><SlidersHorizontal size={14} aria-hidden="true" />怎么筛的</summary>
+          <summary><SlidersHorizontal size={14} aria-hidden="true" />怎么选的</summary>
           <p>先看是否有实际需求或可用的销售渠道，再查参与资格、交付要求、付款方与成本。无法确认的项目不进机会库。</p>
-          <p>首页按准入难度、结算、成本、客源、地区和公开经历排序。同等条件下交错展示不同方向。仅有定价、点赞或广告承诺的内容不加分。</p>
-          <p>有条件的项目只适合符合所列资格的人。作者自述与平台报价分开记录，推广关系不影响排序。核对日期为 {checked}。</p>
+          <p>先看这条赚钱方式适合多少人，再看门槛、成本、结算和实际经历。不同职业和收入方式穿插展示，序号不代表收入高低。</p>
+          <p>小白友好指初次尝试成本低，不保证有收入。作者自述与平台报价分开记录，推广关系不影响排序。最近核对于 {checked}。</p>
         </details>
       </div>
       <div className="pick-controls">
         <SlidingSegmentedRail ariaLabel="按赚钱场景切换" options={scenarios} value={scenario} onChange={next => { if (scenario !== next) { showFirstMatch(); select(next); } }} />
         <div className="pick-actions">
-          <button type="button" className="pick-voices btn-press" aria-pressed={voicesOnly}
-            onClick={() => { showFirstMatch(); setVoicesOnly(!voicesOnly); }}>
-            <MessageCircle size={15} strokeWidth={1.6} aria-hidden="true" />
-            只看真人反馈 <span className="tabular">{withVoices.length}</span>
-          </button>
-          <span className="pick-count tabular" role="status">显示 {rows.length} 项</span>
+          <ReadingFilters audience={audience} feedback={voicesOnly}
+            onAudience={value => { showFirstMatch(); setAudience(value); }}
+            onToggle={() => { showFirstMatch(); setVoicesOnly(value => !value); }} />
+          <span className="pick-count tabular" role="status">{rows.length} 项</span>
         </div>
       </div>
       <div ref={panel} className="switch-viewport">
-        <div className="s1-list switch-surface" key={scenario + Number(voicesOnly)}>
+        <div className="s1-list switch-surface" key={scenario + audience + Number(voicesOnly)}>
           {rows.map((item, index) => <PickRow key={item.id} item={item} index={index} />)}
           {!rows.length && <p className="empty-selection">{voicesOnly ? '这组暂时没有可引用的真人经历。关闭反馈筛选可查看其他项目。' : '这组暂时没有符合近期核对条件的精选。'}</p>}
         </div>
       </div>
       <div className="s1-band-foot">
         <a className="s1-workbench-link" href="#picks">回到筛选 ↑</a>
-        <a href={browse(scenario)} className="s1-workbench-link">
-          浏览{scenario === 'all' ? '机会库' : '该分类'}全部 {available} 项
+        <a href={path + (params.size ? "?" + params : "")} className="s1-workbench-link">
+          {audience || voicesOnly ? '在机会库继续筛选' : '浏览' + (scenario === 'all' ? '机会库' : '该分类') + '全部 ' + available + ' 项'}
           <ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" />
         </a>
       </div>

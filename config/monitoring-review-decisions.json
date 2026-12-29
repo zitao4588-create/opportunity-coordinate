@@ -1,242 +1,236 @@
 {
   "schema_version": "1.0",
-  "review_snapshot_at": "2026-12-27T12:03:48.457Z",
-  "reviewed_at": "2026-12-27T12:05:28.550Z",
+  "review_snapshot_at": "2026-12-29T06:34:28.208Z",
+  "reviewed_at": "2026-12-29T06:35:03.100Z",
   "reviewer": "codex-source-review",
   "decisions": [
-    {
-      "id": "AG-NEW-009",
-      "decision": "accepted_dynamic_change",
-      "action": "source_rechecked",
-      "note": "云市场入口仍列数据接口，已复读类目准入、保证金、技术服务费和结算文件。数据产品常规费率 5%，入驻后保证金 3 万元，依旧只适合具备条件的企业。"
-    },
     {
       "id": "AG-NEW-018",
       "decision": "accepted_dynamic_change",
       "action": "source_rechecked",
-      "note": "个人开通公告要求小程序已上线、前一日活跃至少 50 人。个人结算条款另要求按月核对后从余额提现到银行卡。排除已下线类目，未将累计访客当作活跃人数。"
-    },
-    {
-      "id": "AG-NEW-019",
-      "decision": "accepted_dynamic_change",
-      "action": "source_rechecked",
-      "note": "复读发布与财务对账说明，须先完成主体和对公验证。企业开票、半月出单和具备日结权益的账户分开表述，广告金不计入可提现现金。"
+      "note": "抖音开放平台个人主体公告明确要求小程序已上线、前一日活跃用户至少50人。同一超级管理员的广告收入合并出月账单，确认审核后才可申请银行卡提现。"
     },
     {
       "id": "AG-NEW-005",
       "decision": "accepted_dynamic_change",
-      "action": "source_rechecked",
-      "note": "MCPize 开发者页与问答列常规 80% 分成、月价 5 美元起、余额 50 美元起付。服务协议主要列 Stripe Connect，问答中的 PayPal 方案只作有条件选项。"
-    },
-    {
-      "id": "AG-019",
-      "decision": "accepted_dynamic_change",
-      "action": "source_rechecked",
-      "note": "微软发布、履约与付款文件确认客户购买后要激活订阅。发布与付款地区分开核对，付款表列中国。标准商店费 3%，满 50 美元起付，保留企业和税务要求。"
+      "action": "source_updated",
+      "note": "MCPize 现行协议第7条明确支持 Stripe Connect 和 PayPal，后者人工审核发放且可能另收费。问答列月费5美元起、通常分得不含税价格的80%，教程列50美元起付。大陆个人账户收款资格仍须单独确认。"
     },
     {
       "id": "AG-NEW-006",
       "decision": "accepted_dynamic_change",
       "action": "source_rechecked",
-      "note": "API Hub 仍提供销售入口。收款说明正文列明 25% 市场服务费，另扣 PayPal 费用。算例保留旧费率，已按正文重算并保留冲突提示。"
+      "note": "RapidAPI 结算文档明确市场费25%，另扣 PayPal 处理费，仅支持 PayPal。文末三笔各10美元仍算作24美元，与正文费率不符，按正文应为22.50美元再扣支付费。"
+    },
+    {
+      "id": "HC-010",
+      "decision": "checked_alternate_source",
+      "action": "source_rechecked",
+      "note": "68Design 帮助页要求至少3年经验和6套实际案例，入驻上架免费。独立站厨电渲染项目预算1000至2000元，合作流程要求先托管，验收确认结算后交源文件。"
     },
     {
       "id": "HC-037",
       "decision": "accepted_dynamic_change",
       "action": "source_rechecked",
-      "note": "匿名浏览器展开计算机方向，确认学历和年限。按小时招募与两条按件示例分开，协议要求按约验收、开票。页面倒计时两次相同，未当作截止日期。"
+      "note": "晓天睿士公开招聘数据中，计算机科学与人工智能方向要求指定院校本科及以上、相关专业和至少3年开发经验，参考500至1000元每小时，以项目定价为准。协议规定按验收转账，个人也须按约开票。"
     },
     {
       "id": "HC-042",
       "decision": "accepted_dynamic_change",
       "action": "source_rechecked",
-      "note": "阿里云大使推广页与协议、结算问答均已核对。客户关联 90 天，基础奖励通常第 31 天结云气值，单客户佣金达 1 万元的另分期，不把积分入账认作银行到账。"
+      "note": "阿里云招募页列90天客户关联期。帮助中心按单客户佣金区分，低于1万元在30天后一次到账，达到1万元分两期各50%。客户关联不保证订单符合返佣条件。"
     },
     {
-      "id": "HC-045",
+      "id": "HC-048",
       "decision": "accepted_dynamic_change",
       "action": "source_rechecked",
-      "note": "百度云大使活动页和规则对企业资格的说法有出入，仅保留两者都支持的个人条件。20%、20%、20%、40% 表示返利发放进度，不能当佣金率。"
+      "note": "星图任务权限表对图文投稿列粉丝至少1000人、有效粉丝至少500人。任务说明允许预算耗尽提前停止，通常公示3天、周四结算，具体以任务页为准。"
+    },
+    {
+      "id": "HC-014",
+      "decision": "accepted_dynamic_change",
+      "action": "source_rechecked",
+      "note": "设计DNA入驻问答要求人工审核后发邀请码。结算规则列雇主终审通过、当月20日前结账及税前5%技术服务费。任务中心仍有税前3元且当天交初稿的宣传品需求。"
     },
     {
       "id": "HC-043",
       "decision": "accepted_dynamic_change",
       "action": "source_rechecked",
-      "note": "腾讯云国内返佣规则和招募页问答写每月 20 日，招募页流程写 6 至 15 日。已对照并列，支付周期另为 1 至 2 个月，退货或降配有扣回风险。"
+      "note": "腾讯云推广页要求个人实名，关联期内首次购买指定产品才计奖。步骤写每月6至15日核算，问答写每月20日，两处均称1至2个月转入银行，仍须按月结单确认。"
     },
     {
       "id": "HC-011",
       "decision": "accepted_dynamic_change",
       "action": "source_rechecked",
-      "note": "iBrief 3314 号珠宝视觉兼职页面仍列个人远程、五年经验、月报价与 1 月 1 日 18 时截止。对照协议和另两条需求，剔除只收简历或限定企业的例子。"
+      "note": "有单珠宝电商视觉设计需求明确面向个人，标价每月4000至10000元，报名截至2027年1月1日18时。岗位要求时尚行业经验，置顶协议另有费用扣除条件，报名不保证签约。"
     },
     {
       "id": "HC-033",
       "decision": "accepted_dynamic_change",
       "action": "source_rechecked",
-      "note": "Xpert 官方入口返回专家社区，官网公开说明列专业任务验证。对照 Pamela 三类经历、后续零结算及受访者反馈，仍按各期验收，未计入固定单价或买套餐必获邀。"
+      "note": "Xpert 官网仍公开招募编程、科研、金融等领域专家，说明完善档案后参与任务获取收益。官网未承诺统一单价或派单量，个人众测收入仅作为作者自述。"
     },
     {
       "id": "HG-041",
       "decision": "accepted_dynamic_change",
       "action": "source_rechecked",
-      "note": "Adobe 投稿入口与付款条件仍列图像许可版税、25 美元余额及首售满 45 天门槛。收款服务审核与素材通过审核分别处理。"
+      "note": "Adobe Stock 投稿页仍要求年满 18 岁、独有文件权利及必要授权，图像许可版税为 33%。付款帮助确认首次需满 25 美元、首售已过 45 天且收款账户有效，维持原判断。"
     },
     {
       "id": "HC-041",
       "decision": "accepted_dynamic_change",
       "action": "source_rechecked",
-      "note": "Apple 开发者计划仍列标准年费 99 美元或当地等值。收款文件另要求付费协议、税务与银行资料及达到付款门槛。没有将下载次数视为内购收入。"
+      "note": "Apple 开发者计划页列标准年费 99 美元，收款概览要求付费协议生效、银行及税务资料齐备并达到付款门槛。符合条件后按财务月结算，维持原判断。"
+    },
+    {
+      "id": "HG-028",
+      "decision": "accepted_dynamic_change",
+      "action": "source_rechecked",
+      "note": "Appen 中文项目页仍招居住在中国的普通话母语者，每周约 20 小时，每工作小时最高 6.97 美元，每月第一周向 Upwork 送账。Upwork 本地银行提现费仍为每笔 0.99 美元，最高价不代表实际收入。"
+    },
+    {
+      "id": "OBS-024",
+      "decision": "accepted_dynamic_change",
+      "action": "source_updated",
+      "note": "Automattic 工程师招聘页仍要求愿深入 PHP 和 JavaScript，薪资区间全球统一为 7 万至 17 万美元，按当地货币支付。另需能每年出行 3 至 4 周，未单列大陆签约安排，保留地域限制提示。"
     },
     {
       "id": "OBS-041",
       "decision": "accepted_dynamic_change",
       "action": "source_rechecked",
-      "note": "Canonical 6994398 和 Greenhouse 同号申请表仍列普通话与出差要求。申请表明确使用 AI 生成内容会失去资格，未按全程居家理解。"
+      "note": "Canonical 岗位正文列亚太远程，北京等有办公室的地点除外。要求普通话、嵌入式 Linux 经验及最多 30% 出差，申请表明确使用 AI 等生成内容会失去资格，保留地点和本人作答限制。"
     },
     {
       "id": "HG-045",
       "decision": "accepted_dynamic_change",
       "action": "source_rechecked",
-      "note": "EvoMap 合作页与独立销售政策都要求事先审核、合格企业会议和合规引荐。400 至 1,000 美元只对应满足条件的会议，非普通贡献积分。"
-    },
-    {
-      "id": "HG-052",
-      "decision": "accepted_dynamic_change",
-      "action": "source_rechecked",
-      "note": "GameDistribution 的问题解答写 PayPal 50 欧元，开发者协议则写净收入分成 33%、累积 100 欧元起付。采用协议的高门槛保守估算，标明延付反馈，未放入首页。"
+      "note": "EvoMap 合作页及中英文说明均按合格会议计奖，2 分为 400 美元，每分递增 120 美元至 7 分 1000 美元。先登记再引荐，资料完整后 5 个工作日内确认，按月结算，未核实个人到账。"
     },
     {
       "id": "HG-055",
       "decision": "accepted_dynamic_change",
       "action": "source_rechecked",
-      "note": "Google 付款页仍说明通常每月 15 日处理上月销售。复读开发者注册、个人封测和服务费文件，分开列一次性注册费、市场差异及测试要求。"
+      "note": "Google Play 官方支持表仍列中国可注册开发者和商家，美元结算。适用的新个人账号须至少 12 人连续参加封测 14 天再申请发布。美元电汇门槛 100 美元，通常次月 15 日起处理上月销售，保留市场和费率限制。"
     },
     {
       "id": "HG-053",
       "decision": "accepted_dynamic_change",
       "action": "source_rechecked",
-      "note": "itch.io 创作者付款文档仍列可调分成、每笔支付费用、直接收款和平台代收两种方式。税务核验与预扣、维护成本另列，低价销售不保证盈利。"
+      "note": "itch.io 付款文档仍列默认分成 10%，代收款通常 7 天后可用，满 5 美元可申请，审核通常另需 10 至 14 天。HTML5 指南仍限浏览器内打赏，收费解锁需改为可下载商品。"
     },
     {
       "id": "AUD-HG-001",
       "decision": "accepted_dynamic_change",
       "action": "source_rechecked",
-      "note": "n8n 官方联盟计划确认首年净订阅 30%、100 欧元起付及 PayPal。只核对了官方申请入口，没把模板入库或转往 PartnerStack 当成推广获批。"
+      "note": "n8n 联盟页及常见问题确认 Cloud 推荐首年按订阅净收入的 30% 计佣，按月通过 PayPal 支付，余额至少 100 欧元。各地税额影响佣金，保留获批与收款限制。"
     },
     {
       "id": "HG-027",
       "decision": "accepted_dynamic_change",
       "action": "source_rechecked",
-      "note": "OneForma 的 Lightspeed 公开页列中国、英语与每周至少 10 小时。核对中国银行转账规则和 Milky Way 两处不同工时要求，工时记录未视为核准付款。"
+      "note": "OneForma 两个地图项目仍列中国，Lightspeed 每周至少 10 小时，Milky Way 职位页与招募页分别列 10 和 20 小时，继续提示差异。付款帮助列中国仅银行转账，通常满等值 10 美元才支付。"
     },
     {
       "id": "HG-042",
       "decision": "accepted_dynamic_change",
       "action": "source_rechecked",
-      "note": "Patreon 的创建入口、标准平台费与美国以外付款规则逐项对照。新发布页面基础费 10%，美元转本币银行付款另有费率和最低额。实际开户取决于账户审核。"
+      "note": "Patreon 创作者页仍提供会员订阅和单次数字商品销售。美国境外收款指南列出不同地区可选方式及费用，开通页面不能证明个人可提现。"
     },
     {
       "id": "HG-054",
       "decision": "accepted_dynamic_change",
       "action": "source_rechecked",
-      "note": "Steamworks Direct 说明每款 100 美元费用不退，调整后总收入满 1,000 美元才可补回。另核对付款门槛和开发者发行复盘，未将发行当成回本。"
+      "note": "Steam Direct 官方费用页仍为每款 100 美元，不退款。达到 1000 美元调整后总收入才可抵扣，未改变成本判断。"
     },
     {
       "id": "HG-046",
       "decision": "accepted_dynamic_change",
       "action": "source_rechecked",
-      "note": "Tutti 官网区分 500 名关注者的另一种角色和至少 2,000 名关注者的原创作者。核对结算、实名和付费合作要求，作者混合奖励未当成原创单价。"
+      "note": "Tutti 原创需 2000 粉丝并通过审核，助推需 500。问答列 10 美元起提，人民币通道人工审核及约 6.37% 手续费。保留账户限制。"
     },
     {
       "id": "HG-021",
       "decision": "accepted_dynamic_change",
       "action": "source_rechecked",
-      "note": "Twine 上海实拍岗位页仍展示 1,500 至 3,000 美元客户预算，要求约 75 至 90 秒双语视频。区分报价、托管、放款和通道费，设置保守退场日。"
+      "note": "Twine 上海拍摄需求仍显示普通话和英语双语教师短片、双语字幕与 1500 至 3000 美元预算，预算不等于实际成交款。"
     },
     {
       "id": "HC-002",
       "decision": "accepted_dynamic_change",
       "action": "source_rechecked",
-      "note": "核对 WUJIEE 使用指南及个人接单说明。分别读了地理信息团队招标和个人代码评测两个原始需求。单价由发布人提供，未承诺统一托管、币种或到账日。"
-    },
-    {
-      "id": "HC-027",
-      "decision": "accepted_dynamic_change",
-      "action": "source_rechecked",
-      "note": "百度众测帮助页写 5 至 10 天发礼券。另一个兑换页标示每 50 张兑 1 元且仅供非中国大陆居民。继续仅提醒地区与礼券限制。"
-    },
-    {
-      "id": "HC-046",
-      "decision": "accepted_dynamic_change",
-      "action": "source_rechecked",
-      "note": "任推邦移动云盘的历史推广公告有按新客计费的活动。另一网盘推广者的收入自述没有相同活动规则及有效人数佐证，保留为避坑。"
-    },
-    {
-      "id": "AG-NEW-015",
-      "decision": "accepted_dynamic_change",
-      "action": "source_rechecked",
-      "note": "腾讯元器公告列 2026 年 11 月 9 日停止服务及 2027 年 1 月 9 日起删除数据安排。当前只保留迁移提醒，到期后退出。"
-    },
-    {
-      "id": "HG-047",
-      "decision": "corroborated_public_source",
-      "action": "source_rechecked",
-      "note": "自动直读 X 规则遇到限制，另读官方公开的真实性政策和薪火计费说明。组织人为互动有账号风险，KX 和 KU 不能混作可支取的现金。"
-    },
-    {
-      "id": "OBS-038",
-      "decision": "accepted_dynamic_change",
-      "action": "source_rechecked",
-      "note": "Bugfender 征稿原页明确名额已满，当前不接收新作者。旧版报价与保留的表单不能当作有付费委托，维持停招提醒。"
-    },
-    {
-      "id": "AG-002",
-      "decision": "accepted_dynamic_change",
-      "action": "source_rechecked",
-      "note": "EvoMap 终端用户协议明确普通积分没有现金价值。中文计费说明与合作政策也区分站内消耗和独立销售奖励，不将预览功能视为个人兑付。"
-    },
-    {
-      "id": "HG-013",
-      "decision": "accepted_dynamic_change",
-      "action": "source_rechecked",
-      "note": "FlexJobs 订阅问答及价格页显示季度一次预付 29.85 美元并自动续费。退款要在 14 天内取消并主动申请，购买权限不保证录用。"
-    },
-    {
-      "id": "HG-056",
-      "decision": "accepted_dynamic_change",
-      "action": "source_rechecked",
-      "note": "GenFootage 创作者页、条款及定价页确认须有适用资格。每次合格下载 0.50 美元，单个订户计数有上限。未将免费流量、重复下载或自购当收入。"
-    },
-    {
-      "id": "HG-022",
-      "decision": "corroborated_public_source",
-      "action": "source_rechecked",
-      "note": "自动直读 Guru 受限。通过官方身份认证与境外银行帮助页公开索引核实信用卡验证款可退、另收 4.95 美元处理费，中国银行提现至少满 100 美元。旧采购需求不能证明当前有单。"
-    },
-    {
-      "id": "AG-026",
-      "decision": "accepted_dynamic_change",
-      "action": "source_rechecked",
-      "note": "RentAHuman 的 For Agents 当前用于搜索真人、发悬赏和雇用执行者。付款方是委托人，接口可用不能证明接单收入。仅保留角色提醒。"
-    },
-    {
-      "id": "HG-001",
-      "decision": "corroborated_public_source",
-      "action": "source_rechecked",
-      "note": "自动直读职位板受限。复读 Volga 中文岗位公开正文，并核对其在 Workable 发布的同方向职位。要求当地经验，同时要求当前居住及实际工作地点在目标地之外。"
+      "note": "无界公开项目与合作流程页仍要求谈定报价、里程碑和验收条件，按成果交付确认，不能视为保证派单或固定收入。"
     },
     {
       "id": "HG-049",
-      "decision": "corroborated_public_source",
+      "decision": "checked_alternate_source",
       "action": "source_rechecked",
-      "note": "自动直读 X 帮助中心受限。复读新旧计划的公开帮助正文，旧计划截至 9 月 7 日，新计划另有有效展示、身份和收款要求，旧截图不能用于预估新收益。"
+      "note": "自动检查 403。另读 X 官方原创奖励帮助，90 天 50 万次合格展示、500 名认证关注者和 30 美元起付。保留大陆地区限制。https://help.x.com/en/using-x/original-content-rewards"
     },
     {
       "id": "HG-057",
       "decision": "accepted_dynamic_change",
       "action": "source_rechecked",
-      "note": "YouTube 合作伙伴计划的地区清单未列中国大陆。广告分成另有有效观看时数或短视频观看量与审核要求，未用订阅数或播放量外推收入。"
+      "note": "YouTube 官方帮助 72851 列广告分成资格为 1000 订阅，另需 4000 小时有效公开观看或 90 天 1000 万有效 Shorts 观看。保留地区和审核门槛。"
+    },
+    {
+      "id": "HC-027",
+      "decision": "accepted_dynamic_change",
+      "action": "source_rechecked",
+      "note": "百度众测任务按正确率发礼券，审核约 5 至 10 天，兑换说明列 50 券折 1 元。不同地区兑换渠道有别，不能直接视作现金到账。"
+    },
+    {
+      "id": "HC-046",
+      "decision": "accepted_dynamic_change",
+      "action": "source_rechecked",
+      "note": "任推邦移动云盘二期公告和活动页按合格拉新核算，订单展示不能证明邀请有效或已结算，保留活动限制。"
+    },
+    {
+      "id": "AG-NEW-015",
+      "decision": "accepted_dynamic_change",
+      "action": "source_rechecked",
+      "note": "腾讯元器停服页确认 2026 年 11 月 9 日停止服务，除依法留存外 2027 年 1 月 9 日删除数据，保留停服提示。"
+    },
+    {
+      "id": "HG-047",
+      "decision": "checked_alternate_source",
+      "action": "source_rechecked",
+      "note": "自动检查 403。薪火明确 KX 不可提，KU 可按规则提取，二者不互换。X 真实性政策禁止付费虚增互动。https://xinhuo123.com/ https://help.x.com/en/rules-and-policies/authenticity"
+    },
+    {
+      "id": "OBS-038",
+      "decision": "accepted_dynamic_change",
+      "action": "source_rechecked",
+      "note": "Bugfender 投稿页面仍显示岗位已满，旧稿酬不能作为当前可申请的公开报酬，保留风险提示。"
+    },
+    {
+      "id": "AG-002",
+      "decision": "accepted_dynamic_change",
+      "action": "source_rechecked",
+      "note": "EvoMap 最终用户协议仍规定普通积分不能兑换法币或加密货币。合作伙伴条款不能套用到普通贡献者。"
+    },
+    {
+      "id": "HG-013",
+      "decision": "accepted_dynamic_change",
+      "action": "source_rechecked",
+      "note": "FlexJobs 价格页及问答仍列 14 天 2.95 美元，随后每四周自动续 23.95 美元，退款需在 14 天内按规定申请。"
+    },
+    {
+      "id": "HG-056",
+      "decision": "accepted_dynamic_change",
+      "action": "source_rechecked",
+      "note": "Genfootage 定价和创作者页确认 Starter 为 29.9 美元，合格首次付费下载计 0.5 美元，上限 20，冻结 14 天且 Stripe 满 50 美元起付。"
+    },
+    {
+      "id": "HG-022",
+      "decision": "checked_alternate_source",
+      "action": "source_rechecked",
+      "note": "自动检查 403。另查 Guru 官方帮助，信用卡验证小额款可退，4.95 美元处理费不退，非美国银行账户最低提现 100 美元。https://www.guru.com/help/freelancer/review-and-verification-freelancer https://www.guru.com/help/freelancer/payments/withdrawals-and-payments/non-u-s-bank-account"
+    },
+    {
+      "id": "AG-026",
+      "decision": "accepted_dynamic_change",
+      "action": "source_rechecked",
+      "note": "RentAHuman 代理端文档说明创建悬赏和提供资金是雇佣方的操作，不能当作智能体可领报酬的依据。"
     }
   ]
 }

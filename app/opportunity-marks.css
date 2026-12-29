@@ -1,0 +1,191 @@
+/* The ledger can be narrower than the viewport when a dossier is open. */
+.pick-ledger .s1-list, .ledger-body { container: opportunities / inline-size; }
+.s1-row-trigger.opportunity-line, .ledger-row.opportunity-line {
+  grid-template-columns: 32px minmax(0, 1.13fr) minmax(0, 1fr) 122px 18px;
+  gap: 12px;
+  color: var(--tx);
+}
+.opportunity-line .reading-order { font-size: 13px; font-weight: 400; line-height: 1.5; color: var(--tx-muted); }
+.opportunity-line .col-main { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.opportunity-line .reading-title {
+  min-width: 0;
+  font-weight: 560;
+  font-size: 18px;
+  line-height: 1.45;
+  letter-spacing: -.012em;
+  word-break: keep-all;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.opportunity-line .reading-brief {
+  color: color-mix(in srgb, var(--tx-2) 65%, var(--tx-muted));
+  line-height: 1.65;
+  font-size: 15px;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.opportunity-line :is(.s1-chevron, .col-caret) { justify-self: end; color: var(--tx-muted); }
+.opportunity-line :is(.s1-chevron, .col-caret) svg { stroke-width: 1.5; }
+
+/* The separator starts at the title, leaving the number in a clear margin. */
+.pick-ledger .s1-row-item, .ledger-row.opportunity-line {
+  --line-inset: 44px;
+  --line-color: color-mix(in srgb, var(--tx-muted) 15%, transparent);
+  border-bottom-color: transparent;
+  border-image: linear-gradient(to right, transparent var(--line-inset), var(--line-color) 0) 0 0 1;
+}
+.ledger-row.opportunity-line { --line-inset: 68px; }
+.pick-ledger .s1-row-item.is-expanded { border-image: none; }
+@media (min-resolution: 2dppx) {
+  .pick-ledger .s1-row-item, .ledger-row.opportunity-line { border-bottom-width: .5px; }
+}
+
+/* Keep the audience next to the title. Only the title may break across lines. */
+.audience-tags {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+/* A role is metadata, not a status. All roles share one adaptive neutral tint. */
+.audience-tag {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--tx-muted);
+  background-color: color-mix(in srgb, var(--tx-2) 6%, transparent);
+}
+[data-theme=dark] .audience-tag {
+  color: color-mix(in srgb, var(--tx-2) 64%, var(--tx-muted));
+  background-color: color-mix(in srgb, var(--tx-2) 9%, transparent);
+}
+.dossier-fact-label:has(.audience-tags) { flex-wrap: wrap; }
+.dossier-fact-label .audience-tag { padding: 2px 6px; font-size: 12px; }
+
+.evidence-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-self: end;
+  gap: 5px;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--accent) 77%, var(--tx-2));
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+  border-radius: 999px;
+  padding: 3px 9px;
+}
+.evidence-mark[data-voice="受阻"] {
+  color: var(--tx-2);
+  background: color-mix(in srgb, var(--tx-muted) 8%, transparent);
+}
+.evidence-mark[data-voice="受阻"] svg { color: var(--yellow); }
+.evidence-mark[data-voice="规则"] { color: var(--tx-muted); background: transparent; font-weight: 400; }
+
+@container opportunities (max-width: 870px) {
+  .s1-row-trigger.opportunity-line, .ledger-row.opportunity-line {
+    grid-template-columns: 24px minmax(0, 1.25fr) minmax(0, 1fr) 108px 18px;
+    gap: 8px;
+  }
+  .pick-ledger .s1-row-item { --line-inset: 32px; }
+  .ledger-row.opportunity-line { --line-inset: 48px; }
+  .opportunity-line .reading-title { font-size: 17px; }
+  .opportunity-line .reading-brief { font-size: 14px; }
+  .opportunity-line .col-main { gap: 7px; }
+  .audience-tag { font-size: 12px; padding: 2px 7px; }
+  .evidence-mark { font-size: 12px; gap: 4px; padding: 3px 6px; }
+}
+/* On narrow lists the arrow ends the title line and the source ends the summary. */
+@container opportunities (max-width: 780px) {
+  .s1-row-trigger.opportunity-line, .ledger-row.opportunity-line {
+    grid-template-columns: 22px minmax(0, 1fr) max-content;
+    gap: 5px 8px;
+    padding-block: 13px;
+  }
+  .pick-ledger .s1-row-item { --line-inset: 30px; }
+  .ledger-row.opportunity-line { --line-inset: 46px; }
+  .opportunity-line .reading-order { grid-area: 1 / 1; }
+  .opportunity-line .col-main { grid-area: 1 / 2 / 2 / -1; padding-inline-end: 24px; }
+  .opportunity-line :is(.s1-chevron, .col-caret) { grid-area: 1 / 3; }
+  .opportunity-line .reading-brief { grid-area: 2 / 2; }
+  .opportunity-line .evidence-mark { grid-area: 2 / 3; }
+}
+@container opportunities (max-width: 560px) {
+  .s1-row-trigger.opportunity-line, .ledger-row.opportunity-line {
+    grid-template-columns: 16px minmax(0, 1fr) max-content;
+    column-gap: 6px;
+    min-height: 75px;
+  }
+  .pick-ledger .s1-row-item { --line-inset: 22px; }
+  .ledger-row.opportunity-line { --line-inset: 38px; }
+  .opportunity-line .reading-order { font-size: 12px; }
+  .opportunity-line .reading-title { font-size: 16px; }
+  .opportunity-line .reading-brief { font-size: 13px; }
+  .opportunity-line .col-main { padding-inline-end: 21px; }
+  .audience-tags { gap: 4px; }
+  .audience-tag { padding: 2px 6px; }
+  .evidence-mark { gap: 3px; padding: 2px 5px; }
+}
+@container opportunities (max-width: 340px) {
+  .pick-ledger .s1-row-item { --line-inset: 0px; }
+  .ledger-row.opportunity-line { --line-inset: 16px; }
+  .opportunity-line .reading-order { display: none; }
+  .opportunity-line .col-main, .opportunity-line .reading-brief { grid-column-start: 1; }
+  .audience-tag { padding-inline: 5px; }
+  .opportunity-line .reading-title { font-size: 15px; }
+}
+
+/* These controls are interactive. The thumb is the only raised surface in the list. */
+.reader-select, .pick-voices {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  border: 0;
+  padding: 0;
+  color: var(--tx-2);
+  background: transparent;
+  font: inherit;
+  white-space: nowrap;
+}
+.reader-select select { position: absolute; inset: 0; width: 100%; min-width: 0; opacity: 0; cursor: pointer; }
+.reader-select:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.reader-select[data-active=true], .pick-voices[aria-pressed=true] { color: var(--accent); }
+.reader-switch {
+  display: inline-flex;
+  width: 32px;
+  padding: 2px;
+  border-radius: 999px;
+  background-color: color-mix(in srgb, var(--tx-muted) 34%, transparent);
+  box-shadow: inset 0 1px 2px rgb(16 26 40 / .09);
+}
+.reader-switch::before {
+  content: '';
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 1px 3px rgb(16 26 40 / .2), 0 0 0 .5px rgb(16 26 40 / .06);
+}
+.pick-voices[aria-pressed=true] .reader-switch { background-color: var(--accent); }
+.pick-voices[aria-pressed=true] .reader-switch::before { transform: translateX(12px); }
+[data-theme=dark] .pick-voices[aria-pressed=true] .reader-switch { background-color: #3885be; }
+@media (prefers-reduced-motion: no-preference) {
+  .reader-switch::before { transition: transform .2s var(--ease-glide); }
+  .reader-switch { transition: background-color .16s ease-out; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .reader-select:hover, .pick-voices:hover { color: var(--accent); }
+}
+@media (forced-colors: active) {
+  .reader-switch, .audience-tag { outline: 1px solid ButtonText; }
+  .reader-switch::before { background: ButtonText; }
+}

@@ -4,7 +4,7 @@ from pathlib import Path
 from urllib.parse import quote
 from urllib.request import urlopen
 from playwright.sync_api import sync_playwright
-from ui_interactions import check_navigation, check_motion
+from ui_interactions import check_navigation, check_motion, check_opportunity_lines
 
 base = 'http://127.0.0.1:3719'
 tool_feedback = json.loads(Path('app/data/tool-feedback.json').read_text())
@@ -84,13 +84,13 @@ try:
                 }""")
                 visit('/opportunities/AG-NEW-004')
                 assert '按居住地审核' in page.locator('.archive-meta-line').inner_text()
-                assert '全自动按次或订阅收款' not in page.locator('.archive-spec-grid').inner_text()
+                assert '全自动按次或订阅收款' not in ' '.join(page.locator('.archive-spec-grid').all_inner_texts())
                 visit('/opportunities/HG-027#feedback')
                 hours = page.locator('#feedback .inline-measure', has_text='至少十小时')
                 assert hours.count() >= 1
                 assert hours.first.evaluate("node => node.getClientRects().length === 1")
             visit('/')
-            assert page.locator('.intent-links a').count() == 4
+            assert page.locator('.intent-links a').count() == 5
             assert page.locator('.intent-links a').last.get_attribute('href') == '#tools'
             assert page.locator('.landing-footer-summary time').evaluate('''el => {
               const range = document.createRange();
@@ -99,7 +99,7 @@ try:
               return text.height <= parseFloat(getComputedStyle(el).fontSize) * 1.6
                 && text.left >= 0 && text.right <= innerWidth;
             }''')
-            assert page.locator('#tools [role=group] button').all_inner_texts() == ['国内','国外']
+            assert page.locator('#tools [role=group] button').all_inner_texts() == ['全部','国内','国外']
             def inspect_directory(names, promoted):
                 area = page.locator('#tools')
                 assert not area.locator('.tool-commercial').count()
@@ -144,9 +144,13 @@ try:
                     dialog.wait_for(state='hidden')
                     assert trigger.evaluate('el => document.activeElement === el')
                 assert before == page.evaluate('calls.filter(c => c[0] === "tool_click").length')
-            domestic = ['tencent-cloud', 'aliyun', 'workbuddy', 'qoder', 'trae', 'cloudbase', 'cherry-studio', 'astrbot']
+            domestic = ['aliyun', 'tencent-cloud', 'qoder', 'workbuddy', 'trae', 'cloudbase', 'cherry-studio', 'astrbot']
             abroad = ['fiverr', 'google-cloud', 't3-code', 'orca', 'pi', 'hermes-agent', 'supabase', 'vercel', 'cloudflare']
-            inspect_directory(domestic, ['tencent-cloud', 'aliyun', 'qoder'])
+            featured_tools = domestic[:3] + abroad[:1]
+            inspect_directory(featured_tools + domestic[3:] + abroad[1:], featured_tools)
+            assert '云小站' in page.locator('#tools [data-tool="aliyun"]').inner_text()
+            page.locator('#tools button', has_text='国内').click()
+            inspect_directory(domestic, ['aliyun', 'tencent-cloud', 'qoder'])
             check_feedback(domestic)
             assert not page.locator('.landing-pitfall-status, .river-optics').count()
             assert page.locator('.landing-pitfall-row').evaluate_all('''rows => rows.every(row => {
@@ -160,7 +164,7 @@ try:
             inspect_directory(abroad, ['fiverr'])
             check_feedback(abroad)
             page.locator('#tools button', has_text='国内').click()
-            inspect_directory(domestic, ['tencent-cloud', 'aliyun', 'qoder'])
+            inspect_directory(domestic, ['aliyun', 'tencent-cloud', 'qoder'])
             assert page.locator('.river-light').is_hidden()
             page.locator('.theme-toggle').click()
             assert page.locator('html').get_attribute('data-theme') == 'dark'
@@ -171,12 +175,12 @@ try:
             for kind in ['tool_click','correction_click']:
                 page.locator('a[data-event="'+kind+'"]').first.click()
                 assert emitted(kind), kind
-            for index, path in enumerate(['/radar?view=agent&agentView=top', '/radar?view=human&category=human-cn', '/radar?view=all&type=' + quote('推荐佣金')]):
+            for index, path in enumerate(['/radar?view=agent&agentView=top', '/radar?view=human&category=human-cn', '/radar?view=all&audience=' + quote('内容创作者'), '/radar?view=all&type=' + quote('推荐佣金')]):
                 page.locator('.intent-links a').nth(index).click()
                 page.wait_for_url(base + path)
                 if index == 0 and not has_top:
                     page.get_by_text('当前分类下没有匹配条目').wait_for()
-                elif index == 2:
+                elif index == 3:
                     page.locator('.ledger-row', has_text='阿里云').first.wait_for()
                     page.locator('.ledger-row', has_text='腾讯云').first.wait_for()
                     page.locator('.ledger-row', has_text='Fiverr').first.wait_for()
@@ -184,17 +188,29 @@ try:
                 else:
                     page.locator('.ledger-row').first.wait_for()
                 visit('/')
-            for tab_label in ['国内接单', '海外远程', '国内 AI', '海外 AI']:
+            for tab_label in ['国内机会', '海外机会', '国内 AI', '海外 AI']:
                 page.locator('button', has_text=tab_label).first.click()
                 assert page.locator('.s1-row-item').count() >= 1, (width, tab_label)
             page.locator('button', has_text='全部精选').first.click()
             assert page.locator('.s1-row-trigger').count() == totals['featured'] > 6
-            for channel in ('字节 Xpert','ExpertHub','TalentsAI','Bencher','晓天睿士','SkillPay'):
+            for channel in ('字节 Xpert','ExpertHub','TalentsAI','晓天睿士','SkillPay'):
                 assert page.locator('.s1-row-trigger', has_text=channel).count() == 1, (width, channel)
             assert page.locator('.landing-pitfall-row',has_text='押金').count() >= 1
-            assert page.locator('.s1-row-tag').first.is_visible()
+            assert page.locator('[data-pick="HC-039"] .audience-tag').all_inner_texts() == ['内容创作者', '小白友好']
+            assert page.locator('.s1-row-trigger .evidence-mark').count() == totals['featured']
+            accounts = page.locator('.s1-row-trigger .evidence-mark:not([data-voice="规则"])').count()
+            assert 'Pamela' in page.locator('[data-pick="HC-033"] .evidence-mark').text_content()
+            audience = page.locator('.reader-select select')
+            audience.select_option(label='设计师')
+            matches = page.locator('.s1-row-trigger')
+            assert matches.count() > 0
+            assert matches.locator('.audience-tag[data-audience="设计师"]').count() == matches.count()
+            audience.select_option(value='')
+            assert matches.count() == totals['featured']
+            check_opportunity_lines(page)
             page.locator('.pick-voices').click()
-            assert 0 < page.locator('.s1-row-trigger').count() < totals['featured']
+            assert 0 < page.locator('.s1-row-trigger').count() == accounts < totals['featured']
+            assert not page.locator('.s1-row-trigger [data-voice="规则"]').count()
             featured = page.locator('[data-pick="HC-033"]')
             first_row = featured.locator('.s1-row-trigger')
             first_row.click()
@@ -202,6 +218,10 @@ try:
             assert 'Pamela' in featured.locator('.voice-preview').inner_text()
             assert '零' in featured.locator('.pick-facts').inner_text()
             assert featured.locator('.field-routes li').count() == 3
+            tabs = featured.locator('.earning-routes button')
+            tabs.nth(1).click()
+            assert featured.locator('.field-routes li:visible').count() == 1
+            assert tabs.nth(1).inner_text() in featured.locator('.field-routes li:visible').inner_text()
             assert featured.locator('.s1-quickstart-steps li').count() == 3
             compare = featured.locator('.shared-account').get_attribute('href')
             assert 'view=all' in compare and 'Pamela' in compare
@@ -216,10 +236,10 @@ try:
                 visit(compare)
                 page.locator('.ledger-row[data-row-id="HC-037"]').wait_for()
                 ids = page.locator('.ledger-row[data-row-id]').evaluate_all('nodes => nodes.map(n=>n.dataset.rowId).sort()')
-                assert ids == ['HC-033','HC-034','HC-035','HC-036','HC-037'], (width, ids)
-                visit('/opportunities/HC-035#feedback')
+                assert ids == ['HC-033','HC-034','HC-036','HC-037'], (width, ids)
+                visit('/opportunities/HC-036#feedback')
                 assert page.locator('.shared-account').get_attribute('href') == compare
-                assert '作者的众测回款' in page.locator('.field-list').inner_text()
+                assert '原文中的新人活动没有计入报酬' in page.locator('.field-list').inner_text()
             visit('/opportunities/AG-NEW-001')
             for source in ['official','evidence']:
                 page.locator('a[data-source="'+source+'"]').first.click()
@@ -269,10 +289,11 @@ try:
             assert 'view=risk' in page.url
             assert page.locator('[data-row-id="OBS-038"]').get_attribute('aria-current') == 'true'
             visit('/radar')
-            page.locator('button',has_text='真人接单').first.click()
+            check_opportunity_lines(page)
+            page.locator('button',has_text='个人机会').first.click()
             assert emitted('tab_switch')
             page.get_by_placeholder('搜全库平台 / 关键词').fill('Adobe')
-            page.locator('.cross-tab-jumps button',has_text='海外远程').first.click()
+            page.locator('.cross-tab-jumps button',has_text='海外机会').first.click()
             page.locator('.ledger-row',has_text='Adobe').first.click()
             page.locator('[aria-label="加入收藏"]:visible').first.click()
             page.locator('[aria-label="取消收藏"]:visible').first.wait_for()
@@ -324,9 +345,9 @@ try:
             edge.locator('a[data-source="evidence"]').first.click()
         edge.goto(base+'/radar?view=agent&agentView=top#verify-events', wait_until='networkidle')
         edge.get_by_text('国内可收款',exact=True).first.click()
-        edge.locator('button',has_text='真人接单').first.click()
+        edge.locator('button',has_text='个人机会').first.click()
         edge.get_by_placeholder('搜全库平台 / 关键词').fill('Adobe')
-        edge.locator('.cross-tab-jumps button',has_text='海外远程').first.click()
+        edge.locator('.cross-tab-jumps button',has_text='海外机会').first.click()
         edge.locator('.ledger-row',has_text='Adobe').first.click()
         edge.locator('[aria-label="加入收藏"]:visible').first.click()
         edge.wait_for_load_state('networkidle')

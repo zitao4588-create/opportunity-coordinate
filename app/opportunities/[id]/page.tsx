@@ -3,7 +3,8 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ArrowRight, ArrowUpRight, ChevronDown, Compass, ShieldCheck } from 'lucide-react';
 import ArchiveNav from '../../components/ArchiveNav';
-import FieldNotes from '../../components/FieldNotes';
+import { profile } from '../../../lib/participation';
+import FieldNotes, { FieldActions } from '../../components/FieldNotes';
 import { sharedAccounts } from '../../../lib/shared-accounts';
 import MeasureText from '../../components/MeasureText';
 import SourceExcerpt from '../../components/SourceExcerpt';
@@ -215,7 +216,7 @@ export default async function OpportunityPage({ params }: PageProps) {
               {ended ? '已结束存档 · ' : pitfall ? '避坑 · ' : ''}{shortName}
               {detailTag && <span className="archive-subtitle">{detailTag}</span>}
             </h1>
-            <p className="archive-lead">{!pitfall && item.field_review ? item.field_review.pitch : item.opportunity_type}
+            <p className="archive-lead">{!pitfall && !ended && item.field_review ? profile(item.id).brief || item.field_review.pitch : item.opportunity_type}
               {item.field_review && <a className="field-anchor" href="#feedback">
                 {hasPersonalAccount(item.field_review) ? '看真人反馈' : pitfall ? '看风险依据' : '看规则原文'} ↓
               </a>}
@@ -269,8 +270,8 @@ export default async function OpportunityPage({ params }: PageProps) {
         </header>
 
         <section className="archive-section">
-          <h2>资料与参与条件</h2>
-          <SourceExcerpt archive value={item.current_supply} />
+          <h2>{pitfall || ended ? '适用范围与限制' : '个人资格与收款'}</h2>
+          {item.field_review && <p className="archive-summary-text">{item.field_review.gate}</p>}
           <dl className="archive-spec-grid">
             <div className="archive-spec-cell">
               <dt>{pitfall ? '适用对象' : '地区与参与条件'}</dt>
@@ -292,6 +293,16 @@ export default async function OpportunityPage({ params }: PageProps) {
                 <dd><MeasureText value={displayText(item.identity_requirements)} /></dd>
               </div>
             )}
+          </dl>
+          {item.field_review && <FieldActions id={item.id} review={item.field_review} caution={pitfall || ended} />}
+        </section>
+
+        {item.field_review && <FieldNotes id={item.id} review={item.field_review} shared={shared} />}
+
+        <section className="archive-section">
+          <h2>项目资料与核验记录</h2>
+          <SourceExcerpt archive value={item.current_supply} />
+          <dl className="archive-spec-grid">
             {showIncomeDetails ? (
               <>
                 <div className="archive-spec-cell">
@@ -351,8 +362,6 @@ export default async function OpportunityPage({ params }: PageProps) {
             </details>
           </div>
         </section>
-
-        {item.field_review && <FieldNotes id={item.id} review={item.field_review} shared={shared} />}
 
         <section className="archive-section">
           <h2>{pitfall ? '避坑与风险说明' : ended ? '活动结束与存档依据' : '注意事项与核对依据'}</h2>

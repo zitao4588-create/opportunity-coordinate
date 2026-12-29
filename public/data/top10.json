@@ -46,7 +46,7 @@
     "is_agent_radar": true,
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -84,7 +84,7 @@
         }
       ]
     },
-    "spotlight_order": 7,
+    "spotlight_order": 3,
     "decision_score": 25,
     "score_breakdown": {
       "evidence": 25,
@@ -144,7 +144,7 @@
     "is_agent_radar": true,
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -176,7 +176,7 @@
         }
       ]
     },
-    "spotlight_order": 16,
+    "spotlight_order": 21,
     "decision_score": 25,
     "score_breakdown": {
       "evidence": 25,
@@ -241,7 +241,7 @@
     "is_agent_radar": true,
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -298,7 +298,7 @@
         }
       ]
     },
-    "spotlight_order": 27,
+    "spotlight_order": 29,
     "decision_score": 25,
     "score_breakdown": {
       "evidence": 25,
@@ -357,7 +357,7 @@
     "is_agent_radar": true,
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 2,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -401,7 +401,7 @@
         }
       ]
     },
-    "spotlight_order": 29,
+    "spotlight_order": 27,
     "decision_score": 25,
     "score_breakdown": {
       "evidence": 25,
