@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "reference_date": "2026-12-27",
-  "description": "公开网址核对记录。读取受限、超时和限流只提示待复核，不据此改变正式开放状态。",
+  "reference_date": "2026-12-31",
+  "description": "Automated live-check reachability and shutdown overrides (WAF 403/429 and timeouts omitted honestly).",
   "overrides": {
     "AG-001": {
       "last_checked": "2026-12-10",
@@ -72,8 +72,18 @@
     },
     "AG-016": {
       "last_checked": "2026-12-10",
-      "access_checked_at": "2026-12-27",
-      "access_result": "verified_online"
+      "access_checked_at": "2026-12-31",
+      "access_result": "verified_online",
+      "last_attempt": {
+        "day": "2026-12-31",
+        "url": "https://capafy.ai/earn/",
+        "policy_url": "https://capafy.ai/publisher-agreement/",
+        "result": "verified_online",
+        "policy": "verified_online"
+      },
+      "policy_access_checked_at": "2026-12-31",
+      "policy_access_result": "verified_online",
+      "policy_content_hash": "b8504fe786988d84"
     },
     "AG-017": {
       "last_checked": "2026-12-10",
@@ -177,11 +187,18 @@
     },
     "AG-NEW-001": {
       "last_checked": "2026-12-10",
-      "access_checked_at": "2026-12-27",
+      "access_checked_at": "2026-12-31",
       "access_result": "verified_online",
-      "policy_access_checked_at": "2026-12-14",
+      "policy_access_checked_at": "2026-12-31",
       "policy_access_result": "verified_online",
-      "policy_content_hash": "771337db53b49dbf"
+      "policy_content_hash": "497b87f8dbadd6be",
+      "last_attempt": {
+        "day": "2026-12-31",
+        "url": "https://skillpay.alipay.com/",
+        "policy_url": "https://skillpay.alipay.com/faq",
+        "result": "verified_online",
+        "policy": "verified_online"
+      }
     },
     "AG-NEW-002": {
       "last_checked": "2026-12-10",
@@ -201,32 +218,63 @@
     },
     "AG-NEW-004": {
       "last_checked": "2026-12-10",
-      "access_checked_at": "2026-12-27",
+      "access_checked_at": "2026-12-31",
       "access_result": "verified_online",
-      "policy_access_checked_at": "2026-12-14",
+      "policy_access_checked_at": "2026-12-31",
       "policy_access_result": "verified_online",
-      "policy_content_hash": "ecc3871cfb650984"
+      "policy_content_hash": "ecc3871cfb650984",
+      "last_attempt": {
+        "day": "2026-12-31",
+        "url": "https://apify.com/store",
+        "policy_url": "https://docs.apify.com/legal/store-publishing-terms-and-conditions",
+        "result": "verified_online",
+        "policy": "verified_online"
+      }
     },
     "AG-NEW-005": {
       "last_checked": "2026-12-10",
-      "access_checked_at": "2026-12-27",
+      "access_checked_at": "2026-12-31",
       "access_result": "verified_online",
-      "policy_access_checked_at": "2026-12-14",
+      "policy_access_checked_at": "2026-12-31",
       "policy_access_result": "verified_online",
-      "policy_content_hash": "f12779f1adc66ab7"
+      "policy_content_hash": "a0649b46b0b08aa7",
+      "last_attempt": {
+        "day": "2026-12-31",
+        "url": "https://mcpize.com/developers",
+        "policy_url": "https://mcpize.com/faq",
+        "result": "verified_online",
+        "policy": "verified_online"
+      }
     },
     "AG-NEW-006": {
       "last_checked": "2026-12-10",
-      "access_checked_at": "2026-12-27",
+      "access_checked_at": "2026-12-31",
       "access_result": "verified_online",
-      "policy_access_checked_at": "2026-12-14",
+      "policy_access_checked_at": "2026-12-31",
       "policy_access_result": "verified_online",
-      "policy_content_hash": "cbf39d4abf38026b"
+      "policy_content_hash": "cbf39d4abf38026b",
+      "last_attempt": {
+        "day": "2026-12-31",
+        "url": "https://rapidapi.com/hub",
+        "policy_url": "https://docs.rapidapi.com/docs/payouts-and-finance",
+        "result": "verified_online",
+        "policy": "verified_online"
+      }
     },
     "AG-NEW-007": {
       "last_checked": "2026-12-10",
-      "access_checked_at": "2026-12-27",
-      "access_result": "verified_online"
+      "access_checked_at": "2026-12-31",
+      "access_result": "verified_online",
+      "last_attempt": {
+        "day": "2026-12-31",
+        "url": "https://mp.weixin.qq.com/",
+        "policy_url": "https://cloud.tencent.com/act/solution-ai-application1",
+        "result": "verified_online",
+        "policy": "verified_online"
+      },
+      "policy_access_checked_at": "2026-12-31",
+      "policy_access_result": "verified_online",
+      "policy_content_hash": "c186a28f2edc7a70"
     },
     "AG-NEW-008": {
       "last_checked": "2026-12-10",
@@ -271,6 +319,199 @@
       "access_result": "sunset_notice"
     },
     "AG-NEW-016": {
+      "access_checked_at": "2026-12-27",
+      "access_result": "verified_online"
+    },
+    "AG-NEW-017": {
+      "last_attempt": {
+        "day": "2026-12-31",
+        "url": "https://mp.weixin.qq.com/",
+        "policy_url": "https://training.tencentads.com/uploads/202406/p3QdnttL_FhMfKa.pdf#page=21",
+        "result": "verified_online",
+        "policy": "verified_online"
+      },
+      "access_checked_at": "2026-12-31",
+      "access_result": "verified_online",
+      "policy_access_checked_at": "2026-12-31",
+      "policy_access_result": "verified_online",
+      "policy_content_hash": "e51677f9396acf27"
+    },
+    "AG-NEW-018": {
+      "last_attempt": {
+        "day": "2026-12-31",
+        "url": "https://developer.open-douyin.com/forum/bulletin/post/6a6844600aadc4e17dd9c609",
+        "policy_url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-app/open-capacity/business-monetization/publisher/invalid",
+        "result": "verified_online",
+        "policy": "read_error"
+      },
+      "review_hold": {
+        "day": "2026-12-31",
+        "url": "https://developer.open-douyin.com/forum/bulletin/post/6a6844600aadc4e17dd9c609",
+        "policy_url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-app/open-capacity/business-monetization/publisher/invalid",
+        "result": "verified_online",
+        "policy": "read_error"
+      },
+      "access_checked_at": "2026-12-31",
+      "access_result": "verified_online",
+      "policy_access_result": "read_error"
+    },
+    "AG-NEW-020": {
+      "last_attempt": {
+        "day": "2026-12-31",
+        "url": "https://miniapp-sandbox.xiaohongshu.com/minitool/guide/docs/getting-started",
+        "policy_url": "https://agree.xiaohongshu.com/h5/terms/ZXXY20260630004/-1",
+        "result": "verified_online",
+        "policy": "verified_online"
+      },
+      "access_checked_at": "2026-12-31",
+      "access_result": "verified_online",
+      "policy_access_checked_at": "2026-12-31",
+      "policy_access_result": "verified_online",
+      "policy_content_hash": "d26c6a08a591011a"
+    },
+    "agent-cn-001": {
+      "last_checked": "2026-12-01",
+      "access_checked_at": "2026-12-27",
+      "access_result": "verified_online"
+    },
+    "agent-cn-002": {
+      "last_checked": "2026-12-10",
+      "access_checked_at": "2026-12-27",
+      "access_result": "verified_online"
+    },
+    "agent-cn-003": {
+      "access_checked_at": "2026-12-27",
+      "access_result": "verified_online"
+    },
+    "agent-cn-004": {
+      "last_checked": "2026-12-01",
+      "access_checked_at": "2026-12-27",
+      "access_result": "verified_online"
+    },
+    "agent-cn-005": {
+      "last_checked": "2026-12-10",
+      "access_checked_at": "2026-12-27",
+      "access_result": "verified_online"
+    },
+    "agent-cn-006": {
+      "last_checked": "2026-12-10",
+      "access_checked_at": "2026-12-27",
+      "access_result": "verified_online"
+    },
+    "agent-cn-007": {
+      "last_checked": "2026-12-01",
+      "access_checked_at": "2026-12-27",
+      "access_result": "verified_online"
+    },
+    "agent-cn-008": {
+      "last_checked": "2026-12-01",
+      "notes": "2026-12-01 实测赛事原页面已返回 HTTP 404；作为已结束赛事留档。",
+      "access_checked_at": "2026-12-27",
+      "access_result": "link_missing"
+    },
+    "agent-cn-009": {
+      "last_checked": "2026-12-01",
+      "access_checked_at": "2026-12-27",
+      "access_result": "verified_online"
+    },
+    "agent-cn-010": {
+      "access_checked_at": "2026-12-27",
+      "access_result": "read_error"
+    },
+    "agent-cn-011": {
+      "last_checked": "2026-12-01",
+      "access_checked_at": "2026-12-27",
+      "access_result": "verified_online"
+    },
+    "agent-cn-012": {
+      "access_checked_at": "2026-12-27",
+      "access_result": "read_error"
+    },
+    "agent-cn-013": {
+      "last_checked": "2026-12-01",
+      "access_checked_at": "2026-12-27",
+      "access_result": "verified_online"
+    },
+    "agent-cn-014": {
+      "last_checked": "2026-12-01",
+      "access_checked_at": "2026-12-27",
+      "access_result": "verified_online"
+    },
+    "agent-cn-015": {
+      "last_checked": "2026-12-01",
+      "access_result": "verified_online",
+      "access_checked_at": "2026-12-27"
+    },
+    "agent-cn-016": {
+      "last_checked": "2026-12-01",
+      "access_checked_at": "2026-12-27",
+      "access_result": "verified_online"
+    },
+    "agent-cn-017": {
+      "last_checked": "2026-12-01",
+      "access_checked_at": "2026-12-27",
+      "access_result": "verified_online"
+    },
+    "agent-cn-018": {
+      "last_checked": "2026-12-01",
+      "access_result": "verified_online",
+      "access_checked_at": "2026-12-27"
+    },
+    "agent-cn-019": {
+      "last_checked": "2026-12-10",
+      "access_checked_at": "2026-12-27",
+      "access_result": "verified_online"
+    },
+    "agent-cn-020": {
+      "last_checked": "2026-12-10",
+      "access_checked_at": "2026-12-27",
+      "access_result": "link_missing"
+    },
+    "agent-cn-021": {
+      "last_checked": "2026-12-10",
+      "access_checked_at": "2026-12-27",
+      "access_result": "verified_online"
+    },
+    "agent-cn-022": {
+      "last_checked": "2026-12-01",
+      "access_checked_at": "2026-12-27",
+      "access_result": "verified_online"
+    },
+    "agent-cn-023": {
+      "last_checked": "2026-12-01",
+      "access_checked_at": "2026-12-27",
+      "access_result": "verified_online"
+    },
+    "agent-cn-024": {
+      "last_checked": "2026-12-01",
+      "access_checked_at": "2026-12-27",
+      "access_result": "verified_online"
+    },
+    "agent-cn-025": {
+      "last_checked": "2026-12-01",
+      "access_checked_at": "2026-12-27",
+      "access_result": "verified_online"
+    },
+    "agent-cn-026": {
+      "last_checked": "2026-12-01",
+      "access_checked_at": "2026-12-27",
+      "access_result": "verified_online"
+    },
+    "agent-cn-027": {
+      "access_checked_at": "2026-12-27",
+      "access_result": "link_missing"
+    },
+    "agent-cn-028": {
+      "access_checked_at": "2026-12-27",
+      "access_result": "verified_online"
+    },
+    "agent-cn-029": {
+      "last_checked": "2026-12-01",
+      "access_result": "verified_online",
+      "access_checked_at": "2026-12-27"
+    },
+    "agent-cn-030": {
+      "last_checked": "2026-12-10",
       "access_checked_at": "2026-12-27",
       "access_result": "verified_online"
     },
@@ -790,6 +1031,10 @@
       "last_checked": "2026-12-01",
       "access_checked_at": "2026-12-27",
       "access_result": "verified_online"
+    },
+    "AUD-HG-106": {
+      "access_result": "dead_or_closed",
+      "access_checked_at": "2026-12-27"
     },
     "AUD-HG-107": {
       "last_checked": "2026-12-01",
@@ -1607,6 +1852,10 @@
       "access_checked_at": "2026-12-27",
       "access_result": "verified_online"
     },
+    "HC-030": {
+      "access_result": "page_only",
+      "access_checked_at": "2026-12-27"
+    },
     "HC-031": {
       "last_checked": "2026-12-07",
       "access_checked_at": "2026-12-27",
@@ -1899,6 +2148,10 @@
       "last_checked": "2026-12-01",
       "access_checked_at": "2026-12-27",
       "access_result": "verified_online"
+    },
+    "OBS-010": {
+      "access_result": "page_only",
+      "access_checked_at": "2026-12-27"
     },
     "OBS-011": {
       "last_checked": "2026-12-01",
@@ -2674,6 +2927,10 @@
       "access_checked_at": "2026-12-27",
       "access_result": "rate_limited"
     },
+    "OBS-172": {
+      "access_result": "page_only",
+      "access_checked_at": "2026-12-27"
+    },
     "OBS-173": {
       "access_checked_at": "2026-12-27",
       "access_result": "access_restricted"
@@ -3122,168 +3379,6 @@
       "access_checked_at": "2026-12-14",
       "access_result": "redirected",
       "redirected_domain": "redefinealliance.org"
-    },
-    "agent-cn-001": {
-      "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-27",
-      "access_result": "verified_online"
-    },
-    "agent-cn-002": {
-      "last_checked": "2026-12-10",
-      "access_checked_at": "2026-12-27",
-      "access_result": "verified_online"
-    },
-    "agent-cn-003": {
-      "access_checked_at": "2026-12-27",
-      "access_result": "verified_online"
-    },
-    "agent-cn-004": {
-      "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-27",
-      "access_result": "verified_online"
-    },
-    "agent-cn-005": {
-      "last_checked": "2026-12-10",
-      "access_checked_at": "2026-12-27",
-      "access_result": "verified_online"
-    },
-    "agent-cn-006": {
-      "last_checked": "2026-12-10",
-      "access_checked_at": "2026-12-27",
-      "access_result": "verified_online"
-    },
-    "agent-cn-007": {
-      "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-27",
-      "access_result": "verified_online"
-    },
-    "agent-cn-008": {
-      "last_checked": "2026-12-01",
-      "notes": "2026-12-01 实测赛事原页面已返回 HTTP 404；作为已结束赛事留档。",
-      "access_checked_at": "2026-12-27",
-      "access_result": "link_missing"
-    },
-    "agent-cn-009": {
-      "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-27",
-      "access_result": "verified_online"
-    },
-    "agent-cn-010": {
-      "access_checked_at": "2026-12-27",
-      "access_result": "read_error"
-    },
-    "agent-cn-011": {
-      "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-27",
-      "access_result": "verified_online"
-    },
-    "agent-cn-012": {
-      "access_checked_at": "2026-12-27",
-      "access_result": "read_error"
-    },
-    "agent-cn-013": {
-      "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-27",
-      "access_result": "verified_online"
-    },
-    "agent-cn-014": {
-      "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-27",
-      "access_result": "verified_online"
-    },
-    "agent-cn-015": {
-      "last_checked": "2026-12-01",
-      "access_result": "verified_online",
-      "access_checked_at": "2026-12-27"
-    },
-    "agent-cn-016": {
-      "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-27",
-      "access_result": "verified_online"
-    },
-    "agent-cn-017": {
-      "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-27",
-      "access_result": "verified_online"
-    },
-    "agent-cn-018": {
-      "last_checked": "2026-12-01",
-      "access_result": "verified_online",
-      "access_checked_at": "2026-12-27"
-    },
-    "agent-cn-019": {
-      "last_checked": "2026-12-10",
-      "access_checked_at": "2026-12-27",
-      "access_result": "verified_online"
-    },
-    "agent-cn-020": {
-      "last_checked": "2026-12-10",
-      "access_checked_at": "2026-12-27",
-      "access_result": "link_missing"
-    },
-    "agent-cn-021": {
-      "last_checked": "2026-12-10",
-      "access_checked_at": "2026-12-27",
-      "access_result": "verified_online"
-    },
-    "agent-cn-022": {
-      "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-27",
-      "access_result": "verified_online"
-    },
-    "agent-cn-023": {
-      "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-27",
-      "access_result": "verified_online"
-    },
-    "agent-cn-024": {
-      "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-27",
-      "access_result": "verified_online"
-    },
-    "agent-cn-025": {
-      "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-27",
-      "access_result": "verified_online"
-    },
-    "agent-cn-026": {
-      "last_checked": "2026-12-01",
-      "access_checked_at": "2026-12-27",
-      "access_result": "verified_online"
-    },
-    "agent-cn-027": {
-      "access_checked_at": "2026-12-27",
-      "access_result": "link_missing"
-    },
-    "agent-cn-028": {
-      "access_checked_at": "2026-12-27",
-      "access_result": "verified_online"
-    },
-    "agent-cn-029": {
-      "last_checked": "2026-12-01",
-      "access_result": "verified_online",
-      "access_checked_at": "2026-12-27"
-    },
-    "agent-cn-030": {
-      "last_checked": "2026-12-10",
-      "access_checked_at": "2026-12-27",
-      "access_result": "verified_online"
-    },
-    "AUD-HG-106": {
-      "access_result": "dead_or_closed",
-      "access_checked_at": "2026-12-27"
-    },
-    "HC-030": {
-      "access_result": "page_only",
-      "access_checked_at": "2026-12-27"
-    },
-    "OBS-010": {
-      "access_result": "page_only",
-      "access_checked_at": "2026-12-27"
-    },
-    "OBS-172": {
-      "access_result": "page_only",
-      "access_checked_at": "2026-12-27"
     }
   }
 }
