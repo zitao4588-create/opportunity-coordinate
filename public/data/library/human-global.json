@@ -23,7 +23,7 @@
     "last_checked": "2026-12-27",
     "policy_url": "https://job-boards.greenhouse.io/hudl/jobs/8493540",
     "policy_checked_at": "2026-12-27",
-    "access_checked_at": "2026-12-27",
+    "access_checked_at": "2027-01-01",
     "access_result": "verified_online",
     "confidence": "A",
     "recommendation": "priority",
@@ -38,7 +38,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 2,
+    "age_days": 5,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -88,7 +88,7 @@
     "last_checked": "2026-12-27",
     "policy_url": "https://support.crossover.com/en-us/article/6855-payment-schedule-reference",
     "policy_checked_at": "2026-12-27",
-    "access_checked_at": "2026-12-27",
+    "access_checked_at": "2027-01-01",
     "access_result": "verified_online",
     "confidence": "A",
     "recommendation": "watch",
@@ -103,7 +103,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 2,
+    "age_days": 5,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -168,7 +168,7 @@
     "policy_url": "https://www.flexjobs.com/faq",
     "policy_checked_at": "2026-12-27",
     "access_checked_at": "2026-12-27",
-    "access_result": "verified_online",
+    "access_result": "read_error",
     "confidence": "B",
     "recommendation": "avoid",
     "money_direction": "spend",
@@ -182,7 +182,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 2,
+    "age_days": 5,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -231,7 +231,7 @@
     "last_checked": "2026-12-27",
     "policy_url": "https://help.twine.net/en/article/how-to-get-paid-as-a-freelancer-on-twine-vault-direct-bill-1dhys3b/",
     "policy_checked_at": "2026-12-27",
-    "access_checked_at": "2026-12-27",
+    "access_checked_at": "2027-01-01",
     "access_result": "verified_online",
     "confidence": "A",
     "recommendation": "priority",
@@ -247,7 +247,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 2,
+    "age_days": 5,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -281,7 +281,7 @@
         }
       ]
     },
-    "spotlight_order": 39
+    "spotlight_order": 32
   },
   {
     "id": "HG-022",
@@ -309,7 +309,7 @@
     "policy_url": "https://www.guru.com/help/freelancer/id-verification-freelancer",
     "policy_checked_at": "2026-12-27",
     "access_checked_at": "2026-12-27",
-    "access_result": "verified_online",
+    "access_result": "access_restricted",
     "confidence": "B",
     "recommendation": "avoid",
     "money_direction": "income",
@@ -323,7 +323,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 2,
+    "age_days": 5,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -388,7 +388,7 @@
     "last_checked": "2026-12-27",
     "policy_url": "https://www.oneforma.com/help-center/general-inquiries/how-payments-work-on-oneforma/",
     "policy_checked_at": "2026-12-27",
-    "access_checked_at": "2026-12-27",
+    "access_checked_at": "2027-01-01",
     "access_result": "verified_online",
     "confidence": "A",
     "recommendation": "priority",
@@ -403,7 +403,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 2,
+    "age_days": 5,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -452,7 +452,7 @@
         }
       ]
     },
-    "spotlight_order": 9
+    "spotlight_order": 8
   },
   {
     "id": "HG-028",
@@ -481,7 +481,7 @@
     "last_checked": "2026-12-27",
     "policy_url": "https://appenexperts.com/arcanine-zh-cn/",
     "policy_checked_at": "2026-12-27",
-    "access_checked_at": "2026-12-27",
+    "access_checked_at": "2027-01-01",
     "access_result": "verified_online",
     "confidence": "A",
     "recommendation": "priority",
@@ -496,7 +496,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 2,
+    "age_days": 5,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -524,7 +524,7 @@
         }
       ]
     },
-    "spotlight_order": 15
+    "spotlight_order": 14
   },
   {
     "id": "HG-036",
@@ -554,7 +554,7 @@
     "last_checked": "2026-12-27",
     "policy_url": "https://www.freelancer.com/feesandcharges",
     "policy_checked_at": "2026-12-27",
-    "access_checked_at": "2026-12-27",
+    "access_checked_at": "2027-01-01",
     "access_result": "verified_online",
     "confidence": "A",
     "recommendation": "priority",
@@ -570,7 +570,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 2,
+    "age_days": 5,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -651,7 +651,7 @@
     "policy_url": "https://helpx.adobe.com/cn/stock/contributor/payments-earnings/payment-taxes/payment-requirements.html",
     "policy_checked_at": "2026-12-27",
     "access_checked_at": "2026-12-27",
-    "access_result": "verified_online",
+    "access_result": "policy_issue",
     "confidence": "A",
     "recommendation": "watch",
     "money_direction": "income",
@@ -665,7 +665,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 2,
+    "age_days": 5,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -706,8 +706,7 @@
           "summary": "原创图像免费投稿，年满 18 岁、权属完整且有必要授权，图像版税 33%。"
         }
       ]
-    },
-    "spotlight_order": 6
+    }
   },
   {
     "id": "HG-042",
@@ -735,7 +734,7 @@
     "policy_url": "https://support.patreon.com/hc/en-us/articles/39694936541965-Payouts-guide-for-creators-outside-of-the-US",
     "policy_checked_at": "2026-12-27",
     "access_checked_at": "2026-12-27",
-    "access_result": "verified_online",
+    "access_result": "access_restricted",
     "confidence": "A",
     "recommendation": "watch",
     "money_direction": "income",
@@ -749,7 +748,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 2,
+    "age_days": 5,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -811,7 +810,7 @@
     "last_checked": "2026-12-27",
     "policy_url": "https://n8n.io/affiliates/",
     "policy_checked_at": "2026-12-27",
-    "access_checked_at": "2026-12-27",
+    "access_checked_at": "2027-01-01",
     "access_result": "verified_online",
     "confidence": "A",
     "recommendation": "watch",
@@ -831,7 +830,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 2,
+    "age_days": 5,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -891,7 +890,7 @@
     "last_checked": "2026-12-27",
     "policy_url": "https://jobs.dover.com/xperteez/203a7293-16d0-477b-be44-4fb613210a64",
     "policy_checked_at": "2026-12-27",
-    "access_checked_at": "2026-12-27",
+    "access_checked_at": "2027-01-01",
     "access_result": "verified_online",
     "confidence": "B",
     "recommendation": "avoid",
@@ -911,7 +910,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 2,
+    "age_days": 5,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -962,7 +961,7 @@
     "last_checked": "2026-12-29",
     "policy_url": "https://automattic.com/work-with-us/job/experienced-software-engineer/",
     "policy_checked_at": "2026-12-29",
-    "access_checked_at": "2026-12-29",
+    "access_checked_at": "2027-01-01",
     "access_result": "verified_online",
     "confidence": "A",
     "recommendation": "watch",
@@ -981,7 +980,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 3,
     "derived_facets_version": "fresh-2026-12-29",
     "field_review": {
       "checked_at": "2026-12-29",
@@ -1018,7 +1017,7 @@
         }
       ]
     },
-    "spotlight_order": 38
+    "spotlight_order": 31
   },
   {
     "id": "OBS-038",
@@ -1043,7 +1042,7 @@
     "last_checked": "2026-12-27",
     "policy_url": "https://bugfender.com/blog/write-for-us/",
     "policy_checked_at": "2026-12-27",
-    "access_checked_at": "2026-12-27",
+    "access_checked_at": "2027-01-01",
     "access_result": "verified_online",
     "confidence": "B",
     "recommendation": "avoid",
@@ -1062,7 +1061,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 2,
+    "age_days": 5,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -1109,7 +1108,7 @@
     "last_checked": "2026-12-27",
     "policy_url": "https://canonical.com/careers/6994398",
     "policy_checked_at": "2026-12-27",
-    "access_checked_at": "2026-12-27",
+    "access_checked_at": "2027-01-01",
     "access_result": "verified_online",
     "confidence": "A",
     "recommendation": "priority",
@@ -1128,7 +1127,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 2,
+    "age_days": 5,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -1150,7 +1149,7 @@
         }
       ]
     },
-    "spotlight_order": 43
+    "spotlight_order": 37
   },
   {
     "id": "OBS-044",
@@ -1177,7 +1176,7 @@
     "last_checked": "2026-12-27",
     "policy_url": "https://jobs.lever.co/collabora/1d10fee4-5504-4abb-a623-276c926aad03",
     "policy_checked_at": "2026-12-27",
-    "access_checked_at": "2026-12-27",
+    "access_checked_at": "2027-01-01",
     "access_result": "verified_online",
     "confidence": "A",
     "recommendation": "watch",
@@ -1196,7 +1195,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 2,
+    "age_days": 5,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -1244,7 +1243,7 @@
     "last_checked": "2026-12-27",
     "policy_url": "https://consensys.com/careers/devops-grad",
     "policy_checked_at": "2026-12-27",
-    "access_checked_at": "2026-12-27",
+    "access_checked_at": "2027-01-01",
     "access_result": "verified_online",
     "confidence": "A",
     "recommendation": "watch",
@@ -1263,7 +1262,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 2,
+    "age_days": 5,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -1310,7 +1309,7 @@
     "last_checked": "2026-12-27",
     "policy_url": "https://www.ironin.it/careers/senior-software-engineer-agentic-systems",
     "policy_checked_at": "2026-12-27",
-    "access_checked_at": "2026-12-27",
+    "access_checked_at": "2027-01-01",
     "access_result": "verified_online",
     "confidence": "A",
     "recommendation": "watch",
@@ -1329,7 +1328,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 2,
+    "age_days": 5,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -1351,7 +1350,7 @@
         }
       ]
     },
-    "spotlight_order": 44
+    "spotlight_order": 38
   },
   {
     "id": "OBS-132",
@@ -1379,7 +1378,7 @@
     "last_checked": "2026-12-27",
     "policy_url": "https://serpapi.com/careers/customer-success-engineer",
     "policy_checked_at": "2026-12-27",
-    "access_checked_at": "2026-12-27",
+    "access_checked_at": "2027-01-01",
     "access_result": "verified_online",
     "confidence": "A",
     "recommendation": "priority",
@@ -1398,7 +1397,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 2,
+    "age_days": 5,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -1437,7 +1436,7 @@
         }
       ]
     },
-    "spotlight_order": 37
+    "spotlight_order": 30
   },
   {
     "id": "OBS-256",
@@ -1462,7 +1461,7 @@
     "last_checked": "2026-12-27",
     "policy_url": "https://www.stinkstudios.com/careers",
     "policy_checked_at": "2026-12-27",
-    "access_checked_at": "2026-12-27",
+    "access_checked_at": "2027-01-01",
     "access_result": "verified_online",
     "confidence": "B",
     "recommendation": "avoid",
@@ -1481,7 +1480,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 2,
+    "age_days": 5,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -1527,7 +1526,7 @@
     "last_checked": "2026-12-27",
     "policy_url": "https://www.seaworthycollective.com/seachange",
     "policy_checked_at": "2026-12-27",
-    "access_checked_at": "2026-12-27",
+    "access_checked_at": "2027-01-01",
     "access_result": "verified_online",
     "confidence": "B",
     "recommendation": "avoid",
@@ -1546,7 +1545,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 2,
+    "age_days": 5,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -1596,7 +1595,7 @@
     "policy_url": "https://help-partnerships.fiverr.com/hc/en-us/articles/12994521796113-Commission-plans",
     "policy_checked_at": "2026-12-27",
     "access_checked_at": "2026-12-27",
-    "access_result": "verified_online",
+    "access_result": "policy_issue",
     "confidence": "A",
     "recommendation": "watch",
     "money_direction": "income",
@@ -1610,7 +1609,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 2,
+    "age_days": 5,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -1653,8 +1652,7 @@
         }
       ],
       "affiliation": true
-    },
-    "spotlight_order": 27
+    }
   },
   {
     "id": "HG-044",
@@ -1679,7 +1677,7 @@
     "last_checked": "2026-12-27",
     "policy_url": "https://docs.apify.com/legal/affiliate-program-terms-and-conditions",
     "policy_checked_at": "2026-12-27",
-    "access_checked_at": "2026-12-27",
+    "access_checked_at": "2027-01-01",
     "access_result": "verified_online",
     "confidence": "A",
     "recommendation": "watch",
@@ -1694,7 +1692,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 2,
+    "age_days": 5,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -1741,7 +1739,7 @@
     "last_checked": "2026-12-27",
     "policy_url": "https://files.evomap.ai/0108a4bd3b9d4a70",
     "policy_checked_at": "2026-12-27",
-    "access_checked_at": "2026-12-27",
+    "access_checked_at": "2027-01-01",
     "access_result": "verified_online",
     "confidence": "A",
     "recommendation": "watch",
@@ -1756,7 +1754,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 2,
+    "age_days": 5,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -1811,7 +1809,7 @@
     "last_checked": "2026-12-27",
     "policy_url": "https://tutti.so/faq",
     "policy_checked_at": "2026-12-27",
-    "access_checked_at": "2026-12-27",
+    "access_checked_at": "2027-01-01",
     "access_result": "verified_online",
     "confidence": "A",
     "recommendation": "priority",
@@ -1826,7 +1824,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 2,
+    "age_days": 5,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -1869,7 +1867,7 @@
         }
       ]
     },
-    "spotlight_order": 29
+    "spotlight_order": 17
   },
   {
     "id": "HG-047",
@@ -1895,7 +1893,7 @@
     "policy_url": "https://help.x.com/en/rules-and-policies/authenticity",
     "policy_checked_at": "2026-12-27",
     "access_checked_at": "2026-12-27",
-    "access_result": "verified_online",
+    "access_result": "access_restricted",
     "confidence": "B",
     "recommendation": "avoid",
     "money_direction": "income",
@@ -1909,7 +1907,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 2,
+    "age_days": 5,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -1930,8 +1928,7 @@
           "summary": "平台禁止组织虚假互动或人为放大分发。第三方任务平台的验收不能代替社交平台的许可。"
         }
       ]
-    },
-    "alert_order": 8
+    }
   },
   {
     "id": "HG-049",
@@ -1957,7 +1954,7 @@
     "policy_url": "https://help.x.com/en/using-x/original-content-rewards",
     "policy_checked_at": "2026-12-29",
     "access_checked_at": "2026-12-29",
-    "access_result": "verified_online",
+    "access_result": "access_restricted",
     "confidence": "A",
     "recommendation": "watch",
     "money_direction": "income",
@@ -1971,7 +1968,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 3,
     "derived_facets_version": "fresh-2026-12-29",
     "field_review": {
       "checked_at": "2026-12-29",
@@ -1992,8 +1989,7 @@
           "summary": "旧计划已停止，原有参与者需要到创作者工作室申请新的原创内容奖励。"
         }
       ]
-    },
-    "spotlight_order": 17
+    }
   },
   {
     "id": "HG-050",
@@ -2023,7 +2019,7 @@
     "last_checked": "2026-12-27",
     "policy_url": "https://docs.crazygames.com/payouts/",
     "policy_checked_at": "2026-12-27",
-    "access_checked_at": "2026-12-27",
+    "access_checked_at": "2027-01-01",
     "access_result": "verified_online",
     "confidence": "A",
     "recommendation": "watch",
@@ -2038,7 +2034,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 2,
+    "age_days": 5,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -2074,7 +2070,7 @@
         }
       ]
     },
-    "spotlight_order": 30
+    "spotlight_order": 22
   },
   {
     "id": "HG-051",
@@ -2106,7 +2102,7 @@
     "last_checked": "2026-12-27",
     "policy_url": "https://developers.poki.com/guide/revenue-deal-types",
     "policy_checked_at": "2026-12-27",
-    "access_checked_at": "2026-12-27",
+    "access_checked_at": "2027-01-01",
     "access_result": "verified_online",
     "confidence": "A",
     "recommendation": "watch",
@@ -2121,7 +2117,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 2,
+    "age_days": 5,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -2169,7 +2165,7 @@
         }
       ]
     },
-    "spotlight_order": 40
+    "spotlight_order": 29
   },
   {
     "id": "HG-053",
@@ -2200,7 +2196,7 @@
     "last_checked": "2026-12-27",
     "policy_url": "https://itch.io/docs/creators/payments.amp",
     "policy_checked_at": "2026-12-27",
-    "access_checked_at": "2026-12-27",
+    "access_checked_at": "2027-01-01",
     "access_result": "verified_online",
     "confidence": "A",
     "recommendation": "watch",
@@ -2215,7 +2211,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 2,
+    "age_days": 5,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -2257,7 +2253,7 @@
         }
       ]
     },
-    "spotlight_order": 24
+    "spotlight_order": 23
   },
   {
     "id": "HG-054",
@@ -2288,7 +2284,7 @@
     "last_checked": "2026-12-27",
     "policy_url": "https://partner.steamgames.com/doc/finance/payments_salesreporting/faq?l=schinese",
     "policy_checked_at": "2026-12-27",
-    "access_checked_at": "2026-12-27",
+    "access_checked_at": "2027-01-01",
     "access_result": "verified_online",
     "confidence": "A",
     "recommendation": "watch",
@@ -2303,7 +2299,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 2,
+    "age_days": 5,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -2381,7 +2377,7 @@
     "last_checked": "2026-12-27",
     "policy_url": "https://support.google.com/googleplay/android-developer/answer/9306917?rd=2",
     "policy_checked_at": "2026-12-27",
-    "access_checked_at": "2026-12-27",
+    "access_checked_at": "2027-01-01",
     "access_result": "verified_online",
     "confidence": "A",
     "recommendation": "priority",
@@ -2396,7 +2392,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 2,
+    "age_days": 5,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -2478,7 +2474,7 @@
     "last_checked": "2026-12-27",
     "policy_url": "https://genfootage.com/contributor-terms",
     "policy_checked_at": "2026-12-27",
-    "access_checked_at": "2026-12-27",
+    "access_checked_at": "2027-01-01",
     "access_result": "verified_online",
     "confidence": "B",
     "recommendation": "avoid",
@@ -2493,7 +2489,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 2,
+    "age_days": 5,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -2563,7 +2559,7 @@
     "last_checked": "2026-12-29",
     "policy_url": "https://support.google.com/youtube/answer/72851?hl=zh-Hans",
     "policy_checked_at": "2026-12-29",
-    "access_checked_at": "2026-12-29",
+    "access_checked_at": "2027-01-01",
     "access_result": "verified_online",
     "confidence": "A",
     "recommendation": "watch",
@@ -2578,7 +2574,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 3,
     "derived_facets_version": "fresh-2026-12-29",
     "field_review": {
       "checked_at": "2026-12-29",
@@ -2618,6 +2614,6 @@
         }
       ]
     },
-    "spotlight_order": 25
+    "spotlight_order": 19
   }
 ]

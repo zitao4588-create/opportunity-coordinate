@@ -23,7 +23,7 @@
     "last_checked": "2026-12-27",
     "policy_url": "https://job-boards.greenhouse.io/hudl/jobs/8493540",
     "policy_checked_at": "2026-12-27",
-    "access_checked_at": "2026-12-27",
+    "access_checked_at": "2027-01-01",
     "access_result": "verified_online",
     "confidence": "A",
     "recommendation": "priority",
@@ -38,7 +38,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 2,
+    "age_days": 5,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -88,7 +88,7 @@
     "last_checked": "2026-12-27",
     "policy_url": "https://support.crossover.com/en-us/article/6855-payment-schedule-reference",
     "policy_checked_at": "2026-12-27",
-    "access_checked_at": "2026-12-27",
+    "access_checked_at": "2027-01-01",
     "access_result": "verified_online",
     "confidence": "A",
     "recommendation": "watch",
@@ -103,7 +103,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 2,
+    "age_days": 5,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -172,7 +172,7 @@
     "last_checked": "2026-12-27",
     "policy_url": "https://www.freelancer.com/feesandcharges",
     "policy_checked_at": "2026-12-27",
-    "access_checked_at": "2026-12-27",
+    "access_checked_at": "2027-01-01",
     "access_result": "verified_online",
     "confidence": "A",
     "recommendation": "priority",
@@ -188,7 +188,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 2,
+    "age_days": 5,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -242,6 +242,91 @@
     }
   },
   {
+    "id": "HG-041",
+    "category": "真人国外",
+    "name": "Adobe Stock 原创摄影",
+    "url": "https://contributor.stock.adobe.com/cn/",
+    "official": true,
+    "reachable": "yes",
+    "status": "rolling",
+    "opportunity_type": "创作与会员",
+    "china_eligibility": "年满 18 岁，独有上传文件权利。能识别的人物或私人财产需签署授权，收款账户须可用。",
+    "identity_requirements": "年满 18 岁，独有上传文件权利。能识别的人物或私人财产需签署授权，收款账户须可用。",
+    "fees_payout": "投稿免费，图像许可分成 33%。累计 25 美元且首售满 45 天才可申请付款，支持有效的 PayPal、Payoneer 或 Skrill。",
+    "current_supply": "向 Adobe Stock 提交原创图像供审核，注意噪点、商标、肖像及相似重复。买家实际取得许可后才产生版税。",
+    "notes": "审核通过不保证售出。税务表列中国，但个人可用渠道、税费和换汇成本会不同。权属不清或无法收款就先停。",
+    "ai_policy": "本条只讲原创摄影。生成式素材另受标记与授权规则约束。",
+    "automation_api": "申请和身份核验应由本人完成。",
+    "evidence_urls": [
+      "https://contributor.stock.adobe.com/cn/",
+      "https://helpx.adobe.com/cn/stock/contributor/payments-earnings/payment-taxes/payment-requirements.html",
+      "https://helpx.adobe.com/cn/stock/contributor/payments-earnings/payment-taxes/tax-witholding-rates-country.html",
+      "https://helpx.adobe.com/cn/stock/contributor/content-moderation/common-reasons-content-refusal.html",
+      "https://community.adobe.com/questions-38/rejected-by-adobe-stock-for-quality-issues-1633968",
+      "https://helpx.adobe.com/stock/contributor/get-started/manage-your-account/sign-up-as-a-stock-contributor.html"
+    ],
+    "last_checked": "2026-12-27",
+    "policy_url": "https://helpx.adobe.com/cn/stock/contributor/payments-earnings/payment-taxes/payment-requirements.html",
+    "policy_checked_at": "2026-12-27",
+    "access_checked_at": "2026-12-27",
+    "access_result": "policy_issue",
+    "confidence": "A",
+    "recommendation": "watch",
+    "money_direction": "income",
+    "china_access": "需核验",
+    "fee_model": "无前置费用",
+    "facet_type": "创作与会员",
+    "income_model": "佣金分成",
+    "automation_level": "仅真人流程",
+    "evidence_level": 2,
+    "is_agent_radar": false,
+    "monetization_paradigm": "真人参考",
+    "freshness": "fresh",
+    "freshness_label": "新鲜",
+    "age_days": 5,
+    "derived_facets_version": "fresh-2026-12-27",
+    "field_review": {
+      "checked_at": "2026-12-27",
+      "pitch": "给已有原创照片增加一次授权机会",
+      "gate": "首售满 45 天，满 25 美元",
+      "test": "找一张自摄、无人物和商标的照片，放大看焦点与噪点，先确认收款账户合用，不为试投购买器材。",
+      "sources": [
+        {
+          "kind": "规则",
+          "by": "Adobe 帮助中心",
+          "url": "https://helpx.adobe.com/cn/stock/contributor/payments-earnings/payment-taxes/payment-requirements.html",
+          "summary": "满 25 美元且首售满 45 天后才可申请，须有效收款账户。"
+        },
+        {
+          "kind": "规则",
+          "by": "Adobe 帮助中心",
+          "url": "https://helpx.adobe.com/cn/stock/contributor/payments-earnings/payment-taxes/tax-witholding-rates-country.html",
+          "summary": "税率表单列中国，不能据此保证个别收款账户可用。"
+        },
+        {
+          "kind": "规则",
+          "by": "Adobe 帮助中心",
+          "url": "https://helpx.adobe.com/cn/stock/contributor/content-moderation/common-reasons-content-refusal.html",
+          "summary": "质量、权利及相似内容均可能造成拒稿。"
+        },
+        {
+          "kind": "受阻",
+          "by": "Caliamara · Adobe 社区",
+          "date": "2026-07-26",
+          "url": "https://community.adobe.com/questions-38/rejected-by-adobe-stock-for-quality-issues-1633968",
+          "summary": "作者自述一组自然云彩照片因质量问题被拒。",
+          "disclosure": "未能证实具体原因或审核方式，不能由此推算拒稿率。"
+        },
+        {
+          "kind": "核对",
+          "by": "contributor.stock.adobe.com",
+          "url": "https://contributor.stock.adobe.com/cn/",
+          "summary": "原创图像免费投稿，年满 18 岁、权属完整且有必要授权，图像版税 33%。"
+        }
+      ]
+    }
+  },
+  {
     "id": "HG-042",
     "category": "真人国外",
     "name": "Patreon 会员内容",
@@ -267,7 +352,7 @@
     "policy_url": "https://support.patreon.com/hc/en-us/articles/39694936541965-Payouts-guide-for-creators-outside-of-the-US",
     "policy_checked_at": "2026-12-27",
     "access_checked_at": "2026-12-27",
-    "access_result": "verified_online",
+    "access_result": "access_restricted",
     "confidence": "A",
     "recommendation": "watch",
     "money_direction": "income",
@@ -281,7 +366,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 2,
+    "age_days": 5,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -343,7 +428,7 @@
     "last_checked": "2026-12-27",
     "policy_url": "https://n8n.io/affiliates/",
     "policy_checked_at": "2026-12-27",
-    "access_checked_at": "2026-12-27",
+    "access_checked_at": "2027-01-01",
     "access_result": "verified_online",
     "confidence": "A",
     "recommendation": "watch",
@@ -363,7 +448,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 2,
+    "age_days": 5,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -425,7 +510,7 @@
     "last_checked": "2026-12-27",
     "policy_url": "https://jobs.lever.co/collabora/1d10fee4-5504-4abb-a623-276c926aad03",
     "policy_checked_at": "2026-12-27",
-    "access_checked_at": "2026-12-27",
+    "access_checked_at": "2027-01-01",
     "access_result": "verified_online",
     "confidence": "A",
     "recommendation": "watch",
@@ -444,7 +529,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 2,
+    "age_days": 5,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -492,7 +577,7 @@
     "last_checked": "2026-12-27",
     "policy_url": "https://consensys.com/careers/devops-grad",
     "policy_checked_at": "2026-12-27",
-    "access_checked_at": "2026-12-27",
+    "access_checked_at": "2027-01-01",
     "access_result": "verified_online",
     "confidence": "A",
     "recommendation": "watch",
@@ -511,7 +596,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 2,
+    "age_days": 5,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -532,6 +617,92 @@
           "summary": "官方按钮指向同名 DevOps Grad 页面，只核到标题。"
         }
       ]
+    }
+  },
+  {
+    "id": "HG-043",
+    "category": "真人国外",
+    "name": "Fiverr · 联盟推广",
+    "url": "https://affiliates.fiverr.com/index.php",
+    "official": true,
+    "reachable": "yes",
+    "status": "rolling",
+    "opportunity_type": "推荐佣金",
+    "china_eligibility": "有真实内容渠道并通过联盟审核。收款方式和税务资料因所在地而异，未确认所有大陆账号均可收款。",
+    "identity_requirements": "有真实内容渠道并通过联盟审核。收款方式和税务资料因所在地而异，未确认所有大陆账号均可收款。",
+    "fees_payout": "Marketplace 标准计划首笔金额的 25%，其后 12 个月其他订单的 10%。余额满 100 美元，次月 2 日起可申请，另有审核。",
+    "current_supply": "为读者筛出合适的服务并说明推荐关系。首次在 Fiverr 购买的用户经有效链接下单才能触发提成。",
+    "notes": "点击和注册不计佣。老买家、违规流量或订单未通过审核可能不计入。不要把推广收入和卖家服务费相加。",
+    "ai_policy": "本条未将自动代答、代投或处理客户资料视作已获授权。",
+    "automation_api": "申请和身份核验应由本人完成。",
+    "evidence_urls": [
+      "https://affiliates.fiverr.com/index.php",
+      "https://help-partnerships.fiverr.com/hc/en-us/articles/12994521796113-Commission-plans",
+      "https://www.reddit.com/r/Affiliatemarketing/comments/1lxszsz/ive_tried_fiverr_affiliate_marketing_and_heres/",
+      "https://help-partnerships.fiverr.com/hc/en-us/articles/16512094563601-Requesting-the-payment",
+      "https://help-partnerships.fiverr.com/hc/en-us/articles/12994470339473-Who-can-become-a-Fiverr-Affiliate"
+    ],
+    "last_checked": "2026-12-27",
+    "policy_url": "https://help-partnerships.fiverr.com/hc/en-us/articles/12994521796113-Commission-plans",
+    "policy_checked_at": "2026-12-27",
+    "access_checked_at": "2026-12-27",
+    "access_result": "policy_issue",
+    "confidence": "A",
+    "recommendation": "watch",
+    "money_direction": "income",
+    "china_access": "需核验",
+    "fee_model": "未说明",
+    "facet_type": "推荐佣金",
+    "income_model": "佣金分成",
+    "automation_level": "仅真人流程",
+    "evidence_level": 2,
+    "is_agent_radar": false,
+    "monetization_paradigm": "真人参考",
+    "freshness": "fresh",
+    "freshness_label": "新鲜",
+    "age_days": 5,
+    "derived_facets_version": "fresh-2026-12-27",
+    "field_review": {
+      "checked_at": "2026-12-27",
+      "pitch": "教人买对外包服务，按有效新客订单分成",
+      "gate": "满 100 美元可申请",
+      "test": "为一项小外包写一份怎么买、如何验收的清单。先看联盟申请条件和可用付款方式，再考虑推广。",
+      "sources": [
+        {
+          "kind": "亲历",
+          "by": "Less-Motor6702 · Reddit",
+          "date": "2025-07-12",
+          "url": "https://www.reddit.com/r/Affiliatemarketing/comments/1lxszsz/ive_tried_fiverr_affiliate_marketing_and_heres/",
+          "summary": "作者回忆自己刚推广时，第一天有 50 次点击，却没有人下单。大约一周后才见到首笔佣金。",
+          "disclosure": "作者招募邮件读者，回顾的是 2023 年的经历。未核实其账单，旧费率不作为本期报价。",
+          "badge": "首单经历"
+        },
+        {
+          "kind": "规则",
+          "by": "Fiverr 联盟帮助中心",
+          "url": "https://help-partnerships.fiverr.com/hc/en-us/articles/12994521796113-Commission-plans",
+          "summary": "Marketplace 普通计划按新买家首笔金额的 25% 计酬，此后 12 个月内其他订单按 10% 分成。注册无佣金。"
+        },
+        {
+          "kind": "核对",
+          "by": "Fiverr 联盟帮助中心",
+          "url": "https://help-partnerships.fiverr.com/hc/en-us/articles/16512094563601-Requesting-the-payment",
+          "summary": "余额达到 100 美元才可于次月 2 日起申请付款。平台另审订单与推广合规，付款日取决于申请时间。"
+        },
+        {
+          "kind": "核对",
+          "by": "Fiverr 联盟帮助中心",
+          "url": "https://help-partnerships.fiverr.com/hc/en-us/articles/12994470339473-Who-can-become-a-Fiverr-Affiliate",
+          "summary": "推广者须申请加入联盟，选择适合自己受众的产品与内容。"
+        },
+        {
+          "kind": "核对",
+          "by": "Fiverr 联盟入口",
+          "url": "https://affiliates.fiverr.com/index.php",
+          "summary": "官方推广者入口，不含本站的购买推荐参数。"
+        }
+      ],
+      "affiliation": true
     }
   },
   {
@@ -557,7 +728,7 @@
     "last_checked": "2026-12-27",
     "policy_url": "https://docs.apify.com/legal/affiliate-program-terms-and-conditions",
     "policy_checked_at": "2026-12-27",
-    "access_checked_at": "2026-12-27",
+    "access_checked_at": "2027-01-01",
     "access_result": "verified_online",
     "confidence": "A",
     "recommendation": "watch",
@@ -572,7 +743,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 2,
+    "age_days": 5,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -619,7 +790,7 @@
     "last_checked": "2026-12-27",
     "policy_url": "https://files.evomap.ai/0108a4bd3b9d4a70",
     "policy_checked_at": "2026-12-27",
-    "access_checked_at": "2026-12-27",
+    "access_checked_at": "2027-01-01",
     "access_result": "verified_online",
     "confidence": "A",
     "recommendation": "watch",
@@ -634,7 +805,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 2,
+    "age_days": 5,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -659,6 +830,67 @@
           "by": "EvoMap · 合作政策",
           "url": "https://files.evomap.ai/f88df506756eca07",
           "summary": "英文政策也要求合规及必要批准，最终资格和付款以书面核准及当地法规为准。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "HG-049",
+    "category": "真人国外",
+    "name": "X · 原创内容奖励",
+    "url": "https://help.x.com/en/using-x/original-content-rewards",
+    "official": true,
+    "reachable": "yes",
+    "status": "rolling",
+    "opportunity_type": "创作与会员",
+    "china_eligibility": "中国大陆未列入支持地区。居住在开放地区、年满 18 岁的个人需有合规账号、符合要求的付费订阅、至少 500 名认证关注者，近 90 天获认证用户主页时间线展示至少 50 万次，回复不算。达标仍需审核。",
+    "identity_requirements": "中国大陆未列入支持地区。居住在开放地区、年满 18 岁的个人需有合规账号、符合要求的付费订阅、至少 500 名认证关注者，近 90 天获认证用户主页时间线展示至少 50 万次，回复不算。达标仍需审核。",
+    "fees_payout": "X 每两周处理一次付款，满 30 美元起付。美国用户用 X Money，其他支持地区需连接 Stripe 并核验身份。订阅费按套餐另付，没有固定千次展示报价。",
+    "current_supply": "持续发布自己的文章、图片或视频。付费用户在主页时间线看到至少一半帖文才可能计入奖励，同一用户反复看同一帖只计一次，推广展示不计。",
+    "notes": "旧分成已于 2026 年 9 月 7 日结束。居住地不符或无法本人收款时，不要为奖励购买订阅。自动生成或自动发布的内容不计。",
+    "ai_policy": "自动生成或自动发布的内容不符合奖励条件。",
+    "automation_api": "申请和身份核验应由本人完成。",
+    "evidence_urls": [
+      "https://help.x.com/en/using-x/original-content-rewards",
+      "https://help.x.com/en/using-x/creator-revenue-sharing"
+    ],
+    "last_checked": "2026-12-29",
+    "policy_url": "https://help.x.com/en/using-x/original-content-rewards",
+    "policy_checked_at": "2026-12-29",
+    "access_checked_at": "2026-12-29",
+    "access_result": "access_restricted",
+    "confidence": "A",
+    "recommendation": "watch",
+    "money_direction": "income",
+    "china_access": "不可参与",
+    "fee_model": "可能收费",
+    "facet_type": "创作与会员",
+    "income_model": "奖金与资助",
+    "automation_level": "仅真人流程",
+    "evidence_level": 2,
+    "is_agent_radar": false,
+    "monetization_paradigm": "真人参考",
+    "freshness": "fresh",
+    "freshness_label": "新鲜",
+    "age_days": 3,
+    "derived_facets_version": "fresh-2026-12-29",
+    "field_review": {
+      "checked_at": "2026-12-29",
+      "pitch": "原创帖获得合格展示后，按平台规则领取奖励",
+      "gate": "限支持地区，需付费订阅",
+      "test": "在创作者工作室打开 Original Content Rewards，先查居住地、认证关注者和近 90 天主页展示。用总浏览数估算容易把回复和重复展示算进去。",
+      "sources": [
+        {
+          "kind": "规则",
+          "by": "X · 原创奖励规则",
+          "url": "https://help.x.com/en/using-x/original-content-rewards",
+          "summary": "列出地区、套餐、关注者和展示门槛，并说明合格展示、自动发布限制、起付金额与身份核验。"
+        },
+        {
+          "kind": "核对",
+          "by": "X · 旧分成公告",
+          "url": "https://help.x.com/en/using-x/creator-revenue-sharing",
+          "summary": "旧计划已停止，原有参与者需要到创作者工作室申请新的原创内容奖励。"
         }
       ]
     }

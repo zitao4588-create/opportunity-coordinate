@@ -25,7 +25,7 @@
     "last_checked": "2026-12-27",
     "policy_url": "https://support.proginn.com/qa/",
     "policy_checked_at": "2026-12-27",
-    "access_checked_at": "2026-12-27",
+    "access_checked_at": "2027-01-01",
     "access_result": "verified_online",
     "confidence": "A",
     "recommendation": "priority",
@@ -40,7 +40,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 2,
+    "age_days": 5,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -103,7 +103,7 @@
     "last_checked": "2026-12-27",
     "policy_url": "https://www.sikuu.com/help/view_90.html",
     "policy_checked_at": "2026-12-27",
-    "access_checked_at": "2026-12-27",
+    "access_checked_at": "2027-01-01",
     "access_result": "verified_online",
     "confidence": "A",
     "recommendation": "priority",
@@ -118,7 +118,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 2,
+    "age_days": 5,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -152,7 +152,7 @@
         }
       ]
     },
-    "spotlight_order": 26
+    "spotlight_order": 24
   },
   {
     "id": "HC-010",
@@ -180,7 +180,7 @@
     "last_checked": "2026-12-27",
     "policy_url": "https://www.68design.net/help?id=10091",
     "policy_checked_at": "2026-12-27",
-    "access_checked_at": "2026-12-27",
+    "access_checked_at": "2027-01-01",
     "access_result": "verified_online",
     "confidence": "A",
     "recommendation": "priority",
@@ -195,7 +195,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 2,
+    "age_days": 5,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -229,7 +229,7 @@
         }
       ]
     },
-    "spotlight_order": 8
+    "spotlight_order": 6
   },
   {
     "id": "HC-033",
@@ -258,7 +258,7 @@
     "last_checked": "2026-12-27",
     "policy_url": "https://www.corexpertdata.com/",
     "policy_checked_at": "2026-12-27",
-    "access_checked_at": "2026-12-27",
+    "access_checked_at": "2027-01-01",
     "access_result": "verified_online",
     "confidence": "A",
     "recommendation": "priority",
@@ -273,7 +273,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 2,
+    "age_days": 5,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -352,7 +352,7 @@
         }
       ]
     },
-    "spotlight_order": 20
+    "spotlight_order": 18
   },
   {
     "id": "HC-034",
@@ -378,7 +378,7 @@
     "last_checked": "2026-12-27",
     "policy_url": "https://experthub.tencent.com/",
     "policy_checked_at": "2026-12-27",
-    "access_checked_at": "2026-12-27",
+    "access_checked_at": "2027-01-01",
     "access_result": "verified_online",
     "confidence": "A",
     "recommendation": "priority",
@@ -393,7 +393,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 2,
+    "age_days": 5,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -426,7 +426,7 @@
         }
       ]
     },
-    "spotlight_order": 12
+    "spotlight_order": 10
   },
   {
     "id": "HC-036",
@@ -452,7 +452,7 @@
     "last_checked": "2026-12-27",
     "policy_url": "https://www.talents-ai.com/",
     "policy_checked_at": "2026-12-27",
-    "access_checked_at": "2026-12-27",
+    "access_checked_at": "2027-01-01",
     "access_result": "verified_online",
     "confidence": "A",
     "recommendation": "priority",
@@ -467,7 +467,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 2,
+    "age_days": 5,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -500,7 +500,7 @@
         }
       ]
     },
-    "spotlight_order": 35
+    "spotlight_order": 27
   },
   {
     "id": "HC-037",
@@ -528,7 +528,7 @@
     "last_checked": "2026-12-27",
     "policy_url": "https://terms.alicdn.com/legal-agreement/terms/common_platform_service/20260130171554967/20260130171554967.html",
     "policy_checked_at": "2026-12-27",
-    "access_checked_at": "2026-12-27",
+    "access_checked_at": "2027-01-01",
     "access_result": "verified_online",
     "confidence": "A",
     "recommendation": "watch",
@@ -543,7 +543,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 2,
+    "age_days": 5,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -604,7 +604,7 @@
         }
       ]
     },
-    "spotlight_order": 33
+    "spotlight_order": 26
   },
   {
     "id": "HC-038",
@@ -629,7 +629,7 @@
     "last_checked": "2026-12-27",
     "policy_url": "https://meetchances.com/programmer",
     "policy_checked_at": "2026-12-27",
-    "access_checked_at": "2026-12-27",
+    "access_checked_at": "2027-01-01",
     "access_result": "verified_online",
     "confidence": "A",
     "recommendation": "watch",
@@ -644,7 +644,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 2,
+    "age_days": 5,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -668,7 +668,7 @@
         }
       ]
     },
-    "spotlight_order": 41
+    "spotlight_order": 35
   },
   {
     "id": "HC-039",
@@ -697,7 +697,7 @@
     "last_checked": "2026-12-27",
     "policy_url": "https://manual.sspai.com/guides/compensation/",
     "policy_checked_at": "2026-12-27",
-    "access_checked_at": "2026-12-27",
+    "access_checked_at": "2027-01-01",
     "access_result": "verified_online",
     "confidence": "A",
     "recommendation": "priority",
@@ -712,7 +712,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 2,
+    "age_days": 5,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -786,7 +786,7 @@
     "last_checked": "2026-12-27",
     "policy_url": "https://doc.zsxq.com/planet-fee-structure-guide.html",
     "policy_checked_at": "2026-12-27",
-    "access_checked_at": "2026-12-27",
+    "access_checked_at": "2027-01-01",
     "access_result": "verified_online",
     "confidence": "A",
     "recommendation": "priority",
@@ -801,7 +801,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 2,
+    "age_days": 5,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -832,7 +832,7 @@
         }
       ]
     },
-    "spotlight_order": 10
+    "spotlight_order": 9
   },
   {
     "id": "HC-041",
@@ -862,7 +862,7 @@
     "last_checked": "2026-12-27",
     "policy_url": "https://developer.apple.com/cn/help/app-store-connect/getting-paid/overview-of-receiving-payments/",
     "policy_checked_at": "2026-12-27",
-    "access_checked_at": "2026-12-27",
+    "access_checked_at": "2027-01-01",
     "access_result": "verified_online",
     "confidence": "A",
     "recommendation": "priority",
@@ -877,7 +877,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 2,
+    "age_days": 5,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -916,7 +916,7 @@
         }
       ]
     },
-    "spotlight_order": 22
+    "spotlight_order": 21
   },
   {
     "id": "HC-042",
@@ -946,7 +946,7 @@
     "last_checked": "2026-12-27",
     "policy_url": "https://dashi.aliyun.com/agreement/join",
     "policy_checked_at": "2026-12-27",
-    "access_checked_at": "2026-12-27",
+    "access_checked_at": "2027-01-01",
     "access_result": "verified_online",
     "confidence": "A",
     "recommendation": "priority",
@@ -961,7 +961,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 2,
+    "age_days": 5,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -1045,7 +1045,7 @@
     "last_checked": "2026-12-27",
     "policy_url": "https://developer.cloud.tencent.com/article/2539548",
     "policy_checked_at": "2026-12-27",
-    "access_checked_at": "2026-12-27",
+    "access_checked_at": "2027-01-01",
     "access_result": "verified_online",
     "confidence": "A",
     "recommendation": "priority",
@@ -1060,7 +1060,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 2,
+    "age_days": 5,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -1097,7 +1097,7 @@
       ],
       "affiliation": true
     },
-    "spotlight_order": 18
+    "spotlight_order": 16
   },
   {
     "id": "HC-044",
@@ -1124,7 +1124,7 @@
     "last_checked": "2026-12-27",
     "policy_url": "https://finance.sina.com.cn/roll/2026-03-24/doc-inhsavws1657899.shtml",
     "policy_checked_at": "2026-12-27",
-    "access_checked_at": "2026-12-27",
+    "access_checked_at": "2027-01-01",
     "access_result": "verified_online",
     "confidence": "A",
     "recommendation": "priority",
@@ -1139,7 +1139,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 2,
+    "age_days": 5,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -1197,7 +1197,7 @@
     "last_checked": "2026-12-29",
     "policy_url": "https://training.tencentads.com/uploads/202406/lUKWuerT_DtCfUk.pdf",
     "policy_checked_at": "2026-12-29",
-    "access_checked_at": "2026-12-29",
+    "access_checked_at": "2027-01-01",
     "access_result": "verified_online",
     "confidence": "A",
     "recommendation": "priority",
@@ -1212,7 +1212,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 3,
     "derived_facets_version": "fresh-2026-12-29",
     "field_review": {
       "checked_at": "2026-12-29",
@@ -1236,7 +1236,7 @@
         }
       ]
     },
-    "spotlight_order": 23
+    "spotlight_order": 25
   },
   {
     "id": "HC-048",
@@ -1262,7 +1262,7 @@
     "last_checked": "2026-12-29",
     "policy_url": "https://www.xingtu.cn/help-center/author/128622",
     "policy_checked_at": "2026-12-29",
-    "access_checked_at": "2026-12-29",
+    "access_checked_at": "2027-01-01",
     "access_result": "verified_online",
     "confidence": "A",
     "recommendation": "priority",
@@ -1277,7 +1277,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 3,
     "derived_facets_version": "fresh-2026-12-29",
     "field_review": {
       "checked_at": "2026-12-29",
@@ -1334,7 +1334,7 @@
     "last_checked": "2026-12-29",
     "policy_url": "https://www.bilibili.com/opus/1198858284376784900",
     "policy_checked_at": "2026-12-29",
-    "access_checked_at": "2026-12-29",
+    "access_checked_at": "2027-01-01",
     "access_result": "verified_online",
     "confidence": "A",
     "recommendation": "priority",
@@ -1349,7 +1349,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 3,
     "derived_facets_version": "fresh-2026-12-29",
     "field_review": {
       "checked_at": "2026-12-29",
@@ -1403,7 +1403,7 @@
     "last_checked": "2026-12-29",
     "policy_url": "https://baike.toutiao.com/detail/192/198/0?enter_from=left_navigation",
     "policy_checked_at": "2026-12-29",
-    "access_checked_at": "2026-12-29",
+    "access_checked_at": "2027-01-01",
     "access_result": "verified_online",
     "confidence": "A",
     "recommendation": "priority",
@@ -1418,7 +1418,7 @@
     "monetization_paradigm": "真人参考",
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 0,
+    "age_days": 3,
     "derived_facets_version": "fresh-2026-12-29",
     "field_review": {
       "checked_at": "2026-12-29",
@@ -1442,67 +1442,5 @@
       ]
     },
     "spotlight_order": 5
-  },
-  {
-    "id": "HC-053",
-    "category": "真人国内",
-    "name": "快手 · 创作者激励与快接单",
-    "url": "https://www.kuaishou.com/help/feedback/2784?categoryId=2780",
-    "official": true,
-    "reachable": "yes",
-    "status": "rolling",
-    "opportunity_type": "创作与会员",
-    "china_eligibility": "完成个人实名认证的快手创作者，满足快手创作者中心当期公告的开通条件并确认加入创作者激励计划（原广告共享计划）即可参与。",
-    "identity_requirements": "完成个人实名认证的快手创作者，满足快手创作者中心当期公告的开通条件并确认加入创作者激励计划（原广告共享计划）即可参与。",
-    "fees_payout": "作品播放页展示广告并按广告效果结算，收益汇总至快接单页面，可提现至绑定微信或支付宝（预计 10 分钟内到账）。非对公达人快接单商单提现扣 5% 代缴个税，创作者激励计划提现不扣该 5%。",
-    "current_supply": "无需单独接拍广告视频，正常发布合规原创短视频并在播放页开放平台广告展示位置，按广告曝光与效果分成。",
-    "notes": "官方明确说明 iOS 设备暂不支持提现快接单收益，需使用安卓设备登录账号提现；参与该计划不影响作品自然播放与上热门。",
-    "ai_policy": "须发布原创合规短视频并按平台要求标注 AI 生成内容。",
-    "automation_api": "开通计划与提现须由本人实名账号在官方端操作。",
-    "evidence_urls": [
-      "https://www.kuaishou.com/help/feedback/2784?categoryId=2780",
-      "https://www.kuaishou.com/help/feedback/2786?categoryId=2795&subCategoryId=2781"
-    ],
-    "last_checked": "2026-12-29",
-    "policy_url": "https://www.kuaishou.com/help/feedback/2784?categoryId=2780",
-    "policy_checked_at": "2026-12-29",
-    "access_checked_at": "2026-12-29",
-    "access_result": "verified_online",
-    "confidence": "A",
-    "recommendation": "priority",
-    "money_direction": "income",
-    "china_access": "可参与",
-    "fee_model": "未说明",
-    "facet_type": "创作与会员",
-    "income_model": "佣金分成",
-    "automation_level": "仅真人流程",
-    "evidence_level": 2,
-    "is_agent_radar": false,
-    "monetization_paradigm": "真人参考",
-    "freshness": "fresh",
-    "freshness_label": "新鲜",
-    "age_days": 0,
-    "derived_facets_version": "fresh-2026-12-29",
-    "field_review": {
-      "checked_at": "2026-12-29",
-      "pitch": "作品播放页挂平台广告拿分成，注意快接单提现限安卓端",
-      "gate": "实名达标后加入创作者激励计划",
-      "test": "在快手创作者中心核对当期激励计划开通条件，先用已有原创视频测自然播放，确认身边有安卓设备可完成提现后再长期投入。",
-      "sources": [
-        {
-          "kind": "规则",
-          "by": "快手帮助中心 · 创作者激励计划说明",
-          "url": "https://www.kuaishou.com/help/feedback/2784?categoryId=2780",
-          "summary": "说明创作者激励计划（原广告共享计划）在个人作品播放页展示广告并按效果分成，不要求单独拍广告，不影响自然播放和上热门。"
-        },
-        {
-          "kind": "核对",
-          "by": "快手帮助中心 · 快接单收益提现说明",
-          "url": "https://www.kuaishou.com/help/feedback/2786?categoryId=2795&subCategoryId=2781",
-          "summary": "说明收益可提现至微信或支付宝且预计 10 分钟内到账，同时明确 iOS 设备暂不支持提现快接单收益，激励计划提现不扣快接单 5% 代缴税。"
-        }
-      ]
-    },
-    "spotlight_order": 19
   }
 ]

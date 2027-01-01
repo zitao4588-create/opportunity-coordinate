@@ -1,58 +1,58 @@
 {
-  "generated_at": "2026-12-29T00:00:00+08:00",
-  "reference_date": "2026-12-29",
+  "generated_at": "2027-01-01T00:00:00+08:00",
+  "reference_date": "2027-01-01",
   "latest_checked": "2026-12-29",
-  "data_version": "2026-12-29-d83c7b65",
-  "content_hash": "d83c7b65aea8b1e2",
+  "data_version": "2027-01-01-61deb35b",
+  "content_hash": "61deb35b0a8d187e",
   "page_size": 30,
   "totals": {
     "screened": 712,
-    "opportunities": 63,
-    "risks": 20,
-    "featured": 44,
-    "agent_radar": 17,
-    "top10": 4,
-    "human": 66,
-    "library": 83,
+    "opportunities": 62,
+    "risks": 19,
+    "featured": 38,
+    "agent_radar": 16,
+    "top10": 3,
+    "human": 65,
+    "library": 81,
     "watchlist": 0,
     "lifecycle": {
-      "S1": 4,
+      "S1": 3,
       "S2": 5,
       "S3": 0,
-      "S5": 8,
+      "S5": 7,
       "ended": 0,
-      "pitfall": 8,
-      "watch_all": 5,
+      "pitfall": 7,
+      "watch_all": 6,
       "spend": 1,
-      "pending_review": 0
+      "pending_review": 1
     }
   },
   "counts": {
     "verified_cases": 0,
     "agent_radar": {
       "region": {
-        "Agent 国内": 7,
+        "Agent 国内": 6,
         "Agent 国外": 10
       },
       "paradigm": {
         "Skill / MCP / API 按次与订阅": 8,
-        "自动化内容与微应用": 6,
+        "自动化内容与微应用": 5,
         "Agent 任务与悬赏": 3
       },
       "lifecycle": {
-        "S1": 4,
+        "S1": 3,
         "S2": 5,
         "S3": 0,
-        "S5": 8,
+        "S5": 7,
         "ended": 0,
-        "pitfall": 8,
-        "watch_all": 5,
+        "pitfall": 7,
+        "watch_all": 6,
         "spend": 1,
-        "pending_review": 0
+        "pending_review": 1
       }
     },
     "opportunities": {
-      "真人国内": 28,
+      "真人国内": 27,
       "真人国外": 26,
       "Agent 国内": 5,
       "Agent 国外": 4
@@ -60,13 +60,13 @@
     "risks": {
       "真人国内": 4,
       "真人国外": 8,
-      "Agent 国内": 2,
+      "Agent 国内": 1,
       "Agent 国外": 6
     },
     "library": {
-      "真人国内": 32,
+      "真人国内": 31,
       "真人国外": 34,
-      "Agent 国内": 7,
+      "Agent 国内": 6,
       "Agent 国外": 10
     },
     "watchlist": {

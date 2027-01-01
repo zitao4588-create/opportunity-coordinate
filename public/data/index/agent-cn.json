@@ -1,1 +1,190 @@
-[]
+[
+  {
+    "id": "AG-NEW-020",
+    "category": "Agent 国内",
+    "name": "小红书付费小工具",
+    "url": "https://miniapp-sandbox.xiaohongshu.com/minitool/guide/docs/getting-started",
+    "official": true,
+    "reachable": "yes",
+    "status": "rolling",
+    "opportunity_type": "小程序与广告",
+    "china_eligibility": "小红书账号状态正常，创作服务平台已开放相应能力，持有代码和素材使用权。平台可能要求补充身份或行业资质。",
+    "identity_requirements": "小红书账号状态正常，创作服务平台已开放相应能力，持有代码和素材使用权。平台可能要求补充身份或行业资质。",
+    "fees_payout": "用户实付金额扣除渠道技术服务成本后，满足结算条件的收益进入经营钱包。费率和周期按平台规则，退款、异常交易及相关税费会影响实收。",
+    "current_supply": "用原创内容做一个能解决具体问题的小工具。确认收费模式和价格后提交审核，再通过笔记挂载。付费购买与用户自愿赞赏分别处理。",
+    "notes": "免费与付费不能互换。付费工具只能申请停售，还要维护已购用户。赞赏接口成功没有金额与支付状态，不能据此解锁内容或记作收入。",
+    "ai_policy": "须有权使用代码、数据和素材。收费、审核及售后由发布者负责。",
+    "automation_api": "工具可辅助开发与测试。发布、签约与收款须由本人或授权主体完成。",
+    "evidence_urls": [
+      "https://miniapp-sandbox.xiaohongshu.com/minitool/guide/docs/getting-started",
+      "https://agree.xiaohongshu.com/h5/terms/ZXXY20260630004/-1",
+      "https://miniapp-sandbox.xiaohongshu.com/minitool/guide/docs/platform-api-reward.md",
+      "https://www.sohu.com/a/1096694014_116000",
+      "https://x.com/leaf_sanren/status/2136650708330205466"
+    ],
+    "last_checked": "2026-12-27",
+    "policy_url": "https://agree.xiaohongshu.com/h5/terms/ZXXY20260630004/-1",
+    "policy_checked_at": "2026-12-27",
+    "access_checked_at": "2026-12-27",
+    "access_result": "read_error",
+    "confidence": "A",
+    "recommendation": "watch",
+    "money_direction": "income",
+    "china_access": "需核验",
+    "fee_model": "未说明",
+    "facet_type": "小程序与广告",
+    "income_model": "产品与订阅",
+    "automation_level": "开发与测试辅助",
+    "lifecycle_stage": "S2",
+    "lifecycle_reason": "residence_required",
+    "monetization_paradigm": "自动化内容与微应用",
+    "payout_rail_cn": "小红书经营钱包",
+    "liquidity_signal": "用户自行获取",
+    "agent_automation_role": "Agent开发维护+平台结算",
+    "evidence_level": 2,
+    "route_id": "ag-new-020",
+    "is_agent_radar": true,
+    "freshness": "fresh",
+    "freshness_label": "新鲜",
+    "age_days": 5,
+    "derived_facets_version": "fresh-2026-12-27",
+    "field_review": {
+      "checked_at": "2026-12-27",
+      "pitch": "把一个反复用得上的小功能做成付费工具",
+      "gate": "付费和免费选定后不能互换",
+      "test": "先在本地把一个核心功能交给两位目标用户试用。确认他们愿意付钱且自己能维护，再选择发布模式。",
+      "sources": [
+        {
+          "kind": "核对",
+          "by": "小红书 · 开发入门",
+          "url": "https://miniapp-sandbox.xiaohongshu.com/minitool/guide/docs/getting-started",
+          "summary": "先熟悉小工具运行环境、开发和调试方式。技术上能运行不代表已获得账号的付费权限。"
+        },
+        {
+          "kind": "规则",
+          "by": "小红书 · 小工具服务协议",
+          "url": "https://agree.xiaohongshu.com/h5/terms/ZXXY20260630004/-1",
+          "summary": "第 4、6 章规定资格、价格模式、停售维护和扣费。达到结算条件才会计入经营钱包。"
+        },
+        {
+          "kind": "核对",
+          "by": "小红书 · 赞赏接口",
+          "url": "https://miniapp-sandbox.xiaohongshu.com/minitool/guide/docs/platform-api-reward.md",
+          "summary": "成功回调不包含金额，也不包含是否已支付。不能把按钮调用次数当成付费订单。"
+        },
+        {
+          "kind": "访谈",
+          "by": "触乐 · 对话小工具运营团队",
+          "url": "https://www.sohu.com/a/1096694014_116000",
+          "summary": "运营团队解释，作品通过审核后还要在笔记里挂载，之后才会进入社区。其他人也可以用自己的笔记分发。",
+          "date": "2026-11-03",
+          "disclosure": "受访者来自平台运营团队，解释发布流程，没有证明作者收益。",
+          "badge": "平台访谈"
+        },
+        {
+          "kind": "亲历",
+          "by": "Leaf Yeah! · X",
+          "url": "https://x.com/leaf_sanren/status/2136650708330205466",
+          "summary": "作者拆解命令行工具后介绍了付费与赞赏设置。演示的是功能配置，没有公布付费用户数或钱包流水。",
+          "date": "2026-12-26",
+          "disclosure": "作者自述工具实测，未把演示价格当作销售结果。",
+          "badge": "开发者实测"
+        }
+      ]
+    },
+    "top10_rank": null
+  },
+  {
+    "id": "AG-NEW-018",
+    "category": "Agent 国内",
+    "name": "抖音个人小程序流量主",
+    "url": "https://developer.open-douyin.com/forum/bulletin/post/6a6844600aadc4e17dd9c609",
+    "official": true,
+    "reachable": "yes",
+    "status": "rolling",
+    "opportunity_type": "小程序与广告",
+    "china_eligibility": "个人主体的小程序已经上线，前一天至少有 50 名活跃用户。主营类目在开放范围内，还须按后台要求签约。",
+    "identity_requirements": "个人主体的小程序已经上线，前一天至少有 50 名活跃用户。主营类目在开放范围内，还须按后台要求签约。",
+    "fees_payout": "按月确认平台账单。审核后进入可提现余额，再由开发者申请提到绑定银行卡。一个超级管理员名下的多个小程序合并出账。",
+    "current_supply": "开发者选择广告位并接入组件。以激励视频为例，用户主动看完后应拿到约定的功能或权益。",
+    "notes": "50 人是前一天的活跃人数，不是累计访问量。生活服务部分主营类目已经下线，广告展示也不等于最终结算。",
+    "ai_policy": "须有权使用代码、数据和素材。收费、审核及售后由发布者负责。",
+    "automation_api": "工具可辅助开发与测试。发布、签约与收款须由本人或授权主体完成。",
+    "evidence_urls": [
+      "https://developer.open-douyin.com/forum/bulletin/post/6a6844600aadc4e17dd9c609",
+      "https://developer.open-douyin.com/docs/resource/zh-CN/mini-app/open-capacity/business-monetization/publisher/invalid",
+      "https://developer.open-douyin.com/forum/bulletin/post/6952312da9441abeb0d4b0b8",
+      "https://developer.open-douyin.com/forum/share/post/6719cdd534cab1c307a2283c",
+      "https://developer.open-douyin.com/forum/question/post/645da2412b4026455bc246a8"
+    ],
+    "last_checked": "2026-12-27",
+    "policy_url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-app/open-capacity/business-monetization/publisher/invalid",
+    "policy_checked_at": "2026-12-27",
+    "access_checked_at": "2026-12-27",
+    "access_result": "policy_issue",
+    "confidence": "A",
+    "recommendation": "watch",
+    "money_direction": "income",
+    "china_access": "可参与",
+    "fee_model": "未说明",
+    "facet_type": "小程序与广告",
+    "income_model": "佣金分成",
+    "automation_level": "开发与测试辅助",
+    "lifecycle_stage": "pending_review",
+    "lifecycle_reason": "pending_live_verification",
+    "monetization_paradigm": "自动化内容与微应用",
+    "payout_rail_cn": "国内银行/微信合规",
+    "liquidity_signal": "用户自行获取",
+    "agent_automation_role": "Agent开发维护+平台结算",
+    "evidence_level": 2,
+    "route_id": "ag-new-018",
+    "is_agent_radar": true,
+    "freshness": "fresh",
+    "freshness_label": "新鲜",
+    "age_days": 5,
+    "derived_facets_version": "fresh-2026-12-27",
+    "field_review": {
+      "checked_at": "2026-12-27",
+      "pitch": "给已有用户的小工具加一个自愿观看的广告位",
+      "gate": "前一日活跃用户满 50 人",
+      "test": "打开数据概览，核对昨天的活跃人数和主营类目。符合条件再接一个广告位，先测看完、跳过和重复回调三种情况。",
+      "sources": [
+        {
+          "kind": "核对",
+          "by": "抖音开放平台 · 开通条件",
+          "url": "https://developer.open-douyin.com/forum/bulletin/post/6a6844600aadc4e17dd9c609",
+          "summary": "公告明确小程序已上线、前一日活跃用户至少 50 人，并说明可选的广告样式。"
+        },
+        {
+          "kind": "规则",
+          "by": "抖音开放平台 · 个人结算",
+          "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-app/open-capacity/business-monetization/publisher/invalid",
+          "summary": "先确认两份协议。进入收入结算核对整月账单，完成确认后再从余额提现。"
+        },
+        {
+          "kind": "核对",
+          "by": "抖音开放平台 · 例外类目",
+          "url": "https://developer.open-douyin.com/forum/bulletin/post/6952312da9441abeb0d4b0b8",
+          "summary": "自 2026 年 1 月 31 日起，通知表中所列的生活服务主营类目停止流量主能力。未列入的类目按各自规则办理。"
+        },
+        {
+          "kind": "核对",
+          "by": "wutu111 · 抖音开放平台",
+          "date": "2024-10-24",
+          "url": "https://developer.open-douyin.com/forum/share/post/6719cdd534cab1c307a2283c",
+          "summary": "开发者介绍开通后设置广告位、拿到编号、在程序中接入并手动开启的流程，也提醒没有实际使用者就没有广告收入。",
+          "disclosure": "属于旧版接入经验，文中有企业开票步骤。个人主体的准入和结款以新文件为准。"
+        },
+        {
+          "kind": "核对",
+          "by": "Leoxingxing · 抖音开放平台",
+          "date": "2023-05-12",
+          "url": "https://developer.open-douyin.com/forum/question/post/645da2412b4026455bc246a8",
+          "summary": "开发者曾在社区追问流量异常导致的结算扣减。帖中通知要求以重发的结算单为准。",
+          "disclosure": "历史争议，未核实责任或申诉结果，不能用于判断当前个人主体的申诉时限。"
+        }
+      ]
+    },
+    "top10_rank": null
+  }
+]
