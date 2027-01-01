@@ -25,7 +25,7 @@
     "last_checked": "2026-12-27",
     "policy_url": "https://skillpay.alipay.com/faq",
     "policy_checked_at": "2026-12-27",
-    "access_checked_at": "2026-12-27",
+    "access_checked_at": "2027-01-01",
     "access_result": "verified_online",
     "confidence": "A",
     "recommendation": "priority",
@@ -46,7 +46,7 @@
     "is_agent_radar": true,
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 2,
+    "age_days": 5,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -123,7 +123,7 @@
     "last_checked": "2026-12-27",
     "policy_url": "https://cloud.tencent.com/act/solution-ai-application1",
     "policy_checked_at": "2026-12-27",
-    "access_checked_at": "2026-12-27",
+    "access_checked_at": "2027-01-01",
     "access_result": "verified_online",
     "confidence": "A",
     "recommendation": "priority",
@@ -144,7 +144,7 @@
     "is_agent_radar": true,
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 2,
+    "age_days": 5,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -176,7 +176,7 @@
         }
       ]
     },
-    "spotlight_order": 14,
+    "spotlight_order": 15,
     "decision_score": 25,
     "score_breakdown": {
       "evidence": 25,
@@ -220,7 +220,7 @@
     "last_checked": "2026-12-27",
     "policy_url": "https://training.tencentads.com/uploads/202406/p3QdnttL_FhMfKa.pdf#page=21",
     "policy_checked_at": "2026-12-27",
-    "access_checked_at": "2026-12-27",
+    "access_checked_at": "2027-01-01",
     "access_result": "verified_online",
     "confidence": "A",
     "recommendation": "priority",
@@ -241,7 +241,7 @@
     "is_agent_radar": true,
     "freshness": "fresh",
     "freshness_label": "新鲜",
-    "age_days": 2,
+    "age_days": 5,
     "derived_facets_version": "fresh-2026-12-27",
     "field_review": {
       "checked_at": "2026-12-27",
@@ -298,7 +298,7 @@
         }
       ]
     },
-    "spotlight_order": 36,
+    "spotlight_order": 33,
     "decision_score": 25,
     "score_breakdown": {
       "evidence": 25,
@@ -309,108 +309,5 @@
     },
     "top10_reason": "证据完整度 · 仅按有记录的项目计分，不预测收益",
     "top10_rank": 3
-  },
-  {
-    "id": "AG-NEW-018",
-    "category": "Agent 国内",
-    "name": "抖音个人小程序流量主",
-    "url": "https://developer.open-douyin.com/forum/bulletin/post/6a6844600aadc4e17dd9c609",
-    "official": true,
-    "reachable": "yes",
-    "status": "rolling",
-    "opportunity_type": "小程序与广告",
-    "china_eligibility": "个人主体的小程序已经上线，前一天至少有 50 名活跃用户。主营类目在开放范围内，还须按后台要求签约。",
-    "identity_requirements": "个人主体的小程序已经上线，前一天至少有 50 名活跃用户。主营类目在开放范围内，还须按后台要求签约。",
-    "fees_payout": "按月确认平台账单。审核后进入可提现余额，再由开发者申请提到绑定银行卡。一个超级管理员名下的多个小程序合并出账。",
-    "current_supply": "开发者选择广告位并接入组件。以激励视频为例，用户主动看完后应拿到约定的功能或权益。",
-    "notes": "50 人是前一天的活跃人数，不是累计访问量。生活服务部分主营类目已经下线，广告展示也不等于最终结算。",
-    "ai_policy": "须有权使用代码、数据和素材。收费、审核及售后由发布者负责。",
-    "automation_api": "工具可辅助开发与测试。发布、签约与收款须由本人或授权主体完成。",
-    "evidence_urls": [
-      "https://developer.open-douyin.com/forum/bulletin/post/6a6844600aadc4e17dd9c609",
-      "https://developer.open-douyin.com/docs/resource/zh-CN/mini-app/open-capacity/business-monetization/publisher/invalid",
-      "https://developer.open-douyin.com/forum/bulletin/post/6952312da9441abeb0d4b0b8",
-      "https://developer.open-douyin.com/forum/share/post/6719cdd534cab1c307a2283c",
-      "https://developer.open-douyin.com/forum/question/post/645da2412b4026455bc246a8"
-    ],
-    "last_checked": "2026-12-27",
-    "policy_url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-app/open-capacity/business-monetization/publisher/invalid",
-    "policy_checked_at": "2026-12-27",
-    "access_checked_at": "2026-12-27",
-    "access_result": "verified_online",
-    "confidence": "A",
-    "recommendation": "priority",
-    "money_direction": "income",
-    "china_access": "可参与",
-    "fee_model": "未说明",
-    "facet_type": "小程序与广告",
-    "income_model": "佣金分成",
-    "automation_level": "开发与测试辅助",
-    "lifecycle_stage": "S1",
-    "lifecycle_reason": "verified_s1",
-    "monetization_paradigm": "自动化内容与微应用",
-    "payout_rail_cn": "国内银行/微信合规",
-    "liquidity_signal": "用户自行获取",
-    "agent_automation_role": "Agent开发维护+平台结算",
-    "evidence_level": 2,
-    "route_id": "ag-new-018",
-    "is_agent_radar": true,
-    "freshness": "fresh",
-    "freshness_label": "新鲜",
-    "age_days": 2,
-    "derived_facets_version": "fresh-2026-12-27",
-    "field_review": {
-      "checked_at": "2026-12-27",
-      "pitch": "给已有用户的小工具加一个自愿观看的广告位",
-      "gate": "前一日活跃用户满 50 人",
-      "test": "打开数据概览，核对昨天的活跃人数和主营类目。符合条件再接一个广告位，先测看完、跳过和重复回调三种情况。",
-      "sources": [
-        {
-          "kind": "核对",
-          "by": "抖音开放平台 · 开通条件",
-          "url": "https://developer.open-douyin.com/forum/bulletin/post/6a6844600aadc4e17dd9c609",
-          "summary": "公告明确小程序已上线、前一日活跃用户至少 50 人，并说明可选的广告样式。"
-        },
-        {
-          "kind": "规则",
-          "by": "抖音开放平台 · 个人结算",
-          "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-app/open-capacity/business-monetization/publisher/invalid",
-          "summary": "先确认两份协议。进入收入结算核对整月账单，完成确认后再从余额提现。"
-        },
-        {
-          "kind": "核对",
-          "by": "抖音开放平台 · 例外类目",
-          "url": "https://developer.open-douyin.com/forum/bulletin/post/6952312da9441abeb0d4b0b8",
-          "summary": "自 2026 年 1 月 31 日起，通知表中所列的生活服务主营类目停止流量主能力。未列入的类目按各自规则办理。"
-        },
-        {
-          "kind": "核对",
-          "by": "wutu111 · 抖音开放平台",
-          "date": "2024-10-24",
-          "url": "https://developer.open-douyin.com/forum/share/post/6719cdd534cab1c307a2283c",
-          "summary": "开发者介绍开通后设置广告位、拿到编号、在程序中接入并手动开启的流程，也提醒没有实际使用者就没有广告收入。",
-          "disclosure": "属于旧版接入经验，文中有企业开票步骤。个人主体的准入和结款以新文件为准。"
-        },
-        {
-          "kind": "核对",
-          "by": "Leoxingxing · 抖音开放平台",
-          "date": "2023-05-12",
-          "url": "https://developer.open-douyin.com/forum/question/post/645da2412b4026455bc246a8",
-          "summary": "开发者曾在社区追问流量异常导致的结算扣减。帖中通知要求以重发的结算单为准。",
-          "disclosure": "历史争议，未核实责任或申诉结果，不能用于判断当前个人主体的申诉时限。"
-        }
-      ]
-    },
-    "spotlight_order": 31,
-    "decision_score": 25,
-    "score_breakdown": {
-      "evidence": 25,
-      "payout": 0,
-      "liquidity": 0,
-      "automation": 0,
-      "risk": 0
-    },
-    "top10_reason": "证据完整度 · 仅按有记录的项目计分，不预测收益",
-    "top10_rank": 4
   }
 ]
